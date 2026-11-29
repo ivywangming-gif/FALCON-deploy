@@ -1,0 +1,30 @@
+{
+  "base": "8b58a36",
+  "branch": "verify/final-remote-freeze",
+  "production_diff": "",
+  "asset_diff": "",
+  "deployment_digest": "c483922c47a0b475a7deb236f3e6f2745df2e2c00ab569b6be52303c52bce1af",
+  "expected_frozen_digest": "c483922c47a0b475a7deb236f3e6f2745df2e2c00ab569b6be52303c52bce1af",
+  "original_head": "a967a6d8494f57777cf8d266a644ac8e45833301",
+  "original_dirty": "",
+  "baseline_branch": "8b58a36b5b1f3f117ea40749708999205c124f84",
+  "models": {
+    "sim2real/models/falcon/g1_29dof.onnx": {
+      "current": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "original": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "base": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0"
+    },
+    "sim2real/models/falcon/t1_29dof.onnx": {
+      "current": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21",
+      "original": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21",
+      "base": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21"
+    },
+    "sim2real/models/dec_loco/g1_29dof.onnx": {
+      "current": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+      "original": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+      "base": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e"
+    }
+  },
+  "frozen_adapter_matches": true,
+  "real_robot_authorized": false
+}

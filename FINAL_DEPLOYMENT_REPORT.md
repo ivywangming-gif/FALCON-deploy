@@ -1,195 +1,200 @@
-# FALCON 最终 Sim2Sim 通信闭环与运动验收
+# FALCON 最终基础运动验收与部署源码冻结
 
-日期：2026-11-29。保护基准 `c30fee2`，验收分支 `verify/dds-physical-sim2sim`；原始 A 固定 `a967a6d8494f57777cf8d266a644ac8e45833301`，E 固定 `e35d262`。两份独立源码及此前全部实验保留。本报告更新同名唯一报告；上一轮完整内容仍可由 `git show c30fee2:FINAL_DEPLOYMENT_REPORT.md` 取得。
+日期：2026-11-29；最终整理 2026-11-30T00:02+08:00。保护基准 `8b58a36`（上一轮完整报告与全部证据仍保留），本轮独立分支 `verify/final-remote-freeze`。原始A固定 `a967a6d8494f57777cf8d266a644ac8e45833301`，E固定 `e35d262`；本轮不测试上层推箱Policy。
 
-| 结论 | 判定与适用范围 |
+| 用户问题 | 本轮直接回答 |
 | --- | --- |
-| DEPLOYMENT SOURCE COMPLETENESS | **COMPLETE：离线软件候选**；正式入口、原模型/IK、SDK、状态门、异常/退出链齐全，目标配置仍需审核 |
-| SOFTWARE FUNCTIONAL VALIDATION | **PASS（协议/功能回归）；存在未解决的动态接管回归**。模式修复，409用例实际通过；悬空撤力接管失败见第3节 |
-| SIM2SIM VALIDATION | **CONDITIONAL**；近地初始化fixture下真实600秒通过；默认弹性带悬空撤力时M失败、A恢复，不能称全条件通过 |
-| STRICT TIMING VALIDATION | **NOT_MET**；15080/29999个实际间隔>20ms，max24.226ms；未放宽标准 |
-| TARGET HARDWARE VALIDATION | **BLOCKED / 未完成**；固件、NIC、健康/遥控/RPC/失联/急停及承重动态待实验室验证 |
-| REAL ROBOT AUTHORIZATION | **NOT AUTHORIZED**；全程无真实控制权释放、无机器人驱动 |
+| 1. 还有必须修改的软件缺陷吗？ | 在已验证独立遥控topic/正常接地启动条件中，未发现新的确定性生产软件缺陷。失联后物理停止、READY长时间自由承重及硬件兼容仍是阻断，不能称全目标通过 |
+| 2. 实际改了什么？ | 生产代码 **零修改**；仅两份既有实验脚本扩充真实遥控消息与测量，新增离线证据工具，更新本报告 |
+| 3. R3-1接口完整吗？ | **有条件**：独立WirelessController_路径完整通过仿真；当前未实现HG40字节来源。用户固件是否广播独立topic、真实断联/急停尚未验 |
+| 4. 六方向运动？ | **指定正常仿真工况功能通过**，非精准速度跟踪认证；存在串扰与偏差 |
+| 5. 三维速度组合？ | 指定组合及反向组合的三个均值响应方向通过；未覆盖全部训练范围或每个瞬时样本 |
+| 6. 能稳定站立及停止？ | 三次独立接管后完成连续30s无支撑站姿与恢复站立，存在漂移；零速walk不等于静止，pause保持主动平衡。FAULT停发后仿真跌倒，物理安全停止未通过 |
+| 7. 持续异常摆腕/摆臂？ | **未复现用户描述的持续大幅不规律摆动**；小幅腕Residual及慢漂移保留，未读到用户MOV，不能称真机已修复 |
+| 8. 下顿/踢腿？ | 接管有短暂降高/屈膝；未复现持续异常踢腿或发软。不是对现场同一根因的确认 |
+| 9. 原始Policy保留？ | ONNX、575/29、History、Scale/PD/索引、8轴IK+14轴Residual语义保持；既有短接管/暂停保护有意不同于A，历史悬空恢复回归仍保留 |
+| 10. 能冻结源码？ | **可以冻结有明确边界的离线软件候选**；不宣告全工况部署或真实运动资格通过，不再扩展生产功能 |
+| 11. 硬件阻断？ | 固件遥控来源、通信watchdog/保持最后PD、急停/防跌、控制权排他、手部负载与腕腰健康、实际承重接管/退出未验；硬件BLOCKED，真实运动NOT AUTHORIZED |
 
-环境仍为原生Linux x86_64、Ryzen9 9950X/32逻辑CPU、RTX5090，内核6.8.0-139、glibc2.39、Python3.11.17、MuJoCo3.2.7、ONNX Runtime1.23.2、Pinocchio3.2.0/CasADi3.6.7。A/M均用CPU单线程ONNX，GPU只用于实验结束后的离线视频。沿用已验证的x86_64安装/构建锁和固定官方DDS库；本轮仅增加 [原桥headless/绘图视频诊断依赖](requirements/sim2sim-diagnostics.lock)，没有重复SDK开发或重编Binding。
+C++ SDK实际通信正常（本轮正式cpp_sdk/DDS闭环，无Python回退）。**STRICT TIMING = NOT_MET；整体Sim2Sim验收为CONDITIONAL，失联物理安全停止为FAIL。**
 
-## 1. 本轮最小修改与原始策略
+## 本轮修改、冻结范围及复现
 
-本轮唯一实施的生产修复是审核模式不一致；悬空撤力条件下新增接管的恢复回归仍未修复（第3节）。模式问题具体为：`minimal/engine.py:Engine.__init__` 和 `deployment.py:run_session` 的 Watchdog 仍写死允许机型5，配置却允许修改此字段。旧实现会在审核配置6时拒绝反馈6、接受反馈5。现校验 MODE_MACHINE 为严格 uint8、MODE_PR 为整数0，两处门禁使用审核配置值；默认仍为5/PR0，真正 LowCmd 仍使用实际 LowState 模式，native 源帧/最新帧一致性检查保持。没有把任意第一帧模式当允许值。配置SHA已由既有准入签名绑定，无新增授权体系。
+没有修改生产源码、SDK/Binding、状态机、调度器、模型或PD。仅扩充两份既有实验适配脚本 `scripts/dds_sim2sim.py` / `scripts/original_dds_control.py`：模拟端用原桥publisher发布真实 `WirelessController_`；A启用原callback及原 `process_joystick_input()`，保留完整原构造/推理/初始化/发包/RateLimiter调用顺序，仅headless、资源路径/首帧等待/隔离topic及测量适配；M走正式 `run_session(sdk-test,cpp_sdk)`，明确不传input_script、不启用keyboard或command_source。M命令经实际C++ SDK/DDS，A经原Python SDK/DDS；物理端收到LowCmd后用原PD推进MuJoCo，再发布真实新状态。没有直接写Engine速度或内存传目标。
 
-生产 diff 仅9行配置校验及2处取值替换。补入两份实验适配脚本，复用原桥/原PD/正式入口；没有重写C++ Binding、SDK、Engine、IK或仿真框架。受影响两份测试50项通过，冻结回归409个独立用例全部实际通过：主作业399通过、10项需显式隔离的native用例跳过，随后显式native作业10/10通过，不能将前一作业说成零跳过。见 [合并覆盖摘要](evidence/dds-sim2sim/final-regression-combined.json)。原生协议20项及安装编译沿用前轮已通过证据，未重复开发/构建。
+源码在短测前冻结（[冻结摘要](evidence/final-remote-validation/frozen-source.json)），所有实验串行、独立user/network namespace、仅lo、Domain177、`rt/falcon_round2/*`；无机器人连接、控制权释放或准入绕过。完整生产core digest与8b58a36相同；部署总digest变化仅因两份实验脚本也在指纹内。静态完整性见 [最终核对](evidence/final-remote-validation/final-integrity.json)，本轮不重做409项及600秒验证，沿用[前轮回归](evidence/dds-sim2sim/final-regression-combined.json)与[前轮真实600秒闭环](evidence/dds-sim2sim/M-dds-600-001/summary.json)。
 
-三份 ONNX 与原仓一致：
+三份ONNX原样保留：G1 FALCON `8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0`，T1 FALCON `164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21`，G1 dec_loco `ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e`。115×5/575输入、29action、History、Scale0.25、正常Kp/Kd、数值关节顺序、原IK/Residual和50Hz保持；前轮1200帧A/E/M逐值一致证据仍有效。
 
-| 模型 | SHA-256 |
-| --- | --- |
-| FALCON G1 | `8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0` |
-| FALCON T1 | `164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21` |
-| dec_loco G1 | `ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e` |
+原生Linux x86_64/9950X/RTX5090环境及依赖沿用前轮；CPU单线程ONNX。离线视频在全部控制实验结束后渲染，不把GPU渲染负载叠加到控制实验。不终止其他用户任务、不改系统内核/优先级。
 
-115×5/575维 Observation、29维Action、History语义、Scale0.25、正常Kp/Kd、关节数值顺序、IK/Residual数学和50Hz策略均保持。此前1200帧A/E/M同输入的obs/action/reference/target逐值误差0继续有效；本轮模式修复不触及这些公式。见 [原模型对照](evidence/linux-x86_64/models.json) 和 [逐值回放](evidence/linux-x86_64/chains-frozen/replay-comparison.json)。
+## 遥控器支持范围与官方调查
 
-## 2. 真实通信物理闭环及公平对照边界
+当前**唯一来源**是独立 `rt/wirelesscontroller` 的 `unitree_go::msg::dds_::WirelessController_`。C++接收4轴并检查finite/[-1,1]、uint16 keys，记录本地接收时刻；Input使用lx/ly/rx。来源固定，无自动选首帧、双源抢占或运行中fallback。官方SDK同固定版本有[独立topic例程](https://github.com/unitreerobotics/unitree_sdk2/blob/b7fec6020eb93d4c059a6edf19905e12a75a8d3d/example/wireless_controller/main.cpp)；官方G1/[RL Gym](https://github.com/unitreerobotics/unitree_rl_gym/blob/276801e46c5d433564f24658bac64f254b7d2d4b/deploy/deploy_real/common/remote_controller.py)也使用HG `wireless_remote[40]`。后者布局keys[2:4]，lx[4:8]、rx[8:12]、ry[12:16]、ly[20:24]，不是同一transport接口。当前Binding未导出/解析这40字节；**没有目标固件证据说明必须切换，不修改已验证通信核心，也不能称已支持只广播HG的固件**。R3-1型号/2025年4月生产日期不决定DDS来源；须现场只读核实topic、位图、轴符号及失联语义。
 
-M实际进入 `sim2real.deployment.run_session(mode=sdk-test, backend=cpp_sdk)`，执行原IK、obs/history、ONNX、Engine所有保护、C++ HG组包/CRC/Write。模拟端仅从真实SDK DDS subscriber收到LowCmd，调用固定原仓 `BaseSimulator.compute_torques` 推进MuJoCo，再用原 `UnitreeSdk2Bridge.PublishLowState` 发送新的物理状态。没有内存传目标、固定反馈或Python后端回退。
+软件合同为vx=ly，vy=−lx，yaw_rate=−rx；每轴abs≤0.1置0，超过则原值，无死区重标定/额外缩放。机身局部x前/y左/z上，m/s,m/s,rad/s，+yaw左转。每分量[-1,1]仅对应原仓[训练配置](humanoidverse/config/env/decoupled_locomotion_stand_height_waist_wbc_ma_diff_force.yaml)，不代表全立方组合已验。初次keys0+三轴中立才解锁；按住按钮不重复触发，未知完整位图不拆分，B+Y优先暂停；**有按钮按住时保持前次速度，回中要先松按钮**。本地接收年龄不等于源端生成或端到端年龄；无线断线后固件若继续播旧值，本地新鲜度门不能识别。
 
-A在新子进程直接导入固定原仓，实际执行原构造、Policy、原RateLimiter、原状态处理器和原Python SDK发送/CRC/Write；检查HEAD与全部导入路径。保留原初始化、直接接管、pause清PD、无运行期状态新鲜度门禁等原行为。适配仅限headless、资源绝对路径、私有DDS配置、CPU单线程ONNX、脚本输入、首帧实验等待及委托测量；此等待是A实验边界，不冒称原部署已有首帧保护。
+已实际阅读[作者部署指南](https://github.com/LeCAR-Lab/FALCON/blob/a967a6d8494f57777cf8d266a644ac8e45833301/sim2real/README.md)及Issue [19](https://github.com/LeCAR-Lab/FALCON/issues/19)、[20](https://github.com/LeCAR-Lab/FALCON/issues/20)、[30](https://github.com/LeCAR-Lab/FALCON/issues/30)、[42](https://github.com/LeCAR-Lab/FALCON/issues/42)。分别提示腕/腰硬件故障、启动抬手、loco_manip失稳、零速漂移的调查方向；无可迁移到用户现场的已确认唯一根因。未照搬第三方增益/模型/环境修改。限定附件、robotics、Downloads、Videos目录未找到IMG_7938.MOV，**未看过该视频**，仅依据用户描述测试持续摆腕而非只查启动瞬间。
 
-所有通信作业串行置于独立user/network namespace，仅lo，Domain177，`rt/falcon_round2/*`，未连接真实机器人、未release真实控制权、未修改运动准入或关闭正式保护。正式SDK C++固定 `b7fec6020eb93d4c059a6edf19905e12a75a8d3d`；Binding与c30/e35无diff。
+## 正常工况与A/M完整遥控对照
 
-| 对齐项 | 实际核实 |
-| --- | --- |
-| 模型/索引 | 同一XML，nq/nv/nu=36/35/35；qpos[7:]、qvel[6:]、ctrl[6:]均29轴；actuator trnid为1..29，数值映射恒等，未按原错误髋名称重排 |
-| IMU | quaternion为世界姿态wxyz，freejoint角速度qvel[3:6]为局部机体系；原策略逆旋转世界重力得到projected gravity；旋转姿态数值核对见bridge-numerical-contract.json |
-| 力矩 | 原式 tau+Kp(qtarget−q)+Kd(dqtarget−dq)，先按原29轴effort clip，再由原XML actuator约束；记录请求、ctrl和actuator_force，不混淆上一子步tau_est |
-| 时间/History | 物理步0.005s，桥200Hz、策略名义50Hz；原零History初始、每策略调用滚动115维；相同原参考姿态/IK |
-| 输入 | 相同at/kind/value脚本；M使用正式已有input_script。两侧均不另发遥控输入覆盖脚本，遥控专项不由本轮脚本代替 |
-| 公平初态 | default为base0.79m+YAML姿态，perturbed加0.015sin关节扰动；xml保留原scene默认base0.793m与全零关节 |
-| 公平支撑 | 近地fixed仅在11.1s前逐子步固定base，11.1s后不复位、不自动reset、外力严格清零；这不是原ElasticBand，所有无支撑结论仅取释放后 |
-| 原支撑 | 原ElasticBand K200/D100、锚点[0,0,3]、长度0，在XML初态约441.4N向上；原代码关闭band不清xfrc_applied，最后外力会残留。elastic-original保留该问题作诊断；finite-elastic每步清力、到时真实释放，两者单列 |
+最终主验收采用同一输入、真实G1 ONNX、原IK、原场景及原PD，初始化fixture在11.0s解除，START在11.1s发出。default、全29轴`0.015*sin(index)`扰动、仅上14轴`0.012*cos(index)`扰动三次M独立启动，各142s/7100接受周期，无失败、跳过或跌倒；A同条件完整运行。初始化仅把原足部球形碰撞几何近地放置，free-base固定到11.0s；随后全部记录外力为0，不复位、不固定基座。初始fixture不是自由站立证据。
 
-初始化前为控制器构造提供冻结姿态的新鲜仿真帧并推进tick；物理运动从control-start开始。绝对sim_time含这段启动tick，A/M比较用各自elapsed。固定fixture只是初始化实验条件，不能据此推导真实机械支撑安全。
+[边界接触记录](evidence/final-remote-validation/ground-contact-boundaries.json)分别列撤fixture前后、START前后原contact/load，以及saved-qpos离线`mj_forward`核实的**两脚–floor几何对**；最后60ms的记录均两脚接地。重算几何与原步进载荷分开，不拿新forward力冒充原积分力。该100ms衔接只在本机这些姿态验证，**不是新的实机允许等待时限**。
 
-## 3. 运动、接管、暂停及原始A对照
+连续11.8–41.8s站姿均有完整30s观测（1500点，点间跨度29.98s，边界邻近记录覆盖）；全过程无支撑/ACTIVE/stand0。
 
-| 共同条件与场景 | A结果 | M结果 |
-| --- | --- | --- |
-| default近地fixture，前后/侧向/转向→30s暂停 | 1515次实际Write；30.356s跌倒 | 60s/3000周期通过；同场景600s/30000周期通过 |
-| 加0.015sin初态扰动，同motion脚本 | 30.359s暂停后跌倒 | 60s/3000周期通过 |
-| 独立重启/接管 | entry短测899次Write通过 | entry重复900周期通过；另有60s和600s独立启动 |
-| XML原始全零关节初态、共同近地fixture | 18s通过 | 18s/900周期通过 |
-| height/waist/hand专项，34s暂停 | 34.349s暂停后跌倒；此前高度/手目标执行 | 38s/1900周期通过、正常PD保持 |
-| XML初态、原弹性带后真正撤力 | 20s恢复站立，34子步力矩裁剪 | **12.10s接管未收敛FAULT**，605接受，11子步裁剪；不是通过 |
-| XML初态、原弹性带关闭但残留外力 | 20s未倒，但末高1.788m且仍约344.7N支撑；**不算无支撑运动通过** | 不以此残余力条件掩盖失败 |
+| 最终轨迹 | 30s净xy位移 m | 路径 m | yaw变化 rad | base平均/最小 m | 首ACTIVE发送步 rad |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| M-grounded-default | 0.037550 | 0.055928 | -0.087991 | 0.742750/0.725650 | 0.009215 |
+| A-grounded-default | 0.015449 | 0.039413 | -0.028954 | 0.742370/0.716583 | 1.354619 |
+| M-grounded-perturbed | 0.041712 | 0.056919 | -0.106758 | 0.742890/0.726456 | 0.009389 |
+| M-grounded-upper | 0.066757 | 0.073033 | -0.254320 | 0.742758/0.726643 | 0.008942 |
 
-原始A的暂停清PD在默认、扰动和专项三次复现后跌倒；M暂停维持原正常PD、零速平衡。case名称与完整结果见 [串行摘要](evidence/dds-sim2sim/series-summary.json)。
+各阶段去掉起始0.5s后，三个实际速度按水平机身heading计算；yaw为解缠heading对sim_time差分。下表顺序均[vx,vy,yaw]，单位[m/s,m/s,rad/s]。均值方向正确不代表瞬时无反向；完整RMS/误差/符号率和未命令轴串扰在机器摘要中，未发明精度容差。
 
-[M-dds-600-001原摘要](evidence/dds-sim2sim/M-dds-600-001/summary.json)：30000策略周期、30000接受/History提交、30000逐条命令回调，0失败/0跳过；MuJoCo120040子步（600.2s，末尾约0.2s为控制器关闭后的观测），全部子步力矩clip计数0，日志无溢出/错误。11.1s后外部支撑力为0，无姿态重置；185个脚本事件含前后/侧向/转向/暂停及高度/腰/手目标。采样高度最小0.699955m（主动0.70高度段），最大|roll|0.057888、|pitch|0.045514rad。原始策略持续产生行走/转向响应且暂停后平衡，没有跌倒；这不是速度跟踪精度认证。
-
-命令发送与回调CRC按顺序全部30000匹配，重复CRC保留歧义检查，无未匹配记录；这证明本次观测链完整，不能推广为真实网络零丢包保证。每条回调独立记录，避免前轮latest快照只存29996条却被误当接收丢包。实际PD由同一DDS命令快照计算/记录，采样点请求重算与effort clip最大误差均0。详见 [机器分析](evidence/dds-sim2sim/analysis-main/M-dds-600-001-metrics.json)、[600秒运动曲线](evidence/dds-sim2sim/analysis-main/M-dds-600-001-motion.png)。
-
-同近地fixture实际首ACTIVE发送步长：A约1.223206rad（左腕pitch），M60/M600均约0.008868rad。M600第23个接受接管周期、约11.540s接上原策略；仅这23步内最大约0.20000003rad（float32量化），之后恢复原动态响应。共同11.1–11.6s窗口的max输入跟踪误差：A1.223206、M60为0.989100、M600为0.982787rad。共同11.6–30s暂停前max误差A0.480878/M60 0.529145/M600 0.542683rad，最大目标步长A0.430536/M60 0.425233rad。**没有证据说M所有动态误差都更小**；有证据说首目标突变及普通暂停行为改善，且原策略快速平衡动作仍在。[同fixture控制输入曲线](evidence/dds-sim2sim/extrema-common/actual-control-input-comparison.png)。
-
-默认弹性带是重要反例：撤力前A/M base均约1.277m、双脚无接触，支撑约345N；撤力后约0.3s自由下落到脚接触。M在50接受周期后仍未接轨，最后左髋pitch距当周期原目标约0.798rad，12.10s故障停发；A该次恢复到0.742m。**这是新增短接管的恢复能力边界，不能全归为“保护暴露原有问题”**。原始过强支撑制造悬空初态是另一问题。当前M不得用于这种未验证的悬空撤力/着陆条件；本轮保留失败，不放宽50/0.2、不关闭保护或改PD/Scale来强行通过。推荐的后续部署前提是经同条件验证的近地机械支撑/释放方案，仍须实验室确认；不将本机fixture参数直接当实机安全方案。
-
-专项并非只看“没倒”：共同14.5–18s的0.70m指令，A/M实际平均高度0.700550/0.700149m，双膝约1.07–1.08rad；18.5–22s的0.75m指令，实际均值0.742189/0.741600m，双膝均值A为0.7825/0.7924、M为0.7870/0.7960rad。0.75m是指令，不能写成实际精准保持0.75m。接管11.1–12.1s最低高度A0.7123/M0.7337m，左/右膝峰A1.0772/1.0081、M0.9784/0.9491rad，可见短暂下沉/屈膝，但不能证明与现场“下顿”是同一故障。
-
-腰yaw仅测0→0.1→0rad，双手仅测x±0.01m，均由原IK产生14维reference；保留双肩肘腕目标/实测、action29、contact和同包PD数据。接管后的专项没有复现持续不规律的手臂摆动；A首左腕目标到−1.2232rad，M到约−0.5050rad，两侧实测受动力学影响，不能只看目标就推断现场力矩。未测试全部手部方向/工作空间。[专项对照曲线](evidence/dds-sim2sim/special-plots/A-M-special-comparison.png)、[窗口量化](evidence/dds-sim2sim/selected-dynamics.json)。
-
-同fixture暂停前的运动响应亦相近：前进段沿机身方向平均速度A/M约+0.0440/+0.0375m/s，后退−0.1578/−0.1623m/s，侧移横向+0.0509/+0.0516m/s，转向段yaw累计约+0.731/+0.727rad。也有横向串扰和无指令yaw漂移，不能称精准跟踪0.1m/s。由此仅支持这些小幅脚本下原运动响应大体保留；悬空反例说明恢复能力未全面保留。
-
-原始ElasticBand残余力是原仓仿真缺陷；正式M生产源码没有ElasticBand逻辑，本轮未为让A通过而改A。未在仿真中复现的现场现象必须写未复现；本轮不推断发软、膝盖下顿或手臂异常的唯一实机根因。
-
-## 4. 旧0.966rad与0.4345rad究竟是什么
-
-读取旧600秒逐周期trace后，0.9659638rad发生在cycle518、sim10.34s，右踝俯仰(index10)，ACTIVE接管第17周期、支撑已撤除，最近输入为暂停零速平衡。目标+0.4796413、实际−0.4863225rad、dq−1.08589rad/s；原action+3.545204、原未混合目标+0.686301。Kp20/Kd0.2，按记录状态及原PD源码重算的下一首5ms子步请求/限幅结果均+19.53645Nm，未触50Nm限幅；旧日志未直接记录该未来子步的实际执行力矩。>0.9rad仅两个20ms采样点，>0.5rad八点；分别是40/160ms采样支持时长，非精确连续越界时长。日志tau_est18.78891是上一子步，不能标为新目标力矩。
-
-0.4344732rad单步发生在cycle2081、sim41.6s，左膝(index3)，接管已结束的后退段；目标0.525784→0.960257，实际0.607246、dq−0.416956、原action2.641029。Kp200/Kd5，按记录状态及原PD源码重算首子步请求/限幅结果72.68706Nm，低于139Nm限幅，是原策略较大的平衡动作及力矩方向变化。它既不是入口限速残留，也不能因未触限位就说动态安全。
-
-旧同场景11.0–11.5s A/M接管窗口max error为1.352146/0.932994rad，M峰值延后到11.36s踝轴；11.5–18s暂停前窗口A/M为0.420450/0.421488，量级接近。短接管确实减小首目标突变，但仍可出现延后的踝动态误差，不能只用0.00878首步宣称所有风险已解决。保留20接受周期smoothstep、入口0.2rad/周期、最多50接受周期收敛，未改Scale/PD或加全程限速；这些是仿真经验参数，不是硬件安全界限。
-
-新DDS600秒在实际Engine输入口径也复现了同类踝动态滞后：11.440s左踝pitch误差0.982787rad，q−0.479448、target+0.503339、dq−0.366339，action3.733114、Kp20/Kd0.2，仍处接管。>0.9rad三个样本、首末跨度约39.99ms，名义采样支持60ms；>0.5rad八样本。相邻物理测量的同目标请求约19.759Nm且无clip，50Hz物理记录不是全部200Hz峰值。新全程每发送最大步长0.454048rad在144.000s左膝、接管结束，action2.756958，属于原策略输出。原始A暂停前也有约0.4305rad膝目标步长，支持大步长并非全由新增过渡产生；异步物理轨迹不应逐帧期待数值相等。
-
-[新极值摘要](evidence/dds-sim2sim/extrema/M600-extrema.json)保留极值轴q/dq/action、ref14、极值CSV及可匹配同目标/PD/CRC的物理记录；完整29维输入见 [原始控制trace](evidence/dds-sim2sim/M-dds-600-001/M-control.jsonl)。新踝峰对应物理采样比策略输入晚约22.276ms；重复payload/CRC不能在一般情形唯一证明包身份，部分极值也没有匹配物理行，不将相邻同目标力矩说成完全同时的精确峰值。A精确推理输入q已记录，精确该帧dq与callback metadata原子关联未记录，保留缺失，绝不把command_dq=0冒充实际速度。
-
-机器摘要及窗口CSV/原始图见 [旧轨迹审计](evidence/sim2sim-final-20261129/trace-audit/motion-extrema-summary.json)。
-
-## 5. 600秒严格实时性与独立工程测量
-
-| 同一次600秒DDS物理闭环 | P50 ms | P99 ms | 最大 ms / 计数 |
+| 阶段 | 目标 | M实际均值 | A实际均值 |
 | --- | --- | --- | --- |
-| 正式whole_control_cycle，含测量记录返回 | 2.512488 | 3.855226 | 8.132241；0次>20ms |
-| actual start-to-start | 20.000025 | 20.028783 | 24.226321；15080/29999次>20ms |
-| Pacer.wait实际返回−计划释放 | 0.055074 | 0.073010 | 5.130467 |
-| 正式周期开始−计划释放 | 0.070102 | 0.103887 | 5.147120 |
-| 实际策略输入帧接收年龄 | 2.863979 | 3.026863 | 7.878012 |
-| C++ transport调用开始→命令回调的延迟上界 | 0.478335 | 0.947908 | 6.576591 |
-| 状态SDK发布边界→对应被采样native回调 | 0.198255 | 0.443158 | 3.958406 |
+| forward small | [+0.200, +0.000, +0.000] | [+0.157, -0.032, +0.086] | [+0.157, -0.038, +0.087] |
+| forward representative | [+0.500, +0.000, +0.000] | [+0.459, -0.036, +0.068] | [+0.464, -0.032, +0.069] |
+| backward | [-0.400, +0.000, +0.000] | [-0.484, -0.003, +0.051] | [-0.483, +0.004, +0.044] |
+| left translation | [+0.000, +0.300, +0.000] | [-0.052, +0.213, +0.098] | [-0.048, +0.214, +0.098] |
+| right translation | [+0.000, -0.300, +0.000] | [-0.074, -0.263, +0.057] | [-0.073, -0.264, +0.054] |
+| left yaw | [+0.000, +0.000, +0.400] | [-0.059, -0.032, +0.471] | [-0.059, -0.038, +0.465] |
+| right yaw | [+0.000, +0.000, -0.400] | [-0.059, -0.015, -0.305] | [-0.057, -0.021, -0.292] |
+| forward + yaw | [+0.400, +0.000, +0.300] | [+0.362, -0.047, +0.375] | [+0.366, -0.051, +0.371] |
+| forward + lateral | [+0.400, +0.250, +0.000] | [+0.358, +0.163, +0.093] | [+0.363, +0.166, +0.097] |
+| vx + vy + yaw | [+0.350, -0.250, -0.300] | [+0.300, -0.217, -0.220] | [+0.299, -0.218, -0.214] |
+| direction reversal 3D | [-0.250, +0.200, +0.250] | [-0.311, +0.148, +0.326] | [-0.312, +0.152, +0.312] |
+| restart forward | [+0.300, +0.000, +0.000] | [+0.261, -0.036, +0.091] | [+0.264, -0.033, +0.085] |
 
-计划释放逐次20ms，Pacer跳过总数0；有29999个真实计划释放关联周期，首周期不造计划时间。wrapper在测量记录入队前的完成时刻均早于下一计划释放，最小测得余量8.587ms；正式全周期最大8.132ms与最大开始延迟5.147ms的保守和13.279ms亦小于20ms。它们说明此样本执行预算足够，**不把严格间隔失败改称新实时等级PASS**。[时序曲线](evidence/dds-sim2sim/analysis-main/M-dds-600-001-timing.png)。
+回中但保持walk1（119.5–124s），M/A均值分别[-0.058, -0.021, +0.091]/[-0.058, -0.018, +0.086]；切回stance0后，M/A分别[+0.001, +0.000, -0.002]/[-0.000, +0.001, +0.008]。**回中会清命令，但原Policy零速walk仍漂移；恢复站立须区分stand0。**前轮11.1s同步释放的四条basic及原视频也完整保留；其M30s净位移约3cm、yaw约−0.19至−0.21rad，明显大于该轮A的yaw约−0.0093rad，不能只择本轮较好的指标声称全面改善。
 
-旧严格失败完整保留：VM第1797次完整周期27.4173ms、碰撞20.9338ms、仅1796成功；前轮冻结C++压力600秒30000成功但14897/29999间隔>20ms、max22.902157ms；前轮无DDS物理600秒15119/29999>20ms、max24.4336ms。它们都不是本轮真实DDS物理闭环。
+提前0.7s撤fixture的合理衔接探针是新的失败边界：相同扰动、相同11.1s START，M在11.524s跌倒（body-tilt门停发，569发送），A在12.789s跌倒（639发送）。START前末点两者已双脚接地，但pitch已为+0.274/+0.282rad；首个START后物理样本约+0.298/+0.307rad。M READY / A完成初始化后的默认姿态PD阶段已逐渐前倾（A日志仍标INITIALIZING、init_count封顶500），尚未启用Policy平衡；不能把该失败一概归于M，也不能证明M接管的恢复能力无影响。随后提前0.1s的A/M独立18s探针通过，才进行四条完整主验收。**不要把READY当成可无限自由站立模式**，实机支撑衔接方案仍需机械防跌验证；未调PD/Policy/保护门。历史悬空失败与该近地失败均不删除。
 
-旧压力尖峰前周期计算仅4.713ms，随后17.092ms间隔回到20ms网格；首尾累计漂移−0.1062ms。Pacer逐次deadline+=0.02、睡剩余时间，维持绝对网格，无持续相对sleep漂移证据。旧trace缺真实epoch/sleep-enter/wake，不能把重建网格称精确唤醒延迟。原A RateLimiter每次醒来重设next_tick，反而会累计唤醒超时；原A从未证明每间隔≤20ms。
+[最终串行摘要](evidence/final-remote-validation/grounded-series-summary.json)、[最终量化](evidence/final-remote-validation/analysis-grounded/summary.json)、[速度曲线](evidence/final-remote-validation/analysis-grounded/M-grounded-default/velocity.png)、[A速度曲线](evidence/final-remote-validation/analysis-grounded/A-grounded-default/velocity.png)。
 
-新trace首尾599.979966s对名义599.980s，差−0.03375ms。最长连续“间隔>20ms”为7个，但Pacer漏过整周期及连续漏期均0；两种计数不能混为一谈。最大24.226ms间隔发生于cycle17553：前周期wrapper计算仅2.803ms，距下一计划释放仍有17.129ms；本周期开始晚4.294ms，下一间隔15.774ms回到网格，说明该尖峰不是前周期计算占满预算造成。具体线程/GIL/系统调用/CPU调度贡献未由本trace唯一分离，不把所有wall−thread CPU差都归因内核。[连续计数与尖峰明细](evidence/dds-sim2sim/timing-detail.json)。
+## 手腕、手臂、膝踝与停止专项
 
-记录边界也已分开：wrapper完成不含最后测量行入队；其均值2.55936ms，正式whole均值2.60247ms，差约0.04311ms为该记录/返回路径实测均值开销。正式whole作为计算判定口径，没有用较短wrapper数值替代。C++ transport发送前后均记时间并保留native elapsed/write_ns，但表中的“延迟上界”从Python transport调用开始计，含验证/绑定及回调调度，非精确native Write瞬间或纯DDS网络延迟。反馈延迟只关联30000个实际被策略取样的native快照，不声称记录了全部200Hz回调或可据此证明全链路无丢包。
+本轮完整记录14维IK reference、原action29及0.25缩放upper residual14，六腕/八肩肘/三腰/双膝踝的target/q/dq、同包PD请求/effort-clip/actuator、base姿态/高度及足contact。PD请求取记录的步前q/dq，actuator另列，不用上一子步tau_est冒充当前执行峰值；50Hz轨迹不覆盖全部200Hz极值。
 
-正常600s内，物理应用时已接收命令年龄P50/P99/max为19.610/20.375/21.574ms；全文件max199.374ms出现在控制器关闭后约0.182s，原桥继续保持最后PD包的末尾观测，单独保留，不能删去也不当成正常通信延迟。该现象正说明停发不等于执行端清包或安全停机。
+| 静态30s六腕（左roll/pitch/yaw，右roll/pitch/yaw） | 实际角度p2p rad | 最大实际速度 rad/s | 最大PD请求 Nm |
+| --- | --- | ---: | ---: |
+| M | 0.01037, 0.00843, 0.00888, 0.00982, 0.00425, 0.01716 | 0.16034 | 0.51684 |
+| A | 0.01480, 0.00536, 0.01144, 0.01308, 0.00417, 0.00880 | 0.14103 | 0.70945 |
 
-另用系统Python3.14.7（Anaconda，正式控制为venv3.11.17）、普通用户SCHED_OTHER串行采1000×20ms；enter/wake在Python边界测量，含Python/ctypes返回开销：复现Pacer算法max唤醒延迟78.663µs、max间隔20.046516ms，425/999间隔>20ms；CLOCK_MONOTONIC绝对clock_nanosleep分别89.264µs、20.057258ms、466/999，均0漏周期。两者都可出现超过严格20ms的相邻间隔；这组短测不足以证明更换Pacer能消除完整系统尾延迟，也不足以评价所有调度优化。cyclictest未安装，官方wiki未能读取；这是标准库/ctypes独立探针，不冒称cyclictest或实时内核鉴定。没有修改内核、优先级、亲和性或终止其他用户任务；安静短测也不足以解释完整系统偶发5ms级尾部。[原始探针结果](evidence/dds-sim2sim/scheduler-probe.json)。
+M/A并非每个腕指标都改善。频谱仅作30s有限窗描述，最低频bin不能当异常/安全阈值；原腕残差和慢漂移没有被过滤。未复现持续大幅不规律摆臂/腕，不能推论真机无故障。
 
-`clock_nanosleep`文档明确到期后仍可能等待CPU，绝对定时避免漂移不保证零抖动。[Linux手册](https://man7.org/linux/man-pages/man2/clock_nanosleep.2.html)。官方/训练能支持名义50Hz，未找到每个实际唤醒绝对≤20.000ms的固件保证。仍保留旧判定；25ms采样门、60ms反馈门以及本机实测最大值均不被改称新安全标准。
+M在0.75m高度指令下30s实际平均base 0.742750m，左右膝均值0.77581/0.78851rad；全部ACTIVE（含接管/行走）base最低0.711039m，最大|roll/pitch| 0.06508/0.06907rad。A在0.75m高度指令下30s实际平均base 0.742370m，左右膝均值0.78023/0.79069rad；全部ACTIVE（含接管/行走）base最低0.678226m，最大|roll/pitch| 0.10024/0.11076rad。
 
-隔离DDS延迟从16s起按队列实际延后发布状态或应用命令，不改正式门限：
+接管首发送步如上表，M首秒相邻发送步的最大值为0.669406rad，不可把首帧小跳变说成整秒或全程都受0.2rad限制。原Policy接轨后的膝目标快变仍保留；短暂下沉/屈膝在A/M均可见，未证明与现场“膝盖下顿/踢腿/发软”为同一故障。
 
-| 注入条件 | 静止entry（25s） | 同motion行走（32s） |
-| --- | --- | --- |
-| 状态+5ms | 1250周期通过 | 1600周期通过 |
-| 状态+20ms | 1250周期通过 | 1600周期通过 |
-| 状态+80ms | 803接受后陈旧状态FAULT | 未重复相同失帧场景 |
-| 命令+20ms | 1250周期通过 | 1600周期通过 |
-| 命令+80ms | 1250周期通过 | **873接受后状态物理边界FAULT** |
+该0.669406rad发生于11.820s右踝pitch(index10)，当时takeover已结束（23个接受过渡周期），**该轴**发送等于当帧原始Policy目标；同帧其他轴仍可能被原关节限位裁剪。共同11.1–12.1s输入窗口的最大发送目标−实际q误差，M默认为1.155364rad（11.720s同右踝），A为1.419726rad（首帧左腕pitch）；不能把不同轴的峰值混为同一故障，也不能称约1.2rad级动态误差已经消失。
 
-行走80ms命令延后时，故障帧右膝(index9)实际dq31.6527rad/s，超过保留的20rad/s测试门限，q1.109rad仍在范围内；终止时base已降到约0.510m，记录49个clip子步，不能因记录停止前未触fall高度门就称稳定。静止通过不能推导动态延迟可接受。状态80ms在延迟队列填满前形成接收空窗而触发新鲜度门；稳定延后的帧一经收到，其rx年龄又很小，因此现60ms门保护的是接收新鲜度，不能保证物理生成→动作应用端到端年龄≤60ms。5/20ms短样本通过仅是敏感性证据，不是新的安全预算。[全部串行结果](evidence/dds-sim2sim/series-summary.json)、[行走补测](evidence/dds-sim2sim/walk-delay-summary.json)。
+| 首秒物理采样窗口11.1–12.1s | base最低 m | 左/右膝实际峰 rad | 首秒最大发送步 rad |
+| --- | ---: | --- | ---: |
+| M默认 | 0.711039 | 1.027950 / 1.308974 | 0.669406 |
+| M全轴扰动 | 0.710477 | 1.017467 / 1.303025 | 0.597272 |
+| M上身扰动 | 0.710795 | 1.041650 / 1.305493 | 0.345940 |
+| A默认 | 0.678226 | 1.241075 / 1.278211 | 1.354619 |
 
-## 6. 现有保护的真实范围及硬件阻断
+[启动极值及原控制记录](evidence/final-remote-validation/startup-extrema.json)将精确输入q、原action/reference、takeover标志与独立50Hz物理高度/膝峰分开。它支持首帧突变和本次降高幅度改善，**不支持所有关节误差、每步变化或动态安全均改善**。
 
-| 项目 | 已有软件保护及未证明部分 |
+[M腕30s曲线](evidence/final-remote-validation/analysis-grounded/M-grounded-default/stance-wrists.png)、[A腕曲线](evidence/final-remote-validation/analysis-grounded/A-grounded-default/stance-wrists.png)、[M膝踝/支撑](evidence/final-remote-validation/analysis-grounded/M-grounded-default/legs-support.png)、[A膝踝](evidence/final-remote-validation/analysis-grounded/A-grounded-default/legs-support.png)、[双臂腰部](evidence/final-remote-validation/analysis-grounded/M-grounded-default/upper-body.png)。
+
+原始语义已静态核实并由本轮记录复核：14维上身reference顺序每侧肩pitch/roll/yaw、肘、腕roll/pitch/yaw；只求8肩肘，6腕reference恒0，ONNX29仍输出腕Residual。接管结束后 `upper_target=reference14+0.25*clip(action[15:29],−100,100)`；不能把reference0解释成锁腕，也不能把接管混合期间发送目标套入未混合公式。未锁腕、删Residual、改PD/Scale或加全局滤波。
+
+实际scene include `g1_29dof_old_freebase.xml`；36份mesh齐全，29轴定义和URDF与原A一致。URDF每侧rubber-hand 0.170kg，裸wrist-yaw0.08457647kg；MJCF正确合并为0.254576kg，COM `[0.0708244,±0.000191745,0.00161742]`m、主惯性 `[0.000646113,0.000559993,0.000147566]`kg·m²，平行轴重算一致。子hand body的mass0是合并结果，不是丢质量。[静态模型摘要](evidence/final-remote-validation/model-static.json)。用户真实灵巧手型号/质量惯量/机械背隙/腕腰健康未知，不猜测、不改原模型。
+
+## 最少必要异常、退出与保护
+
+| 场景 | 实际结果与证明边界 |
 | --- | --- |
-| HG模式/健康 | actual mode由LowState取得、与审核配置比、发包再次核对；CRC/finite/quat/源tick/前29轴motorstate=0等已有验证。未取得固件motor_mode允许状态、motorstate故障位定义及温度/电压阈值，finite不等于不过热；mode_machine为G1类型字段，不等于取得控制权 |
-| 遥控 | 正式native读取独立rt/wirelesscontroller；原A/bridge同接口。官方RL Gym/G1例程另从HG wireless_remote[40]解析，不能假设所有固件均广播独立topic。断连、长按、冲突、重复/回退时间戳已有独立回归，真实断线后是否继续广播旧值仍未验 |
-| 控制权 | 启动MotionSwitcher查询、独立签名准入、本机锁、运行本地revoke/cancel/期限/完整性门有效。没有运行期全网writer排他检测，任意其他主机rawDDS writer也非周期RPC能查全，仍需现场排他/硬件抢占验证 |
-| 暂停/退出 | ACTIVE普通pause保持正常PD和零速平衡。shutdown/异常/通信故障锁存撤权、停止新包并清理，无旧目标后台重发/自动恢复。已接受包不可撤回；停发后的真实保持/阻尼/失力由固件决定，不等于硬件安全停机 |
-| 碰撞 | 只检查8肩肘IK参考轴，其余21轴锁零，不覆盖最终29轴residual、真实全身、插值路径或环境障碍物；保留原生short-circuit、可达性和单快照回滚，不新增全身框架 |
-| 首帧/IK/SDK | 沿用有效首帧等待、源年龄/坏帧撤权、IK异常抛出、发送匹配/结果/期限/接受账本与finally监督；本轮完整回归实际复测，未重新实现 |
+| 非中立启动 | M22s/1100周期完成；2.020s中立才armed，2.320s显式初始化，12.320s READY，13.520s ACTIVE；0.2s偏杆初始化未生效 |
+| 长按/冲突 | M26s/1300周期；R2持续1s仅切一次walk，未知START+A(260)不改变phase/stand；B+Y持续1s仅一次pause，保持正常PD。此边沿结论读取原timing，不用短段去头0.5s后的空统计冒充 |
+| 普通暂停 | M23.020s B+Y→stand0/零速、正常PD保留，30s/1500周期无跌倒；A23.033s→HOLD且Kp/Kd全0，23.371s跌倒。视频保留崩落；最后记录帧23.361s后显式冻结，未伪造随后10ms姿态 |
+| 正常退出 | duration退出走finally，shutdown sent与最终接受数一致，自有子进程组清空、无后台续发。遥控未增加退出键；不由进程清理推出固件安全承重 |
+| 行走遥控中断 | 19s停止50Hz遥控发布；约19.060s触发`TimeoutError: remote disconnected`，954尝试/953成功，FAULT/退出锁存、无后续新包。但仿真桥保持最后PD，20.089s跌倒；**软件触发通过，物理安全停止FAIL** |
+| 恢复旧请求/中立/START | 原case20s旧前进已恢复但20.09s已倒，没到21s中立/22sSTART；补测提前到19.173s恢复，19.373s中立、19.573s START、19.773s中立均实际发出，回调仍953，20.098s跌倒。控制器已FAULT退出，此证据仅证明无后台复发；活Engine拒绝恢复由既有锁存代码/回归佐证，不宣称这次测了live rearm |
 
-固定原始A的Python sender每次policy_action只Write一次，名义50Hz，**没有500Hz后台发送**。500Hz来自另一个hang0610 C++参考及本机deploy_student。官方SDK G1示例为2ms，但官方RL Gym固定g1.yaml为control_dt0.02，run每次推理后单次send+sleep；官方存在不同组织方式，不能强迫整个策略改500Hz，也不能据50Hz示例宣布所有固件兼容。[固定SDK例程](https://github.com/unitreerobotics/unitree_sdk2/blob/b7fec6020eb93d4c059a6edf19905e12a75a8d3d/example/g1/low_level/g1_ankle_swing_example.cpp)、[固定RL Gym配置](https://github.com/unitreerobotics/unitree_rl_gym/blob/276801e46c5d433564f24658bac64f254b7d2d4b/deploy/deploy_real/configs/g1.yaml)、[控制循环](https://github.com/unitreerobotics/unitree_rl_gym/blob/276801e46c5d433564f24658bac64f254b7d2d4b/deploy/deploy_real/deploy_real.py)。没有可靠目标固件最低命令频率、watchdog超时、失联响应规格，相关准入项继续BLOCKED。
+[原异常序列](evidence/final-remote-validation/series-summary.json)、[早恢复摘要](evidence/final-remote-validation/M-dropout-early-restore-002/summary.json)、[失联物理曲线](evidence/final-remote-validation/analysis-final/M-dropout/legs-support.png)。第一次early-restore适配因缺multiprocessing入口guard而启动CRASH、0命令/0物理步；保留为无效实验失败，仅修离线适配再跑002，不算保护测试通过。
 
-本机deploy_student仅参考必要状态/首帧/warmup/组织方式；FALCON现有哈希/契约/self-check继续复用，没有移植其另一模型/15DoF/导航/触觉功能。
+首帧等待、CRC/HG/29轴映射、状态接收新鲜度、IK异常、SDK失败及最终权限/期限门沿用409回归和前轮故障注入。此次没有重造测试框架或重复全部延迟扫描。遥控和状态现60ms门只限制本地接收年龄；已接受包不可撤回，模拟桥也没有固件watchdog。**不能通过改仿真桥清PD或自动安全姿态来伪造真机失联保护已解决。**目标执行端的watchdog/急停/防跌是实机准入阻断。
 
-## 7. 问题归属、保留与简化
+## 简明中文操作与未来上层接口
 
-原始A已有：无首帧/陈旧/通信结果防护、髋名称元数据错误、当前状态参与的初始化、直接接管、pause清PD、IK有限fallback、异常清理不足，以及本轮确认的ElasticBand残余外力。数值髋映射原本恒等，不能说A实际交换电机。
+正式入口 `scripts/run.sh` → `sim2real.minimal` → `sim2real.deployment.run_session`，默认 `--sdk-backend cpp_sdk`，无静默Python回退。真实模式`real/real-readonly`必须通过独立签名review-file、允许模式/网卡/domain0/topics及硬件条件审核；`sdk-test`只用于隔离测试，不能当作实机运动许可。当前本轮命令例子只涉及隔离仿真。
 
-新增修改引入：E外层碰撞与重复快照增加开销，覆盖却有限；前轮已改为Pinocchio原生布尔短路、单份周期前快照并保留所有拒绝回滚。其首次来源最多能追到C轮或更早，e35为根提交缺连续历史，无法编造精确轮次。历史20.9338ms失败及离线消融保留。新增保护暴露的旧问题包括原接管目标突变/IK fallback；本机旧DDS snprintf FORTIFY崩溃属于依赖/编译平台问题，已统一使用同固定官方DDS库，未改SDK/Binding。
+默认配置为 `sim2real/config/g1/g1_29dof_falcon.yaml`，模型为 `sim2real/models/falcon/g1_29dof.onnx`；默认NIC是`lo`，不是已批准的真机网卡。现场必须以`--config`选择经审核的NIC/domain/HG模式配置，以`--review-file`选择独立许可；不能把本机mode_machine=5 fixture当固件通用值。默认会话只有24s，`--seconds`须显式匹配审核时长，到期走退出停发，不是永久后台平衡。`--keyboard`默认关闭；本轮遥控验收保持关闭。旧配置`USE_JOYSTICK`是原桥gamepad配置，不是当前C++独立遥控topic/HG来源切换开关；当前没有HG来源选项。安装/构建复用 `scripts/bootstrap.sh` / `scripts/build_sdk.sh` 及 `requirements/conda-linux-64.lock`、runtime/build/sdk锁；本轮未重复安装或修改依赖。
 
-前轮完全离线1200帧逐项消融仍保留：[碰撞关闭](evidence/minimal-linux/chains/ablation-collision-off/replay-comparison.json)、[可达性关闭](evidence/minimal-linux/chains/ablation-reachability-off/replay-comparison.json)、[两者关闭](evidence/minimal-linux/chains/ablation-both-off/replay-comparison.json)，E/M全链P50分别1.174/1.163、1.802/1.346、1.164/1.136ms，数值均与A相等；跨运行噪声使这些差不能当严格因果上界，双关时A仍有72.067ms的IK尾延迟。正式路径没有关闭开关。当前DDS600秒的碰撞、唯一前快照、可达性、前台日志记录P50/max依次为0.267/0.769、0.025/3.586、0.028/0.747、0.120/3.291ms。保留快照是为了拒发/异常/迟到时回滚History和接管进度；保留小成本位置可达性检查只拒绝当前插值双手位置残差>0.05m，不验证朝向或远端waypoint。有界日志保留深拷贝隔离/健康和预算门；初始化/HOLD仍运行原IK/ONNX，推理后的新鲜度/权限复核也保留，避免用旧状态或推理期间已撤销权限继续发包。
+| 操作 | 当前FALCON实际行为 |
+| --- | --- |
+| 启动先松全部按键、双杆回中 | 解除软件输入锁；初始偏杆不能启动初始化 |
+| A+X (1280) | HOLD接受初始化，到原默认关节姿态；501接受样本跨约10s，READY仅PD保持 |
+| START (4) | READY启用Policy，经既有短接管到ACTIVE；与初始化分开 |
+| R2 (16) 按松 | 切换stand0站姿↔stand1允许步行；切0清速度，切1高度回0.75m |
+| 左摇杆前后/左右、右摇杆左右 | vx、vy、yaw，可同时非零；实际消息轴符号以上文为准 |
+| 松按钮并摇杆回中 | 速度置0但仍可能是stand1零速步行，不等同站姿 |
+| L2 (32) | 清三速度但不切stand，松键且杆仍偏会再次运动 |
+| B+Y (2560) | 普通pause：ACTIVE清stand/速度、保留正常PD和Policy平衡，非硬件急停/退出 |
+| SELECT单独 | 没有退出映射，不照搬RL Gym或原厂贴纸 |
+| 正常结束 | 会话时长到期或Ctrl-C/SIGINT走finally撤权停发；键盘Escape仅在显式启用时可用；遥控无专用shutdown键 |
+| FAULT | 坏帧/状态或遥控陈旧/IK/发送/权限门等锁存，停止新包；重发START不自动恢复 |
 
-本轮剩余生产修复只有审核允许模式与两处硬编码不一致。实验适配曾出现相对导入启动错误、并行写A脚本导致完整性保护正确中止、neutral remote覆盖速度和M预周期测量错帧；均保留失败/无效数据，修正后冻结重测，不归咎原策略或宣称旧轮运动通过。
+原厂贴纸舞蹈/握手/模式功能不等于本程序功能。本轮基本运动无需上身操作。原有高度/腰/手组合仍存在，但高度>0.75、非零腰roll/pitch、在线改PD将被门禁拒绝；例如默认0.75再按B+up会FAULT，不作为批准操作推广。停止发包不能撤回SDK已接受包，桥或固件可能保持最后目标；实际固件阻尼/失力/急停须硬件验，不能承诺Ctrl-C安全承重。
 
-## 8. 复现、数据和交付
+未来只使用已有 `sim2real.commands.Command.create` / `CommandChannel.submit`，以 `run_session(command_source=channel)` 接入，控制线程每50Hz drain→apply_command→原IK/ONNX/Engine门。每条lifetime≤60ms，首次提交后需持续更新，不能绕过准入直接写SDK或Policy。
 
-生产/实验适配源码冻结摘要为 [frozen-source-v2.json](evidence/dds-sim2sim/frozen-source-v2.json)，deployment SHA-256 `bed97ea75f8f0c318a01be0c0eda2d12cb191f4372ccda797c5518263d86bd3f`；最终静态复核见 [交付核对](evidence/dds-sim2sim/final-integrity.json)。模型、Binding及原仓保持不变，最终600秒与有效串行补测期间未改冻结源码。早期两个启动/完整性失败及无效的neutral-remote motion实验仍留存，未拼入通过数据。
+该deadman按**通道最后一次任意提交**计时，不是每个已应用字段独立到期置零；已经应用的速度/reference保持到下次更新、暂停或故障。上层需持续提交当前有效速度，不能仅以其他字段心跳来假定旧速度会自行失效。
 
-沿用 `scripts/bootstrap.sh`、`scripts/build_sdk.sh` 与Linux x86_64依赖锁（本轮不重装/重建已验证SDK）。诊断额外依赖按sim2sim-diagnostics.lock安装，完整环境见 [pip freeze](evidence/dds-sim2sim/diagnostic-pip-freeze.txt)。在当前工作区，已固定原仓位于相邻FALCON-original目录。每次选择**全新输出目录**；脚本拒绝覆写，以下例子只演示本机隔离复现：
+| 接口/维度 | 单位、坐标与范围 |
+| --- | --- |
+| velocity /3 | [vx,vy,yaw_rate]，机身局部m/s,m/s,rad/s，每分量[-1,1]，乘stand；50Hz |
+| stand /bool | True=允许步行1，False=站姿0并清速度；名字不能反读 |
+| height /1 | 目标基座高度m，0.5..0.75；不是实际高度保证 |
+| waist /3 | [yaw,roll,pitch]目标rad，yaw[-1,1]，roll/pitch仅0；影响observation而非直接servo |
+| hand_delta /3 | [dx,dy,dz]m，每条abs≤0.05；双手x同增、y镜像、z同增，pelvis固定基URDF坐标；累加waypoint，不是绝对手位或速度接口 |
+| reference内部14 | 原双臂关节参考rad，由IK生成；**没有已审核的直接14维Command入口**，不能跨线程直接覆写 |
+| initialize/policy/pause/shutdown | 无值事件，仍受状态及FAULT门限制 |
+
+手增量不能每50Hz无限重复当速度，单条范围不限制累计workspace，仍经过IK/可达性/碰撞。现run_session也会处理遥控/可选键盘/脚本，**没有通用跨源自动仲裁**；未来上层接入必须明确唯一速度owner，不能与遥控非中立同时争写。这次未开发上层控制器或中间件。
+
+原训练源码在stance采样降低高度/腰位置；当前Command API只校验上述数值范围，未额外强制stance。数值允许不等于已经验证walk下任意高度/腰组合；本次基本运动保持0.75m/腰0。
+
+## 历史失败、硬件阻断与交付
+
+严格时序继续 **NOT_MET**：前轮真实DDS物理600秒15080/29999间隔>20ms，max24.226321ms，whole计算max8.132241ms、0整周期跳过；严格间隔与计算deadline分开，不换标准冒充PASS。更早VM1797尝试27.4173ms/碰撞20.9338ms失败、前轮固定peer及无DDS物理长测失败原件保留。无Pacer/内核/频率修改。
+
+本轮三条最终M的7099个实际间隔中，分别3665/3619/3628个>20ms，最大20.136968/20.209925/22.954388ms；无整周期跳过。正式whole计算max为5.507616/8.076756/12.042993ms；分析wrapper的max为5.443083/7.993517/11.977919ms（不含最后测量行入队/返回，不替代whole口径），wrapper观测完成时刻未超过下一计划释放。这些只是执行预算描述，不能将严格间隔改判PASS。[最终时序原数值](evidence/final-remote-validation/analysis-grounded/summary.json)。原仓与官方配置支持名义50Hz，未找到官方/训练/目标固件要求每个实际间隔绝对≤20.000ms的依据；官方RL Gym也给[control_dt=0.02](https://github.com/unitreerobotics/unitree_rl_gym/blob/276801e46c5d433564f24658bac64f254b7d2d4b/deploy/deploy_real/configs/g1.yaml)。本机已有25/60ms测试门和实际最大值均不是新的官方安全标准，未据此降低旧验收要求。
+
+历史悬空撤力M短接管50接受周期未收敛、A恢复的反例仍未修复；本轮按作者双脚接地条件测试，不重测自由下落、不删历史失败，也不把近地成功推广为悬空恢复通过。碰撞保护仍只覆盖8轴IK参考，非最终29轴动作/全身/外部环境证明；HG mode与审核配置比、健康门、本机控制锁/启动RPC及本地撤权、首帧/年龄/异常回滚均保留，不承诺检测任意其他主机rawDDS writer。
+
+问题归属沿用前轮实证：原A缺首帧/旧帧/发送结果保护，髋名称元数据错误但数值映射恒等，初始化掺入当前状态、直接接管、pause清PD、IK异常fallback、清理不足；本轮又验证原A也有零速walk漂移、完成初始化后默认姿态PD前倾。新增短接管减小首目标突变，但悬空恢复回归及新的姿态敏感性不能归为全部“原仓问题”。E新增碰撞/重复快照增加过开销，前轮已最小简化为原生布尔短路与唯一周期前快照，保留拒绝回滚/可达性/有界日志；额外检查来源至多追到C轮或更早，e35为根提交，缺历史不编造精确轮次。[历史离线消融](evidence/minimal-linux/chains/ablation-both-off/replay-comparison.json)与旧20.9338ms失败保留，正式路径未为跑分关闭保护。Linux旧DDS FORTIFY崩溃属于依赖构建/平台问题，已统一固定官方DDS运行库，SDK核心未重写。以上本轮均未再改。
+
+目标机仍需核实：G1 29DoF EDU身份/零位/符号、固件允许模式/电机健康温压、R3-1实际topic/位图/中立/断联、50Hz单次命令及watchdog失联行为、NIC/DDSQoS/控制权冲突与抢占、独立急停及机械防跌、真实手部负载/腕腰状态、承重接管/暂停/退出。没有实验室硬件验收，不授予运动权限。
+
+本轮仅此一份报告。实际视频绝对路径：
+
+- `/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/videos/FALCON_FINAL_REMOTE_CONTROL.mp4`
+- `/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/videos/FALCON_ORIGINAL_VS_MODIFIED.mp4`
+
+两片均1920×1080、30fps、原速1×，时长142.233/172.467s。主片完整连续M-grounded-default，正/侧同时显示；并排片完整A/M同条件主轨迹后，明确标记追加独立pause新实验（实验时钟重启，电影时钟连续），保留A跌倒。暂停附录A/M均沿用11.1s释放条件，与主轨迹11.0s释放不同，未混作同一连续实验。全部仿真结束后按saved-qpos+`mj_forward`离线回放，无新物理步、无速度改动或姿态插值；末帧冻结/FAULT明示。HUD显示时间、phase/支撑、TX/RX原遥控、目标/实际三速度与base高度。视频yaw对wall elapsed求导，数值分析对sim_time；两时钟比例见摘要，不能混称完全同一估计器。[最终视频QA](evidence/final-remote-validation/video-qa.json)验证两片完整解码、38个输入/scene/renderer哈希、NPZ与物理记录一致，并抽查完整全身/HUD画面。
+
+[主视频](evidence/final-remote-validation/videos/FALCON_FINAL_REMOTE_CONTROL.mp4)、[A/M视频](evidence/final-remote-validation/videos/FALCON_ORIGINAL_VS_MODIFIED.mp4)、[视频/输入哈希](evidence/final-remote-validation/videos/manifest.json)、[原始证据清单](evidence/final-remote-validation/raw-artifacts.json)、[实际diff](evidence/final-remote-validation/final-changes.patch)。JSONL/NPZ完整留本机并列SHA/大小，Git收录摘要/spec/必要图/工具和两片；前次11.1s条件视频保留`videos-release-11p1/`，未覆盖当成新数据。
+
+diff对基准8b58a36，包含本报告、两份实验脚本及离线工具，排除数据/媒体及patch自身；完整Git提交还包括选定证据。既有生产源码保持零diff。
+
+本轮复现（须全新output，A改`--variant A`；扰动改initial）：
 
 ```bash
 unshare -Urn bash -lc '
-  set -euo pipefail
   ip link set lo up
   source scripts/common.sh
-  "$FALCON_PYTHON" scripts/dds_sim2sim.py --variant M --seconds 600 \
-    --scenario motion --initial default --support fixed --release-at 11.1 \
-    --output evidence/dds-sim2sim/M-dds-600-repeat
+  "$FALCON_PYTHON" scripts/dds_sim2sim.py --variant M --seconds 142 \
+    --remote-scenario basic --grounded --initial default \
+    --support fixed --release-at 11.0 \
+    --output evidence/final-remote-validation/M-grounded-repeat
 '
 ```
 
-A/M公平短对照分别用 `--variant A` / `M`、`--seconds 60 --scenario motion`；专项用 `--seconds 38 --scenario special`，扰动用 `--initial perturbed`，弹性带反例用 `--initial xml --support elastic --seconds 20 --scenario entry`，原残留力诊断用 `--support elastic-original`。延迟只选一个 `--state-delay-ms` 或 `--command-delay-ms`，`--delay-at 16`。全部串行执行，禁止在测试期间生成/编辑部署指纹涵盖的源码。
-
-本轮回归原命令为 `scripts/test.sh --split-files --output-dir evidence/dds-sim2sim/final-regression -- -q`，随后在同样仅lo的namespace显式 `FALCON_NATIVE_TESTS=1 scripts/test.sh tests/test_native_production.py -q --junitxml=evidence/dds-sim2sim/final-native-production.xml`；首次作业未设置native开关，10个跳过在第二作业补齐。
-
-| 交付证据 | 内容 |
-| --- | --- |
-| [原始数据清单](evidence/dds-sim2sim/raw-artifacts.json) | 所有case逐周期JSONL/物理NPZ、故障摘要和日志的路径、大小、SHA-256；大文件保留当前工作区，未塞入Git |
-| [结果汇总](evidence/dds-sim2sim/series-summary.json) / [600秒原摘要](evidence/dds-sim2sim/M-dds-600-001/summary.json) | 每次实际结果、elapsed、参数及源哈希；case目录含spec和inputs；不把summary中有限仿真PASS等同硬件通过 |
-| [旧0.966轨迹](evidence/sim2sim-final-20261129/trace-audit/motion-extrema-summary.json) / [新极值](evidence/dds-sim2sim/extrema/M600-extrema.json) | 原始极值定位、29action/14reference/PD、窗口CSV，严格区分策略输入和物理应用测量边界 |
-| [A/M同场景控制曲线](evidence/dds-sim2sim/extrema-common/actual-control-input-comparison.png) / [膝踝双臂专项](evidence/dds-sim2sim/special-plots/A-M-special-comparison.png) | 共同条件/时间窗口，不用A跌倒后的极值与M正常行走比较 |
-| [600秒时序图](evidence/dds-sim2sim/analysis-main/M-dds-600-001-timing.png) / [运动图](evidence/dds-sim2sim/analysis-main/M-dds-600-001-motion.png) | 严格间隔失败、实际release/wake/compute/age及物理运动；图中按50Hz物理采样差分可跨多个命令，每发送步长以控制trace为准 |
-| [M接管→行走→暂停视频](evidence/dds-sim2sim/videos-001/M-dds-600-001.mp4) / [A暂停跌倒](evidence/dds-sim2sim/videos-001/A-motion-001.mp4) / [M高度和上身专项](evidence/dds-sim2sim/videos-001/M-special-001.mp4) | 640×480、25fps、原速，实验结束后用记录qpos和mj_forward回放，非重跑或控制输入；[渲染清单](evidence/dds-sim2sim/videos-001/manifest.json)记录范围/源/scene SHA |
-| [分析工具](evidence/dds-sim2sim/tools/) / [实际源码差异](evidence/dds-sim2sim/final-changes.patch) | 仅离线数据处理/绘图/回放；patch对c30fee2，包含本报告与必要源码/测试/锁，不含证据自身，避免递归diff |
-
-Git提交包含上述摘要、分析工具、窗口CSV、关键图、3个代表视频及全部case的spec/inputs/summary；原始JSONL/NPZ和完整测试临时目录按清单留在本机。既有evidence不搬动、不覆盖。
-
-全部必要原始数据留在本机evidence；大体积JSONL/视频按清单标明是否加入Git。保留c30/e35旧失败原件，没有删除失败、隐藏超时或重启拼接600秒。当前源码是可复现的离线软件候选；目标G1、最终控制电脑/NIC/网络负载、固件模式/健康/遥控、真实RPC争用、关节零位/符号、急停/失联行为、机械支撑撤除及承重动态尚未完成，不能授予真实机器人运动权限。
+输入逐条保存在每case `spec.json.remote_events`，semantic inputs文件为空。异常使用`--remote-scenario nonneutral/held/pause/dropout`（nonneutral release13.5），失联加`--observe-after-s 6`；早恢复由证据目录tools/dropout_recovery.py只调整发布时刻。分析/渲染命令和输入SHA见各manifest；必须全部控制结束后执行，输出不可覆写。历史完整报告由`git show 8b58a36:FINAL_DEPLOYMENT_REPORT.md`读取。

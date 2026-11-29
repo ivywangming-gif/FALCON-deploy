@@ -74,6 +74,64 @@ def scenario(name):
     return sorted(rows,key=lambda r:r['at'])
 
 
+def remote_scenario(name):
+    """Raw DDS values only. Coordinates match original joystick processing.
+
+    Each row holds until the next. No Engine fields are written by this source.
+    Policy commands shown in metadata are expectations, never injected values.
+    """
+    def row(at,label,keys=0,lx=0.,ly=0.,rx=0.,ry=0.,enabled=True):
+        return dict(at=at,label=label,keys=keys,axes=[lx,ly,rx,ry],enabled=enabled)
+    rows=[row(0,'neutral'),row(.2,'initialize A+X',1280),row(.4,'neutral'),
+          row(11.1,'policy START',4),row(11.3,'static standing; height 0.75m')]
+    if name=='basic':
+        return rows+[
+            row(43,'walk toggle R2',16),row(43.2,'zero velocity; walking mode'),
+            row(45,'forward small',ly=.2),row(49,'forward representative',ly=.5),
+            row(55,'backward',ly=-.4),row(61,'stick neutral'),
+            row(63,'left translation',lx=-.3),row(69,'right translation',lx=.3),
+            row(75,'left yaw',rx=-.4),row(81,'right yaw',rx=.4),
+            row(87,'forward + yaw',ly=.4,rx=-.3),
+            row(95,'forward + lateral',ly=.4,lx=-.25),
+            row(103,'vx + vy + yaw',ly=.35,lx=.25,rx=.3),
+            row(111,'direction reversal 3D',ly=-.25,lx=-.2,rx=-.25),
+            row(119,'stick neutral; walking mode'),
+            row(124,'stance toggle R2',16),row(124.2,'stable stance'),
+            row(130,'walk toggle R2',16),row(130.2,'zero velocity; walking mode'),
+            row(131,'restart forward',ly=.3),row(135,'stick neutral'),
+            row(137,'stance toggle R2',16),row(137.2,'final stable stance')]
+    if name=='entry':return rows
+    if name=='nonneutral':
+        return [row(0,'nonneutral startup',ly=.5),row(.2,'nonneutral init request',1280,ly=.5),
+                row(.5,'nonneutral startup',ly=.5),row(2,'neutral unlock'),
+                row(2.3,'initialize after neutral',1280),row(2.5,'neutral'),
+                row(13.5,'policy START',4),row(13.7,'static stance')]
+    if name=='held':
+        return rows+[row(14,'hold R2 for 1s',16),row(15,'neutral'),
+            row(16,'conflict START+A (unknown bitmap)',260),row(16.5,'neutral'),
+            row(18,'forward',ly=.3),row(21,'neutral'),
+            row(22,'hold B+Y pause for 1s',2560),row(23,'neutral after pause')]
+    if name=='dropout':
+        return rows+[row(14,'walk toggle R2',16),row(14.2,'neutral'),
+            row(15,'forward',ly=.3),row(19,'remote publication interrupted',enabled=False),
+            row(20,'remote resumed with stale forward request',ly=.3),row(21,'neutral after restore'),
+            row(22,'START after fault must not rearm',4),row(22.2,'neutral after fault')]
+    if name=='pause':
+        return rows+[row(14,'walk toggle R2',16),row(14.2,'neutral'),
+            row(15,'forward',ly=.3),row(21,'neutral'),row(23,'ordinary pause B+Y',2560),
+            row(23.2,'neutral after pause')]
+    if name=='exit':return rows
+    raise ValueError('remote scenario')
+
+
+def remote_row(rows,elapsed):
+    current=rows[0]
+    for item in rows:
+        if item['at']>elapsed:break
+        current=item
+    return current
+
+
 def sim_worker(spec):
     isolated()
     os.environ.setdefault('PYGAME_HIDE_SUPPORT_PROMPT','1')
@@ -93,6 +151,9 @@ def sim_worker(spec):
         data.qpos[:7]=[0,0,.79,1,0,0,0];data.qpos[7:]=cfg['DEFAULT_DOF_ANGLES']
     elif spec['initial']=='perturbed':
         data.qpos[:7]=[0,0,.79,1,0,0,0];data.qpos[7:]=np.asarray(cfg['DEFAULT_DOF_ANGLES'])+.015*np.sin(np.arange(29))
+    elif spec['initial']=='upper-perturbed':
+        data.qpos[:7]=[0,0,.79,1,0,0,0];data.qpos[7:]=cfg['DEFAULT_DOF_ANGLES']
+        data.qpos[7+15:]+=.012*np.cos(np.arange(14))
     elif spec['initial']!='xml': raise ValueError('initial fixture')
     mujoco.mj_forward(model,data)
     command_log=RuntimeLogger(spec['command_trace'],capacity=1024,max_bytes=128*1024**2)
@@ -129,6 +190,18 @@ def sim_worker(spec):
         while body:ancestors.add(body);body=int(model.body_parentid[body])
         for side in foot_geoms:
             if model.body(side+'_ankle_roll_link').id in ancestors:foot_geoms[side].add(geom)
+    ground_shift=0.
+    if spec.get('grounded'):
+        # Translate only the experiment initial free base. Preserve the original
+        # joint reference/model and do not reposition after support release.
+        sphere=int(mujoco.mjtGeom.mjGEOM_SPHERE)
+        bottoms=[float(data.geom_xpos[g,2]-model.geom_size[g,0])
+                 for side in foot_geoms for g in foot_geoms[side]
+                 if int(model.geom_type[g])==sphere and model.geom_contype[g]]
+        if not bottoms:raise RuntimeError('original foot contact spheres missing')
+        ground_shift=-.0005-min(bottoms)
+        data.qpos[2]+=ground_shift;mujoco.mj_forward(model,data)
+    initial_qpos=data.qpos.copy()
     sim=base_module.BaseSimulator.__new__(base_module.BaseSimulator)
     sim.robot_bridge=SimpleNamespace(low_cmd=bridge.low_cmd,num_motor=bridge.num_motor,torque_limit=bridge.torque_limit);sim.mj_data=data;sim.torques=np.zeros(29)
     sim.logger=type('Log',(),{'error':lambda *x:None})()
@@ -137,17 +210,25 @@ def sim_worker(spec):
     logger=RuntimeLogger(spec['physics_trace'],capacity=1024,max_bytes=2*1024**3)
     from unitree_sdk2py.idl.default import unitree_go_msg_dds__WirelessController_
     remote=unitree_go_msg_dds__WirelessController_()
+    remote_rows=spec.get('remote_events',[]);remote_publishes=0;remote_last=None
+    remote_log=RuntimeLogger(spec.get('remote_trace',str(Path(spec['out'])/'remote-tx.jsonl')),capacity=2048,max_bytes=128*1024**2)
+    observe_until=None;control_stopped_at=None
     try:
         Path(spec['sim_ready']).write_text('ready')
         end=time.monotonic()+spec['seconds']+50
-        while not Path(spec['stop']).exists() and time.monotonic()<end:
+        while time.monotonic()<end:
             now=time.monotonic();elapsed=-1 if start is None else now-start
+            if Path(spec['stop']).exists():
+                if not spec.get('observe_after_s'):break
+                if observe_until is None:
+                    control_stopped_at=now;observe_until=now+spec['observe_after_s']
+                if now>=observe_until:break
             if start is None and Path(spec['start']).exists(): start=float(Path(spec['start']).read_text());experiment_start[0]=start;elapsed=now-start
-            if start is not None and elapsed>spec['seconds']+.2:break
+            if start is not None and elapsed>spec['seconds']+.2 and observe_until is None:break
             # Before controller construction completes, provide bounded fresh fixture
             # feedback without running gravity; physical time begins on ready signal.
             if spec['support']!='elastic-original':data.xfrc_applied[:]=0  # finite support fixture clears legacy residual
-            support=start is None or elapsed<spec['release_at']
+            support=spec['support']!='none' and (start is None or elapsed<spec['release_at'])
             if support and spec['support'] in ('elastic','elastic-original'):
                 data.xfrc_applied[model.body('torso_link').id,:3]=band.Advance(data.qpos[:3],data.qvel[:3])
             if not support:release=True
@@ -156,6 +237,14 @@ def sim_worker(spec):
                 if not state_log.record(dict(kind='state_published',tick=int(msg.tick),generated_at=generated,published_at=time.monotonic(),delay_s=now-generated)):raise RuntimeError('state logger failed')
             while bridge.pending and bridge.pending[0][0]<=now:
                 _,bridge.low_cmd,bridge.applied_rx=bridge.pending.popleft();bridge.current_command=(bridge.low_cmd,bridge.applied_rx)
+            if remote_rows and (published%4==0):
+                r=remote_row(remote_rows,max(0.,elapsed))
+                if r['enabled']:
+                    remote.keys=r['keys'];remote.lx,remote.ly,remote.rx,remote.ry=r['axes']
+                    bridge.wireless_controller_puber.Write(remote);remote_publishes+=1
+                remote_last=dict(r,published_at=time.monotonic(),count=remote_publishes)
+                if not remote_log.record(dict(kind='remote_published' if r['enabled'] else 'remote_suppressed',
+                    elapsed=elapsed,**remote_last)):raise RuntimeError('remote logger failed')
             bridge.PublishLowState();published+=1
             if start is None:
                 # Original bridge tick=data.time. Advance tick during startup only;
@@ -187,6 +276,7 @@ def sim_worker(spec):
                         pd_q_before=before[7:].tolist(),pd_dq_before=velocity_before[6:].tolist(),physics_apply_at=apply_at,pd_request=requested.tolist(),ctrl=sim.torques.tolist(),actuator_force=data.actuator_force[6:].tolist(),
                         contact_force=contacts,contact_count=contact_counts,command_rx_at=bridge.latest_rx,applied_command_rx_at=applied_rx,command_count=bridge.count,command_crc=int(cmd.crc),
                         command_age_s=None if applied_rx is None else apply_at-applied_rx,applied_support_force=data.xfrc_applied[model.body('torso_link').id,:3].tolist(),
+                        remote=remote_last,controller_stopped=control_stopped_at is not None,
                         command_step=None if command_previous is None else float(np.max(abs(qtarget-command_previous))))
                     command_previous=qtarget.copy()
                     if not logger.record(row):raise RuntimeError('physics logger failed')
@@ -194,19 +284,21 @@ def sim_worker(spec):
                 index+=1
                 if not np.isfinite(data.qpos).all() or data.qpos[2]<.25:
                     fall=True;Path(spec['stop']).touch();break
-            # Both A and M use the existing scripted input source. Do not inject
-            # a second remote input that would overwrite persistent velocity.
+            # Remote and semantic-script experiments are mutually exclusive.
+            # Only the selected experiment source publishes remote inputs.
             deadline+=.005;time.sleep(max(0,deadline-time.monotonic()))
     except BaseException:
         error=traceback.format_exc()
     finally:
-        logger.close();command_log.close();state_log.close()
+        logger.close();command_log.close();state_log.close();remote_log.close()
         for channel,method in [(bridge.low_cmd_suber,'Close'),(bridge.low_state_puber,'Close'),(bridge.wireless_controller_puber,'Close')]:
             try:getattr(channel,method)()
             except Exception:pass
         np.savez_compressed(spec['frames'],time=np.asarray(ftimes),qpos=np.asarray(qframes))
-        write(spec['sim_result'],dict(status='FAIL' if error or fall or logger.error or command_log.error or state_log.error or not index else 'PASS',error=error,fall=fall,release_seen=release,started=start is not None,last_elapsed_s=elapsed,physics_duration_s=index*.005,
+        write(spec['sim_result'],dict(status='FAIL' if error or fall or logger.error or command_log.error or state_log.error or remote_log.error or not index else 'PASS',error=error,fall=fall,release_seen=release,started=start is not None,last_elapsed_s=elapsed,physics_duration_s=index*.005,
             physics_steps=index,state_publishes=published,command_callbacks=bridge.count,torque_clip_steps=clips,
+            initial_qpos=initial_qpos.tolist(),ground_shift_m=ground_shift,remote_publishes=remote_publishes,
+            remote_log_error=remote_log.error,controller_stopped_at=control_stopped_at,observe_after_s=spec.get('observe_after_s',0),
             final_height=float(data.qpos[2]),logger_error=logger.error,command_log_error=command_log.error,state_log_error=state_log.error,source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             bridge_source=str(ROOT.parent/'FALCON-original/sim2real/utils/sdk2py_bridge/unitree/unitree_sdk2py_bridge.py'),
             original_pd_method=True,original_hg_publish_method=True,network_initialized=True,real_robot_authorized=False))
@@ -243,7 +335,10 @@ def control_worker(spec,*,progress):
                 state_sample_at=None if frame is None else frame['time'],
                 state_age_s=None if frame is None else frame['time']-frame['received_at'],
                 receipt=dict(r) if isinstance(r,dict) else str(r),phase=engine.phase,steps=engine.history_commits,
-                desired_height=float(engine.core.base_height_command[0,0]),send_times=send_times[0],takeover_pending=engine.takeover_pending)
+                desired_height=float(engine.core.base_height_command[0,0]),send_times=send_times[0],takeover_pending=engine.takeover_pending,
+                remote=None if engine.robot.remote is None else dict(keys=engine.robot.remote[0],axes=engine.robot.remote[1],received_at=engine.robot.remote[2]),
+                input_armed=engine.input.armed,lin_vel_command=engine.core.lin_vel_command.tolist(),
+                ang_vel_command=engine.core.ang_vel_command.tolist(),stand_command=engine.core.stand_command.tolist())
             if not logger.record(row):raise RuntimeError('experiment timing logger failed')
             last_complete[0]=done
     def wait(pacer):
@@ -255,7 +350,10 @@ def control_worker(spec,*,progress):
         def ready(self):Path(spec['start']).write_text(str(time.monotonic()));progress.ready()
     Engine.cycle=cycle;Pacer.wait=wait;CppSdkTransport.send=send
     try:
-        return run_session(dict(mode='sdk-test',backend='cpp_sdk',seconds=spec['seconds'],input_script=spec['inputs'],output_dir=spec['out'],label='M-control'),progress=Observe())
+        options=dict(mode='sdk-test',backend='cpp_sdk',seconds=spec['seconds'],
+            input_script=None if spec.get('remote_events') else spec['inputs'],
+            output_dir=spec['out'],label='M-control')
+        return run_session(options,progress=Observe())
     finally:
         Engine.cycle=orig_cycle;Pacer.wait=orig_wait;CppSdkTransport.send=orig_send;logger.close()
 
@@ -265,10 +363,13 @@ def run(args):
     from scripts.profile_production import isolated_environment
     from sim2real.minimal.supervisor import run_supervised
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
+    remote_events=remote_scenario(args.remote_scenario) if args.remote_scenario else []
     spec=dict(out=str(out),seconds=args.seconds,initial=args.initial,support=args.support,release_at=args.release_at,
+        grounded=args.grounded,remote_scenario=args.remote_scenario,remote_events=remote_events,
+        remote_trace=str(out/'remote-tx.jsonl'),observe_after_s=args.observe_after_s,
         start=str(out/'control-start'),stop=str(out/'stop'),command_delay_ms=args.command_delay_ms,state_delay_ms=args.state_delay_ms,delay_at=args.delay_at,command_trace=str(out/'commands-rx.jsonl'),state_trace=str(out/'states-tx.jsonl'),sim_ready=str(out/'sim-ready'),inputs=str(out/'inputs.json'),
         physics_trace=str(out/'physics.jsonl'),timing_trace=str(out/'timing.jsonl'),sim_result=str(out/'sim.json'),frames=str(out/'frames.npz'))
-    write(spec['inputs'],[r for r in scenario(args.scenario) if r['at']<args.seconds]);write(out/'spec.json',spec)
+    write(spec['inputs'],[] if remote_events else [r for r in scenario(args.scenario) if r['at']<args.seconds]);write(out/'spec.json',spec)
     env=isolated_environment();env.update(MUJOCO_GL='egl',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
     os.environ.update(env)
     p=None;result={};err=None
@@ -289,7 +390,7 @@ def run(args):
         except BaseException:err=traceback.format_exc()
         finally:
             Path(spec['stop']).touch()
-            try:p.wait(timeout=6)
+            try:p.wait(timeout=max(6,args.observe_after_s+2))
             except subprocess.TimeoutExpired:p.terminate();p.wait(timeout=3)
     write(out/'summary.json',dict(variant=args.variant,seconds=args.seconds,controller=result,sim_exit=p.returncode,error=err,
         sim=json.loads(Path(spec['sim_result']).read_text()) if Path(spec['sim_result']).exists() else None,real_robot_authorized=False))
@@ -306,10 +407,15 @@ def run(args):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--sim-worker',type=Path);p.add_argument('--variant',choices=['A','M'],default='M')
     p.add_argument('--seconds',type=float,default=32);p.add_argument('--output',type=Path,default=OUT/'smoke')
-    p.add_argument('--initial',choices=['default','perturbed','xml'],default='default');p.add_argument('--support',choices=['fixed','elastic','elastic-original','none'],default='fixed')
+    p.add_argument('--initial',choices=['default','perturbed','upper-perturbed','xml'],default='default');p.add_argument('--support',choices=['fixed','elastic','elastic-original','none'],default='fixed')
     p.add_argument('--release-at',type=float,default=11.1);p.add_argument('--scenario',choices=['entry','motion','special'],default='motion')
     p.add_argument('--state-delay-ms',type=float,default=0);p.add_argument('--command-delay-ms',type=float,default=0);p.add_argument('--delay-at',type=float,default=16)
+    p.add_argument('--remote-scenario',choices=['basic','entry','nonneutral','held','dropout','pause','exit'])
+    p.add_argument('--grounded',action='store_true',help='Place original foot contact spheres on the floor at experiment initialization only')
+    p.add_argument('--observe-after-s',type=float,default=0,help='Keep physics/remote running after controller stops; report endpoint persistence, never rearm control')
     a=p.parse_args()
+    if not 0<=a.observe_after_s<=10:p.error('observe-after-s must be 0..10')
+    if a.remote_scenario and a.scenario!='motion':p.error('remote-scenario excludes semantic scenario')
     if a.sim_worker:return sim_worker(json.loads(a.sim_worker.read_text()))
     return run(a)
 

@@ -1,0 +1,86 @@
+{
+  "out": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-ground-contact-probe",
+  "seconds": 18.0,
+  "initial": "perturbed",
+  "support": "fixed",
+  "release_at": 10.4,
+  "grounded": true,
+  "remote_scenario": "entry",
+  "remote_events": [
+    {
+      "at": 0,
+      "label": "neutral",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 0.2,
+      "label": "initialize A+X",
+      "keys": 1280,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 0.4,
+      "label": "neutral",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 11.1,
+      "label": "policy START",
+      "keys": 4,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 11.3,
+      "label": "static standing; height 0.75m",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    }
+  ],
+  "remote_trace": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-ground-contact-probe/remote-tx.jsonl",
+  "observe_after_s": 0,
+  "start": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-ground-contact-probe/control-start",
+  "stop": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-ground-contact-probe/stop",
+  "command_delay_ms": 0,
+  "state_delay_ms": 0,
+  "delay_at": 16,
+  "command_trace": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-ground-contact-probe/commands-rx.jsonl",
+  "state_trace": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-ground-contact-probe/states-tx.jsonl",
+  "sim_ready": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-ground-contact-probe/sim-ready",
+  "inputs": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-ground-contact-probe/inputs.json",
+  "physics_trace": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-ground-contact-probe/physics.jsonl",
+  "timing_trace": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-ground-contact-probe/timing.jsonl",
+  "sim_result": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-ground-contact-probe/sim.json",
+  "frames": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-ground-contact-probe/frames.npz"
+}

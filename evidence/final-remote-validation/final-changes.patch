@@ -1,0 +1,2007 @@
+diff --git a/FINAL_DEPLOYMENT_REPORT.md b/FINAL_DEPLOYMENT_REPORT.md
+index fbafa93..35063f3 100644
+--- a/FINAL_DEPLOYMENT_REPORT.md
++++ b/FINAL_DEPLOYMENT_REPORT.md
+@@ -1,195 +1,200 @@
+-# FALCON 最终 Sim2Sim 通信闭环与运动验收
++# FALCON 最终基础运动验收与部署源码冻结
+ 
+-日期：2026-11-29。保护基准 `c30fee2`，验收分支 `verify/dds-physical-sim2sim`；原始 A 固定 `a967a6d8494f57777cf8d266a644ac8e45833301`，E 固定 `e35d262`。两份独立源码及此前全部实验保留。本报告更新同名唯一报告；上一轮完整内容仍可由 `git show c30fee2:FINAL_DEPLOYMENT_REPORT.md` 取得。
++日期：2026-11-29；最终整理 2026-11-30T00:02+08:00。保护基准 `8b58a36`（上一轮完整报告与全部证据仍保留），本轮独立分支 `verify/final-remote-freeze`。原始A固定 `a967a6d8494f57777cf8d266a644ac8e45833301`，E固定 `e35d262`；本轮不测试上层推箱Policy。
+ 
+-| 结论 | 判定与适用范围 |
++| 用户问题 | 本轮直接回答 |
+ | --- | --- |
+-| DEPLOYMENT SOURCE COMPLETENESS | **COMPLETE：离线软件候选**；正式入口、原模型/IK、SDK、状态门、异常/退出链齐全，目标配置仍需审核 |
+-| SOFTWARE FUNCTIONAL VALIDATION | **PASS（协议/功能回归）；存在未解决的动态接管回归**。模式修复，409用例实际通过；悬空撤力接管失败见第3节 |
+-| SIM2SIM VALIDATION | **CONDITIONAL**；近地初始化fixture下真实600秒通过；默认弹性带悬空撤力时M失败、A恢复，不能称全条件通过 |
+-| STRICT TIMING VALIDATION | **NOT_MET**；15080/29999个实际间隔>20ms，max24.226ms；未放宽标准 |
+-| TARGET HARDWARE VALIDATION | **BLOCKED / 未完成**；固件、NIC、健康/遥控/RPC/失联/急停及承重动态待实验室验证 |
+-| REAL ROBOT AUTHORIZATION | **NOT AUTHORIZED**；全程无真实控制权释放、无机器人驱动 |
++| 1. 还有必须修改的软件缺陷吗？ | 在已验证独立遥控topic/正常接地启动条件中，未发现新的确定性生产软件缺陷。失联后物理停止、READY长时间自由承重及硬件兼容仍是阻断，不能称全目标通过 |
++| 2. 实际改了什么？ | 生产代码 **零修改**；仅两份既有实验脚本扩充真实遥控消息与测量，新增离线证据工具，更新本报告 |
++| 3. R3-1接口完整吗？ | **有条件**：独立WirelessController_路径完整通过仿真；当前未实现HG40字节来源。用户固件是否广播独立topic、真实断联/急停尚未验 |
++| 4. 六方向运动？ | **指定正常仿真工况功能通过**，非精准速度跟踪认证；存在串扰与偏差 |
++| 5. 三维速度组合？ | 指定组合及反向组合的三个均值响应方向通过；未覆盖全部训练范围或每个瞬时样本 |
++| 6. 能稳定站立及停止？ | 三次独立接管后完成连续30s无支撑站姿与恢复站立，存在漂移；零速walk不等于静止，pause保持主动平衡。FAULT停发后仿真跌倒，物理安全停止未通过 |
++| 7. 持续异常摆腕/摆臂？ | **未复现用户描述的持续大幅不规律摆动**；小幅腕Residual及慢漂移保留，未读到用户MOV，不能称真机已修复 |
++| 8. 下顿/踢腿？ | 接管有短暂降高/屈膝；未复现持续异常踢腿或发软。不是对现场同一根因的确认 |
++| 9. 原始Policy保留？ | ONNX、575/29、History、Scale/PD/索引、8轴IK+14轴Residual语义保持；既有短接管/暂停保护有意不同于A，历史悬空恢复回归仍保留 |
++| 10. 能冻结源码？ | **可以冻结有明确边界的离线软件候选**；不宣告全工况部署或真实运动资格通过，不再扩展生产功能 |
++| 11. 硬件阻断？ | 固件遥控来源、通信watchdog/保持最后PD、急停/防跌、控制权排他、手部负载与腕腰健康、实际承重接管/退出未验；硬件BLOCKED，真实运动NOT AUTHORIZED |
+ 
+-环境仍为原生Linux x86_64、Ryzen9 9950X/32逻辑CPU、RTX5090，内核6.8.0-139、glibc2.39、Python3.11.17、MuJoCo3.2.7、ONNX Runtime1.23.2、Pinocchio3.2.0/CasADi3.6.7。A/M均用CPU单线程ONNX，GPU只用于实验结束后的离线视频。沿用已验证的x86_64安装/构建锁和固定官方DDS库；本轮仅增加 [原桥headless/绘图视频诊断依赖](requirements/sim2sim-diagnostics.lock)，没有重复SDK开发或重编Binding。
++C++ SDK实际通信正常（本轮正式cpp_sdk/DDS闭环，无Python回退）。**STRICT TIMING = NOT_MET；整体Sim2Sim验收为CONDITIONAL，失联物理安全停止为FAIL。**
+ 
+-## 1. 本轮最小修改与原始策略
++## 本轮修改、冻结范围及复现
+ 
+-本轮唯一实施的生产修复是审核模式不一致；悬空撤力条件下新增接管的恢复回归仍未修复（第3节）。模式问题具体为：`minimal/engine.py:Engine.__init__` 和 `deployment.py:run_session` 的 Watchdog 仍写死允许机型5，配置却允许修改此字段。旧实现会在审核配置6时拒绝反馈6、接受反馈5。现校验 MODE_MACHINE 为严格 uint8、MODE_PR 为整数0，两处门禁使用审核配置值；默认仍为5/PR0，真正 LowCmd 仍使用实际 LowState 模式，native 源帧/最新帧一致性检查保持。没有把任意第一帧模式当允许值。配置SHA已由既有准入签名绑定，无新增授权体系。
++没有修改生产源码、SDK/Binding、状态机、调度器、模型或PD。仅扩充两份既有实验适配脚本 `scripts/dds_sim2sim.py` / `scripts/original_dds_control.py`：模拟端用原桥publisher发布真实 `WirelessController_`；A启用原callback及原 `process_joystick_input()`，保留完整原构造/推理/初始化/发包/RateLimiter调用顺序，仅headless、资源路径/首帧等待/隔离topic及测量适配；M走正式 `run_session(sdk-test,cpp_sdk)`，明确不传input_script、不启用keyboard或command_source。M命令经实际C++ SDK/DDS，A经原Python SDK/DDS；物理端收到LowCmd后用原PD推进MuJoCo，再发布真实新状态。没有直接写Engine速度或内存传目标。
+ 
+-生产 diff 仅9行配置校验及2处取值替换。补入两份实验适配脚本，复用原桥/原PD/正式入口；没有重写C++ Binding、SDK、Engine、IK或仿真框架。受影响两份测试50项通过，冻结回归409个独立用例全部实际通过：主作业399通过、10项需显式隔离的native用例跳过，随后显式native作业10/10通过，不能将前一作业说成零跳过。见 [合并覆盖摘要](evidence/dds-sim2sim/final-regression-combined.json)。原生协议20项及安装编译沿用前轮已通过证据，未重复开发/构建。
++源码在短测前冻结（[冻结摘要](evidence/final-remote-validation/frozen-source.json)），所有实验串行、独立user/network namespace、仅lo、Domain177、`rt/falcon_round2/*`；无机器人连接、控制权释放或准入绕过。完整生产core digest与8b58a36相同；部署总digest变化仅因两份实验脚本也在指纹内。静态完整性见 [最终核对](evidence/final-remote-validation/final-integrity.json)，本轮不重做409项及600秒验证，沿用[前轮回归](evidence/dds-sim2sim/final-regression-combined.json)与[前轮真实600秒闭环](evidence/dds-sim2sim/M-dds-600-001/summary.json)。
+ 
+-三份 ONNX 与原仓一致：
++三份ONNX原样保留：G1 FALCON `8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0`，T1 FALCON `164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21`，G1 dec_loco `ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e`。115×5/575输入、29action、History、Scale0.25、正常Kp/Kd、数值关节顺序、原IK/Residual和50Hz保持；前轮1200帧A/E/M逐值一致证据仍有效。
+ 
+-| 模型 | SHA-256 |
+-| --- | --- |
+-| FALCON G1 | `8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0` |
+-| FALCON T1 | `164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21` |
+-| dec_loco G1 | `ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e` |
++原生Linux x86_64/9950X/RTX5090环境及依赖沿用前轮；CPU单线程ONNX。离线视频在全部控制实验结束后渲染，不把GPU渲染负载叠加到控制实验。不终止其他用户任务、不改系统内核/优先级。
+ 
+-115×5/575维 Observation、29维Action、History语义、Scale0.25、正常Kp/Kd、关节数值顺序、IK/Residual数学和50Hz策略均保持。此前1200帧A/E/M同输入的obs/action/reference/target逐值误差0继续有效；本轮模式修复不触及这些公式。见 [原模型对照](evidence/linux-x86_64/models.json) 和 [逐值回放](evidence/linux-x86_64/chains-frozen/replay-comparison.json)。
++## 遥控器支持范围与官方调查
+ 
+-## 2. 真实通信物理闭环及公平对照边界
++当前**唯一来源**是独立 `rt/wirelesscontroller` 的 `unitree_go::msg::dds_::WirelessController_`。C++接收4轴并检查finite/[-1,1]、uint16 keys，记录本地接收时刻；Input使用lx/ly/rx。来源固定，无自动选首帧、双源抢占或运行中fallback。官方SDK同固定版本有[独立topic例程](https://github.com/unitreerobotics/unitree_sdk2/blob/b7fec6020eb93d4c059a6edf19905e12a75a8d3d/example/wireless_controller/main.cpp)；官方G1/[RL Gym](https://github.com/unitreerobotics/unitree_rl_gym/blob/276801e46c5d433564f24658bac64f254b7d2d4b/deploy/deploy_real/common/remote_controller.py)也使用HG `wireless_remote[40]`。后者布局keys[2:4]，lx[4:8]、rx[8:12]、ry[12:16]、ly[20:24]，不是同一transport接口。当前Binding未导出/解析这40字节；**没有目标固件证据说明必须切换，不修改已验证通信核心，也不能称已支持只广播HG的固件**。R3-1型号/2025年4月生产日期不决定DDS来源；须现场只读核实topic、位图、轴符号及失联语义。
+ 
+-M实际进入 `sim2real.deployment.run_session(mode=sdk-test, backend=cpp_sdk)`，执行原IK、obs/history、ONNX、Engine所有保护、C++ HG组包/CRC/Write。模拟端仅从真实SDK DDS subscriber收到LowCmd，调用固定原仓 `BaseSimulator.compute_torques` 推进MuJoCo，再用原 `UnitreeSdk2Bridge.PublishLowState` 发送新的物理状态。没有内存传目标、固定反馈或Python后端回退。
++软件合同为vx=ly，vy=−lx，yaw_rate=−rx；每轴abs≤0.1置0，超过则原值，无死区重标定/额外缩放。机身局部x前/y左/z上，m/s,m/s,rad/s，+yaw左转。每分量[-1,1]仅对应原仓[训练配置](humanoidverse/config/env/decoupled_locomotion_stand_height_waist_wbc_ma_diff_force.yaml)，不代表全立方组合已验。初次keys0+三轴中立才解锁；按住按钮不重复触发，未知完整位图不拆分，B+Y优先暂停；**有按钮按住时保持前次速度，回中要先松按钮**。本地接收年龄不等于源端生成或端到端年龄；无线断线后固件若继续播旧值，本地新鲜度门不能识别。
+ 
+-A在新子进程直接导入固定原仓，实际执行原构造、Policy、原RateLimiter、原状态处理器和原Python SDK发送/CRC/Write；检查HEAD与全部导入路径。保留原初始化、直接接管、pause清PD、无运行期状态新鲜度门禁等原行为。适配仅限headless、资源绝对路径、私有DDS配置、CPU单线程ONNX、脚本输入、首帧实验等待及委托测量；此等待是A实验边界，不冒称原部署已有首帧保护。
++已实际阅读[作者部署指南](https://github.com/LeCAR-Lab/FALCON/blob/a967a6d8494f57777cf8d266a644ac8e45833301/sim2real/README.md)及Issue [19](https://github.com/LeCAR-Lab/FALCON/issues/19)、[20](https://github.com/LeCAR-Lab/FALCON/issues/20)、[30](https://github.com/LeCAR-Lab/FALCON/issues/30)、[42](https://github.com/LeCAR-Lab/FALCON/issues/42)。分别提示腕/腰硬件故障、启动抬手、loco_manip失稳、零速漂移的调查方向；无可迁移到用户现场的已确认唯一根因。未照搬第三方增益/模型/环境修改。限定附件、robotics、Downloads、Videos目录未找到IMG_7938.MOV，**未看过该视频**，仅依据用户描述测试持续摆腕而非只查启动瞬间。
+ 
+-所有通信作业串行置于独立user/network namespace，仅lo，Domain177，`rt/falcon_round2/*`，未连接真实机器人、未release真实控制权、未修改运动准入或关闭正式保护。正式SDK C++固定 `b7fec6020eb93d4c059a6edf19905e12a75a8d3d`；Binding与c30/e35无diff。
++## 正常工况与A/M完整遥控对照
+ 
+-| 对齐项 | 实际核实 |
+-| --- | --- |
+-| 模型/索引 | 同一XML，nq/nv/nu=36/35/35；qpos[7:]、qvel[6:]、ctrl[6:]均29轴；actuator trnid为1..29，数值映射恒等，未按原错误髋名称重排 |
+-| IMU | quaternion为世界姿态wxyz，freejoint角速度qvel[3:6]为局部机体系；原策略逆旋转世界重力得到projected gravity；旋转姿态数值核对见bridge-numerical-contract.json |
+-| 力矩 | 原式 tau+Kp(qtarget−q)+Kd(dqtarget−dq)，先按原29轴effort clip，再由原XML actuator约束；记录请求、ctrl和actuator_force，不混淆上一子步tau_est |
+-| 时间/History | 物理步0.005s，桥200Hz、策略名义50Hz；原零History初始、每策略调用滚动115维；相同原参考姿态/IK |
+-| 输入 | 相同at/kind/value脚本；M使用正式已有input_script。两侧均不另发遥控输入覆盖脚本，遥控专项不由本轮脚本代替 |
+-| 公平初态 | default为base0.79m+YAML姿态，perturbed加0.015sin关节扰动；xml保留原scene默认base0.793m与全零关节 |
+-| 公平支撑 | 近地fixed仅在11.1s前逐子步固定base，11.1s后不复位、不自动reset、外力严格清零；这不是原ElasticBand，所有无支撑结论仅取释放后 |
+-| 原支撑 | 原ElasticBand K200/D100、锚点[0,0,3]、长度0，在XML初态约441.4N向上；原代码关闭band不清xfrc_applied，最后外力会残留。elastic-original保留该问题作诊断；finite-elastic每步清力、到时真实释放，两者单列 |
++最终主验收采用同一输入、真实G1 ONNX、原IK、原场景及原PD，初始化fixture在11.0s解除，START在11.1s发出。default、全29轴`0.015*sin(index)`扰动、仅上14轴`0.012*cos(index)`扰动三次M独立启动，各142s/7100接受周期，无失败、跳过或跌倒；A同条件完整运行。初始化仅把原足部球形碰撞几何近地放置，free-base固定到11.0s；随后全部记录外力为0，不复位、不固定基座。初始fixture不是自由站立证据。
+ 
+-初始化前为控制器构造提供冻结姿态的新鲜仿真帧并推进tick；物理运动从control-start开始。绝对sim_time含这段启动tick，A/M比较用各自elapsed。固定fixture只是初始化实验条件，不能据此推导真实机械支撑安全。
++[边界接触记录](evidence/final-remote-validation/ground-contact-boundaries.json)分别列撤fixture前后、START前后原contact/load，以及saved-qpos离线`mj_forward`核实的**两脚–floor几何对**；最后60ms的记录均两脚接地。重算几何与原步进载荷分开，不拿新forward力冒充原积分力。该100ms衔接只在本机这些姿态验证，**不是新的实机允许等待时限**。
+ 
+-## 3. 运动、接管、暂停及原始A对照
++连续11.8–41.8s站姿均有完整30s观测（1500点，点间跨度29.98s，边界邻近记录覆盖）；全过程无支撑/ACTIVE/stand0。
+ 
+-| 共同条件与场景 | A结果 | M结果 |
+-| --- | --- | --- |
+-| default近地fixture，前后/侧向/转向→30s暂停 | 1515次实际Write；30.356s跌倒 | 60s/3000周期通过；同场景600s/30000周期通过 |
+-| 加0.015sin初态扰动，同motion脚本 | 30.359s暂停后跌倒 | 60s/3000周期通过 |
+-| 独立重启/接管 | entry短测899次Write通过 | entry重复900周期通过；另有60s和600s独立启动 |
+-| XML原始全零关节初态、共同近地fixture | 18s通过 | 18s/900周期通过 |
+-| height/waist/hand专项，34s暂停 | 34.349s暂停后跌倒；此前高度/手目标执行 | 38s/1900周期通过、正常PD保持 |
+-| XML初态、原弹性带后真正撤力 | 20s恢复站立，34子步力矩裁剪 | **12.10s接管未收敛FAULT**，605接受，11子步裁剪；不是通过 |
+-| XML初态、原弹性带关闭但残留外力 | 20s未倒，但末高1.788m且仍约344.7N支撑；**不算无支撑运动通过** | 不以此残余力条件掩盖失败 |
++| 最终轨迹 | 30s净xy位移 m | 路径 m | yaw变化 rad | base平均/最小 m | 首ACTIVE发送步 rad |
++| --- | ---: | ---: | ---: | ---: | ---: |
++| M-grounded-default | 0.037550 | 0.055928 | -0.087991 | 0.742750/0.725650 | 0.009215 |
++| A-grounded-default | 0.015449 | 0.039413 | -0.028954 | 0.742370/0.716583 | 1.354619 |
++| M-grounded-perturbed | 0.041712 | 0.056919 | -0.106758 | 0.742890/0.726456 | 0.009389 |
++| M-grounded-upper | 0.066757 | 0.073033 | -0.254320 | 0.742758/0.726643 | 0.008942 |
+ 
+-原始A的暂停清PD在默认、扰动和专项三次复现后跌倒；M暂停维持原正常PD、零速平衡。case名称与完整结果见 [串行摘要](evidence/dds-sim2sim/series-summary.json)。
++各阶段去掉起始0.5s后，三个实际速度按水平机身heading计算；yaw为解缠heading对sim_time差分。下表顺序均[vx,vy,yaw]，单位[m/s,m/s,rad/s]。均值方向正确不代表瞬时无反向；完整RMS/误差/符号率和未命令轴串扰在机器摘要中，未发明精度容差。
+ 
+-[M-dds-600-001原摘要](evidence/dds-sim2sim/M-dds-600-001/summary.json)：30000策略周期、30000接受/History提交、30000逐条命令回调，0失败/0跳过；MuJoCo120040子步（600.2s，末尾约0.2s为控制器关闭后的观测），全部子步力矩clip计数0，日志无溢出/错误。11.1s后外部支撑力为0，无姿态重置；185个脚本事件含前后/侧向/转向/暂停及高度/腰/手目标。采样高度最小0.699955m（主动0.70高度段），最大|roll|0.057888、|pitch|0.045514rad。原始策略持续产生行走/转向响应且暂停后平衡，没有跌倒；这不是速度跟踪精度认证。
++| 阶段 | 目标 | M实际均值 | A实际均值 |
++| --- | --- | --- | --- |
++| forward small | [+0.200, +0.000, +0.000] | [+0.157, -0.032, +0.086] | [+0.157, -0.038, +0.087] |
++| forward representative | [+0.500, +0.000, +0.000] | [+0.459, -0.036, +0.068] | [+0.464, -0.032, +0.069] |
++| backward | [-0.400, +0.000, +0.000] | [-0.484, -0.003, +0.051] | [-0.483, +0.004, +0.044] |
++| left translation | [+0.000, +0.300, +0.000] | [-0.052, +0.213, +0.098] | [-0.048, +0.214, +0.098] |
++| right translation | [+0.000, -0.300, +0.000] | [-0.074, -0.263, +0.057] | [-0.073, -0.264, +0.054] |
++| left yaw | [+0.000, +0.000, +0.400] | [-0.059, -0.032, +0.471] | [-0.059, -0.038, +0.465] |
++| right yaw | [+0.000, +0.000, -0.400] | [-0.059, -0.015, -0.305] | [-0.057, -0.021, -0.292] |
++| forward + yaw | [+0.400, +0.000, +0.300] | [+0.362, -0.047, +0.375] | [+0.366, -0.051, +0.371] |
++| forward + lateral | [+0.400, +0.250, +0.000] | [+0.358, +0.163, +0.093] | [+0.363, +0.166, +0.097] |
++| vx + vy + yaw | [+0.350, -0.250, -0.300] | [+0.300, -0.217, -0.220] | [+0.299, -0.218, -0.214] |
++| direction reversal 3D | [-0.250, +0.200, +0.250] | [-0.311, +0.148, +0.326] | [-0.312, +0.152, +0.312] |
++| restart forward | [+0.300, +0.000, +0.000] | [+0.261, -0.036, +0.091] | [+0.264, -0.033, +0.085] |
+ 
+-命令发送与回调CRC按顺序全部30000匹配，重复CRC保留歧义检查，无未匹配记录；这证明本次观测链完整，不能推广为真实网络零丢包保证。每条回调独立记录，避免前轮latest快照只存29996条却被误当接收丢包。实际PD由同一DDS命令快照计算/记录，采样点请求重算与effort clip最大误差均0。详见 [机器分析](evidence/dds-sim2sim/analysis-main/M-dds-600-001-metrics.json)、[600秒运动曲线](evidence/dds-sim2sim/analysis-main/M-dds-600-001-motion.png)。
++回中但保持walk1（119.5–124s），M/A均值分别[-0.058, -0.021, +0.091]/[-0.058, -0.018, +0.086]；切回stance0后，M/A分别[+0.001, +0.000, -0.002]/[-0.000, +0.001, +0.008]。**回中会清命令，但原Policy零速walk仍漂移；恢复站立须区分stand0。**前轮11.1s同步释放的四条basic及原视频也完整保留；其M30s净位移约3cm、yaw约−0.19至−0.21rad，明显大于该轮A的yaw约−0.0093rad，不能只择本轮较好的指标声称全面改善。
+ 
+-同近地fixture实际首ACTIVE发送步长：A约1.223206rad（左腕pitch），M60/M600均约0.008868rad。M600第23个接受接管周期、约11.540s接上原策略；仅这23步内最大约0.20000003rad（float32量化），之后恢复原动态响应。共同11.1–11.6s窗口的max输入跟踪误差：A1.223206、M60为0.989100、M600为0.982787rad。共同11.6–30s暂停前max误差A0.480878/M60 0.529145/M600 0.542683rad，最大目标步长A0.430536/M60 0.425233rad。**没有证据说M所有动态误差都更小**；有证据说首目标突变及普通暂停行为改善，且原策略快速平衡动作仍在。[同fixture控制输入曲线](evidence/dds-sim2sim/extrema-common/actual-control-input-comparison.png)。
++提前0.7s撤fixture的合理衔接探针是新的失败边界：相同扰动、相同11.1s START，M在11.524s跌倒（body-tilt门停发，569发送），A在12.789s跌倒（639发送）。START前末点两者已双脚接地，但pitch已为+0.274/+0.282rad；首个START后物理样本约+0.298/+0.307rad。M READY / A完成初始化后的默认姿态PD阶段已逐渐前倾（A日志仍标INITIALIZING、init_count封顶500），尚未启用Policy平衡；不能把该失败一概归于M，也不能证明M接管的恢复能力无影响。随后提前0.1s的A/M独立18s探针通过，才进行四条完整主验收。**不要把READY当成可无限自由站立模式**，实机支撑衔接方案仍需机械防跌验证；未调PD/Policy/保护门。历史悬空失败与该近地失败均不删除。
+ 
+-默认弹性带是重要反例：撤力前A/M base均约1.277m、双脚无接触，支撑约345N；撤力后约0.3s自由下落到脚接触。M在50接受周期后仍未接轨，最后左髋pitch距当周期原目标约0.798rad，12.10s故障停发；A该次恢复到0.742m。**这是新增短接管的恢复能力边界，不能全归为“保护暴露原有问题”**。原始过强支撑制造悬空初态是另一问题。当前M不得用于这种未验证的悬空撤力/着陆条件；本轮保留失败，不放宽50/0.2、不关闭保护或改PD/Scale来强行通过。推荐的后续部署前提是经同条件验证的近地机械支撑/释放方案，仍须实验室确认；不将本机fixture参数直接当实机安全方案。
++[最终串行摘要](evidence/final-remote-validation/grounded-series-summary.json)、[最终量化](evidence/final-remote-validation/analysis-grounded/summary.json)、[速度曲线](evidence/final-remote-validation/analysis-grounded/M-grounded-default/velocity.png)、[A速度曲线](evidence/final-remote-validation/analysis-grounded/A-grounded-default/velocity.png)。
+ 
+-专项并非只看“没倒”：共同14.5–18s的0.70m指令，A/M实际平均高度0.700550/0.700149m，双膝约1.07–1.08rad；18.5–22s的0.75m指令，实际均值0.742189/0.741600m，双膝均值A为0.7825/0.7924、M为0.7870/0.7960rad。0.75m是指令，不能写成实际精准保持0.75m。接管11.1–12.1s最低高度A0.7123/M0.7337m，左/右膝峰A1.0772/1.0081、M0.9784/0.9491rad，可见短暂下沉/屈膝，但不能证明与现场“下顿”是同一故障。
++## 手腕、手臂、膝踝与停止专项
+ 
+-腰yaw仅测0→0.1→0rad，双手仅测x±0.01m，均由原IK产生14维reference；保留双肩肘腕目标/实测、action29、contact和同包PD数据。接管后的专项没有复现持续不规律的手臂摆动；A首左腕目标到−1.2232rad，M到约−0.5050rad，两侧实测受动力学影响，不能只看目标就推断现场力矩。未测试全部手部方向/工作空间。[专项对照曲线](evidence/dds-sim2sim/special-plots/A-M-special-comparison.png)、[窗口量化](evidence/dds-sim2sim/selected-dynamics.json)。
++本轮完整记录14维IK reference、原action29及0.25缩放upper residual14，六腕/八肩肘/三腰/双膝踝的target/q/dq、同包PD请求/effort-clip/actuator、base姿态/高度及足contact。PD请求取记录的步前q/dq，actuator另列，不用上一子步tau_est冒充当前执行峰值；50Hz轨迹不覆盖全部200Hz极值。
+ 
+-同fixture暂停前的运动响应亦相近：前进段沿机身方向平均速度A/M约+0.0440/+0.0375m/s，后退−0.1578/−0.1623m/s，侧移横向+0.0509/+0.0516m/s，转向段yaw累计约+0.731/+0.727rad。也有横向串扰和无指令yaw漂移，不能称精准跟踪0.1m/s。由此仅支持这些小幅脚本下原运动响应大体保留；悬空反例说明恢复能力未全面保留。
++| 静态30s六腕（左roll/pitch/yaw，右roll/pitch/yaw） | 实际角度p2p rad | 最大实际速度 rad/s | 最大PD请求 Nm |
++| --- | --- | ---: | ---: |
++| M | 0.01037, 0.00843, 0.00888, 0.00982, 0.00425, 0.01716 | 0.16034 | 0.51684 |
++| A | 0.01480, 0.00536, 0.01144, 0.01308, 0.00417, 0.00880 | 0.14103 | 0.70945 |
+ 
+-原始ElasticBand残余力是原仓仿真缺陷；正式M生产源码没有ElasticBand逻辑，本轮未为让A通过而改A。未在仿真中复现的现场现象必须写未复现；本轮不推断发软、膝盖下顿或手臂异常的唯一实机根因。
++M/A并非每个腕指标都改善。频谱仅作30s有限窗描述，最低频bin不能当异常/安全阈值；原腕残差和慢漂移没有被过滤。未复现持续大幅不规律摆臂/腕，不能推论真机无故障。
+ 
+-## 4. 旧0.966rad与0.4345rad究竟是什么
++M在0.75m高度指令下30s实际平均base 0.742750m，左右膝均值0.77581/0.78851rad；全部ACTIVE（含接管/行走）base最低0.711039m，最大|roll/pitch| 0.06508/0.06907rad。A在0.75m高度指令下30s实际平均base 0.742370m，左右膝均值0.78023/0.79069rad；全部ACTIVE（含接管/行走）base最低0.678226m，最大|roll/pitch| 0.10024/0.11076rad。
+ 
+-读取旧600秒逐周期trace后，0.9659638rad发生在cycle518、sim10.34s，右踝俯仰(index10)，ACTIVE接管第17周期、支撑已撤除，最近输入为暂停零速平衡。目标+0.4796413、实际−0.4863225rad、dq−1.08589rad/s；原action+3.545204、原未混合目标+0.686301。Kp20/Kd0.2，按记录状态及原PD源码重算的下一首5ms子步请求/限幅结果均+19.53645Nm，未触50Nm限幅；旧日志未直接记录该未来子步的实际执行力矩。>0.9rad仅两个20ms采样点，>0.5rad八点；分别是40/160ms采样支持时长，非精确连续越界时长。日志tau_est18.78891是上一子步，不能标为新目标力矩。
++接管首发送步如上表，M首秒相邻发送步的最大值为0.669406rad，不可把首帧小跳变说成整秒或全程都受0.2rad限制。原Policy接轨后的膝目标快变仍保留；短暂下沉/屈膝在A/M均可见，未证明与现场“膝盖下顿/踢腿/发软”为同一故障。
+ 
+-0.4344732rad单步发生在cycle2081、sim41.6s，左膝(index3)，接管已结束的后退段；目标0.525784→0.960257，实际0.607246、dq−0.416956、原action2.641029。Kp200/Kd5，按记录状态及原PD源码重算首子步请求/限幅结果72.68706Nm，低于139Nm限幅，是原策略较大的平衡动作及力矩方向变化。它既不是入口限速残留，也不能因未触限位就说动态安全。
++该0.669406rad发生于11.820s右踝pitch(index10)，当时takeover已结束（23个接受过渡周期），**该轴**发送等于当帧原始Policy目标；同帧其他轴仍可能被原关节限位裁剪。共同11.1–12.1s输入窗口的最大发送目标−实际q误差，M默认为1.155364rad（11.720s同右踝），A为1.419726rad（首帧左腕pitch）；不能把不同轴的峰值混为同一故障，也不能称约1.2rad级动态误差已经消失。
+ 
+-旧同场景11.0–11.5s A/M接管窗口max error为1.352146/0.932994rad，M峰值延后到11.36s踝轴；11.5–18s暂停前窗口A/M为0.420450/0.421488，量级接近。短接管确实减小首目标突变，但仍可出现延后的踝动态误差，不能只用0.00878首步宣称所有风险已解决。保留20接受周期smoothstep、入口0.2rad/周期、最多50接受周期收敛，未改Scale/PD或加全程限速；这些是仿真经验参数，不是硬件安全界限。
++| 首秒物理采样窗口11.1–12.1s | base最低 m | 左/右膝实际峰 rad | 首秒最大发送步 rad |
++| --- | ---: | --- | ---: |
++| M默认 | 0.711039 | 1.027950 / 1.308974 | 0.669406 |
++| M全轴扰动 | 0.710477 | 1.017467 / 1.303025 | 0.597272 |
++| M上身扰动 | 0.710795 | 1.041650 / 1.305493 | 0.345940 |
++| A默认 | 0.678226 | 1.241075 / 1.278211 | 1.354619 |
+ 
+-新DDS600秒在实际Engine输入口径也复现了同类踝动态滞后：11.440s左踝pitch误差0.982787rad，q−0.479448、target+0.503339、dq−0.366339，action3.733114、Kp20/Kd0.2，仍处接管。>0.9rad三个样本、首末跨度约39.99ms，名义采样支持60ms；>0.5rad八样本。相邻物理测量的同目标请求约19.759Nm且无clip，50Hz物理记录不是全部200Hz峰值。新全程每发送最大步长0.454048rad在144.000s左膝、接管结束，action2.756958，属于原策略输出。原始A暂停前也有约0.4305rad膝目标步长，支持大步长并非全由新增过渡产生；异步物理轨迹不应逐帧期待数值相等。
++[启动极值及原控制记录](evidence/final-remote-validation/startup-extrema.json)将精确输入q、原action/reference、takeover标志与独立50Hz物理高度/膝峰分开。它支持首帧突变和本次降高幅度改善，**不支持所有关节误差、每步变化或动态安全均改善**。
+ 
+-[新极值摘要](evidence/dds-sim2sim/extrema/M600-extrema.json)保留极值轴q/dq/action、ref14、极值CSV及可匹配同目标/PD/CRC的物理记录；完整29维输入见 [原始控制trace](evidence/dds-sim2sim/M-dds-600-001/M-control.jsonl)。新踝峰对应物理采样比策略输入晚约22.276ms；重复payload/CRC不能在一般情形唯一证明包身份，部分极值也没有匹配物理行，不将相邻同目标力矩说成完全同时的精确峰值。A精确推理输入q已记录，精确该帧dq与callback metadata原子关联未记录，保留缺失，绝不把command_dq=0冒充实际速度。
++[M腕30s曲线](evidence/final-remote-validation/analysis-grounded/M-grounded-default/stance-wrists.png)、[A腕曲线](evidence/final-remote-validation/analysis-grounded/A-grounded-default/stance-wrists.png)、[M膝踝/支撑](evidence/final-remote-validation/analysis-grounded/M-grounded-default/legs-support.png)、[A膝踝](evidence/final-remote-validation/analysis-grounded/A-grounded-default/legs-support.png)、[双臂腰部](evidence/final-remote-validation/analysis-grounded/M-grounded-default/upper-body.png)。
+ 
+-机器摘要及窗口CSV/原始图见 [旧轨迹审计](evidence/sim2sim-final-20261129/trace-audit/motion-extrema-summary.json)。
++原始语义已静态核实并由本轮记录复核：14维上身reference顺序每侧肩pitch/roll/yaw、肘、腕roll/pitch/yaw；只求8肩肘，6腕reference恒0，ONNX29仍输出腕Residual。接管结束后 `upper_target=reference14+0.25*clip(action[15:29],−100,100)`；不能把reference0解释成锁腕，也不能把接管混合期间发送目标套入未混合公式。未锁腕、删Residual、改PD/Scale或加全局滤波。
+ 
+-## 5. 600秒严格实时性与独立工程测量
++实际scene include `g1_29dof_old_freebase.xml`；36份mesh齐全，29轴定义和URDF与原A一致。URDF每侧rubber-hand 0.170kg，裸wrist-yaw0.08457647kg；MJCF正确合并为0.254576kg，COM `[0.0708244,±0.000191745,0.00161742]`m、主惯性 `[0.000646113,0.000559993,0.000147566]`kg·m²，平行轴重算一致。子hand body的mass0是合并结果，不是丢质量。[静态模型摘要](evidence/final-remote-validation/model-static.json)。用户真实灵巧手型号/质量惯量/机械背隙/腕腰健康未知，不猜测、不改原模型。
+ 
+-| 同一次600秒DDS物理闭环 | P50 ms | P99 ms | 最大 ms / 计数 |
+-| --- | --- | --- | --- |
+-| 正式whole_control_cycle，含测量记录返回 | 2.512488 | 3.855226 | 8.132241；0次>20ms |
+-| actual start-to-start | 20.000025 | 20.028783 | 24.226321；15080/29999次>20ms |
+-| Pacer.wait实际返回−计划释放 | 0.055074 | 0.073010 | 5.130467 |
+-| 正式周期开始−计划释放 | 0.070102 | 0.103887 | 5.147120 |
+-| 实际策略输入帧接收年龄 | 2.863979 | 3.026863 | 7.878012 |
+-| C++ transport调用开始→命令回调的延迟上界 | 0.478335 | 0.947908 | 6.576591 |
+-| 状态SDK发布边界→对应被采样native回调 | 0.198255 | 0.443158 | 3.958406 |
++## 最少必要异常、退出与保护
+ 
+-计划释放逐次20ms，Pacer跳过总数0；有29999个真实计划释放关联周期，首周期不造计划时间。wrapper在测量记录入队前的完成时刻均早于下一计划释放，最小测得余量8.587ms；正式全周期最大8.132ms与最大开始延迟5.147ms的保守和13.279ms亦小于20ms。它们说明此样本执行预算足够，**不把严格间隔失败改称新实时等级PASS**。[时序曲线](evidence/dds-sim2sim/analysis-main/M-dds-600-001-timing.png)。
++| 场景 | 实际结果与证明边界 |
++| --- | --- |
++| 非中立启动 | M22s/1100周期完成；2.020s中立才armed，2.320s显式初始化，12.320s READY，13.520s ACTIVE；0.2s偏杆初始化未生效 |
++| 长按/冲突 | M26s/1300周期；R2持续1s仅切一次walk，未知START+A(260)不改变phase/stand；B+Y持续1s仅一次pause，保持正常PD。此边沿结论读取原timing，不用短段去头0.5s后的空统计冒充 |
++| 普通暂停 | M23.020s B+Y→stand0/零速、正常PD保留，30s/1500周期无跌倒；A23.033s→HOLD且Kp/Kd全0，23.371s跌倒。视频保留崩落；最后记录帧23.361s后显式冻结，未伪造随后10ms姿态 |
++| 正常退出 | duration退出走finally，shutdown sent与最终接受数一致，自有子进程组清空、无后台续发。遥控未增加退出键；不由进程清理推出固件安全承重 |
++| 行走遥控中断 | 19s停止50Hz遥控发布；约19.060s触发`TimeoutError: remote disconnected`，954尝试/953成功，FAULT/退出锁存、无后续新包。但仿真桥保持最后PD，20.089s跌倒；**软件触发通过，物理安全停止FAIL** |
++| 恢复旧请求/中立/START | 原case20s旧前进已恢复但20.09s已倒，没到21s中立/22sSTART；补测提前到19.173s恢复，19.373s中立、19.573s START、19.773s中立均实际发出，回调仍953，20.098s跌倒。控制器已FAULT退出，此证据仅证明无后台复发；活Engine拒绝恢复由既有锁存代码/回归佐证，不宣称这次测了live rearm |
+ 
+-旧严格失败完整保留：VM第1797次完整周期27.4173ms、碰撞20.9338ms、仅1796成功；前轮冻结C++压力600秒30000成功但14897/29999间隔>20ms、max22.902157ms；前轮无DDS物理600秒15119/29999>20ms、max24.4336ms。它们都不是本轮真实DDS物理闭环。
++[原异常序列](evidence/final-remote-validation/series-summary.json)、[早恢复摘要](evidence/final-remote-validation/M-dropout-early-restore-002/summary.json)、[失联物理曲线](evidence/final-remote-validation/analysis-final/M-dropout/legs-support.png)。第一次early-restore适配因缺multiprocessing入口guard而启动CRASH、0命令/0物理步；保留为无效实验失败，仅修离线适配再跑002，不算保护测试通过。
+ 
+-旧压力尖峰前周期计算仅4.713ms，随后17.092ms间隔回到20ms网格；首尾累计漂移−0.1062ms。Pacer逐次deadline+=0.02、睡剩余时间，维持绝对网格，无持续相对sleep漂移证据。旧trace缺真实epoch/sleep-enter/wake，不能把重建网格称精确唤醒延迟。原A RateLimiter每次醒来重设next_tick，反而会累计唤醒超时；原A从未证明每间隔≤20ms。
++首帧等待、CRC/HG/29轴映射、状态接收新鲜度、IK异常、SDK失败及最终权限/期限门沿用409回归和前轮故障注入。此次没有重造测试框架或重复全部延迟扫描。遥控和状态现60ms门只限制本地接收年龄；已接受包不可撤回，模拟桥也没有固件watchdog。**不能通过改仿真桥清PD或自动安全姿态来伪造真机失联保护已解决。**目标执行端的watchdog/急停/防跌是实机准入阻断。
+ 
+-新trace首尾599.979966s对名义599.980s，差−0.03375ms。最长连续“间隔>20ms”为7个，但Pacer漏过整周期及连续漏期均0；两种计数不能混为一谈。最大24.226ms间隔发生于cycle17553：前周期wrapper计算仅2.803ms，距下一计划释放仍有17.129ms；本周期开始晚4.294ms，下一间隔15.774ms回到网格，说明该尖峰不是前周期计算占满预算造成。具体线程/GIL/系统调用/CPU调度贡献未由本trace唯一分离，不把所有wall−thread CPU差都归因内核。[连续计数与尖峰明细](evidence/dds-sim2sim/timing-detail.json)。
++## 简明中文操作与未来上层接口
+ 
+-记录边界也已分开：wrapper完成不含最后测量行入队；其均值2.55936ms，正式whole均值2.60247ms，差约0.04311ms为该记录/返回路径实测均值开销。正式whole作为计算判定口径，没有用较短wrapper数值替代。C++ transport发送前后均记时间并保留native elapsed/write_ns，但表中的“延迟上界”从Python transport调用开始计，含验证/绑定及回调调度，非精确native Write瞬间或纯DDS网络延迟。反馈延迟只关联30000个实际被策略取样的native快照，不声称记录了全部200Hz回调或可据此证明全链路无丢包。
++正式入口 `scripts/run.sh` → `sim2real.minimal` → `sim2real.deployment.run_session`，默认 `--sdk-backend cpp_sdk`，无静默Python回退。真实模式`real/real-readonly`必须通过独立签名review-file、允许模式/网卡/domain0/topics及硬件条件审核；`sdk-test`只用于隔离测试，不能当作实机运动许可。当前本轮命令例子只涉及隔离仿真。
+ 
+-正常600s内，物理应用时已接收命令年龄P50/P99/max为19.610/20.375/21.574ms；全文件max199.374ms出现在控制器关闭后约0.182s，原桥继续保持最后PD包的末尾观测，单独保留，不能删去也不当成正常通信延迟。该现象正说明停发不等于执行端清包或安全停机。
++默认配置为 `sim2real/config/g1/g1_29dof_falcon.yaml`，模型为 `sim2real/models/falcon/g1_29dof.onnx`；默认NIC是`lo`，不是已批准的真机网卡。现场必须以`--config`选择经审核的NIC/domain/HG模式配置，以`--review-file`选择独立许可；不能把本机mode_machine=5 fixture当固件通用值。默认会话只有24s，`--seconds`须显式匹配审核时长，到期走退出停发，不是永久后台平衡。`--keyboard`默认关闭；本轮遥控验收保持关闭。旧配置`USE_JOYSTICK`是原桥gamepad配置，不是当前C++独立遥控topic/HG来源切换开关；当前没有HG来源选项。安装/构建复用 `scripts/bootstrap.sh` / `scripts/build_sdk.sh` 及 `requirements/conda-linux-64.lock`、runtime/build/sdk锁；本轮未重复安装或修改依赖。
+ 
+-另用系统Python3.14.7（Anaconda，正式控制为venv3.11.17）、普通用户SCHED_OTHER串行采1000×20ms；enter/wake在Python边界测量，含Python/ctypes返回开销：复现Pacer算法max唤醒延迟78.663µs、max间隔20.046516ms，425/999间隔>20ms；CLOCK_MONOTONIC绝对clock_nanosleep分别89.264µs、20.057258ms、466/999，均0漏周期。两者都可出现超过严格20ms的相邻间隔；这组短测不足以证明更换Pacer能消除完整系统尾延迟，也不足以评价所有调度优化。cyclictest未安装，官方wiki未能读取；这是标准库/ctypes独立探针，不冒称cyclictest或实时内核鉴定。没有修改内核、优先级、亲和性或终止其他用户任务；安静短测也不足以解释完整系统偶发5ms级尾部。[原始探针结果](evidence/dds-sim2sim/scheduler-probe.json)。
++| 操作 | 当前FALCON实际行为 |
++| --- | --- |
++| 启动先松全部按键、双杆回中 | 解除软件输入锁；初始偏杆不能启动初始化 |
++| A+X (1280) | HOLD接受初始化，到原默认关节姿态；501接受样本跨约10s，READY仅PD保持 |
++| START (4) | READY启用Policy，经既有短接管到ACTIVE；与初始化分开 |
++| R2 (16) 按松 | 切换stand0站姿↔stand1允许步行；切0清速度，切1高度回0.75m |
++| 左摇杆前后/左右、右摇杆左右 | vx、vy、yaw，可同时非零；实际消息轴符号以上文为准 |
++| 松按钮并摇杆回中 | 速度置0但仍可能是stand1零速步行，不等同站姿 |
++| L2 (32) | 清三速度但不切stand，松键且杆仍偏会再次运动 |
++| B+Y (2560) | 普通pause：ACTIVE清stand/速度、保留正常PD和Policy平衡，非硬件急停/退出 |
++| SELECT单独 | 没有退出映射，不照搬RL Gym或原厂贴纸 |
++| 正常结束 | 会话时长到期或Ctrl-C/SIGINT走finally撤权停发；键盘Escape仅在显式启用时可用；遥控无专用shutdown键 |
++| FAULT | 坏帧/状态或遥控陈旧/IK/发送/权限门等锁存，停止新包；重发START不自动恢复 |
+ 
+-`clock_nanosleep`文档明确到期后仍可能等待CPU，绝对定时避免漂移不保证零抖动。[Linux手册](https://man7.org/linux/man-pages/man2/clock_nanosleep.2.html)。官方/训练能支持名义50Hz，未找到每个实际唤醒绝对≤20.000ms的固件保证。仍保留旧判定；25ms采样门、60ms反馈门以及本机实测最大值均不被改称新安全标准。
++原厂贴纸舞蹈/握手/模式功能不等于本程序功能。本轮基本运动无需上身操作。原有高度/腰/手组合仍存在，但高度>0.75、非零腰roll/pitch、在线改PD将被门禁拒绝；例如默认0.75再按B+up会FAULT，不作为批准操作推广。停止发包不能撤回SDK已接受包，桥或固件可能保持最后目标；实际固件阻尼/失力/急停须硬件验，不能承诺Ctrl-C安全承重。
+ 
+-隔离DDS延迟从16s起按队列实际延后发布状态或应用命令，不改正式门限：
++未来只使用已有 `sim2real.commands.Command.create` / `CommandChannel.submit`，以 `run_session(command_source=channel)` 接入，控制线程每50Hz drain→apply_command→原IK/ONNX/Engine门。每条lifetime≤60ms，首次提交后需持续更新，不能绕过准入直接写SDK或Policy。
+ 
+-| 注入条件 | 静止entry（25s） | 同motion行走（32s） |
+-| --- | --- | --- |
+-| 状态+5ms | 1250周期通过 | 1600周期通过 |
+-| 状态+20ms | 1250周期通过 | 1600周期通过 |
+-| 状态+80ms | 803接受后陈旧状态FAULT | 未重复相同失帧场景 |
+-| 命令+20ms | 1250周期通过 | 1600周期通过 |
+-| 命令+80ms | 1250周期通过 | **873接受后状态物理边界FAULT** |
++该deadman按**通道最后一次任意提交**计时，不是每个已应用字段独立到期置零；已经应用的速度/reference保持到下次更新、暂停或故障。上层需持续提交当前有效速度，不能仅以其他字段心跳来假定旧速度会自行失效。
+ 
+-行走80ms命令延后时，故障帧右膝(index9)实际dq31.6527rad/s，超过保留的20rad/s测试门限，q1.109rad仍在范围内；终止时base已降到约0.510m，记录49个clip子步，不能因记录停止前未触fall高度门就称稳定。静止通过不能推导动态延迟可接受。状态80ms在延迟队列填满前形成接收空窗而触发新鲜度门；稳定延后的帧一经收到，其rx年龄又很小，因此现60ms门保护的是接收新鲜度，不能保证物理生成→动作应用端到端年龄≤60ms。5/20ms短样本通过仅是敏感性证据，不是新的安全预算。[全部串行结果](evidence/dds-sim2sim/series-summary.json)、[行走补测](evidence/dds-sim2sim/walk-delay-summary.json)。
++| 接口/维度 | 单位、坐标与范围 |
++| --- | --- |
++| velocity /3 | [vx,vy,yaw_rate]，机身局部m/s,m/s,rad/s，每分量[-1,1]，乘stand；50Hz |
++| stand /bool | True=允许步行1，False=站姿0并清速度；名字不能反读 |
++| height /1 | 目标基座高度m，0.5..0.75；不是实际高度保证 |
++| waist /3 | [yaw,roll,pitch]目标rad，yaw[-1,1]，roll/pitch仅0；影响observation而非直接servo |
++| hand_delta /3 | [dx,dy,dz]m，每条abs≤0.05；双手x同增、y镜像、z同增，pelvis固定基URDF坐标；累加waypoint，不是绝对手位或速度接口 |
++| reference内部14 | 原双臂关节参考rad，由IK生成；**没有已审核的直接14维Command入口**，不能跨线程直接覆写 |
++| initialize/policy/pause/shutdown | 无值事件，仍受状态及FAULT门限制 |
+ 
+-## 6. 现有保护的真实范围及硬件阻断
++手增量不能每50Hz无限重复当速度，单条范围不限制累计workspace，仍经过IK/可达性/碰撞。现run_session也会处理遥控/可选键盘/脚本，**没有通用跨源自动仲裁**；未来上层接入必须明确唯一速度owner，不能与遥控非中立同时争写。这次未开发上层控制器或中间件。
+ 
+-| 项目 | 已有软件保护及未证明部分 |
+-| --- | --- |
+-| HG模式/健康 | actual mode由LowState取得、与审核配置比、发包再次核对；CRC/finite/quat/源tick/前29轴motorstate=0等已有验证。未取得固件motor_mode允许状态、motorstate故障位定义及温度/电压阈值，finite不等于不过热；mode_machine为G1类型字段，不等于取得控制权 |
+-| 遥控 | 正式native读取独立rt/wirelesscontroller；原A/bridge同接口。官方RL Gym/G1例程另从HG wireless_remote[40]解析，不能假设所有固件均广播独立topic。断连、长按、冲突、重复/回退时间戳已有独立回归，真实断线后是否继续广播旧值仍未验 |
+-| 控制权 | 启动MotionSwitcher查询、独立签名准入、本机锁、运行本地revoke/cancel/期限/完整性门有效。没有运行期全网writer排他检测，任意其他主机rawDDS writer也非周期RPC能查全，仍需现场排他/硬件抢占验证 |
+-| 暂停/退出 | ACTIVE普通pause保持正常PD和零速平衡。shutdown/异常/通信故障锁存撤权、停止新包并清理，无旧目标后台重发/自动恢复。已接受包不可撤回；停发后的真实保持/阻尼/失力由固件决定，不等于硬件安全停机 |
+-| 碰撞 | 只检查8肩肘IK参考轴，其余21轴锁零，不覆盖最终29轴residual、真实全身、插值路径或环境障碍物；保留原生short-circuit、可达性和单快照回滚，不新增全身框架 |
+-| 首帧/IK/SDK | 沿用有效首帧等待、源年龄/坏帧撤权、IK异常抛出、发送匹配/结果/期限/接受账本与finally监督；本轮完整回归实际复测，未重新实现 |
++原训练源码在stance采样降低高度/腰位置；当前Command API只校验上述数值范围，未额外强制stance。数值允许不等于已经验证walk下任意高度/腰组合；本次基本运动保持0.75m/腰0。
+ 
+-固定原始A的Python sender每次policy_action只Write一次，名义50Hz，**没有500Hz后台发送**。500Hz来自另一个hang0610 C++参考及本机deploy_student。官方SDK G1示例为2ms，但官方RL Gym固定g1.yaml为control_dt0.02，run每次推理后单次send+sleep；官方存在不同组织方式，不能强迫整个策略改500Hz，也不能据50Hz示例宣布所有固件兼容。[固定SDK例程](https://github.com/unitreerobotics/unitree_sdk2/blob/b7fec6020eb93d4c059a6edf19905e12a75a8d3d/example/g1/low_level/g1_ankle_swing_example.cpp)、[固定RL Gym配置](https://github.com/unitreerobotics/unitree_rl_gym/blob/276801e46c5d433564f24658bac64f254b7d2d4b/deploy/deploy_real/configs/g1.yaml)、[控制循环](https://github.com/unitreerobotics/unitree_rl_gym/blob/276801e46c5d433564f24658bac64f254b7d2d4b/deploy/deploy_real/deploy_real.py)。没有可靠目标固件最低命令频率、watchdog超时、失联响应规格，相关准入项继续BLOCKED。
++## 历史失败、硬件阻断与交付
+ 
+-本机deploy_student仅参考必要状态/首帧/warmup/组织方式；FALCON现有哈希/契约/self-check继续复用，没有移植其另一模型/15DoF/导航/触觉功能。
++严格时序继续 **NOT_MET**：前轮真实DDS物理600秒15080/29999间隔>20ms，max24.226321ms，whole计算max8.132241ms、0整周期跳过；严格间隔与计算deadline分开，不换标准冒充PASS。更早VM1797尝试27.4173ms/碰撞20.9338ms失败、前轮固定peer及无DDS物理长测失败原件保留。无Pacer/内核/频率修改。
+ 
+-## 7. 问题归属、保留与简化
++本轮三条最终M的7099个实际间隔中，分别3665/3619/3628个>20ms，最大20.136968/20.209925/22.954388ms；无整周期跳过。正式whole计算max为5.507616/8.076756/12.042993ms；分析wrapper的max为5.443083/7.993517/11.977919ms（不含最后测量行入队/返回，不替代whole口径），wrapper观测完成时刻未超过下一计划释放。这些只是执行预算描述，不能将严格间隔改判PASS。[最终时序原数值](evidence/final-remote-validation/analysis-grounded/summary.json)。原仓与官方配置支持名义50Hz，未找到官方/训练/目标固件要求每个实际间隔绝对≤20.000ms的依据；官方RL Gym也给[control_dt=0.02](https://github.com/unitreerobotics/unitree_rl_gym/blob/276801e46c5d433564f24658bac64f254b7d2d4b/deploy/deploy_real/configs/g1.yaml)。本机已有25/60ms测试门和实际最大值均不是新的官方安全标准，未据此降低旧验收要求。
+ 
+-原始A已有：无首帧/陈旧/通信结果防护、髋名称元数据错误、当前状态参与的初始化、直接接管、pause清PD、IK有限fallback、异常清理不足，以及本轮确认的ElasticBand残余外力。数值髋映射原本恒等，不能说A实际交换电机。
++历史悬空撤力M短接管50接受周期未收敛、A恢复的反例仍未修复；本轮按作者双脚接地条件测试，不重测自由下落、不删历史失败，也不把近地成功推广为悬空恢复通过。碰撞保护仍只覆盖8轴IK参考，非最终29轴动作/全身/外部环境证明；HG mode与审核配置比、健康门、本机控制锁/启动RPC及本地撤权、首帧/年龄/异常回滚均保留，不承诺检测任意其他主机rawDDS writer。
+ 
+-新增修改引入：E外层碰撞与重复快照增加开销，覆盖却有限；前轮已改为Pinocchio原生布尔短路、单份周期前快照并保留所有拒绝回滚。其首次来源最多能追到C轮或更早，e35为根提交缺连续历史，无法编造精确轮次。历史20.9338ms失败及离线消融保留。新增保护暴露的旧问题包括原接管目标突变/IK fallback；本机旧DDS snprintf FORTIFY崩溃属于依赖/编译平台问题，已统一使用同固定官方DDS库，未改SDK/Binding。
++问题归属沿用前轮实证：原A缺首帧/旧帧/发送结果保护，髋名称元数据错误但数值映射恒等，初始化掺入当前状态、直接接管、pause清PD、IK异常fallback、清理不足；本轮又验证原A也有零速walk漂移、完成初始化后默认姿态PD前倾。新增短接管减小首目标突变，但悬空恢复回归及新的姿态敏感性不能归为全部“原仓问题”。E新增碰撞/重复快照增加过开销，前轮已最小简化为原生布尔短路与唯一周期前快照，保留拒绝回滚/可达性/有界日志；额外检查来源至多追到C轮或更早，e35为根提交，缺历史不编造精确轮次。[历史离线消融](evidence/minimal-linux/chains/ablation-both-off/replay-comparison.json)与旧20.9338ms失败保留，正式路径未为跑分关闭保护。Linux旧DDS FORTIFY崩溃属于依赖构建/平台问题，已统一固定官方DDS运行库，SDK核心未重写。以上本轮均未再改。
+ 
+-前轮完全离线1200帧逐项消融仍保留：[碰撞关闭](evidence/minimal-linux/chains/ablation-collision-off/replay-comparison.json)、[可达性关闭](evidence/minimal-linux/chains/ablation-reachability-off/replay-comparison.json)、[两者关闭](evidence/minimal-linux/chains/ablation-both-off/replay-comparison.json)，E/M全链P50分别1.174/1.163、1.802/1.346、1.164/1.136ms，数值均与A相等；跨运行噪声使这些差不能当严格因果上界，双关时A仍有72.067ms的IK尾延迟。正式路径没有关闭开关。当前DDS600秒的碰撞、唯一前快照、可达性、前台日志记录P50/max依次为0.267/0.769、0.025/3.586、0.028/0.747、0.120/3.291ms。保留快照是为了拒发/异常/迟到时回滚History和接管进度；保留小成本位置可达性检查只拒绝当前插值双手位置残差>0.05m，不验证朝向或远端waypoint。有界日志保留深拷贝隔离/健康和预算门；初始化/HOLD仍运行原IK/ONNX，推理后的新鲜度/权限复核也保留，避免用旧状态或推理期间已撤销权限继续发包。
++目标机仍需核实：G1 29DoF EDU身份/零位/符号、固件允许模式/电机健康温压、R3-1实际topic/位图/中立/断联、50Hz单次命令及watchdog失联行为、NIC/DDSQoS/控制权冲突与抢占、独立急停及机械防跌、真实手部负载/腕腰状态、承重接管/暂停/退出。没有实验室硬件验收，不授予运动权限。
+ 
+-本轮剩余生产修复只有审核允许模式与两处硬编码不一致。实验适配曾出现相对导入启动错误、并行写A脚本导致完整性保护正确中止、neutral remote覆盖速度和M预周期测量错帧；均保留失败/无效数据，修正后冻结重测，不归咎原策略或宣称旧轮运动通过。
++本轮仅此一份报告。实际视频绝对路径：
+ 
+-## 8. 复现、数据和交付
++- `/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/videos/FALCON_FINAL_REMOTE_CONTROL.mp4`
++- `/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/videos/FALCON_ORIGINAL_VS_MODIFIED.mp4`
+ 
+-生产/实验适配源码冻结摘要为 [frozen-source-v2.json](evidence/dds-sim2sim/frozen-source-v2.json)，deployment SHA-256 `bed97ea75f8f0c318a01be0c0eda2d12cb191f4372ccda797c5518263d86bd3f`；最终静态复核见 [交付核对](evidence/dds-sim2sim/final-integrity.json)。模型、Binding及原仓保持不变，最终600秒与有效串行补测期间未改冻结源码。早期两个启动/完整性失败及无效的neutral-remote motion实验仍留存，未拼入通过数据。
++两片均1920×1080、30fps、原速1×，时长142.233/172.467s。主片完整连续M-grounded-default，正/侧同时显示；并排片完整A/M同条件主轨迹后，明确标记追加独立pause新实验（实验时钟重启，电影时钟连续），保留A跌倒。暂停附录A/M均沿用11.1s释放条件，与主轨迹11.0s释放不同，未混作同一连续实验。全部仿真结束后按saved-qpos+`mj_forward`离线回放，无新物理步、无速度改动或姿态插值；末帧冻结/FAULT明示。HUD显示时间、phase/支撑、TX/RX原遥控、目标/实际三速度与base高度。视频yaw对wall elapsed求导，数值分析对sim_time；两时钟比例见摘要，不能混称完全同一估计器。[最终视频QA](evidence/final-remote-validation/video-qa.json)验证两片完整解码、38个输入/scene/renderer哈希、NPZ与物理记录一致，并抽查完整全身/HUD画面。
+ 
+-沿用 `scripts/bootstrap.sh`、`scripts/build_sdk.sh` 与Linux x86_64依赖锁（本轮不重装/重建已验证SDK）。诊断额外依赖按sim2sim-diagnostics.lock安装，完整环境见 [pip freeze](evidence/dds-sim2sim/diagnostic-pip-freeze.txt)。在当前工作区，已固定原仓位于相邻FALCON-original目录。每次选择**全新输出目录**；脚本拒绝覆写，以下例子只演示本机隔离复现：
++[主视频](evidence/final-remote-validation/videos/FALCON_FINAL_REMOTE_CONTROL.mp4)、[A/M视频](evidence/final-remote-validation/videos/FALCON_ORIGINAL_VS_MODIFIED.mp4)、[视频/输入哈希](evidence/final-remote-validation/videos/manifest.json)、[原始证据清单](evidence/final-remote-validation/raw-artifacts.json)、[实际diff](evidence/final-remote-validation/final-changes.patch)。JSONL/NPZ完整留本机并列SHA/大小，Git收录摘要/spec/必要图/工具和两片；前次11.1s条件视频保留`videos-release-11p1/`，未覆盖当成新数据。
++
++diff对基准8b58a36，包含本报告、两份实验脚本及离线工具，排除数据/媒体及patch自身；完整Git提交还包括选定证据。既有生产源码保持零diff。
++
++本轮复现（须全新output，A改`--variant A`；扰动改initial）：
+ 
+ ```bash
+ unshare -Urn bash -lc '
+-  set -euo pipefail
+   ip link set lo up
+   source scripts/common.sh
+-  "$FALCON_PYTHON" scripts/dds_sim2sim.py --variant M --seconds 600 \
+-    --scenario motion --initial default --support fixed --release-at 11.1 \
+-    --output evidence/dds-sim2sim/M-dds-600-repeat
++  "$FALCON_PYTHON" scripts/dds_sim2sim.py --variant M --seconds 142 \
++    --remote-scenario basic --grounded --initial default \
++    --support fixed --release-at 11.0 \
++    --output evidence/final-remote-validation/M-grounded-repeat
+ '
+ ```
+ 
+-A/M公平短对照分别用 `--variant A` / `M`、`--seconds 60 --scenario motion`；专项用 `--seconds 38 --scenario special`，扰动用 `--initial perturbed`，弹性带反例用 `--initial xml --support elastic --seconds 20 --scenario entry`，原残留力诊断用 `--support elastic-original`。延迟只选一个 `--state-delay-ms` 或 `--command-delay-ms`，`--delay-at 16`。全部串行执行，禁止在测试期间生成/编辑部署指纹涵盖的源码。
+-
+-本轮回归原命令为 `scripts/test.sh --split-files --output-dir evidence/dds-sim2sim/final-regression -- -q`，随后在同样仅lo的namespace显式 `FALCON_NATIVE_TESTS=1 scripts/test.sh tests/test_native_production.py -q --junitxml=evidence/dds-sim2sim/final-native-production.xml`；首次作业未设置native开关，10个跳过在第二作业补齐。
+-
+-| 交付证据 | 内容 |
+-| --- | --- |
+-| [原始数据清单](evidence/dds-sim2sim/raw-artifacts.json) | 所有case逐周期JSONL/物理NPZ、故障摘要和日志的路径、大小、SHA-256；大文件保留当前工作区，未塞入Git |
+-| [结果汇总](evidence/dds-sim2sim/series-summary.json) / [600秒原摘要](evidence/dds-sim2sim/M-dds-600-001/summary.json) | 每次实际结果、elapsed、参数及源哈希；case目录含spec和inputs；不把summary中有限仿真PASS等同硬件通过 |
+-| [旧0.966轨迹](evidence/sim2sim-final-20261129/trace-audit/motion-extrema-summary.json) / [新极值](evidence/dds-sim2sim/extrema/M600-extrema.json) | 原始极值定位、29action/14reference/PD、窗口CSV，严格区分策略输入和物理应用测量边界 |
+-| [A/M同场景控制曲线](evidence/dds-sim2sim/extrema-common/actual-control-input-comparison.png) / [膝踝双臂专项](evidence/dds-sim2sim/special-plots/A-M-special-comparison.png) | 共同条件/时间窗口，不用A跌倒后的极值与M正常行走比较 |
+-| [600秒时序图](evidence/dds-sim2sim/analysis-main/M-dds-600-001-timing.png) / [运动图](evidence/dds-sim2sim/analysis-main/M-dds-600-001-motion.png) | 严格间隔失败、实际release/wake/compute/age及物理运动；图中按50Hz物理采样差分可跨多个命令，每发送步长以控制trace为准 |
+-| [M接管→行走→暂停视频](evidence/dds-sim2sim/videos-001/M-dds-600-001.mp4) / [A暂停跌倒](evidence/dds-sim2sim/videos-001/A-motion-001.mp4) / [M高度和上身专项](evidence/dds-sim2sim/videos-001/M-special-001.mp4) | 640×480、25fps、原速，实验结束后用记录qpos和mj_forward回放，非重跑或控制输入；[渲染清单](evidence/dds-sim2sim/videos-001/manifest.json)记录范围/源/scene SHA |
+-| [分析工具](evidence/dds-sim2sim/tools/) / [实际源码差异](evidence/dds-sim2sim/final-changes.patch) | 仅离线数据处理/绘图/回放；patch对c30fee2，包含本报告与必要源码/测试/锁，不含证据自身，避免递归diff |
+-
+-Git提交包含上述摘要、分析工具、窗口CSV、关键图、3个代表视频及全部case的spec/inputs/summary；原始JSONL/NPZ和完整测试临时目录按清单留在本机。既有evidence不搬动、不覆盖。
+-
+-全部必要原始数据留在本机evidence；大体积JSONL/视频按清单标明是否加入Git。保留c30/e35旧失败原件，没有删除失败、隐藏超时或重启拼接600秒。当前源码是可复现的离线软件候选；目标G1、最终控制电脑/NIC/网络负载、固件模式/健康/遥控、真实RPC争用、关节零位/符号、急停/失联行为、机械支撑撤除及承重动态尚未完成，不能授予真实机器人运动权限。
++输入逐条保存在每case `spec.json.remote_events`，semantic inputs文件为空。异常使用`--remote-scenario nonneutral/held/pause/dropout`（nonneutral release13.5），失联加`--observe-after-s 6`；早恢复由证据目录tools/dropout_recovery.py只调整发布时刻。分析/渲染命令和输入SHA见各manifest；必须全部控制结束后执行，输出不可覆写。历史完整报告由`git show 8b58a36:FINAL_DEPLOYMENT_REPORT.md`读取。
+diff --git a/evidence/final-remote-validation/tools/analyze.py b/evidence/final-remote-validation/tools/analyze.py
+new file mode 100644
+index 0000000..bb2b9ea
+--- /dev/null
++++ b/evidence/final-remote-validation/tools/analyze.py
+@@ -0,0 +1,659 @@
++#!/usr/bin/env python3
++"""Offline analysis of the isolated raw-remote DDS experiment traces.
++
++No simulator, deployment or SDK module is imported. Inputs are immutable traces;
++the destination must be new. Numerical summaries describe observations and do
++not introduce gait, vibration, safety or real-hardware acceptance thresholds.
++"""
++from __future__ import annotations
++
++import argparse
++from collections import Counter
++import hashlib
++import json
++from pathlib import Path
++import sys
++
++import numpy as np
++
++
++NAMES = [
++    'left_hip_pitch', 'left_hip_roll', 'left_hip_yaw', 'left_knee',
++    'left_ankle_pitch', 'left_ankle_roll', 'right_hip_pitch', 'right_hip_roll',
++    'right_hip_yaw', 'right_knee', 'right_ankle_pitch', 'right_ankle_roll',
++    'waist_yaw', 'waist_roll', 'waist_pitch', 'left_shoulder_pitch',
++    'left_shoulder_roll', 'left_shoulder_yaw', 'left_elbow', 'left_wrist_roll',
++    'left_wrist_pitch', 'left_wrist_yaw', 'right_shoulder_pitch',
++    'right_shoulder_roll', 'right_shoulder_yaw', 'right_elbow',
++    'right_wrist_roll', 'right_wrist_pitch', 'right_wrist_yaw',
++]
++WRISTS = [19, 20, 21, 26, 27, 28]
++WRIST_REF = [4, 5, 6, 11, 12, 13]
++GROUPS = {
++    'shoulder_elbow': [15, 16, 17, 18, 22, 23, 24, 25],
++    'waist': [12, 13, 14], 'knee': [3, 9], 'ankle': [4, 5, 10, 11],
++}
++AXES = ['vx_m_s', 'vy_m_s', 'yaw_rad_s']
++
++
++def json_file(path, default=None):
++    return json.loads(path.read_text()) if path.exists() else default
++
++
++def records(path):
++    if not path.exists():
++        return
++    with path.open() as source:
++        for line_no, line in enumerate(source, 1):
++            if line.strip():
++                try:
++                    yield json.loads(line)
++                except (ValueError, TypeError) as exc:
++                    raise ValueError(f'{path}:{line_no}: invalid JSON') from exc
++
++
++def clean(value):
++    if isinstance(value, np.ndarray):
++        return clean(value.tolist())
++    if isinstance(value, np.generic):
++        return clean(value.item())
++    if isinstance(value, float) and not np.isfinite(value):
++        return None
++    if isinstance(value, dict):
++        return {str(k): clean(v) for k, v in value.items()}
++    if isinstance(value, (list, tuple)):
++        return [clean(v) for v in value]
++    return value
++
++
++def write_json(path, value):
++    with path.open('x') as dest:
++        json.dump(clean(value), dest, indent=2, allow_nan=False)
++        dest.write('\n')
++
++
++def stats(value):
++    x = np.asarray(value, dtype=float).reshape(-1)
++    x = x[np.isfinite(x)]
++    if not x.size:
++        return {'n': 0}
++    return dict(n=int(x.size), min=float(x.min()), max=float(x.max()),
++                mean=float(x.mean()), std=float(x.std()), rms=float(np.sqrt(np.mean(x*x))),
++                p2p=float(np.ptp(x)), absmax=float(np.abs(x).max()),
++                abs_p95=float(np.quantile(np.abs(x), .95)))
++
++
++def vector(value, width):
++    if value is None:
++        return np.full(width, np.nan)
++    result = np.asarray(value, dtype=float).reshape(-1)
++    return result if result.size == width else np.full(width, np.nan)
++
++
++def matrix(rows, key, width):
++    return np.asarray([vector(row.get(key), width) for row in rows], dtype=float).reshape(-1, width)
++
++
++def asof(source_time, destination_time):
++    """Latest observed source boundary at or before each destination, no future match."""
++    return np.searchsorted(source_time, destination_time, side='right') - 1
++
++
++def spectrum(t, x):
++    """Hann periodogram after linear detrend on a uniform sim-time grid."""
++    valid = np.isfinite(t) & np.isfinite(x)
++    t, x = np.asarray(t)[valid], np.asarray(x)[valid]
++    source_samples = len(t)
++    if len(t) < 16 or t[-1] <= t[0]:
++        return {'available': False, 'reason': 'fewer than 16 finite time samples'}
++    dt = float(np.median(np.diff(t)))
++    if dt <= 0:
++        return {'available': False, 'reason': 'nonpositive sample period'}
++    # A phase/support mask may have holes. Do not interpolate across an excluded
++    # interval and manufacture an oscillation. Describe the longest contiguous
++    # observed segment, with an explicit sample count and segment boundary.
++    boundaries = np.r_[0, np.flatnonzero(np.diff(t) > 1.5*dt)+1, len(t)]
++    lo, hi = max(zip(boundaries[:-1], boundaries[1:]), key=lambda pair: pair[1]-pair[0])
++    t, x = t[lo:hi], x[lo:hi]
++    if len(t) < 16:
++        return {'available': False, 'reason': 'longest contiguous segment has fewer than 16 samples',
++                'source_samples': source_samples}
++    grid = np.arange(t[0], t[-1] + dt*.1, dt)
++    if len(grid) < 16:
++        return {'available': False, 'reason': 'fewer than 16 uniform samples'}
++    y = np.interp(grid, t, x)
++    slope, offset = np.polyfit(grid-grid[0], y, 1)
++    y = y - (offset + slope*(grid-grid[0]))
++    window = np.hanning(len(y))
++    power = np.abs(np.fft.rfft(y*window))**2 / ((1/dt)*np.sum(window**2))
++    if len(power) > 1:
++        power[1:-1 if len(y) % 2 == 0 else None] *= 2
++    frequencies = np.fft.rfftfreq(len(y), dt)
++    power[0] = 0
++    nonzero = np.flatnonzero(frequencies > 0)
++    total = float(power.sum())
++    peaks = nonzero[np.argsort(power[nonzero])[-3:][::-1]] if total > 0 else np.asarray([], dtype=int)
++    cumulative = np.cumsum(power)
++    f50 = float(frequencies[np.searchsorted(cumulative, total*.5)]) if total > 0 else None
++    return dict(available=True, samples=len(y), source_samples=source_samples,
++                contiguous_segment_sim_time_s=[float(t[0]), float(t[-1])], sample_period_sim_s=dt,
++                duration_sim_s=float(grid[-1]-grid[0]), nyquist_hz=float(.5/dt),
++                frequency_bin_hz=float(1/(len(y)*dt)), linear_trend_units_per_s=float(slope),
++                detrended_rms=float(np.sqrt(np.mean(y*y))), median_power_frequency_hz=f50,
++                top_bins=[dict(frequency_hz=float(frequencies[i]), power_density=float(power[i])) for i in peaks],
++                note='Descriptive single-window periodogram; peaks are FFT bins, not a safety cutoff or diagnosis.')
++
++
++class Run:
++    def __init__(self, path):
++        self.path = path.resolve()
++        self.spec = json_file(self.path/'spec.json', {})
++        self.result = json_file(self.path/'summary.json', {})
++        self.sim = json_file(self.path/'sim.json', {})
++        self.variant = self.result.get('variant', 'A' if (self.path/'A-control.jsonl').exists() else 'M')
++        self.origin = float((self.path/'control-start').read_text())
++        physics_keys = {'time', 'elapsed', 'sim_time', 'support', 'qpos', 'qvel', 'target',
++                        'pd_request', 'ctrl', 'actuator_force', 'contact_force', 'contact_count',
++                        'applied_support_force', 'controller_stopped', 'command_age_s', 'command_count',
++                        'command_rx_at', 'applied_command_rx_at', 'remote', 'rpy'}
++        self.p = [{k: v for k, v in r.items() if k in physics_keys}
++                  for r in records(self.path/'physics.jsonl') if r.get('kind') == 'physics']
++        if len(self.p) < 2:
++            raise ValueError(f'{path}: physics trace is empty or missing')
++        self.pt = np.asarray([r['elapsed'] for r in self.p])
++        self.simt = np.asarray([r['sim_time'] for r in self.p])
++        if np.any(np.diff(self.pt) <= 0) or np.any(np.diff(self.simt) <= 0):
++            raise ValueError(f'{path}: physics sample clocks are not strictly increasing')
++        self.qpos = matrix(self.p, 'qpos', 36)
++        self.q = self.qpos[:, 7:]
++        self.qvel = matrix(self.p, 'qvel', 35)
++        self.dq = self.qvel[:, 6:]
++        self.target = matrix(self.p, 'target', 29)
++        self.request = matrix(self.p, 'pd_request', 29)
++        self.applied = matrix(self.p, 'ctrl', 29)
++        self.actuator = matrix(self.p, 'actuator_force', 29)
++        self.support = np.asarray([bool(r['support']) for r in self.p])
++        self.stopped = np.asarray([bool(r.get('controller_stopped')) for r in self.p])
++        self.contact = np.asarray([[r.get('contact_force', {}).get(side, np.nan)
++                                    for side in ['left', 'right']] for r in self.p])
++        self.contact_count = np.asarray([[r.get('contact_count', {}).get(side, np.nan)
++                                          for side in ['left', 'right']] for r in self.p])
++        w, x, y, z = self.qpos[:, 3:7].T
++        self.heading = np.unwrap(np.arctan2(2*(w*z+x*y), 1-2*(y*y+z*z)))
++        heading_cos, heading_sin = np.cos(self.heading), np.sin(self.heading)
++        self.actual_velocity = np.column_stack([
++            heading_cos*self.qvel[:, 0]+heading_sin*self.qvel[:, 1],
++            -heading_sin*self.qvel[:, 0]+heading_cos*self.qvel[:, 1],
++            np.gradient(self.heading, self.simt),
++        ])
++        self.rpy = matrix(self.p, 'rpy', 2)
++        self.ctrl = []
++        self.control_events = []
++        self.pairing = Counter()
++        self.timing = []
++        self.inputs = {}
++        if self.variant == 'M':
++            timing_fields = {'actual_start', 'complete', 'planned_release', 'state_sample_at',
++                             'state_age_s', 'phase', 'input_armed', 'takeover_pending',
++                             'lin_vel_command', 'ang_vel_command', 'stand_command', 'desired_height',
++                             'remote', 'wakeup_delay', 'deadline_error', 'receipt'}
++            self.timing = [{k: v for k, v in row.items() if k in timing_fields}
++                           for row in records(self.path/'timing.jsonl') if row.get('kind') == 'timing']
++            timing_by_state = {r['state_sample_at']: r for r in self.timing if r.get('state_sample_at') is not None}
++            for row in records(self.path/'M-control.jsonl'):
++                if row.get('kind') == 'input':
++                    state = vector(row.get('state'), 141)
++                    self.inputs[row['time']] = dict(state_q=state[7:36], state_dq=state[42:71],
++                                                    gyro_body=state[39:42])
++                elif row.get('kind') == 'cycle':
++                    at = row['time']
++                    state = self.inputs.get(at)
++                    timing = timing_by_state.get(at)
++                    self.pairing['cycle_records'] += 1
++                    self.pairing['exact_input_pairs' if state is not None else 'missing_input_pairs'] += 1
++                    self.pairing['exact_timing_pairs' if timing is not None else 'missing_timing_pairs'] += 1
++                    keep = {k: row.get(k) for k in ['phase', 'target', 'raw_target', 'raw_action', 'reference',
++                                                 'takeover_pending', 'takeover_delta_rad', 'takeover_steps']}
++                    keep.update(time=at, elapsed=at-self.origin, complete=(timing or {}).get('complete', at),
++                                state_q=(state or {}).get('state_q'), state_dq=(state or {}).get('state_dq'),
++                                gyro_body=(state or {}).get('gyro_body'),
++                                velocity=np.concatenate([vector((timing or {}).get('lin_vel_command'), 2),
++                                                         vector((timing or {}).get('ang_vel_command'), 1)]),
++                                stand=vector((timing or {}).get('stand_command'), 1)[0],
++                                desired_height=(timing or {}).get('desired_height'),
++                                remote=(timing or {}).get('remote'), input_armed=(timing or {}).get('input_armed'))
++                    self.ctrl.append(keep)
++                elif row.get('kind') in {'fault', 'accepted_receipt_fault', 'shutdown'}:
++                    self.control_events.append(row)
++        else:
++            for row in records(self.path/'A-control.jsonl'):
++                keep = {k: row.get(k) for k in ['phase', 'state_q', 'state_dq', 'raw_action', 'reference',
++                                              'remote', 'desired_height', 'command_kp', 'command_kd']}
++                keep.update(time=row['start_ns']/1e9, elapsed=row['elapsed'], complete=row['end_ns']/1e9,
++                            target=row.get('command_q'), raw_target=row.get('command_q'),
++                            velocity=np.concatenate([vector(row.get('linear_velocity_command'), 2),
++                                                     vector(row.get('angular_velocity_command'), 1)]),
++                            gyro_body=row.get('state_gyroscope'), stand=row.get('stand'))
++                self.ctrl.append(keep)
++                self.timing.append(dict(actual_start=row['start_ns']/1e9, complete=row['end_ns']/1e9,
++                                        planned_release=None, state_age_s=None, phase=row.get('phase')))
++        self.ct = np.asarray([r['elapsed'] for r in self.ctrl])
++        self.complete = np.asarray([r['complete']-self.origin for r in self.ctrl])
++        if len(self.ct) and (np.any(np.diff(self.ct) <= 0) or np.any(np.diff(self.complete) <= 0)):
++            raise ValueError(f'{path}: control sample clocks are not strictly increasing')
++        self.phase = np.asarray([r.get('phase', 'UNKNOWN') for r in self.ctrl])
++        self.cvelocity = matrix(self.ctrl, 'velocity', 3)
++        self.stand = np.asarray([r.get('stand', np.nan) for r in self.ctrl], dtype=float)
++        self.action = matrix(self.ctrl, 'raw_action', 29)
++        self.reference = matrix(self.ctrl, 'reference', 14)
++        self.residual = np.clip(self.action[:, 15:29], -100, 100)*.25
++        self.ctarget = matrix(self.ctrl, 'target', 29)
++        self.raw_target = matrix(self.ctrl, 'raw_target', 29)
++        self.stateq = matrix(self.ctrl, 'state_q', 29)
++        self.statedq = matrix(self.ctrl, 'state_dq', 29)
++        self.cgyro = matrix(self.ctrl, 'gyro_body', 3)
++        self.p_to_c = asof(self.complete, self.pt)
++        self.observed_velocity = np.full((len(self.pt), 3), np.nan)
++        self.observed_stand = np.full(len(self.pt), np.nan)
++        self.observed_phase = np.full(len(self.pt), 'UNKNOWN', dtype='U20')
++        if len(self.ctrl):
++            valid = self.p_to_c >= 0
++            self.observed_velocity[valid] = self.cvelocity[self.p_to_c[valid]]
++            self.observed_stand[valid] = self.stand[self.p_to_c[valid]]
++            self.observed_phase[valid] = self.phase[self.p_to_c[valid]]
++        if self.variant == 'M' and self.timing:
++            # A fault can finish without a successful cycle record. Preserve
++            # the phase of every observed timing completion, including FAULT.
++            phase_times = np.asarray([r['complete']-self.origin for r in self.timing])
++            phase_labels = np.asarray([r.get('phase', 'UNKNOWN') for r in self.timing])
++            phase_indices = asof(phase_times, self.pt)
++            valid = phase_indices >= 0
++            self.observed_phase[valid] = phase_labels[phase_indices[valid]]
++        self.active = (self.observed_phase == 'ACTIVE') & ~self.support & ~self.stopped
++
++    def joint_metrics(self, mask, axes, with_spectrum=False):
++        result = {}
++        for axis in axes:
++            row = dict(index=axis, q_rad=stats(self.q[mask, axis]),
++                       target_rad=stats(self.target[mask, axis]), dq_rad_s=stats(self.dq[mask, axis]),
++                       tracking_error_rad=stats(self.target[mask, axis]-self.q[mask, axis]),
++                       requested_tau_Nm=stats(self.request[mask, axis]),
++                       clipped_applied_tau_Nm=stats(self.applied[mask, axis]),
++                       actual_actuator_force_Nm=stats(self.actuator[mask, axis]),
++                       clip_observed_fraction=float(np.mean(np.abs(self.request[mask, axis]-self.applied[mask, axis]) > 1e-7)) if mask.any() else None)
++            if with_spectrum:
++                row['spectrum'] = {
++                    key: spectrum(self.simt[mask], values[mask, axis])
++                    for key, values in [('q_rad', self.q), ('target_rad', self.target),
++                                        ('dq_rad_s', self.dq), ('requested_tau_Nm', self.request),
++                                        ('applied_tau_Nm', self.applied)]
++                }
++            result[NAMES[axis]] = row
++        return result
++
++    def body_metrics(self, mask):
++        if not mask.any():
++            return {'samples': 0}
++        positions = self.qpos[mask, :2]
++        delta = positions[-1]-positions[0]
++        h = self.heading[mask]
++        return dict(samples=int(mask.sum()), observed_wall_span_s=[self.pt[mask][0], self.pt[mask][-1]],
++                    observed_sim_duration_s=float(self.simt[mask][-1]-self.simt[mask][0]),
++                    height_m=stats(self.qpos[mask, 2]), roll_rad=stats(self.rpy[mask, 0]),
++                    pitch_rad=stats(self.rpy[mask, 1]), heading_delta_rad=float(h[-1]-h[0]),
++                    displacement_world_xy_m=delta, displacement_norm_m=float(np.linalg.norm(delta)),
++                    path_world_xy_m=float(np.linalg.norm(np.diff(positions, axis=0), axis=1).sum()),
++                    endpoint_displacement_in_initial_heading_m=[np.cos(h[0])*delta[0]+np.sin(h[0])*delta[1],
++                                                               -np.sin(h[0])*delta[0]+np.cos(h[0])*delta[1]],
++                    support_sample_fraction=float(self.support[mask].mean()),
++                    controller_stopped_fraction=float(self.stopped[mask].mean()),
++                    foot_geom_contact_force_N={s: stats(self.contact[mask, i]) for i, s in enumerate(['left', 'right'])},
++                    foot_geom_contact_count={s: stats(self.contact_count[mask, i]) for i, s in enumerate(['left', 'right'])},
++                    any_contact_count_fraction={s: float(np.mean(self.contact_count[mask, i] > 0)) for i, s in enumerate(['left', 'right'])},
++                    both_foot_geom_contact_fraction=float(np.mean(np.all(self.contact_count[mask] > 0, axis=1))))
++
++    def upper_metrics(self, cmask):
++        if not cmask.any():
++            return {'samples': 0}
++        ref = self.reference[cmask]
++        residual = self.residual[cmask]
++        expected = ref + residual
++        raw = self.raw_target[cmask, 15:29]
++        return dict(samples=int(cmask.sum()),
++                    reference14_rad=[stats(ref[:, i]) for i in range(14)],
++                    reference14_absmax_change_rad=np.nanmax(np.abs(ref-ref[0]), axis=0),
++                    reference14_exactly_constant=[bool(np.isfinite(ref[:, i]).all() and np.all(ref[:, i] == ref[0, i])) for i in range(14)],
++                    reference_wrist_absmax_rad=stats(ref[:, WRIST_REF]),
++                    reference_wrists_exactly_zero=bool(np.isfinite(ref[:, WRIST_REF]).all() and np.all(ref[:, WRIST_REF] == 0)),
++                    clipped_scaled_action_upper14_rad=[stats(residual[:, i]) for i in range(14)],
++                    raw_target_minus_reference_and_scaled_action_rad=stats(raw-expected),
++                    sent_target_minus_reference_and_scaled_action_rad=stats(self.ctarget[cmask, 15:29]-expected),
++                    note='M raw_target is before joint clipping and takeover blend. A command_q is already joint clipped, so a nonzero A formula error can be a joint limit, not a residual change.')
++
++    def tracking(self, mask):
++        target, actual = self.observed_velocity[mask], self.actual_velocity[mask]
++        out = dict(samples=int(mask.sum()), axes={})
++        for axis, name in enumerate(AXES):
++            t, a = target[:, axis], actual[:, axis]
++            valid = np.isfinite(t) & np.isfinite(a)
++            moving = valid & (np.abs(t) > 1e-8)
++            ratio = a[moving]/t[moving]
++            out['axes'][name] = dict(target=stats(t), actual=stats(a), error=stats(a-t),
++                                      mean_error=float(np.mean(a[valid]-t[valid])) if valid.any() else None,
++                                      sign_agreement_fraction=float(np.mean(t[moving]*a[moving] > 0)) if moving.any() else None,
++                                      actual_over_command=stats(ratio), commanded_nonzero_samples=int(moving.sum()))
++        if len(target):
++            means = np.nanmean(target, axis=0)
++            commanded = np.flatnonzero(np.abs(means) > 1e-8)
++            uncommanded = np.flatnonzero(np.abs(means) <= 1e-8)
++            out['cross_axis_response'] = dict(
++                commanded_axes=[AXES[i] for i in commanded],
++                uncommanded_axes={AXES[i]: stats(actual[:, i]) for i in uncommanded},
++                note='Uncommanded-axis response retains its own units; yaw and linear speeds are not combined into a dimensionless crosstalk ratio.')
++        return out
++
++    def stages(self):
++        result = []
++        events = self.spec.get('remote_events', [])
++        end = min(float(self.spec.get('seconds', self.pt[-1])), float(self.pt[-1]))
++        for i, event in enumerate(events):
++            at = float(event['at'])
++            until = min(float(events[i+1]['at']), end) if i+1 < len(events) else end
++            if at >= end:
++                continue
++            begin = at+.5
++            mask = (self.pt >= begin) & (self.pt < until)
++            amask = mask & self.active
++            cmask = (self.ct >= begin) & (self.ct < until) & (self.phase == 'ACTIVE')
++            axes = np.asarray(event.get('axes', [0, 0, 0, 0]))
++            expected_when_walk = [axes[1] if abs(axes[1]) > .1 else 0,
++                                  -axes[0] if abs(axes[0]) > .1 else 0,
++                                  -axes[2] if abs(axes[2]) > .1 else 0]
++            row = dict(index=i, label=event.get('label'), requested_at_s=at,
++                       requested_until_s=until, analyzed_window_s=[begin, until], settling_excluded_s=.5,
++                       raw_keys=event.get('keys'), raw_axes=event.get('axes'), publication_enabled=event.get('enabled'),
++                       velocity_if_walk_and_keys_zero=expected_when_walk if event.get('keys') == 0 else None,
++                       observed_samples=int(mask.sum()), active_unsupported_samples=int(amask.sum()),
++                       observed_stand_values=sorted(set(self.observed_stand[mask & np.isfinite(self.observed_stand)].tolist())),
++                       observed_phases=dict(Counter(self.observed_phase[mask])),
++                       whole_window_body=self.body_metrics(mask), active_body=self.body_metrics(amask),
++                       whole_window_wrists=self.joint_metrics(mask, WRISTS, with_spectrum=True),
++                       whole_window_groups={g: self.joint_metrics(mask, axes) for g, axes in GROUPS.items()},
++                       active_velocity_tracking=self.tracking(amask), active_upper=self.upper_metrics(cmask),
++                       active_wrists=self.joint_metrics(amask, WRISTS, with_spectrum=True),
++                       active_groups={g: self.joint_metrics(amask, axes) for g, axes in GROUPS.items()})
++            if event.get('keys') == 0 and event.get('enabled'):
++                expected = self.observed_stand[amask, None]*np.asarray(expected_when_walk)[None, :]
++                row['observed_semantic_command_minus_raw_mapping'] = [stats(self.observed_velocity[amask, j]-expected[:, j]) for j in range(3)]
++            result.append(row)
++        return result
++
++    def first_active(self):
++        indices = np.flatnonzero(self.phase == 'ACTIVE')
++        if not len(indices):
++            return {'available': False}
++        i = int(indices[0])
++        prev = self.ctarget[i-1] if i else np.full(29, np.nan)
++        return dict(available=True, elapsed_s=float(self.ct[i]), previous_phase=self.phase[i-1] if i else None,
++                    per_axis_sent_target_delta_rad=self.ctarget[i]-prev,
++                    absmax_sent_target_delta_rad=stats(self.ctarget[i]-prev),
++                    raw_policy_target_minus_previous_target_rad=stats(self.raw_target[i]-prev),
++                    sent_target_minus_sampled_q_rad=stats(self.ctarget[i]-self.stateq[i]),
++                    raw_target_minus_sampled_q_rad=stats(self.raw_target[i]-self.stateq[i]),
++                    recorded_takeover_delta_rad=self.ctrl[i].get('takeover_delta_rad'),
++                    recorded_takeover_pending=self.ctrl[i].get('takeover_pending'),
++                    first_second_sent_step_rad=stats(np.diff(self.ctarget, axis=0)[(self.ct[1:] >= self.ct[i]) & (self.ct[1:] < self.ct[i]+1)]))
++
++    def stance(self):
++        candidates = [e for e in self.spec.get('remote_events', []) if 'static standing' in e.get('label', '') or 'static stance' in e.get('label', '')]
++        if not candidates:
++            return {'available': False, 'reason': 'no static-stance stage is declared in spec'}
++        start = float(candidates[0]['at'])+.5
++        end = start+30
++        all_events = self.spec.get('remote_events', [])
++        next_event = min([float(e['at']) for e in all_events if e['at'] > candidates[0]['at']] + [float(self.spec['seconds'])])
++        available_end = min(end, next_event, self.pt[-1]+.01)
++        mask = (self.pt >= start) & (self.pt < available_end) & self.active & (self.observed_stand == 0)
++        cmask = (self.ct >= start) & (self.ct < available_end) & (self.phase == 'ACTIVE') & (self.stand == 0)
++        sample_dt = float(np.median(np.diff(self.pt)))
++        expected_mask = (self.pt >= start) & (self.pt < end)
++        complete = bool(next_event >= end and self.pt[0] <= start and self.pt[-1] >= end
++                        and expected_mask.any() and np.all(mask[expected_mask]))
++        covered_times = self.pt[mask]
++        if len(covered_times):
++            boundaries = np.r_[0, np.flatnonzero(np.diff(covered_times) > 1.5*sample_dt)+1, len(covered_times)]
++            spans = [covered_times[hi-1]-covered_times[lo] for lo, hi in zip(boundaries[:-1], boundaries[1:])]
++            longest_span = float(max(spans))
++            actual_span = [float(covered_times[0]), float(covered_times[-1])]
++        else:
++            longest_span, actual_span = None, None
++        return dict(available=bool(mask.any()), full_30_wall_seconds_observed=complete,
++                    requested_window_s=[start, end], actual_end_limit_s=float(available_end),
++                    actual_sample_span_s=actual_span, longest_contiguous_sample_span_s=longest_span,
++                    full_window_note='True requires source observations through both requested boundaries and every logged interior sample ACTIVE, unsupported, controller running and stance0. Contiguous sample span excludes one sampling period by definition.',
++                    body=self.body_metrics(mask), velocity=self.tracking(mask), upper=self.upper_metrics(cmask),
++                    wrists=self.joint_metrics(mask, WRISTS, with_spectrum=True),
++                    other_groups={g: self.joint_metrics(mask, axes) for g, axes in GROUPS.items()})
++
++    def timing_metrics(self):
++        starts = np.asarray([r.get('actual_start', np.nan) for r in self.timing])
++        done = np.asarray([r.get('complete', np.nan) for r in self.timing])
++        release = np.asarray([r.get('planned_release') if r.get('planned_release') is not None else np.nan for r in self.timing])
++        valid = np.isfinite(release)
++        intervals = np.diff(starts)
++        return dict(records=len(starts), actual_duration_ms=stats((done-starts)*1000),
++                    observed_start_interval_ms=stats(intervals*1000),
++                    intervals_strictly_above_20ms=int(np.sum(intervals > .02)),
++                    durations_strictly_above_20ms=int(np.sum(done-starts > .02)),
++                    planned_deadline_records=int(valid.sum()),
++                    planned_completion_deadline_error_ms=stats((done[valid]-release[valid]-.02)*1000),
++                    planned_completion_deadlines_missed=int(np.sum(done[valid]-release[valid] > .02)) if valid.any() else None,
++                    state_age_ms=stats([r['state_age_s']*1000 for r in self.timing if r.get('state_age_s') is not None]),
++                    note='Strict 20ms comparison is unchanged; A has no recorded planned-release grid.')
++
++    def analyze(self):
++        allmask = np.ones(len(self.pt), dtype=bool)
++        activec = self.phase == 'ACTIVE'
++        stage_data = self.stages()
++        return dict(schema=1, run=self.path.name, path=str(self.path), variant=self.variant,
++                    fixture={k: self.spec.get(k) for k in ['remote_scenario', 'seconds', 'initial', 'grounded', 'support', 'release_at', 'observe_after_s']},
++                    source_results=dict(experiment_status=self.result.get('experiment_status'),
++                                        controller=self.result.get('controller'), sim_status=self.sim.get('status'),
++                                        fall=self.sim.get('fall'), error=self.result.get('error'),
++                                        final_height=self.sim.get('final_height')),
++                    trace_counts=dict(physics=len(self.p), control=len(self.ctrl), timing=len(self.timing),
++                                      exact_M_pairs=dict(self.pairing)),
++                    terminal_control_events=self.control_events,
++                    phase_counts=dict(Counter(self.phase)),
++                    conventions=dict(linear_velocity='MuJoCo world free-base qvel[0:2], rotated by negative quaternion heading into horizontal body heading coordinates.',
++                                     yaw_rate='Central finite difference of unwrapped quaternion heading against recorded sim_time; one-sided endpoints.',
++                                     clocks='Stage boundaries and plots use experiment monotonic elapsed wall time. Kinematic velocities and spectra use simulation seconds.',
++                                     command_alignment='Latest completed control cycle before physics sample. Controller semantic command is observed metadata, not proof that a given servo target was applied.',
++                                     command_sign='vx=ly, vy=-lx, yaw=-rx after per-axis >0.1 deadzone, multiplied by stand_command; stand0=stance, stand1=walk.'),
++                    clock_rates=dict(physics_wall_sample_period_s=stats(np.diff(self.pt)),
++                                     physics_sim_sample_period_s=stats(np.diff(self.simt)),
++                                     total_sim_seconds_per_wall_second=float((self.simt[-1]-self.simt[0])/(self.pt[-1]-self.pt[0]))),
++                    whole_run_body=self.body_metrics(allmask), active_unsupported_body=self.body_metrics(self.active),
++                    first_active=self.first_active(), timing=self.timing_metrics(),
++                    active_upper=self.upper_metrics(activec),
++                    active_wrists=self.joint_metrics(self.active, WRISTS, with_spectrum=True),
++                    active_other_groups={g: self.joint_metrics(self.active, axes) for g, axes in GROUPS.items()},
++                    initial_stance_30s=self.stance(), stages=stage_data,
++                    post_controller_stop=dict(body=self.body_metrics(self.stopped),
++                        command_callback_count_minmax=stats([self.p[i].get('command_count', np.nan) for i in np.flatnonzero(self.stopped)]),
++                        held_target_step_rad=stats(np.diff(self.target[self.stopped], axis=0))),
++                    limits=[
++                        'No success label is inferred from survival alone; source runner status is retained separately from motion tracking.',
++                        'No gait accuracy, drift, wrist vibration or real-robot safety threshold is invented.',
++                        'Contact traces count every contact involving a foot geom; they do not independently establish foot-ground contact.',
++                        'Statistics are equally weighted logged samples, approximately 50Hz; clocks and support windows are reported.',
++                        'Power spectra resample/detrend over the requested window and cannot establish a real motor fault.',
++                        'A missing trace or exact pair is unavailable evidence and is not classified as DDS packet loss.',
++                        'Post-stop physics retains the bridge last accepted PD command; this does not establish hardware stopping behavior.',
++                    ])
++
++    def plots(self, out):
++        import matplotlib
++        matplotlib.use('Agg')
++        import matplotlib.pyplot as plt
++
++        plt.rcParams.update({'font.size': 9, 'axes.grid': True, 'grid.alpha': .2,
++                             'figure.dpi': 140, 'savefig.dpi': 140})
++        def finish(fig, name):
++            fig.tight_layout()
++            fig.savefig(out/name)
++            plt.close(fig)
++        def decorate(ax, at=None):
++            for e in self.spec.get('remote_events', []):
++                if e['at'] <= self.pt[-1]:
++                    ax.axvline(e['at'], color='.7', linewidth=.45)
++            if at is not None:
++                ax.set_xlim(*at)
++            ax.set_xlabel('Experiment wall time (s)')
++        fig, axs = plt.subplots(4, 1, figsize=(12, 9), sharex=True)
++        for i, ax in enumerate(axs[:3]):
++            ax.plot(self.pt, self.actual_velocity[:, i], label='actual (simulation time)', linewidth=.8)
++            ax.step(self.ct, self.cvelocity[:, i], where='post', color='black', label='observed semantic command', linewidth=1)
++            ax.set_ylabel(AXES[i]); decorate(ax)
++        axs[0].legend(loc='upper left', ncol=2)
++        axs[3].step(self.ct, self.stand, where='post', label='stand command (0 stance / 1 walk)')
++        axs[3].fill_between(self.pt, 0, self.support.astype(float), alpha=.2, label='support enabled')
++        axs[3].fill_between(self.pt, 0, self.stopped.astype(float), alpha=.3, label='controller stopped')
++        axs[3].legend(loc='upper left'); decorate(axs[3]); fig.suptitle(self.path.name+' — command and body velocity')
++        finish(fig, 'velocity.png')
++
++        fig, axs = plt.subplots(6, 2, figsize=(14, 14), sharex=True)
++        for row, axis in enumerate(WRISTS):
++            ax = axs[row, 0]
++            ax.plot(self.pt, self.q[:, axis], label='q', linewidth=.75)
++            ax.plot(self.pt, self.target[:, axis], label='servo target', linewidth=.75)
++            ax.plot(self.ct, self.reference[:, axis-15], label='IK reference', linewidth=.7)
++            ax.plot(self.ct, self.residual[:, axis-15], label='scaled residual', linewidth=.7, alpha=.8)
++            ax.set_ylabel(NAMES[axis]+' (rad)'); decorate(ax)
++            ax = axs[row, 1]
++            ax.plot(self.pt, self.request[:, axis], label='PD requested Nm', linewidth=.7)
++            ax.plot(self.pt, self.applied[:, axis], label='clipped applied Nm', linewidth=.7)
++            ax.plot(self.pt, self.dq[:, axis], label='dq rad/s', linewidth=.6, alpha=.7)
++            decorate(ax)
++        axs[0, 0].legend(ncol=4, fontsize=7); axs[0, 1].legend(ncol=3, fontsize=7)
++        fig.suptitle(self.path.name+' — six wrists; residual remains enabled')
++        finish(fig, 'wrists.png')
++
++        fig, axs = plt.subplots(4, 2, figsize=(14, 10), sharex=True)
++        for ax, axis in zip(axs.flat, GROUPS['shoulder_elbow']):
++            ax.plot(self.pt, self.q[:, axis], label='q rad', linewidth=.7)
++            ax.plot(self.pt, self.target[:, axis], label='servo target rad', linewidth=.7)
++            ax.plot(self.ct, self.reference[:, axis-15], label='reference rad', linewidth=.7)
++            ax.plot(self.ct, self.residual[:, axis-15], label='scaled residual rad', linewidth=.7)
++            ax.set_ylabel(NAMES[axis]); decorate(ax)
++        axs[0, 0].legend(ncol=2, fontsize=7); fig.suptitle(self.path.name+' — shoulders and elbows')
++        finish(fig, 'upper-body.png')
++
++        fig, axs = plt.subplots(6, 2, figsize=(14, 14), sharex=True)
++        axes = GROUPS['waist']+GROUPS['knee']+GROUPS['ankle']
++        for ax, axis in zip(axs.flat, axes):
++            ax.plot(self.pt, self.q[:, axis], label='q rad', linewidth=.75)
++            ax.plot(self.pt, self.target[:, axis], label='servo target rad', linewidth=.75)
++            ax.set_ylabel(NAMES[axis]); decorate(ax)
++        axs[4, 1].plot(self.pt, self.qpos[:, 2], label='base z m')
++        axs[4, 1].plot(self.ct, [r.get('desired_height', np.nan) for r in self.ctrl], label='desired height m')
++        axs[4, 1].legend(fontsize=7); decorate(axs[4, 1])
++        for i, side in enumerate(['left', 'right']):
++            axs[5, 0].plot(self.pt, self.contact[:, i], label=side+' foot geom')
++        axs[5, 0].set_ylabel('Contact normal force N'); axs[5, 0].legend(fontsize=7); decorate(axs[5, 0])
++        axs[5, 1].plot(self.pt, self.rpy[:, 0], label='roll rad')
++        axs[5, 1].plot(self.pt, self.rpy[:, 1], label='pitch rad')
++        axs[5, 1].plot(self.pt, self.heading-self.heading[0], label='heading change rad')
++        axs[5, 1].legend(fontsize=7); decorate(axs[5, 1])
++        axs[0, 0].legend(fontsize=7); fig.suptitle(self.path.name+' — waist, legs, height and contacts')
++        finish(fig, 'legs-support.png')
++
++        fig, axs = plt.subplots(2, 2, figsize=(12, 8))
++        axs[0, 0].plot(self.qpos[:, 0], self.qpos[:, 1], linewidth=.8)
++        axs[0, 0].scatter(self.qpos[0, 0], self.qpos[0, 1], label='start', s=20)
++        axs[0, 0].scatter(self.qpos[-1, 0], self.qpos[-1, 1], label='end', s=20)
++        axs[0, 0].set(xlabel='World x (m)', ylabel='World y (m)', title='Horizontal path'); axs[0, 0].axis('equal'); axs[0, 0].legend()
++        axs[0, 1].plot(self.pt, np.linalg.norm(self.qpos[:, :2]-self.qpos[0, :2], axis=1))
++        axs[0, 1].set_ylabel('Distance from initial xy (m)'); decorate(axs[0, 1])
++        for i, side in enumerate(['left', 'right']):
++            axs[1, 0].plot(self.pt, self.contact_count[:, i], label=side)
++        axs[1, 0].set_ylabel('Foot geom contact count'); axs[1, 0].legend(); decorate(axs[1, 0])
++        axs[1, 1].plot(self.pt, [r.get('command_age_s', np.nan) for r in self.p])
++        axs[1, 1].set_ylabel('Applied-command age (s)'); decorate(axs[1, 1])
++        fig.suptitle(self.path.name+' — path and bridge observations')
++        finish(fig, 'path-contact.png')
++
++        # A dedicated static window keeps sustained wrist behavior readable
++        # without folding the walking commands into a vibration diagnosis.
++        starts = [float(e['at'])+.5 for e in self.spec.get('remote_events', [])
++                  if 'static standing' in e.get('label', '') or 'static stance' in e.get('label', '')]
++        if starts:
++            a = starts[0]
++            next_event = min([float(e['at']) for e in self.spec.get('remote_events', []) if e['at'] > a-.5] + [float(self.spec['seconds'])])
++            b = min(a+30, self.pt[-1], next_event)
++            pmask = (self.pt >= a) & (self.pt <= b) & self.active & (self.observed_stand == 0)
++            cmask = (self.ct >= a) & (self.ct <= b) & (self.phase == 'ACTIVE') & (self.stand == 0)
++            if pmask.any():
++                fig, axs = plt.subplots(6, 2, figsize=(14, 14))
++                for row, axis in enumerate(WRISTS):
++                    ax = axs[row, 0]
++                    ax.plot(self.pt[pmask], self.q[pmask, axis], label='q rad', linewidth=.8)
++                    ax.plot(self.pt[pmask], self.target[pmask, axis], label='servo target rad', linewidth=.8)
++                    ax.plot(self.ct[cmask], self.reference[cmask, axis-15], label='IK reference rad', linewidth=.8)
++                    ax.set_ylabel(NAMES[axis]); ax.set_xlabel('Experiment wall time (s)')
++                    ax = axs[row, 1]
++                    ax.plot(self.pt[pmask], self.dq[pmask, axis], label='dq rad/s', linewidth=.8)
++                    ax.plot(self.pt[pmask], self.request[pmask, axis], label='PD requested Nm', linewidth=.8)
++                    ax.plot(self.pt[pmask], self.applied[pmask, axis], label='clipped applied Nm', linewidth=.7)
++                    ax.set_xlabel('Experiment wall time (s)')
++                axs[0, 0].legend(fontsize=7); axs[0, 1].legend(fontsize=7)
++                fig.suptitle(self.path.name+' — initial static stance, settled window (up to 30 s)')
++                finish(fig, 'stance-wrists.png')
++
++
++def compact(summary):
++    return {k: summary[k] for k in ['run', 'variant', 'fixture', 'source_results', 'trace_counts',
++                                   'first_active', 'timing', 'clock_rates']} | {
++        'stance_30s': {k: summary['initial_stance_30s'].get(k) for k in ['available', 'full_30_wall_seconds_observed', 'body']},
++        'stages': [{k: r[k] for k in ['label', 'requested_at_s', 'requested_until_s',
++                                    'observed_samples', 'active_unsupported_samples', 'active_velocity_tracking', 'active_body']}
++                   for r in summary['stages']],
++    }
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('runs', nargs='+', type=Path)
++    parser.add_argument('--out', required=True, type=Path, help='new output directory; overwrite is refused')
++    parser.add_argument('--no-plots', action='store_true', help='only write numerical summaries')
++    args = parser.parse_args()
++    paths = [p.resolve() for p in args.runs]
++    if len({p.name for p in paths}) != len(paths):
++        parser.error('run directory basenames must be unique')
++    for path in paths:
++        if not path.is_dir():
++            parser.error(f'run directory not found: {path}')
++        if args.out.resolve() == path or path in args.out.resolve().parents:
++            parser.error('output must be outside every input run directory')
++    args.out.mkdir(parents=True, exist_ok=False)
++    summaries = []
++    for path in paths:
++        run = Run(path)
++        summary = run.analyze()
++        out = args.out/path.name
++        out.mkdir()
++        write_json(out/'metrics.json', summary)
++        if not args.no_plots:
++            run.plots(out)
++        summaries.append(compact(summary))
++        print(f'{path.name}: {len(run.p)} physics samples; {len(run.ctrl)} control cycles', flush=True)
++    write_json(args.out/'summary.json', dict(schema=1, tool_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), runs=summaries))
++    write_json(args.out/'manifest.json', dict(tool=str(Path(__file__).resolve()), runs=[str(p) for p in paths],
++        source_files={str(p/name): hashlib.sha256((p/name).read_bytes()).hexdigest()
++                      for p in paths for name in ['spec.json', 'summary.json', 'sim.json', 'physics.jsonl',
++                                                 'M-control.jsonl', 'A-control.jsonl', 'timing.jsonl'] if (p/name).exists()}))
++    return 0
++
++
++if __name__ == '__main__':
++    sys.exit(main())
+diff --git a/evidence/final-remote-validation/tools/check_integrity.py b/evidence/final-remote-validation/tools/check_integrity.py
+new file mode 100644
+index 0000000..473683b
+--- /dev/null
++++ b/evidence/final-remote-validation/tools/check_integrity.py
+@@ -0,0 +1,11 @@
++from pathlib import Path
++import json,hashlib,subprocess
++root=Path.cwd();ev=root/'evidence/final-remote-validation';frozen=json.loads((ev/'frozen-source.json').read_text())
++sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
++git=lambda p,*a:subprocess.check_output(['git','-C',str(p),*a],text=True).strip()
++models={p:{'current':sha(root/p),'original':sha(root.parent/'FALCON-original'/p),'base':hashlib.sha256(subprocess.check_output(['git','show','8b58a36:'+p])).hexdigest()} for p in ['sim2real/models/falcon/g1_29dof.onnx','sim2real/models/falcon/t1_29dof.onnx','sim2real/models/dec_loco/g1_29dof.onnx']}
++from sim2real.admission import deployment_digest
++r=dict(base='8b58a36',branch=git(root,'branch','--show-current'),production_diff=git(root,'diff','8b58a36','--','sim2real','native','requirements'),asset_diff=git(root,'diff','8b58a36','--','humanoidverse/data/robots/g1'),deployment_digest=deployment_digest(),expected_frozen_digest=frozen['deployment'],original_head=git(root.parent/'FALCON-original','rev-parse','HEAD'),original_dirty=git(root.parent/'FALCON-original','status','--porcelain'),baseline_branch=git(root,'rev-parse','verify/dds-physical-sim2sim'),models=models,frozen_adapter_matches=all(sha(root/p)==h for p,h in frozen['files'].items()),real_robot_authorized=False)
++assert not r['production_diff'] and not r['original_dirty'] and r['frozen_adapter_matches'] and all(len(set(x.values()))==1 for x in models.values())
++assert not r['asset_diff'] and r['deployment_digest']==r['expected_frozen_digest']
++(ev/'final-integrity.json').write_text(json.dumps(r,indent=2)+'\n');print({k:v for k,v in r.items() if k!='models'})
+diff --git a/evidence/final-remote-validation/tools/consolidate.py b/evidence/final-remote-validation/tools/consolidate.py
+new file mode 100644
+index 0000000..027f51d
+--- /dev/null
++++ b/evidence/final-remote-validation/tools/consolidate.py
+@@ -0,0 +1,21 @@
++from pathlib import Path
++import json,subprocess,sys
++root=Path('/home/ivy/robotics/FALCON-deploy');ev=root/'evidence/final-remote-validation'
++names=['M-grounded-default','A-grounded-default','M-grounded-perturbed','M-grounded-upper']
++for n in names:
++    assert json.loads((ev/n/'summary.json').read_text())['experiment_status']=='PASS',n
++more=['M-ground-contact-probe','A-ground-contact-probe','M-ground-contact-short','A-ground-contact-short']
++def run(args,log):
++    print('start',args,flush=True)
++    with (ev/log).open('x') as f:subprocess.run([sys.executable,*args],cwd=root,stdout=f,stderr=subprocess.STDOUT,check=True)
++    print('done',log,flush=True)
++run(['evidence/final-remote-validation/tools/contact_boundaries.py',*[str(ev/n) for n in names+more],'--out',str(ev/'ground-contact-boundaries.json')],'contact-boundaries-console.log')
++contacts=json.loads((ev/'ground-contact-boundaries.json').read_text())
++for n in names:
++    assert next(x for x in contacts['runs'] if Path(x['run']).name==n)['pre_START_both_floor_geometry_all'],n
++run(['evidence/final-remote-validation/tools/analyze.py',*[str(ev/n) for n in names+more],'--out',str(ev/'analysis-grounded')],'analysis-grounded-console.log')
++old=ev/'videos';preserved=ev/'videos-release-11p1'
++assert not preserved.exists()
++old.rename(preserved)
++(preserved/'relocation.json').write_text(json.dumps(dict(original_directory=str(old),preserved_directory=str(preserved),reason='Retain complete11.1s release videos. Required final paths now render verified bothfeet before START11.0s release trajectories. Original manifest absolute output paths describe the original location; bytes and source paths unchanged.'),indent=2)+'\n')
++run(['evidence/final-remote-validation/tools/render.py','--modified',str(ev/'M-grounded-default'),'--original',str(ev/'A-grounded-default'),'--pause-modified',str(ev/'M-pause'),'--pause-original',str(ev/'A-pause'),'--out',str(ev/'videos')],'render-grounded-console.log')
+diff --git a/evidence/final-remote-validation/tools/contact_boundaries.py b/evidence/final-remote-validation/tools/contact_boundaries.py
+new file mode 100644
+index 0000000..1efd702
+--- /dev/null
++++ b/evidence/final-remote-validation/tools/contact_boundaries.py
+@@ -0,0 +1,55 @@
++"""Offline contact geometry at startup boundaries; never integrate physics."""
++from pathlib import Path
++import argparse,hashlib,json
++import numpy as np
++import mujoco
++
++root=Path(__file__).resolve().parents[3]
++
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++
++def inspect(path,model):
++    rows=[json.loads(x) for x in (path/'physics.jsonl').open()]
++    spec=json.loads((path/'spec.json').read_text())
++    events=spec.get('remote_events',[])
++    start=next((r['at'] for r in events if r['keys']==4),None)
++    data=mujoco.MjData(model)
++    feet={}
++    for side in ['left','right']:
++        ancestor=model.body(side+'_ankle_roll_link').id; geoms=set()
++        for g,b in enumerate(model.geom_bodyid):
++            while b and b!=ancestor:b=model.body_parentid[b]
++            if b==ancestor:geoms.add(g)
++        feet[side]=geoms
++    # This scene's only plane is floor. Require a plane on world body.
++    floor={g for g in range(model.ngeom) if model.geom_bodyid[g]==0 and model.geom_type[g]==mujoco.mjtGeom.mjGEOM_PLANE}
++    assert floor
++    def geometry(row):
++        data.qpos[:]=row['qpos'];data.qvel[:]=0;mujoco.mj_forward(model,data)
++        pairs={s:[] for s in feet}
++        for c in data.contact[:data.ncon]:
++            for side,geoms in feet.items():
++                if (c.geom1 in floor and c.geom2 in geoms) or (c.geom2 in floor and c.geom1 in geoms):
++                    pairs[side].append(dict(geom1=int(c.geom1),geom2=int(c.geom2),distance_m=float(c.dist)))
++        return dict(elapsed=row['elapsed'],height=row['height'],rpy=row['rpy'],support=row['support'],
++                    original_logged_contact_count=row['contact_count'],original_logged_contact_force=row['contact_force'],
++                    applied_support_force=row['applied_support_force'],recomputed_floor_foot_pairs=pairs)
++    fixed=[r for r in rows if r['support']]; free=[r for r in rows if not r['support']]
++    before=[r for r in rows if start is not None and r['elapsed']<start]
++    selected={}
++    for label,r in [('last_fixture',fixed[-1] if fixed else None),('first_unsupported',free[0] if free else None),('last_before_START',before[-1] if before else None),('first_at_or_after_START',next((r for r in rows if start is not None and r['elapsed']>=start),None))]:
++        if r:selected[label]=geometry(r)
++    pre=[r for r in rows if start is not None and start-.06<=r['elapsed']<start]
++    pre_geometry=[geometry(r) for r in pre]
++    return dict(run=str(path),release_at=spec['release_at'],START_at=start,selected=selected,pre_START_last_60ms=pre_geometry,
++                pre_START_both_floor_geometry_all=bool(pre_geometry) and all(all(x['recomputed_floor_foot_pairs'][s] for s in feet) for x in pre_geometry),
++                initial_qpos=json.loads((path/'sim.json').read_text())['initial_qpos'],
++                sources_sha256={f:sha(path/f) for f in ['spec.json','physics.jsonl','sim.json']})
++
++def main():
++    p=argparse.ArgumentParser();p.add_argument('runs',nargs='+',type=Path);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
++    scene=root/'humanoidverse/data/robots/g1/scene_g1_29dof_freebase.xml';model=mujoco.MjModel.from_xml_path(str(scene))
++    result=dict(method='Saved post-step qpos + mj_forward only; no integration or inferred original contact loads. Floor-pair geometry may differ from original pre-integration contact state.',
++                original_force_note='Logged per-foot contact-force sums are separate original bridge observations; fresh forward forces are deliberately not reported.',scene_sha256=sha(scene),runs=[inspect(r.resolve(),model) for r in a.runs])
++    with a.out.open('x') as f:json.dump(result,f,indent=2)
++if __name__=='__main__':main()
+diff --git a/evidence/final-remote-validation/tools/dropout_recovery.py b/evidence/final-remote-validation/tools/dropout_recovery.py
+new file mode 100644
+index 0000000..a87201a
+--- /dev/null
++++ b/evidence/final-remote-validation/tools/dropout_recovery.py
+@@ -0,0 +1,23 @@
++"""Isolated raw-message follow-up; restore before last-PD physics falls.
++
++Only remaps experiment publication times. No controller restart, in-memory
++commands, production mutation, threshold change, or fabricated source timestamp.
++"""
++import sys
++from pathlib import Path
++root=Path(__file__).resolve().parents[3]
++sys.path.insert(0,str(root))
++from scripts import dds_sim2sim as experiment
++original=experiment.remote_scenario
++def schedule(name):
++    rows=original(name)
++    if name=='dropout':
++        for row in rows:
++            if row['at']==20:row['at']=19.16
++            elif row['at']==21:row['at']=19.36
++            elif row['at']==22:row['at']=19.56
++            elif row['at']==22.2:row['at']=19.76
++    return rows
++experiment.remote_scenario=schedule
++if __name__ == '__main__':
++    raise SystemExit(experiment.main())
+diff --git a/evidence/final-remote-validation/tools/inventory.py b/evidence/final-remote-validation/tools/inventory.py
+new file mode 100644
+index 0000000..3e4ec73
+--- /dev/null
++++ b/evidence/final-remote-validation/tools/inventory.py
+@@ -0,0 +1,16 @@
++"""Hash all retained final-round data, including failed/invalid runs."""
++from pathlib import Path
++import hashlib,json,subprocess
++root=Path(__file__).resolve().parents[3];ev=root/'evidence/final-remote-validation'
++tracked=set(subprocess.check_output(['git','ls-files','-z'],cwd=root).decode().split('\0'))
++rows=[]
++for p in sorted(ev.rglob('*')):
++    if not p.is_file() or '__pycache__' in p.parts or p.name in ['raw-artifacts.json','final-changes.patch','delivery-check.json']:continue
++    h=hashlib.sha256()
++    with p.open('rb') as f:
++        for block in iter(lambda:f.read(1024*1024),b''):h.update(block)
++    name=str(p.relative_to(root));rows.append(dict(path=name,bytes=p.stat().st_size,sha256=h.hexdigest(),in_git=name in tracked))
++result=dict(base='8b58a36',scope='All retained final-remote-validation data; previous rounds remain in place. Excludes this self-manifest, final patch and mutable delivery check to avoid recursive hashes.',
++            files=rows,total_bytes=sum(r['bytes'] for r in rows),real_robot_authorized=False)
++(ev/'raw-artifacts.json').write_text(json.dumps(result,indent=2)+'\n')
++print('inventoried',len(rows),'files',result['total_bytes'],'bytes')
+diff --git a/evidence/final-remote-validation/tools/render.py b/evidence/final-remote-validation/tools/render.py
+new file mode 100644
+index 0000000..41dce37
+--- /dev/null
++++ b/evidence/final-remote-validation/tools/render.py
+@@ -0,0 +1,456 @@
++#!/usr/bin/env python3
++"""Render immutable, full-length A/M evidence from recorded physical positions.
++
++This is a standalone offline tool. It reads JSON/NPZ/YAML and uses MuJoCo only
++to load the original scene, assign saved qpos, and call mj_forward. No controller,
++deployment, DDS, SDK, policy inference, or physics integration is imported.
++"""
++from __future__ import annotations
++
++import argparse
++from bisect import bisect_right
++from dataclasses import dataclass
++import hashlib
++import json
++import math
++import os
++from pathlib import Path
++import shutil
++import subprocess
++
++import numpy as np
++
++WIDTH, HEIGHT, FPS = 1920, 1080, 30
++PANEL_WIDTH, VIEW_HEIGHT, VIEW_TOP = 960, 720, 90
++ROOT = Path(__file__).resolve().parents[3]
++
++
++def json_file(path, default=None):
++    path = Path(path)
++    return json.loads(path.read_text()) if path.exists() else default
++
++
++def trace(path, fields, kinds=None):
++    """Retain only HUD data; production trace rows can be very large."""
++    result = []
++    path = Path(path)
++    if not path.exists():
++        return result
++    with path.open() as stream:
++        for number, line in enumerate(stream, 1):
++            if not line.strip():
++                continue
++            try:
++                row = json.loads(line)
++            except ValueError as exc:
++                raise ValueError(f"{path}:{number}: invalid JSON") from exc
++            if kinds is None or row.get("kind") in kinds:
++                result.append({key: row[key] for key in fields if key in row})
++    return result
++
++
++def timed(rows, key):
++    rows = [row for row in rows if isinstance(row.get(key), (int, float))]
++    rows.sort(key=lambda row: row[key])
++    return rows, [row[key] for row in rows]
++
++
++def latest(rows, times, at):
++    index = bisect_right(times, at) - 1
++    return rows[index] if index >= 0 else {}
++
++
++def vector(value):
++    if value is None:
++        return []
++    return np.asarray(value, dtype=float).reshape(-1).tolist()
++
++
++def yaw(quaternion):
++    w, x, y, z = quaternion
++    return math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))
++
++
++def digest(path):
++    result = hashlib.sha256()
++    with Path(path).open("rb") as stream:
++        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
++            result.update(chunk)
++    return result.hexdigest()
++
++
++@dataclass
++class Sample:
++    qpos: np.ndarray
++    sample_time: float
++    physics: dict
++    control: dict
++    transmitted: dict
++    phase: str
++    ended: bool
++    status: str
++    heading: float
++    velocity: tuple
++
++
++class Run:
++    def __init__(self, path, variant):
++        self.path = Path(path).resolve()
++        self.variant = variant
++        self.spec = json_file(self.path / "spec.json", {})
++        self.summary = json_file(self.path / "summary.json", {})
++        self.sim = json_file(self.path / "sim.json", self.summary.get("sim") or {})
++        self.controller_summary = json_file(self.path / "A-control-summary.json", {})
++        frame_path = self.path / "frames.npz"
++        with np.load(frame_path, allow_pickle=False) as saved:
++            self.times = np.asarray(saved["time"], dtype=float)
++            self.qpos = np.asarray(saved["qpos"], dtype=float)
++        if self.times.ndim != 1 or len(self.times) < 2:
++            raise ValueError(f"{frame_path}: at least two recorded physical frames required")
++        if self.qpos.ndim != 2 or len(self.qpos) != len(self.times):
++            raise ValueError(f"{frame_path}: inconsistent time/qpos shape")
++        if not np.isfinite(self.qpos).all() or not np.isfinite(self.times).all():
++            raise ValueError(f"{frame_path}: nonfinite data")
++        if np.any(np.diff(self.times) <= 0) or self.times[0] < 0:
++            raise ValueError(f"{frame_path}: expected increasing nonnegative elapsed times")
++        self.end = float(self.times[-1])
++        self.initial_qpos = np.asarray(self.sim.get("initial_qpos", self.qpos[0]), dtype=float)
++        if self.initial_qpos.shape != self.qpos[0].shape:
++            raise ValueError(f"{self.path}: initial_qpos does not match saved qpos")
++        self.headings = np.unwrap([yaw(row[3:7]) for row in self.qpos])
++        self.yaw_rates = np.gradient(self.headings, self.times)
++        self.physics, self.physics_times = timed(trace(self.path / "physics.jsonl",
++            {"kind", "elapsed", "support", "support_kind", "qvel", "remote", "controller_stopped"},
++            {"physics"}), "elapsed")
++        if not self.physics:
++            raise ValueError(f"{self.path}: no physics telemetry")
++        self.remote, self.remote_times = timed(trace(self.path / "remote-tx.jsonl",
++            {"kind", "elapsed", "keys", "axes", "enabled", "label", "count"}), "elapsed")
++        schedule = json_file(self.path / "remote-schedule.json", self.spec.get("remote_events", []))
++        if isinstance(schedule, dict):
++            schedule = schedule.get("remote_events", schedule.get("events", schedule.get("rows", [])))
++        self.schedule, self.schedule_times = timed(schedule, "at")
++        if variant == "M":
++            start_path = self.path / "control-start"
++            if start_path.exists():
++                self.start = float(start_path.read_text())
++            else:
++                # Same clock values are explicitly present in each physics row.
++                row = trace(self.path / "physics.jsonl", {"time", "elapsed"}, {"physics"})[0]
++                self.start = row["time"] - row["elapsed"]
++            control = trace(self.path / "timing.jsonl", {"kind", "actual_start", "phase", "remote",
++                "input_armed", "lin_vel_command", "ang_vel_command", "stand_command"}, {"timing"})
++            for row in control:
++                row["elapsed"] = row.get("actual_start", self.start) - self.start
++            self.control, self.control_times = timed(control, "elapsed")
++            phases = trace(self.path / "M-control.jsonl", {"kind", "time", "phase", "reason"},
++                {"cycle", "fault"})
++            for row in phases:
++                if "time" in row:
++                    row["elapsed"] = row["time"] - self.start
++            self.phases, self.phase_times = timed(phases, "elapsed")
++        else:
++            self.start = None
++            self.control, self.control_times = timed(trace(self.path / "A-control.jsonl",
++                {"elapsed", "phase", "remote", "linear_velocity_command", "angular_velocity_command", "stand", "error"}), "elapsed")
++            self.phases, self.phase_times = self.control, self.control_times
++        if not self.control:
++            raise ValueError(f"{self.path}: no {variant} control telemetry")
++        result = (self.summary.get("controller") or {}).get("result") or {}
++        failed = (self.summary.get("experiment_status") == "FAIL" or self.sim.get("fall")
++            or self.sim.get("status") == "FAIL" or result.get("status") == "FAIL"
++            or self.controller_summary.get("error"))
++        self.end_status = "FAULT / END" if failed else "END"
++        self.end_reason = str(result.get("reason") or self.controller_summary.get("error")
++            or self.controller_summary.get("stop_reason") or ("fall detected" if self.sim.get("fall") else "recording ended"))
++
++    def sample(self, elapsed):
++        ended = elapsed > self.end + 1e-8
++        at = min(elapsed, self.end)
++        index = int(np.searchsorted(self.times, at, side="right")) - 1
++        if index < 0:
++            qpos, frame_time, heading, yaw_rate = self.initial_qpos, 0., yaw(self.initial_qpos[3:7]), 0.
++        else:
++            qpos, frame_time = self.qpos[index], float(self.times[index])
++            heading, yaw_rate = yaw(qpos[3:7]), float(self.yaw_rates[index])
++        physics = latest(self.physics, self.physics_times, frame_time)
++        control = latest(self.control, self.control_times, at)
++        phase_row = latest(self.phases, self.phase_times, at)
++        phase = control.get("phase", phase_row.get("phase", "AWAITING FIRST CONTROL SAMPLE"))
++        if phase_row.get("kind") == "fault":
++            phase = "FAULT"
++        transmitted = latest(self.remote, self.remote_times, at)
++        schedule = latest(self.schedule, self.schedule_times, at)
++        # Schedule is context only; TX/RX values always come from actual logs.
++        transmitted = dict(transmitted)
++        transmitted.setdefault("label", schedule.get("label", "no schedule label"))
++        qvel = vector(physics.get("qvel"))
++        if len(qvel) >= 3:
++            vx, vy = qvel[:2]
++            velocity = (math.cos(heading) * vx + math.sin(heading) * vy,
++                -math.sin(heading) * vx + math.cos(heading) * vy, yaw_rate)
++        else:
++            velocity = (None, None, None)
++        status = self.end_status + " — LAST FRAME FROZEN" if ended else "RECORDED PHYSICS"
++        if not ended and physics.get("controller_stopped"):
++            status = "CONTROLLER STOPPED — PHYSICS RECORDED"
++        return Sample(qpos, frame_time, physics, control, transmitted, phase, ended,
++            status, heading, velocity)
++
++    def provenance(self):
++        files = ["spec.json", "summary.json", "sim.json", "frames.npz", "physics.jsonl",
++            "remote-tx.jsonl", "remote-schedule.json", "timing.jsonl", "M-control.jsonl",
++            "A-control.jsonl", "A-control-summary.json", "control-start"]
++        return {"run": str(self.path), "variant": self.variant,
++            "recorded_interval_s": [float(self.times[0]), self.end],
++            "physical_frames": len(self.times), "end_status": self.end_status,
++            "end_reason": self.end_reason,
++            "sources_sha256": {name: digest(self.path / name) for name in files if (self.path / name).exists()}}
++
++
++class Scene:
++    def __init__(self, path):
++        os.environ.setdefault("MUJOCO_GL", "egl")
++        import mujoco
++        self.mujoco = mujoco
++        self.model = mujoco.MjModel.from_xml_path(str(path))
++        self.data = mujoco.MjData(self.model)
++        self.model.vis.global_.offwidth = max(PANEL_WIDTH, self.model.vis.global_.offwidth)
++        self.model.vis.global_.offheight = max(VIEW_HEIGHT, self.model.vis.global_.offheight)
++        self.renderer = mujoco.Renderer(self.model, height=VIEW_HEIGHT, width=PANEL_WIDTH)
++        self.camera = mujoco.MjvCamera()
++        mujoco.mjv_defaultCamera(self.camera)
++        self.camera.distance = 2.9
++        self.camera.elevation = -12
++
++    def picture(self, sample, view):
++        if len(sample.qpos) != self.model.nq:
++            raise ValueError(f"saved nq={len(sample.qpos)} differs from scene nq={self.model.nq}")
++        self.data.qpos[:] = sample.qpos
++        self.data.qvel[:] = 0
++        self.mujoco.mj_forward(self.model, self.data)
++        self.camera.lookat[:] = [sample.qpos[0], sample.qpos[1], max(.45, sample.qpos[2] - .04)]
++        self.camera.azimuth = math.degrees(sample.heading) + (0 if view == "front" else 90)
++        self.renderer.update_scene(self.data, camera=self.camera)
++        return self.renderer.render()
++
++    def close(self):
++        self.renderer.close()
++
++
++class Artwork:
++    def __init__(self):
++        from PIL import ImageFont
++        self.font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 21)
++        self.small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 17)
++        self.bold = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 24)
++
++    def fit(self, draw, value, x, y, max_width, fill, font=None):
++        font = font or self.font
++        text = str(value)
++        if draw.textlength(text, font=font) > max_width:
++            while text and draw.textlength(text + "…", font=font) > max_width:
++                text = text[:-1]
++            text += "…"
++        draw.text((x, y), text, fill=fill, font=font)
++
++    @staticmethod
++    def signed(value):
++        return "n/a" if value is None else f"{value:+.3f}"
++
++    def remote_text(self, source, label):
++        if not source or "keys" not in source:
++            return f"{label}: no received sample"
++        axes = vector(source.get("axes"))
++        values = "/".join(f"{value:+.2f}" for value in axes)
++        return f"{label} keys 0x{int(source['keys']):04x} | lx/ly/rx/ry [{values}]"
++
++    def panel(self, image, x, run, sample, title, accent):
++        from PIL import ImageDraw
++        draw = ImageDraw.Draw(image)
++        self.fit(draw, title, x + 24, 51, PANEL_WIDTH - 48, accent, self.bold)
++        draw.rectangle((x, 810, x + PANEL_WIDTH, HEIGHT), fill=(12, 21, 34))
++        draw.rectangle((x + 24, 824, x + 29, 850), fill=accent)
++        self.fit(draw, f"{run.path.name} | {sample.status}", x + 42, 825,
++            PANEL_WIDTH - 64, (255, 162, 113) if sample.ended else accent, self.font)
++        support = sample.physics.get("support")
++        support_text = "ON (fixture)" if support else "OFF" if support is False else "no sample"
++        control = sample.control
++        stand = control.get("stand", control.get("stand_command"))
++        stand = vector(stand)
++        mode = "stance" if stand and stand[0] == 0 else "walking" if stand else "unavailable"
++        # Both preserved controllers use stand_command=0 for standing, 1 for walking.
++        self.fit(draw, f"Phase {sample.phase} | support {support_text} | command mode {mode}",
++            x + 24, 859, 912, (228, 235, 244))
++        label = sample.transmitted.get("label", "")
++        if sample.transmitted.get("kind") == "remote_suppressed":
++            label += " | TX SUPPRESSED"
++        self.fit(draw, label, x + 24, 889, 912, (180, 200, 224))
++        self.fit(draw, self.remote_text(sample.transmitted, "TX"), x + 24, 919, 912, (211, 223, 239))
++        self.fit(draw, self.remote_text(control.get("remote"), "RX"), x + 24, 949, 912, (211, 223, 239))
++        lin = vector(control.get("lin_vel_command", control.get("linear_velocity_command")))
++        ang = vector(control.get("ang_vel_command", control.get("angular_velocity_command")))
++        target = [lin[0] if lin else None, lin[1] if len(lin) > 1 else None, ang[-1] if ang else None]
++        self.fit(draw, "Target vx/vy/wz: " + " / ".join(self.signed(v) for v in target) + "  [m/s, m/s, rad/s]",
++            x + 24, 979, 912, (239, 222, 160))
++        self.fit(draw, "Actual vx/vy/wz: " + " / ".join(self.signed(v) for v in sample.velocity)
++            + f" | heading {math.degrees(sample.heading):+.1f}°", x + 24, 1009, 912, (170, 231, 208))
++        self.fit(draw, f"Base z {sample.qpos[2]:.3f} m | physical sample t={sample.sample_time:.3f} s | body vx/vy",
++            x + 24, 1041, 912, (165, 183, 207), self.small)
++        if sample.ended:
++            draw.rectangle((x + 60, VIEW_TOP + 274, x + 900, VIEW_TOP + 397), fill=(85, 26, 28))
++            self.fit(draw, run.end_status + " — LAST FRAME FROZEN", x + 86, VIEW_TOP + 294,
++                788, (255, 236, 222), self.bold)
++            self.fit(draw, f"Recording ended at {run.end:.3f}s | no continued physics", x + 86,
++                VIEW_TOP + 336, 788, (246, 205, 191), self.font)
++        draw.line((x, 46, x, HEIGHT), fill=(55, 73, 95), width=2)
++
++    def compose(self, elapsed, mode, panels, movie_elapsed=None, section_label=None):
++        from PIL import Image, ImageDraw
++        image = Image.new("RGB", (WIDTH, HEIGHT), (8, 15, 26))
++        for x, picture, _, _, _, _ in panels:
++            image.paste(Image.fromarray(picture), (x, VIEW_TOP))
++        draw = ImageDraw.Draw(image)
++        title = "FALCON REMOTE CONTROL" if mode == "main" else "FALCON ORIGINAL vs MODIFIED"
++        draw.text((24, 11), title, fill=(241, 246, 255), font=self.bold)
++        draw.text((680, 18), "OFFLINE RECORDED QPOS REPLAY", fill=(160, 182, 210), font=self.small)
++        clock = f"t={elapsed:07.3f}s   |   1× SPEED   |   30 FPS"
++        if movie_elapsed is not None:
++            clock = f"movie {movie_elapsed:07.3f}s | test {elapsed:07.3f}s | 1× | 30 FPS"
++        draw.text((1130, 15), clock, fill=(179, 202, 229), font=self.font)
++        for x, _, run, sample, title, accent in panels:
++            self.panel(image, x, run, sample, title, accent)
++        if section_label:
++            draw.rectangle((0, VIEW_TOP, WIDTH, VIEW_TOP + 39), fill=(35, 47, 67))
++            draw.text((24, VIEW_TOP + 6), section_label, fill=(250, 229, 181), font=self.font)
++        return np.asarray(image)
++
++
++def render_video(path, modified, original, scene, mode, artwork,
++        pause_original=None, pause_modified=None):
++    sections = [{"modified": modified, "original": original,
++        "label": None if mode == "main" else "BASIC REMOTE CONTROL / CONTINUOUS RUN"}]
++    if mode == "comparison" and pause_original is not None:
++        sections.append({"modified": pause_modified, "original": pause_original,
++            "label": "INDEPENDENT PAUSE TEST / NEW RUN — experiment time restarts explicitly"})
++    # Include the exact final physical pose even when the last source sample is
++    # between 30 Hz video ticks. The <=1 frame terminal hold is visibly marked.
++    count = 0
++    for section in sections:
++        duration = section["modified"].end if mode == "main" else max(
++            section["modified"].end, section["original"].end)
++        section.update(duration=duration, frames=int(math.ceil(duration * FPS)) + 1,
++            movie_start_frame=count)
++        count += section["frames"]
++    command = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "warning", "-n",
++        "-f", "rawvideo", "-pixel_format", "rgb24", "-video_size", f"{WIDTH}x{HEIGHT}",
++        "-framerate", str(FPS), "-i", "pipe:0", "-an", "-c:v", "libx264",
++        "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(path)]
++    log_path = path.with_suffix(".ffmpeg.log")
++    with log_path.open("x") as log:
++        process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=log, stderr=subprocess.STDOUT)
++        try:
++            for section in sections:
++                section_m, section_a = section["modified"], section["original"]
++                for local_index in range(section["frames"]):
++                    elapsed = local_index / FPS
++                    index = section["movie_start_frame"] + local_index
++                    m = section_m.sample(elapsed)
++                    if mode == "main":
++                        panels = [(0, scene.picture(m, "front"), section_m, m, "MODIFIED · FRONT VIEW", (111, 211, 234)),
++                            (960, scene.picture(m, "side"), section_m, m, "MODIFIED · SIDE VIEW", (111, 211, 234))]
++                    else:
++                        a = section_a.sample(elapsed)
++                        panels = [(0, scene.picture(a, "front"), section_a, a, "ORIGINAL (A) · FRONT VIEW", (242, 183, 120)),
++                            (960, scene.picture(m, "front"), section_m, m, "MODIFIED (M) · FRONT VIEW", (111, 211, 234))]
++                    process.stdin.write(artwork.compose(elapsed, mode, panels,
++                        movie_elapsed=index / FPS if mode == "comparison" else None,
++                        section_label=section["label"]).tobytes())
++                    if index % (FPS * 10) == 0:
++                        print(json.dumps({"video": path.name, "frame": index, "frames": count,
++                            "movie_elapsed_s": index / FPS, "test_elapsed_s": elapsed,
++                            "section": section["label"]}), flush=True)
++            process.stdin.close()
++            if process.wait() != 0:
++                raise RuntimeError(f"ffmpeg failed; see {log_path}")
++        except BaseException:
++            if process.stdin and not process.stdin.closed:
++                process.stdin.close()
++            if process.poll() is None:
++                process.terminate()
++                process.wait()
++            raise
++    return {"path": str(path), "sha256": digest(path), "width": WIDTH, "height": HEIGHT,
++        "fps": FPS, "speed": 1, "frames": count, "duration_s": count / FPS,
++        "last_display_movie_elapsed_s": (count - 1) / FPS,
++        "mode": mode, "earlier_ended_behavior": "hold final recorded qpos, HUD and END/FAULT banner; never advance physics",
++        "sections": [{"label": section["label"], "modified": str(section["modified"].path),
++            "original": str(section["original"].path) if mode == "comparison" else None,
++            "source_end_elapsed_s": section["duration"], "frames": section["frames"],
++            "movie_interval_s": [section["movie_start_frame"] / FPS,
++                (section["movie_start_frame"] + section["frames"]) / FPS]} for section in sections]}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--modified", required=True, type=Path)
++    parser.add_argument("--original", required=True, type=Path)
++    parser.add_argument("--pause-original", type=Path, help="append independent pause comparison; requires --pause-modified")
++    parser.add_argument("--pause-modified", type=Path, help="append independent pause comparison; requires --pause-original")
++    parser.add_argument("--out", required=True, type=Path, help="new directory; never overwrite existing output")
++    parser.add_argument("--scene", type=Path)
++    parser.add_argument("--check-only", action="store_true", help="validate recorded inputs and write manifest; do not load MuJoCo or render")
++    args = parser.parse_args()
++    if (args.pause_original is None) != (args.pause_modified is None):
++        parser.error("--pause-original and --pause-modified must be supplied together")
++    if args.out.exists():
++        parser.error(f"output already exists: {args.out}")
++    modified, original = Run(args.modified, "M"), Run(args.original, "A")
++    pause_original = Run(args.pause_original, "A") if args.pause_original else None
++    pause_modified = Run(args.pause_modified, "M") if args.pause_modified else None
++    if args.scene:
++        scene_path = args.scene.resolve()
++    else:
++        import yaml
++        config = yaml.safe_load((ROOT / "sim2real/config/g1/g1_29dof_falcon.yaml").read_text())
++        scene_path = (ROOT / "sim2real" / config["ROBOT_SCENE"]).resolve()
++    if not scene_path.is_file():
++        parser.error(f"scene does not exist: {scene_path}")
++    manifest = {"method": "Recorded qpos held at latest sample, mj_forward only; no physics integration",
++        "start_elapsed_s": 0, "width": WIDTH, "height": HEIGHT, "fps": FPS, "speed": 1,
++        "sample_selection": "latest recorded physical sample at or before common elapsed time; initial_qpos before first sample",
++        "velocity_method": "recorded free-base world linear qvel rotated into heading frame; yaw rate from gradient of unwrapped recorded heading vs recorded elapsed time",
++        "target_method": "latest logged controller lin/ang commands; no stick-derived command substitution",
++        "remote_method": "TX from publication log, RX from controller telemetry; schedule labels are context only",
++        "replay_disclosure": "Offline recorded MuJoCo replay, not a camera capture or fresh policy/simulation run",
++        "scene": str(scene_path), "scene_sha256": digest(scene_path),
++        "renderer_source_sha256": digest(Path(__file__)), "modified": modified.provenance(),
++        "original": original.provenance(), "check_only": args.check_only, "videos": []}
++    if pause_original is not None:
++        manifest["independent_pause_test"] = {"original": pause_original.provenance(),
++            "modified": pause_modified.provenance(),
++            "section_label": "INDEPENDENT PAUSE TEST / NEW RUN", "experiment_time_restarts": True}
++    args.out.mkdir(parents=True, exist_ok=False)
++    (args.out / "input-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
++    if args.check_only:
++        print(json.dumps({"input_validation": "PASS", "out": str(args.out.resolve()),
++            "modified_end_s": modified.end, "original_end_s": original.end}), flush=True)
++        return 0
++    if not shutil.which("ffmpeg"):
++        parser.error("ffmpeg is required")
++    scene = Scene(scene_path)
++    try:
++        artwork = Artwork()
++        for name, mode in [("FALCON_FINAL_REMOTE_CONTROL.mp4", "main"),
++                ("FALCON_ORIGINAL_VS_MODIFIED.mp4", "comparison")]:
++            manifest["videos"].append(render_video(args.out.resolve() / name,
++                modified, original, scene, mode, artwork, pause_original, pause_modified))
++            (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
++    finally:
++        scene.close()
++    print(json.dumps({"render": "COMPLETE", "out": str(args.out.resolve())}), flush=True)
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/evidence/final-remote-validation/tools/run_ground_probes.py b/evidence/final-remote-validation/tools/run_ground_probes.py
+new file mode 100644
+index 0000000..ef2db9e
+--- /dev/null
++++ b/evidence/final-remote-validation/tools/run_ground_probes.py
+@@ -0,0 +1,12 @@
++import json,subprocess,time
++from pathlib import Path
++root=Path('/home/ivy/robotics/FALCON-deploy'); ev=root/'evidence/final-remote-validation'
++cases=[('A-ground-contact-probe','A','10.4'),('M-ground-contact-short','M','11.0'),('A-ground-contact-short','A','11.0')]
++results=[]
++for name,variant,release in cases:
++    cmd=['unshare','-Urn','bash','-lc','ip link set lo up; source scripts/common.sh; exec "$FALCON_PYTHON" "$@"','falcon','scripts/dds_sim2sim.py','--variant',variant,'--seconds','18','--remote-scenario','entry','--initial','perturbed','--grounded','--release-at',release,'--output',str(ev/name)]
++    start=time.monotonic()
++    with (ev/(name+'-console.log')).open('x') as f:r=subprocess.run(cmd,cwd=root,stdout=f,stderr=subprocess.STDOUT)
++    result=dict(name=name,exitcode=r.returncode,wall_s=time.monotonic()-start,summary=json.loads((ev/name/'summary.json').read_text()));results.append(result)
++    (ev/'ground-contact-summary.json').write_text(json.dumps(results,indent=2)+'\n')
++    print(name,r.returncode,result['summary']['sim']['fall'],flush=True)
+diff --git a/evidence/final-remote-validation/tools/run_grounded_basics.py b/evidence/final-remote-validation/tools/run_grounded_basics.py
+new file mode 100644
+index 0000000..fb59e47
+--- /dev/null
++++ b/evidence/final-remote-validation/tools/run_grounded_basics.py
+@@ -0,0 +1,12 @@
++import subprocess,time,json
++from pathlib import Path
++root=Path('/home/ivy/robotics/FALCON-deploy');out=root/'evidence/final-remote-validation';results=[]
++cases=[('M-grounded-default','M','default'),('A-grounded-default','A','default'),('M-grounded-perturbed','M','perturbed'),('M-grounded-upper','M','upper-perturbed')]
++for name,variant,initial in cases:
++    command=['unshare','-Urn','bash','-lc','ip link set lo up; source scripts/common.sh; exec "$FALCON_PYTHON" "$@"','falcon','scripts/dds_sim2sim.py','--variant',variant,'--grounded','--seconds','142','--remote-scenario','basic','--initial',initial,'--support','fixed','--release-at','11.0','--output',str(out/name)]
++    started=time.monotonic()
++    with (out/(name+'-console.log')).open('x') as log:r=subprocess.run(command,cwd=root,stdout=log,stderr=subprocess.STDOUT)
++    summary=json.loads((out/name/'summary.json').read_text()) if (out/name/'summary.json').exists() else None
++    result=dict(name=name,args=command,exitcode=r.returncode,wall_s=time.monotonic()-started,summary=summary);results.append(result)
++    (out/'grounded-series-summary.json').write_text(json.dumps(results,indent=2)+'\n')
++    print(json.dumps(dict(name=name,exitcode=r.returncode,wall_s=result['wall_s'],status=summary.get('experiment_status'),fall=summary['sim']['fall'],callbacks=summary['sim']['command_callbacks'])),flush=True)
+diff --git a/evidence/final-remote-validation/tools/run_series.py b/evidence/final-remote-validation/tools/run_series.py
+new file mode 100644
+index 0000000..b4ed084
+--- /dev/null
++++ b/evidence/final-remote-validation/tools/run_series.py
+@@ -0,0 +1,12 @@
++import subprocess,time,json
++from pathlib import Path
++root=Path('/home/ivy/robotics/FALCON-deploy');out=root/'evidence/final-remote-validation';results=[]
++cases=[('M-basic-default',['--seconds','142','--remote-scenario','basic']),('A-basic-default',['--variant','A','--seconds','142','--remote-scenario','basic']),('M-basic-perturbed',['--initial','perturbed','--seconds','142','--remote-scenario','basic']),('M-basic-upper',['--initial','upper-perturbed','--seconds','142','--remote-scenario','basic']),('M-nonneutral',['--seconds','22','--remote-scenario','nonneutral','--release-at','13.5']),('M-held',['--seconds','26','--remote-scenario','held']),('M-pause',['--seconds','30','--remote-scenario','pause']),('A-pause',['--variant','A','--seconds','30','--remote-scenario','pause']),('M-dropout',['--seconds','25','--remote-scenario','dropout','--observe-after-s','6'])]
++for name,args in cases:
++ command=['unshare','-Urn','bash','-lc','ip link set lo up; source scripts/common.sh; exec "$FALCON_PYTHON" "$@"','falcon','scripts/dds_sim2sim.py','--grounded','--output',str(out/name),*args]
++ started=time.monotonic()
++ with (out/(name+'-console.log')).open('x') as log:r=subprocess.run(command,cwd=root,stdout=log,stderr=subprocess.STDOUT)
++ summary=json.loads((out/name/'summary.json').read_text()) if (out/name/'summary.json').exists() else None
++ result=dict(name=name,args=args,exitcode=r.returncode,wall_s=time.monotonic()-started,summary=summary);results.append(result)
++ (out/'series-summary.json').write_text(json.dumps(results,indent=2))
++ print(json.dumps(dict(name=name,exitcode=r.returncode,wall_s=result['wall_s'],controller=None if not summary else summary.get('controller',{}).get('result',{}).get('status'),reason=None if not summary else summary.get('controller',{}).get('result',{}).get('reason'),sim=None if not summary else {k:summary['sim'].get(k) for k in ['status','last_elapsed_s','fall','command_callbacks']})),flush=True)
+diff --git a/evidence/final-remote-validation/tools/startup_extrema.py b/evidence/final-remote-validation/tools/startup_extrema.py
+new file mode 100644
+index 0000000..2efa74a
+--- /dev/null
++++ b/evidence/final-remote-validation/tools/startup_extrema.py
+@@ -0,0 +1,28 @@
++"""Describe first-second startup extremes from recorded control/physics data."""
++from pathlib import Path
++import json,sys
++import numpy as np
++sys.path.insert(0,str(Path(__file__).resolve().parent))
++from analyze import Run
++ev=Path(__file__).resolve().parents[1]
++results=[]
++for name in ['M-grounded-default','A-grounded-default','M-grounded-perturbed','M-grounded-upper']:
++    r=Run(ev/name);window=(r.ct[1:]>=11.1)&(r.ct[1:]<12.1)
++    changes=np.abs(np.diff(r.ctarget,axis=0));changes[~window]=-np.inf
++    i,j=np.unravel_index(np.argmax(changes),changes.shape);i+=1
++    control=dict(elapsed_s=float(r.ct[i]),axis=int(j),previous_target_rad=float(r.ctarget[i-1,j]),sent_target_rad=float(r.ctarget[i,j]),
++                 abs_step_rad=float(changes[i-1,j]),sampled_q_rad=float(r.stateq[i,j]),raw_target_rad=float(r.raw_target[i,j]),
++                 sent_equals_raw_this_axis=bool(abs(r.ctarget[i,j]-r.raw_target[i,j])<1e-6),
++                 original_control_record=r.ctrl[i])
++    cmask=(r.ct>=11.1)&(r.ct<12.1);err=np.abs(r.ctarget-r.stateq);err[~cmask]=-np.inf
++    ei,ej=np.unravel_index(np.argmax(err),err.shape)
++    pmask=(r.pt>=11.1)&(r.pt<12.1)
++    results.append(dict(run=name,window_wall_s=[11.1,12.1],max_adjacent_sent_step=control,
++                        max_sent_minus_sampled_state=dict(elapsed_s=float(r.ct[ei]),axis=int(ej),abs_error_rad=float(err[ei,ej])),
++                        physical_sample_count=int(pmask.sum()),base_min_m=float(r.qpos[pmask,2].min()),
++                        knee_actual_max_rad=dict(left=float(r.q[pmask,3].max()),right=float(r.q[pmask,9].max()))))
++result=dict(note='Control delta/error use exact logged cycle and policy input q. Physical base/knee stats use independent50Hz samples, not identical command-time samples or all200Hz extrema.',runs=results)
++serialized=json.dumps(result,indent=2,allow_nan=False,default=lambda x:x.tolist() if isinstance(x,np.ndarray) else x.item())
++with (ev/'startup-extrema.json').open('x') as f:f.write(serialized+'\n')
++for r in results:
++    c=r['max_adjacent_sent_step'];print(r['run'],c['elapsed_s'],c['axis'],c['abs_step_rad'],c['sent_equals_raw_this_axis'],r['base_min_m'],r['knee_actual_max_rad'])
+diff --git a/scripts/dds_sim2sim.py b/scripts/dds_sim2sim.py
+index 412cad8..a90441a 100644
+--- a/scripts/dds_sim2sim.py
++++ b/scripts/dds_sim2sim.py
+@@ -74,6 +74,64 @@ def scenario(name):
+     return sorted(rows,key=lambda r:r['at'])
+ 
+ 
++def remote_scenario(name):
++    """Raw DDS values only. Coordinates match original joystick processing.
++
++    Each row holds until the next. No Engine fields are written by this source.
++    Policy commands shown in metadata are expectations, never injected values.
++    """
++    def row(at,label,keys=0,lx=0.,ly=0.,rx=0.,ry=0.,enabled=True):
++        return dict(at=at,label=label,keys=keys,axes=[lx,ly,rx,ry],enabled=enabled)
++    rows=[row(0,'neutral'),row(.2,'initialize A+X',1280),row(.4,'neutral'),
++          row(11.1,'policy START',4),row(11.3,'static standing; height 0.75m')]
++    if name=='basic':
++        return rows+[
++            row(43,'walk toggle R2',16),row(43.2,'zero velocity; walking mode'),
++            row(45,'forward small',ly=.2),row(49,'forward representative',ly=.5),
++            row(55,'backward',ly=-.4),row(61,'stick neutral'),
++            row(63,'left translation',lx=-.3),row(69,'right translation',lx=.3),
++            row(75,'left yaw',rx=-.4),row(81,'right yaw',rx=.4),
++            row(87,'forward + yaw',ly=.4,rx=-.3),
++            row(95,'forward + lateral',ly=.4,lx=-.25),
++            row(103,'vx + vy + yaw',ly=.35,lx=.25,rx=.3),
++            row(111,'direction reversal 3D',ly=-.25,lx=-.2,rx=-.25),
++            row(119,'stick neutral; walking mode'),
++            row(124,'stance toggle R2',16),row(124.2,'stable stance'),
++            row(130,'walk toggle R2',16),row(130.2,'zero velocity; walking mode'),
++            row(131,'restart forward',ly=.3),row(135,'stick neutral'),
++            row(137,'stance toggle R2',16),row(137.2,'final stable stance')]
++    if name=='entry':return rows
++    if name=='nonneutral':
++        return [row(0,'nonneutral startup',ly=.5),row(.2,'nonneutral init request',1280,ly=.5),
++                row(.5,'nonneutral startup',ly=.5),row(2,'neutral unlock'),
++                row(2.3,'initialize after neutral',1280),row(2.5,'neutral'),
++                row(13.5,'policy START',4),row(13.7,'static stance')]
++    if name=='held':
++        return rows+[row(14,'hold R2 for 1s',16),row(15,'neutral'),
++            row(16,'conflict START+A (unknown bitmap)',260),row(16.5,'neutral'),
++            row(18,'forward',ly=.3),row(21,'neutral'),
++            row(22,'hold B+Y pause for 1s',2560),row(23,'neutral after pause')]
++    if name=='dropout':
++        return rows+[row(14,'walk toggle R2',16),row(14.2,'neutral'),
++            row(15,'forward',ly=.3),row(19,'remote publication interrupted',enabled=False),
++            row(20,'remote resumed with stale forward request',ly=.3),row(21,'neutral after restore'),
++            row(22,'START after fault must not rearm',4),row(22.2,'neutral after fault')]
++    if name=='pause':
++        return rows+[row(14,'walk toggle R2',16),row(14.2,'neutral'),
++            row(15,'forward',ly=.3),row(21,'neutral'),row(23,'ordinary pause B+Y',2560),
++            row(23.2,'neutral after pause')]
++    if name=='exit':return rows
++    raise ValueError('remote scenario')
++
++
++def remote_row(rows,elapsed):
++    current=rows[0]
++    for item in rows:
++        if item['at']>elapsed:break
++        current=item
++    return current
++
++
+ def sim_worker(spec):
+     isolated()
+     os.environ.setdefault('PYGAME_HIDE_SUPPORT_PROMPT','1')
+@@ -93,6 +151,9 @@ def sim_worker(spec):
+         data.qpos[:7]=[0,0,.79,1,0,0,0];data.qpos[7:]=cfg['DEFAULT_DOF_ANGLES']
+     elif spec['initial']=='perturbed':
+         data.qpos[:7]=[0,0,.79,1,0,0,0];data.qpos[7:]=np.asarray(cfg['DEFAULT_DOF_ANGLES'])+.015*np.sin(np.arange(29))
++    elif spec['initial']=='upper-perturbed':
++        data.qpos[:7]=[0,0,.79,1,0,0,0];data.qpos[7:]=cfg['DEFAULT_DOF_ANGLES']
++        data.qpos[7+15:]+=.012*np.cos(np.arange(14))
+     elif spec['initial']!='xml': raise ValueError('initial fixture')
+     mujoco.mj_forward(model,data)
+     command_log=RuntimeLogger(spec['command_trace'],capacity=1024,max_bytes=128*1024**2)
+@@ -129,6 +190,18 @@ def sim_worker(spec):
+         while body:ancestors.add(body);body=int(model.body_parentid[body])
+         for side in foot_geoms:
+             if model.body(side+'_ankle_roll_link').id in ancestors:foot_geoms[side].add(geom)
++    ground_shift=0.
++    if spec.get('grounded'):
++        # Translate only the experiment initial free base. Preserve the original
++        # joint reference/model and do not reposition after support release.
++        sphere=int(mujoco.mjtGeom.mjGEOM_SPHERE)
++        bottoms=[float(data.geom_xpos[g,2]-model.geom_size[g,0])
++                 for side in foot_geoms for g in foot_geoms[side]
++                 if int(model.geom_type[g])==sphere and model.geom_contype[g]]
++        if not bottoms:raise RuntimeError('original foot contact spheres missing')
++        ground_shift=-.0005-min(bottoms)
++        data.qpos[2]+=ground_shift;mujoco.mj_forward(model,data)
++    initial_qpos=data.qpos.copy()
+     sim=base_module.BaseSimulator.__new__(base_module.BaseSimulator)
+     sim.robot_bridge=SimpleNamespace(low_cmd=bridge.low_cmd,num_motor=bridge.num_motor,torque_limit=bridge.torque_limit);sim.mj_data=data;sim.torques=np.zeros(29)
+     sim.logger=type('Log',(),{'error':lambda *x:None})()
+@@ -137,17 +210,25 @@ def sim_worker(spec):
+     logger=RuntimeLogger(spec['physics_trace'],capacity=1024,max_bytes=2*1024**3)
+     from unitree_sdk2py.idl.default import unitree_go_msg_dds__WirelessController_
+     remote=unitree_go_msg_dds__WirelessController_()
++    remote_rows=spec.get('remote_events',[]);remote_publishes=0;remote_last=None
++    remote_log=RuntimeLogger(spec.get('remote_trace',str(Path(spec['out'])/'remote-tx.jsonl')),capacity=2048,max_bytes=128*1024**2)
++    observe_until=None;control_stopped_at=None
+     try:
+         Path(spec['sim_ready']).write_text('ready')
+         end=time.monotonic()+spec['seconds']+50
+-        while not Path(spec['stop']).exists() and time.monotonic()<end:
++        while time.monotonic()<end:
+             now=time.monotonic();elapsed=-1 if start is None else now-start
++            if Path(spec['stop']).exists():
++                if not spec.get('observe_after_s'):break
++                if observe_until is None:
++                    control_stopped_at=now;observe_until=now+spec['observe_after_s']
++                if now>=observe_until:break
+             if start is None and Path(spec['start']).exists(): start=float(Path(spec['start']).read_text());experiment_start[0]=start;elapsed=now-start
+-            if start is not None and elapsed>spec['seconds']+.2:break
++            if start is not None and elapsed>spec['seconds']+.2 and observe_until is None:break
+             # Before controller construction completes, provide bounded fresh fixture
+             # feedback without running gravity; physical time begins on ready signal.
+             if spec['support']!='elastic-original':data.xfrc_applied[:]=0  # finite support fixture clears legacy residual
+-            support=start is None or elapsed<spec['release_at']
++            support=spec['support']!='none' and (start is None or elapsed<spec['release_at'])
+             if support and spec['support'] in ('elastic','elastic-original'):
+                 data.xfrc_applied[model.body('torso_link').id,:3]=band.Advance(data.qpos[:3],data.qvel[:3])
+             if not support:release=True
+@@ -156,6 +237,14 @@ def sim_worker(spec):
+                 if not state_log.record(dict(kind='state_published',tick=int(msg.tick),generated_at=generated,published_at=time.monotonic(),delay_s=now-generated)):raise RuntimeError('state logger failed')
+             while bridge.pending and bridge.pending[0][0]<=now:
+                 _,bridge.low_cmd,bridge.applied_rx=bridge.pending.popleft();bridge.current_command=(bridge.low_cmd,bridge.applied_rx)
++            if remote_rows and (published%4==0):
++                r=remote_row(remote_rows,max(0.,elapsed))
++                if r['enabled']:
++                    remote.keys=r['keys'];remote.lx,remote.ly,remote.rx,remote.ry=r['axes']
++                    bridge.wireless_controller_puber.Write(remote);remote_publishes+=1
++                remote_last=dict(r,published_at=time.monotonic(),count=remote_publishes)
++                if not remote_log.record(dict(kind='remote_published' if r['enabled'] else 'remote_suppressed',
++                    elapsed=elapsed,**remote_last)):raise RuntimeError('remote logger failed')
+             bridge.PublishLowState();published+=1
+             if start is None:
+                 # Original bridge tick=data.time. Advance tick during startup only;
+@@ -187,6 +276,7 @@ def sim_worker(spec):
+                         pd_q_before=before[7:].tolist(),pd_dq_before=velocity_before[6:].tolist(),physics_apply_at=apply_at,pd_request=requested.tolist(),ctrl=sim.torques.tolist(),actuator_force=data.actuator_force[6:].tolist(),
+                         contact_force=contacts,contact_count=contact_counts,command_rx_at=bridge.latest_rx,applied_command_rx_at=applied_rx,command_count=bridge.count,command_crc=int(cmd.crc),
+                         command_age_s=None if applied_rx is None else apply_at-applied_rx,applied_support_force=data.xfrc_applied[model.body('torso_link').id,:3].tolist(),
++                        remote=remote_last,controller_stopped=control_stopped_at is not None,
+                         command_step=None if command_previous is None else float(np.max(abs(qtarget-command_previous))))
+                     command_previous=qtarget.copy()
+                     if not logger.record(row):raise RuntimeError('physics logger failed')
+@@ -194,19 +284,21 @@ def sim_worker(spec):
+                 index+=1
+                 if not np.isfinite(data.qpos).all() or data.qpos[2]<.25:
+                     fall=True;Path(spec['stop']).touch();break
+-            # Both A and M use the existing scripted input source. Do not inject
+-            # a second remote input that would overwrite persistent velocity.
++            # Remote and semantic-script experiments are mutually exclusive.
++            # Only the selected experiment source publishes remote inputs.
+             deadline+=.005;time.sleep(max(0,deadline-time.monotonic()))
+     except BaseException:
+         error=traceback.format_exc()
+     finally:
+-        logger.close();command_log.close();state_log.close()
++        logger.close();command_log.close();state_log.close();remote_log.close()
+         for channel,method in [(bridge.low_cmd_suber,'Close'),(bridge.low_state_puber,'Close'),(bridge.wireless_controller_puber,'Close')]:
+             try:getattr(channel,method)()
+             except Exception:pass
+         np.savez_compressed(spec['frames'],time=np.asarray(ftimes),qpos=np.asarray(qframes))
+-        write(spec['sim_result'],dict(status='FAIL' if error or fall or logger.error or command_log.error or state_log.error or not index else 'PASS',error=error,fall=fall,release_seen=release,started=start is not None,last_elapsed_s=elapsed,physics_duration_s=index*.005,
++        write(spec['sim_result'],dict(status='FAIL' if error or fall or logger.error or command_log.error or state_log.error or remote_log.error or not index else 'PASS',error=error,fall=fall,release_seen=release,started=start is not None,last_elapsed_s=elapsed,physics_duration_s=index*.005,
+             physics_steps=index,state_publishes=published,command_callbacks=bridge.count,torque_clip_steps=clips,
++            initial_qpos=initial_qpos.tolist(),ground_shift_m=ground_shift,remote_publishes=remote_publishes,
++            remote_log_error=remote_log.error,controller_stopped_at=control_stopped_at,observe_after_s=spec.get('observe_after_s',0),
+             final_height=float(data.qpos[2]),logger_error=logger.error,command_log_error=command_log.error,state_log_error=state_log.error,source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+             bridge_source=str(ROOT.parent/'FALCON-original/sim2real/utils/sdk2py_bridge/unitree/unitree_sdk2py_bridge.py'),
+             original_pd_method=True,original_hg_publish_method=True,network_initialized=True,real_robot_authorized=False))
+@@ -243,7 +335,10 @@ def control_worker(spec,*,progress):
+                 state_sample_at=None if frame is None else frame['time'],
+                 state_age_s=None if frame is None else frame['time']-frame['received_at'],
+                 receipt=dict(r) if isinstance(r,dict) else str(r),phase=engine.phase,steps=engine.history_commits,
+-                desired_height=float(engine.core.base_height_command[0,0]),send_times=send_times[0],takeover_pending=engine.takeover_pending)
++                desired_height=float(engine.core.base_height_command[0,0]),send_times=send_times[0],takeover_pending=engine.takeover_pending,
++                remote=None if engine.robot.remote is None else dict(keys=engine.robot.remote[0],axes=engine.robot.remote[1],received_at=engine.robot.remote[2]),
++                input_armed=engine.input.armed,lin_vel_command=engine.core.lin_vel_command.tolist(),
++                ang_vel_command=engine.core.ang_vel_command.tolist(),stand_command=engine.core.stand_command.tolist())
+             if not logger.record(row):raise RuntimeError('experiment timing logger failed')
+             last_complete[0]=done
+     def wait(pacer):
+@@ -255,7 +350,10 @@ def control_worker(spec,*,progress):
+         def ready(self):Path(spec['start']).write_text(str(time.monotonic()));progress.ready()
+     Engine.cycle=cycle;Pacer.wait=wait;CppSdkTransport.send=send
+     try:
+-        return run_session(dict(mode='sdk-test',backend='cpp_sdk',seconds=spec['seconds'],input_script=spec['inputs'],output_dir=spec['out'],label='M-control'),progress=Observe())
++        options=dict(mode='sdk-test',backend='cpp_sdk',seconds=spec['seconds'],
++            input_script=None if spec.get('remote_events') else spec['inputs'],
++            output_dir=spec['out'],label='M-control')
++        return run_session(options,progress=Observe())
+     finally:
+         Engine.cycle=orig_cycle;Pacer.wait=orig_wait;CppSdkTransport.send=orig_send;logger.close()
+ 
+@@ -265,10 +363,13 @@ def run(args):
+     from scripts.profile_production import isolated_environment
+     from sim2real.minimal.supervisor import run_supervised
+     out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
++    remote_events=remote_scenario(args.remote_scenario) if args.remote_scenario else []
+     spec=dict(out=str(out),seconds=args.seconds,initial=args.initial,support=args.support,release_at=args.release_at,
++        grounded=args.grounded,remote_scenario=args.remote_scenario,remote_events=remote_events,
++        remote_trace=str(out/'remote-tx.jsonl'),observe_after_s=args.observe_after_s,
+         start=str(out/'control-start'),stop=str(out/'stop'),command_delay_ms=args.command_delay_ms,state_delay_ms=args.state_delay_ms,delay_at=args.delay_at,command_trace=str(out/'commands-rx.jsonl'),state_trace=str(out/'states-tx.jsonl'),sim_ready=str(out/'sim-ready'),inputs=str(out/'inputs.json'),
+         physics_trace=str(out/'physics.jsonl'),timing_trace=str(out/'timing.jsonl'),sim_result=str(out/'sim.json'),frames=str(out/'frames.npz'))
+-    write(spec['inputs'],[r for r in scenario(args.scenario) if r['at']<args.seconds]);write(out/'spec.json',spec)
++    write(spec['inputs'],[] if remote_events else [r for r in scenario(args.scenario) if r['at']<args.seconds]);write(out/'spec.json',spec)
+     env=isolated_environment();env.update(MUJOCO_GL='egl',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
+     os.environ.update(env)
+     p=None;result={};err=None
+@@ -289,7 +390,7 @@ def run(args):
+         except BaseException:err=traceback.format_exc()
+         finally:
+             Path(spec['stop']).touch()
+-            try:p.wait(timeout=6)
++            try:p.wait(timeout=max(6,args.observe_after_s+2))
+             except subprocess.TimeoutExpired:p.terminate();p.wait(timeout=3)
+     write(out/'summary.json',dict(variant=args.variant,seconds=args.seconds,controller=result,sim_exit=p.returncode,error=err,
+         sim=json.loads(Path(spec['sim_result']).read_text()) if Path(spec['sim_result']).exists() else None,real_robot_authorized=False))
+@@ -306,10 +407,15 @@ def run(args):
+ def main():
+     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--sim-worker',type=Path);p.add_argument('--variant',choices=['A','M'],default='M')
+     p.add_argument('--seconds',type=float,default=32);p.add_argument('--output',type=Path,default=OUT/'smoke')
+-    p.add_argument('--initial',choices=['default','perturbed','xml'],default='default');p.add_argument('--support',choices=['fixed','elastic','elastic-original','none'],default='fixed')
++    p.add_argument('--initial',choices=['default','perturbed','upper-perturbed','xml'],default='default');p.add_argument('--support',choices=['fixed','elastic','elastic-original','none'],default='fixed')
+     p.add_argument('--release-at',type=float,default=11.1);p.add_argument('--scenario',choices=['entry','motion','special'],default='motion')
+     p.add_argument('--state-delay-ms',type=float,default=0);p.add_argument('--command-delay-ms',type=float,default=0);p.add_argument('--delay-at',type=float,default=16)
++    p.add_argument('--remote-scenario',choices=['basic','entry','nonneutral','held','dropout','pause','exit'])
++    p.add_argument('--grounded',action='store_true',help='Place original foot contact spheres on the floor at experiment initialization only')
++    p.add_argument('--observe-after-s',type=float,default=0,help='Keep physics/remote running after controller stops; report endpoint persistence, never rearm control')
+     a=p.parse_args()
++    if not 0<=a.observe_after_s<=10:p.error('observe-after-s must be 0..10')
++    if a.remote_scenario and a.scenario!='motion':p.error('remote-scenario excludes semantic scenario')
+     if a.sim_worker:return sim_worker(json.loads(a.sim_worker.read_text()))
+     return run(a)
+ 
+diff --git a/scripts/original_dds_control.py b/scripts/original_dds_control.py
+index 694e85f..1289338 100644
+--- a/scripts/original_dds_control.py
++++ b/scripts/original_dds_control.py
+@@ -152,7 +152,7 @@ def run(spec, progress=None):
+             resource_base = shared / "sim2real"
+         for key in RESOURCE_KEYS:
+             config[key] = str((resource_base / resources.get(key, config[key])).resolve())
+-        config.update(DOMAIN_ID=177, INTERFACE="lo", USE_JOYSTICK=False)
++        config.update(DOMAIN_ID=177, INTERFACE="lo", USE_JOYSTICK=bool(spec.get("remote_events")))
+         summary["model_sha256"] = hashlib.sha256(Path(config["model_path"]).read_bytes()).hexdigest()
+         summary["resources"] = {key: config[key] for key in RESOURCE_KEYS}
+         if spec.get("expected_model_sha256") and summary["model_sha256"] != spec["expected_model_sha256"]:
+@@ -170,7 +170,8 @@ def run(spec, progress=None):
+ 
+         UnitreeStateProcessor.LowStateHandler_hg = received_state
+         # Keep the real rate handler. Suppress only the interactive input thread.
+-        base_policy.BasePolicy._init_input_device = lambda self: setattr(self, "use_joystick", False)
++        if not spec.get("remote_events"):
++            base_policy.BasePolicy._init_input_device = lambda self: setattr(self, "use_joystick", False)
+         constructed_ns = time.monotonic_ns()
+         policy = LocoManipPolicy(config, config["model_path"], rl_rate=50, policy_action_scale=0.25)
+         summary["construction_seconds"] = (time.monotonic_ns() - constructed_ns) / 1e9
+@@ -209,6 +210,7 @@ def run(spec, progress=None):
+             # This is the exact array read by policy_action, while DDS callbacks
+             # may replace the processor's latest array concurrently.
+             captured["state_q"] = state[0, 7:36].tolist()
++            captured["state_dq"] = state[0, 42:71].tolist()
+             captured["state_quaternion"] = state[0, 3:7].tolist()
+             captured["state_gyroscope"] = state[0, 39:42].tolist()
+             return real_inference(state)
+@@ -233,7 +235,11 @@ def run(spec, progress=None):
+         if isinstance(events, dict):
+             events = events["events"]
+         events = sorted(events, key=lambda event: float(event["at"]))
++        if spec.get("remote_events") and events:
++            raise ValueError("remote experiment forbids scripted semantic or keyboard inputs")
+         summary["inputs"] = events
++        summary["remote_events"] = spec.get("remote_events", [])
++        summary["input_source"] = "original WirelessController_ callback + original process_joystick_input" if spec.get("remote_events") else "semantic script"
+         for signum in (signal.SIGINT, signal.SIGTERM):
+             previous_handlers[signum] = signal.getsignal(signum)
+             signal.signal(signum, lambda number, frame: stopping.update(reason=f"signal:{number}"))
+@@ -265,6 +271,8 @@ def run(spec, progress=None):
+                     break
+             if stopping["reason"]:
+                 break
++            if spec.get("remote_events") and policy.wc_msg is not None:
++                policy.process_joystick_input()
+             captured.clear()
+             frame_metadata = dict(received)
+             phase = "INITIALIZING" if policy.get_ready_state else "ACTIVE" if policy.use_policy_action else "HOLD"
+@@ -274,7 +282,8 @@ def run(spec, progress=None):
+                 trace.write(json.dumps({"i": summary["cycles"], "elapsed": elapsed, "start_ns": cycle_start_ns, "end_ns": time.monotonic_ns(), "phase": phase, "events": applied, "state": frame_metadata, "error": f"{type(exc).__name__}: {exc}", **captured}, separators=(",", ":"), allow_nan=False) + "\n")
+                 raise
+             cycle_end_ns = time.monotonic_ns()
+-            row = {"i": summary["cycles"], "elapsed": elapsed, "start_ns": cycle_start_ns, "end_ns": cycle_end_ns, "duration_ns": cycle_end_ns - cycle_start_ns, "interval_ns": None if last_start_ns is None else cycle_start_ns - last_start_ns, "phase": phase, "init_count": policy.init_count, "events": applied, "state": frame_metadata, "reference": policy.ref_upper_dof_pos.reshape(-1).tolist(), "desired_height": float(policy.base_height_command[0, 0]), "waist": policy.waist_dofs_command.reshape(-1).tolist(), "ee_left": policy.waypoints_left[0].translation.tolist(), "ee_right": policy.waypoints_right[0].translation.tolist(), "linear_velocity_command": policy.lin_vel_command.reshape(-1).tolist(), "angular_velocity_command": policy.ang_vel_command.reshape(-1).tolist(), "stand": int(policy.stand_command[0, 0]), **captured}
++            row = {"i": summary["cycles"], "elapsed": elapsed, "start_ns": cycle_start_ns, "end_ns": cycle_end_ns, "duration_ns": cycle_end_ns - cycle_start_ns, "interval_ns": None if last_start_ns is None else cycle_start_ns - last_start_ns, "phase": phase, "init_count": policy.init_count, "events": applied, "state": frame_metadata, "reference": policy.ref_upper_dof_pos.reshape(-1).tolist(), "desired_height": float(policy.base_height_command[0, 0]), "waist": policy.waist_dofs_command.reshape(-1).tolist(), "ee_left": policy.waypoints_left[0].translation.tolist(), "ee_right": policy.waypoints_right[0].translation.tolist(), "linear_velocity_command": policy.lin_vel_command.reshape(-1).tolist(), "angular_velocity_command": policy.ang_vel_command.reshape(-1).tolist(), "stand": int(policy.stand_command[0, 0]),
++                   "remote": None if not spec.get("remote_events") or policy.wc_msg is None else dict(keys=int(policy.wc_msg.keys),axes=[float(policy.wc_msg.lx),float(policy.wc_msg.ly),float(policy.wc_msg.rx),float(policy.wc_msg.ry)]), **captured}
+             trace.write(json.dumps(row, separators=(",", ":"), allow_nan=False) + "\n")
+             summary["cycles"] += 1
+             last_start_ns = cycle_start_ns

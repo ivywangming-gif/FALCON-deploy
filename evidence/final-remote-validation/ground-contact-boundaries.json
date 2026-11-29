@@ -1,0 +1,3992 @@
+{
+  "method": "Saved post-step qpos + mj_forward only; no integration or inferred original contact loads. Floor-pair geometry may differ from original pre-integration contact state.",
+  "original_force_note": "Logged per-foot contact-force sums are separate original bridge observations; fresh forward forces are deliberately not reported.",
+  "scene_sha256": "8182b089b4105124c061333dcb51bf0c3b714dd7233631e1dd317c97a2abc7dd",
+  "runs": [
+    {
+      "run": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-grounded-default",
+      "release_at": 11.0,
+      "START_at": 11.1,
+      "selected": {
+        "last_fixture": {
+          "elapsed": 10.983444462995976,
+          "height": 0.7837021823953048,
+          "rpy": [
+            0.0,
+            0.0
+          ],
+          "support": true,
+          "original_logged_contact_count": {
+            "left": 2,
+            "right": 1
+          },
+          "original_logged_contact_force": {
+            "left": 54.21286972446882,
+            "right": 34.75464002633111
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -1.980935509958686e-05
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -4.4373381308008934e-05
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0001614685089475652
+              }
+            ]
+          }
+        },
+        "first_unsupported": {
+          "elapsed": 11.003444520290941,
+          "height": 0.7835483060383512,
+          "rpy": [
+            0.00010023961347172336,
+            -4.953774498730057e-05
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 2,
+            "right": 2
+          },
+          "original_logged_contact_force": {
+            "left": 53.31545941899873,
+            "right": 73.70359174252883
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.00013025551464907522
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0002316686496329724
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00017949931081711733
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00030119507279779186
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.00015031681277932318
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -7.947383633495186e-05
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0002815314917944357
+              }
+            ]
+          }
+        },
+        "last_before_START": {
+          "elapsed": 11.083444125950336,
+          "height": 0.7815199794701387,
+          "rpy": [
+            0.001994321253437853,
+            -0.007020699676966012
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 167.74306891249384,
+            "right": 185.12861468673532
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0006662116386716562
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006790618980531326
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00041528881226632255
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0004307091235240977
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007747273959696896
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007650698170402022
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004872449854333048
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00047565589071791713
+              }
+            ]
+          }
+        },
+        "first_at_or_after_START": {
+          "elapsed": 11.103444552980363,
+          "height": 0.7813662066262465,
+          "rpy": [
+            0.0020162225086152404,
+            -0.007359560691089046
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 167.80326176406822,
+            "right": 182.97309488940365
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0006595322849217008
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006768236873102218
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.0004110418341886765
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00043179151705489884
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007532120143830248
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007674412578298683
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.00047747003818020533
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.000494545130316419
+              }
+            ]
+          }
+        }
+      },
+      "pre_START_last_60ms": [
+        {
+          "elapsed": 11.04344299994409,
+          "height": 0.7821038557408828,
+          "rpy": [
+            0.0015900297081014646,
+            -0.004104175051053089
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 171.83339486887206,
+            "right": 189.5755034086421
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0006506311487679229
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006631622033443701
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00045969066546425793
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00047472793095599316
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0008546834783760204
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007351550293787186
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.000481285036923392
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0003378508981266319
+              }
+            ]
+          }
+        },
+        {
+          "elapsed": 11.063445161096752,
+          "height": 0.7817407681879074,
+          "rpy": [
+            0.0018459803031616723,
+            -0.005787633542975845
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 169.15868550598003,
+            "right": 187.8390841211648
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.000672576289192566
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006816342149233981
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00042804005735585984
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0004389095682328604
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0008072790625419613
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007610042618681817
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.000490238520185547
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004347087593770142
+              }
+            ]
+          }
+        },
+        {
+          "elapsed": 11.083444125950336,
+          "height": 0.7815199794701387,
+          "rpy": [
+            0.001994321253437853,
+            -0.007020699676966012
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 167.74306891249384,
+            "right": 185.12861468673532
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0006662116386716562
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006790618980531326
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00041528881226632255
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0004307091235240977
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007747273959696896
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007650698170402022
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004872449854333048
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00047565589071791713
+              }
+            ]
+          }
+        }
+      ],
+      "pre_START_both_floor_geometry_all": true,
+      "initial_qpos": [
+        0.0,
+        0.0,
+        0.7837021823953048,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.1,
+        0.0,
+        0.0,
+        0.3,
+        -0.2,
+        0.0,
+        -0.1,
+        0.0,
+        0.0,
+        0.3,
+        -0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sources_sha256": {
+        "spec.json": "3211639e3f22920fb5e71a4270e8de4faa580b00c1b51eacb8a9511f05990a0b",
+        "physics.jsonl": "196bc9a89523319d59d753de4f0721b8b9a7f9299edc84729dfd56efd5ada60e",
+        "sim.json": "8030d9ade949f1f3ea570333dac3612cd0ae36798ad1cc38f74637c1a7159416"
+      }
+    },
+    {
+      "run": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-grounded-default",
+      "release_at": 11.0,
+      "START_at": 11.1,
+      "selected": {
+        "last_fixture": {
+          "elapsed": 10.981767491903156,
+          "height": 0.7837021823953048,
+          "rpy": [
+            0.0,
+            0.0
+          ],
+          "support": true,
+          "original_logged_contact_count": {
+            "left": 1,
+            "right": 2
+          },
+          "original_logged_contact_force": {
+            "left": 46.01078216128134,
+            "right": 18.456436470711257
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -3.7544151665232055e-05
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.00013749281858517742
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00017391647504740298
+              }
+            ]
+          }
+        },
+        "first_unsupported": {
+          "elapsed": 11.001767192967236,
+          "height": 0.7834963337434362,
+          "rpy": [
+            -0.0004217741560911537,
+            3.8357396649228935e-06
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 1,
+            "right": 2
+          },
+          "original_logged_contact_force": {
+            "left": 14.939451656022673,
+            "right": 37.15194791446795
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0002316979656118252
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0003701140398861434
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -6.754168849993757e-05
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -7.821243011766048e-05
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -2.4254884039838324e-05
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.000556898975875241
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004921499205818537
+              }
+            ]
+          }
+        },
+        "last_before_START": {
+          "elapsed": 11.081767489667982,
+          "height": 0.7814891922106388,
+          "rpy": [
+            -0.0011383083860290616,
+            -0.0066568477840382115
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 190.56606069749205,
+            "right": 161.69009735321853
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007417154525765799
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0007094670768800033
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00047177431181306875
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.000433076260977174
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007330635833822921
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0006856047649327754
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004896663363968398
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004327157542574197
+              }
+            ]
+          }
+        },
+        "first_at_or_after_START": {
+          "elapsed": 11.10176694067195,
+          "height": 0.7813389349452501,
+          "rpy": [
+            -0.001048935461961439,
+            -0.00687590695817207
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 188.5722122864667,
+            "right": 161.92315097783685
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007373865032702228
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006964502320618909
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00047792528198476857
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0004288017565347744
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007294797077674461
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0006786574728166661
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004829578930996238
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00042197121115868704
+              }
+            ]
+          }
+        }
+      },
+      "pre_START_last_60ms": [
+        {
+          "elapsed": 11.041765833739191,
+          "height": 0.7820402647661032,
+          "rpy": [
+            -0.0009782664701731706,
+            -0.003933116609495193
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 197.89297555556158,
+            "right": 164.67254150743088
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007800746976395654
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.000778056708053791
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00041776327464005097
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00041534168713712374
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0006879067073985714
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0006422982295752845
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0006642398740044067
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.000609509700616461
+              }
+            ]
+          }
+        },
+        {
+          "elapsed": 11.061767778825015,
+          "height": 0.7816978143209822,
+          "rpy": [
+            -0.0011136082704290829,
+            -0.0055336768648643776
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 193.40301951098917,
+            "right": 163.06997821355202
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007536702380491192
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0007335635051899233
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00045730601300617967
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00043317793357514674
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.000733870778439674
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0006890453393952915
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0005306830069950882
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004768924801418278
+              }
+            ]
+          }
+        },
+        {
+          "elapsed": 11.081767489667982,
+          "height": 0.7814891922106388,
+          "rpy": [
+            -0.0011383083860290616,
+            -0.0066568477840382115
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 190.56606069749205,
+            "right": 161.69009735321853
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007417154525765799
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0007094670768800033
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00047177431181306875
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.000433076260977174
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007330635833822921
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0006856047649327754
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004896663363968398
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004327157542574197
+              }
+            ]
+          }
+        }
+      ],
+      "pre_START_both_floor_geometry_all": true,
+      "initial_qpos": [
+        0.0,
+        0.0,
+        0.7837021823953048,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.1,
+        0.0,
+        0.0,
+        0.3,
+        -0.2,
+        0.0,
+        -0.1,
+        0.0,
+        0.0,
+        0.3,
+        -0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sources_sha256": {
+        "spec.json": "2d047e4d5a8bdd793198ade4cbea9569a84925da057bd4ecef06dacbc0492009",
+        "physics.jsonl": "81d85e1bab6428b09c6315e4f3a5c559245f28c0d6147a46ed9120f6cf2e98f5",
+        "sim.json": "a67b483e53facc4efaf3ed70ea4dfeaa67f6a8ffe2576d00437fa1b06f16a24c"
+      }
+    },
+    {
+      "run": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-grounded-perturbed",
+      "release_at": 11.0,
+      "START_at": 11.1,
+      "selected": {
+        "last_fixture": {
+          "elapsed": 10.980507174972445,
+          "height": 0.784159553003816,
+          "rpy": [
+            0.0,
+            0.0
+          ],
+          "support": true,
+          "original_logged_contact_count": {
+            "left": 0,
+            "right": 0
+          },
+          "original_logged_contact_force": {
+            "left": 0.0,
+            "right": 0.0
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [],
+            "right": []
+          }
+        },
+        "first_unsupported": {
+          "elapsed": 11.000509930308908,
+          "height": 0.7839474001808349,
+          "rpy": [
+            0.00014976634340910713,
+            -4.719061241598836e-06
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 1,
+            "right": 0
+          },
+          "original_logged_contact_force": {
+            "left": 46.59085232788324,
+            "right": 0.0
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.00013167863714354851
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -2.0707261954996774e-05
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00037488240062403307
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00024171675039776682
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.00020697381319183163
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.00014621576177595904
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0001342921850514987
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -6.13825233524495e-05
+              }
+            ]
+          }
+        },
+        "last_before_START": {
+          "elapsed": 11.080507206264883,
+          "height": 0.7815918780684543,
+          "rpy": [
+            0.00013680519291757313,
+            -0.009951112486263975
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 185.13618017329856,
+            "right": 170.33731365957985
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007338402901964558
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006925753106532878
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00046996848711959496
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0004204505116677899
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007407853136242549
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007169595120731223
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004740040737251051
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00044541311186374524
+              }
+            ]
+          }
+        },
+        "first_at_or_after_START": {
+          "elapsed": 11.100507296156138,
+          "height": 0.7814194425978386,
+          "rpy": [
+            0.00020619991683873038,
+            -0.010843666198881696
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 183.52920490771726,
+            "right": 169.62725958923545
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007246330567379179
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006885340591963251
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.0004648517390809471
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0004215329420310379
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007329376088534836
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007147703633978491
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004741030546659237
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00045230236011916444
+              }
+            ]
+          }
+        }
+      },
+      "pre_START_last_60ms": [
+        {
+          "elapsed": 11.040508448146284,
+          "height": 0.7822780892704652,
+          "rpy": [
+            0.00010889606776667496,
+            -0.00555979771831144
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 189.9028900138523,
+            "right": 173.356517026287
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007187207619045446
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006578977359242072
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00054832151608531
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0004753338849089071
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007544139250428355
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007137485089045844
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.00046655185195952544
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00041775335259362
+              }
+            ]
+          }
+        },
+        {
+          "elapsed": 11.060509661212564,
+          "height": 0.781849583357769,
+          "rpy": [
+            9.64894289377943e-05,
+            -0.008058653994663297
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 187.8338381271531,
+            "right": 171.83914263712012
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007414071752037633
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006928104129391077
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.0004881459776702136
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00042982986295262825
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007513701860407977
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007203293470932964
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.00047235850797966005
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004351095012426571
+              }
+            ]
+          }
+        },
+        {
+          "elapsed": 11.080507206264883,
+          "height": 0.7815918780684543,
+          "rpy": [
+            0.00013680519291757313,
+            -0.009951112486263975
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 185.13618017329856,
+            "right": 170.33731365957985
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007338402901964558
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006925753106532878
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00046996848711959496
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0004204505116677899
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007407853136242549
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007169595120731223
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004740040737251051
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00044541311186374524
+              }
+            ]
+          }
+        }
+      ],
+      "pre_START_both_floor_geometry_all": true,
+      "initial_qpos": [
+        0.0,
+        0.0,
+        0.784159553003816,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.1,
+        0.012622064772118448,
+        0.013639461402385224,
+        0.302116800120898,
+        -0.21135203742961894,
+        -0.014383864119947076,
+        -0.1041912324729839,
+        0.009854798980781836,
+        0.014840373699350727,
+        0.30618177727862633,
+        -0.20816031666334056,
+        -0.014999853098260551,
+        -0.008048593770006524,
+        0.006302505552399614,
+        0.014859110335423054,
+        0.009754317602356751,
+        -0.004318549749975979,
+        -0.014420962378193352,
+        -0.011264808701575141,
+        0.002248158144944285,
+        0.013694178760914414,
+        0.01254983457804084,
+        -0.00013276963935605814,
+        -0.012693306062627559,
+        -0.013583675430099357,
+        -0.001985276251466595,
+        0.01143837675719404,
+        0.014345638926067545,
+        0.004063586824618035
+      ],
+      "sources_sha256": {
+        "spec.json": "3419bfe0706f6ebdd33e0dbe10611df9fac870466a8b38a5140c2959f5368fd8",
+        "physics.jsonl": "0ef206e73538bd86010f46d695d59d9d3814d85b11c35858b899dc363b77318d",
+        "sim.json": "58bbe6384d8075642e504bf09470a7713155075575ffa8c204646f8cb3ea9470"
+      }
+    },
+    {
+      "run": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-grounded-upper",
+      "release_at": 11.0,
+      "START_at": 11.1,
+      "selected": {
+        "last_fixture": {
+          "elapsed": 10.98073153803125,
+          "height": 0.7837021823953048,
+          "rpy": [
+            0.0,
+            0.0
+          ],
+          "support": true,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 2
+          },
+          "original_logged_contact_force": {
+            "left": 104.77730100228871,
+            "right": 16.643722336650242
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -3.5569363734553813e-06
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -6.0477017443163854e-05
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00010586093136366517
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00017416502864731325
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -9.434802662537569e-05
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00012404498241326122
+              }
+            ]
+          }
+        },
+        "first_unsupported": {
+          "elapsed": 11.000728273298591,
+          "height": 0.7835750429571834,
+          "rpy": [
+            0.0003605884442889354,
+            -4.128141847558891e-05
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 2
+          },
+          "original_logged_contact_force": {
+            "left": 117.27775289281988,
+            "right": 51.633799682745845
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -5.1687624421196086e-05
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -2.4052022230182206e-05
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00023120618377781964
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.000198043461148603
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -8.18754595666429e-05
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.00011485328467683142
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.00034249692589089203
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00038207031602311824
+              }
+            ]
+          }
+        },
+        "last_before_START": {
+          "elapsed": 11.080729602370411,
+          "height": 0.7815249744075375,
+          "rpy": [
+            -0.0003741961537142705,
+            -0.007212802260470604
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 183.2863871362086,
+            "right": 170.364514896948
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007187418625100228
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006968733915721148
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00045243443111665
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0004261922659911611
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007351954114160194
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007326594494314149
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004699616039931997
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004669184496116736
+              }
+            ]
+          }
+        },
+        "first_at_or_after_START": {
+          "elapsed": 11.100727980025113,
+          "height": 0.7813697894403734,
+          "rpy": [
+            -0.00045284879577928426,
+            -0.007619904765302235
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 182.1647858782878,
+            "right": 168.84727616003926
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007132068160349446
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006904996180471376
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.0004565234979965324
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0004292748604111619
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007294434104416657
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.000721520526199281
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004692539180841072
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004597464569932449
+              }
+            ]
+          }
+        }
+      },
+      "pre_START_last_60ms": [
+        {
+          "elapsed": 11.040727976243943,
+          "height": 0.7821490404302953,
+          "rpy": [
+            -3.593056674197206e-05,
+            -0.004186119705737915
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 187.4514269065573,
+            "right": 175.90367630873897
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0006650258961802364
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006427991795102629
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00042623395962965074
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0003995618996256783
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0006976391487108968
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007122591431110393
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0005494094417534323
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.000566953435033604
+              }
+            ]
+          }
+        },
+        {
+          "elapsed": 11.060728498268872,
+          "height": 0.7817555831407244,
+          "rpy": [
+            -0.00025722265479875654,
+            -0.005919051614195256
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 185.54996132189308,
+            "right": 173.31796653839262
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007184254938841185
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.000697417267767282
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.0004435029830636766
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0004182931117234735
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007365897098298322
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007417498778218559
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004851299902076554
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004913221917980824
+              }
+            ]
+          }
+        },
+        {
+          "elapsed": 11.080729602370411,
+          "height": 0.7815249744075375,
+          "rpy": [
+            -0.0003741961537142705,
+            -0.007212802260470604
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 183.2863871362086,
+            "right": 170.364514896948
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007187418625100228
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006968733915721148
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00045243443111665
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0004261922659911611
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007351954114160194
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007326594494314149
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004699616039931997
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004669184496116736
+              }
+            ]
+          }
+        }
+      ],
+      "pre_START_both_floor_geometry_all": true,
+      "initial_qpos": [
+        0.0,
+        0.0,
+        0.7837021823953048,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.1,
+        0.0,
+        0.0,
+        0.3,
+        -0.2,
+        0.0,
+        -0.1,
+        0.0,
+        0.0,
+        0.3,
+        -0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.012,
+        0.006483627670417678,
+        -0.004993762038565709,
+        -0.011879909959205345,
+        -0.007843723450363344,
+        0.003403946225558715,
+        0.011522043439804392,
+        0.009046827052119656,
+        -0.0017460004057033626,
+        -0.010933563142616124,
+        -0.01006885834891743,
+        5.310837585660943e-05,
+        0.010126247504789906,
+        0.010889361377402354
+      ],
+      "sources_sha256": {
+        "spec.json": "0051040feaaa032ac24024ba19b60135c0217fa8276a39d852d00c070d84c25e",
+        "physics.jsonl": "c51f59b1fa8ed8b4754df9686b20b78abb82e5ba0b9f62dcfdc0c6861ba6327a",
+        "sim.json": "60fd314be90ebb969f1e2d6c98aaba34e77789833c45ee9e9424641e1830a414"
+      }
+    },
+    {
+      "run": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-ground-contact-probe",
+      "release_at": 10.4,
+      "START_at": 11.1,
+      "selected": {
+        "last_fixture": {
+          "elapsed": 10.383830138947815,
+          "height": 0.784159553003816,
+          "rpy": [
+            0.0,
+            0.0
+          ],
+          "support": true,
+          "original_logged_contact_count": {
+            "left": 2,
+            "right": 0
+          },
+          "original_logged_contact_force": {
+            "left": 52.44496539773114,
+            "right": 0.0
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -1.7795582283214838e-05
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -3.575021411221079e-05
+              }
+            ],
+            "right": []
+          }
+        },
+        "first_unsupported": {
+          "elapsed": 10.403830766677856,
+          "height": 0.7839562638044095,
+          "rpy": [
+            0.00031056902695153,
+            -8.103182123859285e-06
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 2,
+            "right": 0
+          },
+          "original_logged_contact_force": {
+            "left": 58.76462250330057,
+            "right": 0.0
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.00011739457690297574
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.00010253644220892862
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00017870987839679105
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00016088011676393312
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.00019530404945343038
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0002338997604674894
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -4.852425371956997e-05
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -9.483910693643734e-05
+              }
+            ]
+          }
+        },
+        "last_before_START": {
+          "elapsed": 11.083830018993467,
+          "height": 0.7456489342686908,
+          "rpy": [
+            0.0034326427252982863,
+            0.27421902364649087
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 149.778571621924,
+            "right": 140.8714699690577
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0004371667874341128
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.00043264228201231585
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.0003855277307076013
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0003800983242014484
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0004380041658099054
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.00045590851130252515
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004140014262061604
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00043548664079730553
+              }
+            ]
+          }
+        },
+        "first_at_or_after_START": {
+          "elapsed": 11.103831116575748,
+          "height": 0.7402355705616582,
+          "rpy": [
+            0.0036754539752586824,
+            0.298077947825207
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 146.34472089357274,
+            "right": 137.6254041981602
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0004018024077713225
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0003988149497288337
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00037396921357183126
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0003703842639208475
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0004010998195242447
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0004210572205811487
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004039401297100736
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00042788901097836046
+              }
+            ]
+          }
+        }
+      },
+      "pre_START_last_60ms": [
+        {
+          "elapsed": 11.04383023781702,
+          "height": 0.7545577111833002,
+          "rpy": [
+            0.002991353138640444,
+            0.23085112276711944
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 155.63667240012694,
+            "right": 146.44262752187927
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.000493253875620883
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0004860695507185207
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00040461795645114953
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00039599676656831406
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0004968579879071474
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0005114872951073038
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004304382771090831
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004479934457492741
+              }
+            ]
+          }
+        },
+        {
+          "elapsed": 11.063829983584583,
+          "height": 0.7503976179382028,
+          "rpy": [
+            0.0032050124278589246,
+            0.2518342110828457
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 152.86805281581562,
+            "right": 143.8027275018414
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0004673068416514948
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0004613989364947715
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00039571118306444813
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00038862169687638084
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0004694733133653725
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0004856105423247962
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004228116349605541
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004421763097118654
+              }
+            ]
+          }
+        },
+        {
+          "elapsed": 11.083830018993467,
+          "height": 0.7456489342686908,
+          "rpy": [
+            0.0034326427252982863,
+            0.27421902364649087
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 149.778571621924,
+            "right": 140.8714699690577
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0004371667874341128
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.00043264228201231585
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.0003855277307076013
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0003800983242014484
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0004380041658099054
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.00045590851130252515
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004140014262061604
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00043548664079730553
+              }
+            ]
+          }
+        }
+      ],
+      "pre_START_both_floor_geometry_all": true,
+      "initial_qpos": [
+        0.0,
+        0.0,
+        0.784159553003816,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.1,
+        0.012622064772118448,
+        0.013639461402385224,
+        0.302116800120898,
+        -0.21135203742961894,
+        -0.014383864119947076,
+        -0.1041912324729839,
+        0.009854798980781836,
+        0.014840373699350727,
+        0.30618177727862633,
+        -0.20816031666334056,
+        -0.014999853098260551,
+        -0.008048593770006524,
+        0.006302505552399614,
+        0.014859110335423054,
+        0.009754317602356751,
+        -0.004318549749975979,
+        -0.014420962378193352,
+        -0.011264808701575141,
+        0.002248158144944285,
+        0.013694178760914414,
+        0.01254983457804084,
+        -0.00013276963935605814,
+        -0.012693306062627559,
+        -0.013583675430099357,
+        -0.001985276251466595,
+        0.01143837675719404,
+        0.014345638926067545,
+        0.004063586824618035
+      ],
+      "sources_sha256": {
+        "spec.json": "eebcfd4676da58b2b6c1f65ce70477bcedb39b1070def968b1f0fc3722427635",
+        "physics.jsonl": "d27e5543a47244606ae378403a127a9b84b8baa1f6658d86b6c19587e6c507b7",
+        "sim.json": "04b1dd19a3d89890a3a63c0464667d965698b0ed952c67af97e452aa4e780706"
+      }
+    },
+    {
+      "run": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-ground-contact-probe",
+      "release_at": 10.4,
+      "START_at": 11.1,
+      "selected": {
+        "last_fixture": {
+          "elapsed": 10.383797544054687,
+          "height": 0.784159553003816,
+          "rpy": [
+            0.0,
+            0.0
+          ],
+          "support": true,
+          "original_logged_contact_count": {
+            "left": 0,
+            "right": 2
+          },
+          "original_logged_contact_force": {
+            "left": 0.0,
+            "right": 18.54781169682564
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -7.634832218121525e-05
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -8.198147386781745e-05
+              }
+            ]
+          }
+        },
+        "first_unsupported": {
+          "elapsed": 10.40379838226363,
+          "height": 0.7839248299308422,
+          "rpy": [
+            0.00016737914797849488,
+            4.240179325423853e-05
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 2,
+            "right": 0
+          },
+          "original_logged_contact_force": {
+            "left": 15.428377743382288,
+            "right": 0.0
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.00016564017654099438
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.00011795497979693367
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00025375428670580246
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0001965320506129289
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.00013676598528715358
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.00015572026750238898
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.00028830135168293313
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.000311046490341217
+              }
+            ]
+          }
+        },
+        "last_before_START": {
+          "elapsed": 11.083798876032233,
+          "height": 0.7438499404438269,
+          "rpy": [
+            -0.0006774902564454198,
+            0.28245288852643435
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 143.18703662738739,
+            "right": 145.1611684433948
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0004083744570982711
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.00039650975437862095
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.000382290114948349
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0003680524716847709
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.000451099788480072
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0004621682753445473
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004189607847048136
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004322429689421854
+              }
+            ]
+          }
+        },
+        "first_at_or_after_START": {
+          "elapsed": 11.103796697221696,
+          "height": 0.738182690737412,
+          "rpy": [
+            -0.000730477959103402,
+            0.30681876475590725
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 139.87282147683447,
+            "right": 141.56357479579324
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0003707085116315739
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0003582442997824937
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.0003719208113302534
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0003569637571113537
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.00041445451757431053
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.000425414752408859
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004094117946554501
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00042256407645690965
+              }
+            ]
+          }
+        }
+      },
+      "pre_START_last_60ms": [
+        {
+          "elapsed": 11.04379810206592,
+          "height": 0.7531806590325895,
+          "rpy": [
+            -0.0005696876329901605,
+            0.23815943986458024
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 148.90841162797688,
+            "right": 151.38490460560033
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0004680072467553682
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.00045709528897817497
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00039946544411245937
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0003863710947798254
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0005094660498191723
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0005208904247488806
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.00043464800669216607
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004483572566078174
+              }
+            ]
+          }
+        },
+        {
+          "elapsed": 11.063797798007727,
+          "height": 0.7488228837926354,
+          "rpy": [
+            -0.0006238287998322294,
+            0.25959145869894534
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 146.177021682112,
+            "right": 148.4497678411198
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0004404880835866985
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.00042914437860322365
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.0003914490659764685
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0003778366199963029
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0004823305560086163
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0004935581398065802
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.00042737573859465746
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004408488391522162
+              }
+            ]
+          }
+        },
+        {
+          "elapsed": 11.083798876032233,
+          "height": 0.7438499404438269,
+          "rpy": [
+            -0.0006774902564454198,
+            0.28245288852643435
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 143.18703662738739,
+            "right": 145.1611684433948
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0004083744570982711
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.00039650975437862095
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.000382290114948349
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0003680524716847709
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.000451099788480072
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0004621682753445473
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004189607847048136
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004322429689421854
+              }
+            ]
+          }
+        }
+      ],
+      "pre_START_both_floor_geometry_all": true,
+      "initial_qpos": [
+        0.0,
+        0.0,
+        0.784159553003816,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.1,
+        0.012622064772118448,
+        0.013639461402385224,
+        0.302116800120898,
+        -0.21135203742961894,
+        -0.014383864119947076,
+        -0.1041912324729839,
+        0.009854798980781836,
+        0.014840373699350727,
+        0.30618177727862633,
+        -0.20816031666334056,
+        -0.014999853098260551,
+        -0.008048593770006524,
+        0.006302505552399614,
+        0.014859110335423054,
+        0.009754317602356751,
+        -0.004318549749975979,
+        -0.014420962378193352,
+        -0.011264808701575141,
+        0.002248158144944285,
+        0.013694178760914414,
+        0.01254983457804084,
+        -0.00013276963935605814,
+        -0.012693306062627559,
+        -0.013583675430099357,
+        -0.001985276251466595,
+        0.01143837675719404,
+        0.014345638926067545,
+        0.004063586824618035
+      ],
+      "sources_sha256": {
+        "spec.json": "08e4b80ca6d59e1e4ebcb3e39b288f0c11cccd32848d9513b731354c1c137483",
+        "physics.jsonl": "74c783b506bc5946ecb853d5514f3d2f20975be13d792f378835c96822c4652e",
+        "sim.json": "a266f8f86363d8db987dcc43a788f98a08f470cbc9b584d37e75e8e4a946a65a"
+      }
+    },
+    {
+      "run": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-ground-contact-short",
+      "release_at": 11.0,
+      "START_at": 11.1,
+      "selected": {
+        "last_fixture": {
+          "elapsed": 10.980261875782162,
+          "height": 0.784159553003816,
+          "rpy": [
+            0.0,
+            0.0
+          ],
+          "support": true,
+          "original_logged_contact_count": {
+            "left": 0,
+            "right": 0
+          },
+          "original_logged_contact_force": {
+            "left": 0.0,
+            "right": 0.0
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [],
+            "right": []
+          }
+        },
+        "first_unsupported": {
+          "elapsed": 11.000264434609562,
+          "height": 0.7839474001801122,
+          "rpy": [
+            0.0001497663386888681,
+            -4.719060906114908e-06
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 1,
+            "right": 0
+          },
+          "original_logged_contact_force": {
+            "left": 46.59085118413519,
+            "right": 0.0
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.00013167855501585498
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -2.070725286403962e-05
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.0003748823878659052
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00024171682528372884
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0002069738697168871
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0001462157928010235
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0001342921812254273
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -6.138248892639028e-05
+              }
+            ]
+          }
+        },
+        "last_before_START": {
+          "elapsed": 11.080261163879186,
+          "height": 0.7815918780685767,
+          "rpy": [
+            0.00013680501853774967,
+            -0.009951112378648813
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 185.1361796828959,
+            "right": 170.33731470683406
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007338402852192878
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006925753129434975
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.0004699684832231458
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00042045051649219466
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007407853202191462
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007169595113850338
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004740040785637589
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004454131079628205
+              }
+            ]
+          }
+        },
+        "first_at_or_after_START": {
+          "elapsed": 11.100260085891932,
+          "height": 0.781419442600089,
+          "rpy": [
+            0.00020619972200906474,
+            -0.010843665993526996
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 183.52920432641065,
+            "right": 169.62726049744126
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007246330524852468
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006885340605992446
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.0004648517358787725
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00042153294561556986
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007329376147061457
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007147703635082122
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004741030587192682
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00045230235728174664
+              }
+            ]
+          }
+        }
+      },
+      "pre_START_last_60ms": [
+        {
+          "elapsed": 11.040263309609145,
+          "height": 0.7822780892711594,
+          "rpy": [
+            0.00010889593168449733,
+            -0.005559797743124953
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 189.9028892708067,
+            "right": 173.3565180083673
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007187207488248892
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006578977394016755
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.0005483215110811046
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0004753338997732495
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007544139376289552
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007137485074970125
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.00046655185705278806
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00041775334089445403
+              }
+            ]
+          }
+        },
+        {
+          "elapsed": 11.0602659387514,
+          "height": 0.7818495833578415,
+          "rpy": [
+            9.648927483102892e-05,
+            -0.00805865398751357
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 187.8338375195142,
+            "right": 171.83914372785645
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007414071686050383
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006928104163069727
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.0004881459730207557
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00042982987026307564
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007513701939235928
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007203293451081378
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.00047235851348132515
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004351094949027806
+              }
+            ]
+          }
+        },
+        {
+          "elapsed": 11.080261163879186,
+          "height": 0.7815918780685767,
+          "rpy": [
+            0.00013680501853774967,
+            -0.009951112378648813
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 185.1361796828959,
+            "right": 170.33731470683406
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0007338402852192878
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006925753129434975
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.0004699684832231458
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00042045051649219466
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007407853202191462
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007169595113850338
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004740040785637589
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004454131079628205
+              }
+            ]
+          }
+        }
+      ],
+      "pre_START_both_floor_geometry_all": true,
+      "initial_qpos": [
+        0.0,
+        0.0,
+        0.784159553003816,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.1,
+        0.012622064772118448,
+        0.013639461402385224,
+        0.302116800120898,
+        -0.21135203742961894,
+        -0.014383864119947076,
+        -0.1041912324729839,
+        0.009854798980781836,
+        0.014840373699350727,
+        0.30618177727862633,
+        -0.20816031666334056,
+        -0.014999853098260551,
+        -0.008048593770006524,
+        0.006302505552399614,
+        0.014859110335423054,
+        0.009754317602356751,
+        -0.004318549749975979,
+        -0.014420962378193352,
+        -0.011264808701575141,
+        0.002248158144944285,
+        0.013694178760914414,
+        0.01254983457804084,
+        -0.00013276963935605814,
+        -0.012693306062627559,
+        -0.013583675430099357,
+        -0.001985276251466595,
+        0.01143837675719404,
+        0.014345638926067545,
+        0.004063586824618035
+      ],
+      "sources_sha256": {
+        "spec.json": "373a7e4dbfc9011b7881a88c200d436db34030ce95b3675a9d460ca9ec7ec631",
+        "physics.jsonl": "ce508d5f867c719fa10fa0c28719b8f01c02c51aa386ca7835a1edb89001f076",
+        "sim.json": "1e6e0e0720192d3305a3d7f510f57f6f3068aa7b0160a374a10d3c2313eac223"
+      }
+    },
+    {
+      "run": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-ground-contact-short",
+      "release_at": 11.0,
+      "START_at": 11.1,
+      "selected": {
+        "last_fixture": {
+          "elapsed": 10.984436456114054,
+          "height": 0.784159553003816,
+          "rpy": [
+            0.0,
+            0.0
+          ],
+          "support": true,
+          "original_logged_contact_count": {
+            "left": 0,
+            "right": 2
+          },
+          "original_logged_contact_force": {
+            "left": 0.0,
+            "right": 69.06891843888499
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -6.432848227424636e-05
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -1.3606262217322716e-05
+              }
+            ]
+          }
+        },
+        "first_unsupported": {
+          "elapsed": 11.004432268906385,
+          "height": 0.7839474890098382,
+          "rpy": [
+            0.000305574057960936,
+            -2.0067620432864416e-05
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 1,
+            "right": 1
+          },
+          "original_logged_contact_force": {
+            "left": 33.12192381602263,
+            "right": 14.20646044573343
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.00010444751256425116
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -8.474104961324249e-05
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00014887751655926883
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00012522976101805774
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.00027349642468958973
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.00012246928564556888
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0002117549562494726
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -3.052238939664758e-05
+              }
+            ]
+          }
+        },
+        "last_before_START": {
+          "elapsed": 11.084432463161647,
+          "height": 0.7815976147114765,
+          "rpy": [
+            0.0008068025948271123,
+            -0.01003374704614969
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 169.13590596387968,
+            "right": 186.34940781397938
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0006794256456879371
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006711744560849156
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00042936152752699654
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00041946010000336927
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007623130892755832
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007804892183720788
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004682596949765463
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004900710498923445
+              }
+            ]
+          }
+        },
+        "first_at_or_after_START": {
+          "elapsed": 11.10443253396079,
+          "height": 0.7814236411343242,
+          "rpy": [
+            0.0008348510254038519,
+            -0.010945547691366802
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 167.8361040475,
+            "right": 185.30788500844
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0006695412364638434
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006692701140070213
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.0004234412133491362
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00042311586640094486
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007514220603688877
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007788778106252022
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.00046761170700036336
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0005005586073079443
+              }
+            ]
+          }
+        }
+      },
+      "pre_START_last_60ms": [
+        {
+          "elapsed": 11.044434264302254,
+          "height": 0.7822878569148325,
+          "rpy": [
+            0.0007089750572261523,
+            -0.005594025541589636
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 172.74563180364586,
+            "right": 190.0590342873004
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0006651290911009111
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006227600993451632
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.000491349949545499
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.0004405071594386035
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0008106762395041585
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007799779465442946
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004332589994696127
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0003964210479177775
+              }
+            ]
+          }
+        },
+        {
+          "elapsed": 11.06443414511159,
+          "height": 0.7818574325280864,
+          "rpy": [
+            0.0007638962145534508,
+            -0.008117598913805061
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 171.44481718503462,
+            "right": 188.20184425136722
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0006878631943830369
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006664953737048679
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00044606233693786617
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00042042095212406396
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007814701414717981
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007835972898495502
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004612310158620776
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.00046378359391538015
+              }
+            ]
+          }
+        },
+        {
+          "elapsed": 11.084432463161647,
+          "height": 0.7815976147114765,
+          "rpy": [
+            0.0008068025948271123,
+            -0.01003374704614969
+          ],
+          "support": false,
+          "original_logged_contact_count": {
+            "left": 4,
+            "right": 4
+          },
+          "original_logged_contact_force": {
+            "left": 169.13590596387968,
+            "right": 186.34940781397938
+          },
+          "applied_support_force": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "recomputed_floor_foot_pairs": {
+            "left": [
+              {
+                "geom1": 0,
+                "geom2": 15,
+                "distance_m": -0.0006794256456879371
+              },
+              {
+                "geom1": 0,
+                "geom2": 16,
+                "distance_m": -0.0006711744560849156
+              },
+              {
+                "geom1": 0,
+                "geom2": 17,
+                "distance_m": -0.00042936152752699654
+              },
+              {
+                "geom1": 0,
+                "geom2": 18,
+                "distance_m": -0.00041946010000336927
+              }
+            ],
+            "right": [
+              {
+                "geom1": 0,
+                "geom2": 30,
+                "distance_m": -0.0007623130892755832
+              },
+              {
+                "geom1": 0,
+                "geom2": 31,
+                "distance_m": -0.0007804892183720788
+              },
+              {
+                "geom1": 0,
+                "geom2": 32,
+                "distance_m": -0.0004682596949765463
+              },
+              {
+                "geom1": 0,
+                "geom2": 33,
+                "distance_m": -0.0004900710498923445
+              }
+            ]
+          }
+        }
+      ],
+      "pre_START_both_floor_geometry_all": true,
+      "initial_qpos": [
+        0.0,
+        0.0,
+        0.784159553003816,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.1,
+        0.012622064772118448,
+        0.013639461402385224,
+        0.302116800120898,
+        -0.21135203742961894,
+        -0.014383864119947076,
+        -0.1041912324729839,
+        0.009854798980781836,
+        0.014840373699350727,
+        0.30618177727862633,
+        -0.20816031666334056,
+        -0.014999853098260551,
+        -0.008048593770006524,
+        0.006302505552399614,
+        0.014859110335423054,
+        0.009754317602356751,
+        -0.004318549749975979,
+        -0.014420962378193352,
+        -0.011264808701575141,
+        0.002248158144944285,
+        0.013694178760914414,
+        0.01254983457804084,
+        -0.00013276963935605814,
+        -0.012693306062627559,
+        -0.013583675430099357,
+        -0.001985276251466595,
+        0.01143837675719404,
+        0.014345638926067545,
+        0.004063586824618035
+      ],
+      "sources_sha256": {
+        "spec.json": "dfd259cd2a308306bdca362fc9115d734c5750d4a3ed14ce9473d52af06c0b4e",
+        "physics.jsonl": "83958428857d1f076be7e129e59feb90eb08aac78e79903ace11fabd0c2bebe4",
+        "sim.json": "7de448adca25b3310e018b9c56ae8f2ac93512e35d3975a4cc040b142f13d4a2"
+      }
+    }
+  ]
+}

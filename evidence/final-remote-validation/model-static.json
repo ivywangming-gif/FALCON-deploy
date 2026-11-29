@@ -1,0 +1,92 @@
+{
+  "scope": "Static source, MuJoCo model compilation and rigid-body mass composition only; no DDS, no physics step, no policy inference.",
+  "scene": "humanoidverse/data/robots/g1/scene_g1_29dof_freebase.xml",
+  "scene_include": "g1_29dof_old_freebase.xml",
+  "reference_math": "Upper target after takeover = reference14 + 0.25 * clipped ONNX action[15:29]. Wrist references zero; ONNX wrist residual remains enabled.",
+  "global_wrist_indices": [
+    19,
+    20,
+    21,
+    26,
+    27,
+    28
+  ],
+  "reference_shoulder_elbow_indices": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    8,
+    9,
+    10
+  ],
+  "reference_wrist_indices": [
+    4,
+    5,
+    6,
+    11,
+    12,
+    13
+  ],
+  "resource_meshes": 36,
+  "missing_meshes": [],
+  "assets": {
+    "humanoidverse/data/robots/g1/g1_29dof_old_freebase.xml": {
+      "sha256": "069e1a976ce6cd6e0a3dad5cb760ae46070d2b8e6c37a0340376016d9a17baed",
+      "matches_original": true
+    },
+    "humanoidverse/data/robots/g1/g1_29dof.xml": {
+      "sha256": "439c1ec0806583d73b492da9484b0cb9e9eae215e0d9506e3c2fa69016733532",
+      "matches_original": true
+    },
+    "humanoidverse/data/robots/g1/g1_29dof.urdf": {
+      "sha256": "56d0c7b4e44351ee8e89e7b1f1fcc8b02d5ec5cd191e43239d2b06f039e75860",
+      "matches_original": true
+    }
+  },
+  "mass_composition": {
+    "left": {
+      "urdf_wrist_yaw_mass_kg": 0.08457647,
+      "urdf_hand_mass_kg": 0.17,
+      "merged_mass_kg": 0.25457647,
+      "merged_com_m": [
+        0.07082443020105138,
+        0.00019174529120036596,
+        0.0016174161391889757
+      ],
+      "merged_principal_inertia_kg_m2": [
+        0.00014756636246160792,
+        0.0005599934297835058,
+        0.0006461126029648074
+      ],
+      "mjcf_merged_inertial": {
+        "pos": "0.0708244 0.000191745 0.00161742",
+        "quat": "0.510571 0.526295 0.468078 0.493188",
+        "mass": "0.254576",
+        "diaginertia": "0.000646113 0.000559993 0.000147566"
+      }
+    },
+    "right": {
+      "urdf_wrist_yaw_mass_kg": 0.08457647,
+      "urdf_hand_mass_kg": 0.17,
+      "merged_mass_kg": 0.25457647,
+      "merged_com_m": [
+        0.07082443020105138,
+        -0.00019174529120036596,
+        0.0016174161391889757
+      ],
+      "merged_principal_inertia_kg_m2": [
+        0.00014756636246160792,
+        0.0005599934297835058,
+        0.0006461126029648074
+      ],
+      "mjcf_merged_inertial": {
+        "pos": "0.0708244 -0.000191745 0.00161742",
+        "quat": "0.493188 0.468078 0.526295 0.510571",
+        "mass": "0.254576",
+        "diaginertia": "0.000646113 0.000559993 0.000147566"
+      }
+    }
+  }
+}

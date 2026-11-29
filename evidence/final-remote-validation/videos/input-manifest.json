@@ -1,0 +1,110 @@
+{
+  "method": "Recorded qpos held at latest sample, mj_forward only; no physics integration",
+  "start_elapsed_s": 0,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "speed": 1,
+  "sample_selection": "latest recorded physical sample at or before common elapsed time; initial_qpos before first sample",
+  "velocity_method": "recorded free-base world linear qvel rotated into heading frame; yaw rate from gradient of unwrapped recorded heading vs recorded elapsed time",
+  "target_method": "latest logged controller lin/ang commands; no stick-derived command substitution",
+  "remote_method": "TX from publication log, RX from controller telemetry; schedule labels are context only",
+  "replay_disclosure": "Offline recorded MuJoCo replay, not a camera capture or fresh policy/simulation run",
+  "scene": "/home/ivy/robotics/FALCON-deploy/humanoidverse/data/robots/g1/scene_g1_29dof_freebase.xml",
+  "scene_sha256": "8182b089b4105124c061333dcb51bf0c3b714dd7233631e1dd317c97a2abc7dd",
+  "renderer_source_sha256": "bf083a578286a7c678cd640a151aa668a1f8c15b6378629ff4846d14c922ff49",
+  "modified": {
+    "run": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-grounded-default",
+    "variant": "M",
+    "recorded_interval_s": [
+      0.0034449133090674877,
+      142.18344114301726
+    ],
+    "physical_frames": 7110,
+    "end_status": "END",
+    "end_reason": "recording ended",
+    "sources_sha256": {
+      "spec.json": "3211639e3f22920fb5e71a4270e8de4faa580b00c1b51eacb8a9511f05990a0b",
+      "summary.json": "ae79d850acd6929717b1f713d6cf05771135fb234a58dc7707a02f7aa4318894",
+      "sim.json": "8030d9ade949f1f3ea570333dac3612cd0ae36798ad1cc38f74637c1a7159416",
+      "frames.npz": "8f9e3caa27bcf0d7784b89a8869dff8a9ad30a5ad7c4e56ad087bd039d87f2fa",
+      "physics.jsonl": "196bc9a89523319d59d753de4f0721b8b9a7f9299edc84729dfd56efd5ada60e",
+      "remote-tx.jsonl": "a01ca947867e3874873fcec1ea36b342bb8a54526bf9e218c825228b2d5959a4",
+      "timing.jsonl": "325c89bfe9dfe06758f3e7e91c4a61bd70e58eec78e172cbec4a24ce4e8eb8c5",
+      "M-control.jsonl": "cb7b20ea27d41d15de4d0138bd700d422e9816db928b7e79ac2eebdb6a4682f8",
+      "control-start": "9cb2d21c324405168b677e9d19131facf53eb37718474152b5ab9653c0152207"
+    }
+  },
+  "original": {
+    "run": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-grounded-default",
+    "variant": "A",
+    "recorded_interval_s": [
+      0.0017685131169855595,
+      142.0817680968903
+    ],
+    "physical_frames": 7105,
+    "end_status": "END",
+    "end_reason": "duration",
+    "sources_sha256": {
+      "spec.json": "2d047e4d5a8bdd793198ade4cbea9569a84925da057bd4ecef06dacbc0492009",
+      "summary.json": "5c7f4bf4bb4846f13e2c1f9be443ba0dea06bda51dbba201ba904bc00c48d83b",
+      "sim.json": "a67b483e53facc4efaf3ed70ea4dfeaa67f6a8ffe2576d00437fa1b06f16a24c",
+      "frames.npz": "f740bf029842b1581dd6428a43c641c6f41772267d088545b7bc8016b48bd27f",
+      "physics.jsonl": "81d85e1bab6428b09c6315e4f3a5c559245f28c0d6147a46ed9120f6cf2e98f5",
+      "remote-tx.jsonl": "3bc9c171fcf70319cdb3d5fcaee4a3c5a230ba5e9cf89294f05a804dc014b2da",
+      "A-control.jsonl": "1569fed9cb3d0b023cda7d9ae798e351ec7f07a8dca906f2e97cea0b95a7c47a",
+      "A-control-summary.json": "3df7fae3d2e846065c5b778c407fa3b36d4fb60702cdecc404bf749b3c761665",
+      "control-start": "89df7f19463b1a9a1ca10cb3e7d7b9d4e653a5343469efbe476a1f6c0408e0ed"
+    }
+  },
+  "check_only": false,
+  "videos": [],
+  "independent_pause_test": {
+    "original": {
+      "run": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-pause",
+      "variant": "A",
+      "recorded_interval_s": [
+        0.001454175915569067,
+        23.361458527855575
+      ],
+      "physical_frames": 1169,
+      "end_status": "FAULT / END",
+      "end_reason": "simulation_stop_file",
+      "sources_sha256": {
+        "spec.json": "e1db59d4f40b0e8c556306b43147988ca00778b931dc859c9cbee3b3cf5e2100",
+        "summary.json": "5d5cade334b42e77201ae12af934f4df1d9b4a9e9b6173c0690b955fae35dcb6",
+        "sim.json": "4be1f9a0da2ede65d941bd5d60add6b8040f774f344155a8bff921ce48c0779d",
+        "frames.npz": "7f65149b9e55785d5c6b4e1c645fdbd26407b3a3273f6c3f5ec64016e234430b",
+        "physics.jsonl": "0bd83bb832960975a7136f33fa4c983c5171a559e67a4d52b16f5481e132c2cf",
+        "remote-tx.jsonl": "b2631107c479cfff1a8a7d018b610797c3a48d5ec6f34564d5076304621ac57d",
+        "A-control.jsonl": "e220f3a4fca53cd5c695bb8fb77757e2cb8db985ff975c2c9a8d615ee483e740",
+        "A-control-summary.json": "dd8d3ff87774ef9b30bdb6a8ccf08c60bc248eec22966c72be56ff692ee7f905",
+        "control-start": "37b440519d28fd8e279b54f9058af411de310cb7381d5cac06dc697ef7a0c617"
+      }
+    },
+    "modified": {
+      "run": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-pause",
+      "variant": "M",
+      "recorded_interval_s": [
+        0.001654075924307108,
+        30.18165144091472
+      ],
+      "physical_frames": 1510,
+      "end_status": "END",
+      "end_reason": "recording ended",
+      "sources_sha256": {
+        "spec.json": "d905f358898285b5fcaf029a4661a9eaf1c2a9634e8481664479d92a019da21b",
+        "summary.json": "c447d04e72818445aafcc29ceb94f1fe3213543c7c7812cd5205e176ee4c70bd",
+        "sim.json": "daf8f193f445ace41589de955f864300e3e4431315ce1bec0fd81a5bd1e6479d",
+        "frames.npz": "7ae71299afa8c66569f0dd7cce5ae65ee9581ddf4421cd77fa182fc2e69aeb72",
+        "physics.jsonl": "725ca8194faab94d28738cd5457ffaed66c1e2c11021b960ad92732e86dc84bb",
+        "remote-tx.jsonl": "abb43888c6dffcca0768dccf538b6252fcefa955edfcd62bf9b6d098c62f81bb",
+        "timing.jsonl": "b7f7d24b368c4912631ec08f01b18525f6f1923680114f9dac16b3596590b605",
+        "M-control.jsonl": "2b65a920807c2a51bc0077f2cb409a568d8073a0135b79be5094bc8f7323aba1",
+        "control-start": "6d1ead6e626871bc8864004c42674a93b128f8253e28875d7dd6ad1b77d4a021"
+      }
+    },
+    "section_label": "INDEPENDENT PAUSE TEST / NEW RUN",
+    "experiment_time_restarts": true
+  }
+}

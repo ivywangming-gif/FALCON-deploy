@@ -1,0 +1,11 @@
+{
+  "base": "8b58a36",
+  "branch": "verify/final-remote-freeze",
+  "staged_files": 140,
+  "report_links": 36,
+  "missing_links": [],
+  "json_valid": true,
+  "video_qa_valid": true,
+  "actual_patch_sha256": "5c47a031a16b6133067a2533d2c5e5bf6a8f30a23aa63dfd457ac57ebc7311d1",
+  "real_robot_authorized": false
+}

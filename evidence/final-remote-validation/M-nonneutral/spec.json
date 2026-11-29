@@ -1,0 +1,122 @@
+{
+  "out": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-nonneutral",
+  "seconds": 22.0,
+  "initial": "default",
+  "support": "fixed",
+  "release_at": 13.5,
+  "grounded": true,
+  "remote_scenario": "nonneutral",
+  "remote_events": [
+    {
+      "at": 0,
+      "label": "nonneutral startup",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.5,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 0.2,
+      "label": "nonneutral init request",
+      "keys": 1280,
+      "axes": [
+        0.0,
+        0.5,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 0.5,
+      "label": "nonneutral startup",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.5,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 2,
+      "label": "neutral unlock",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 2.3,
+      "label": "initialize after neutral",
+      "keys": 1280,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 2.5,
+      "label": "neutral",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 13.5,
+      "label": "policy START",
+      "keys": 4,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 13.7,
+      "label": "static stance",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    }
+  ],
+  "remote_trace": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-nonneutral/remote-tx.jsonl",
+  "observe_after_s": 0,
+  "start": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-nonneutral/control-start",
+  "stop": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-nonneutral/stop",
+  "command_delay_ms": 0,
+  "state_delay_ms": 0,
+  "delay_at": 16,
+  "command_trace": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-nonneutral/commands-rx.jsonl",
+  "state_trace": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-nonneutral/states-tx.jsonl",
+  "sim_ready": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-nonneutral/sim-ready",
+  "inputs": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-nonneutral/inputs.json",
+  "physics_trace": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-nonneutral/physics.jsonl",
+  "timing_trace": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-nonneutral/timing.jsonl",
+  "sim_result": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-nonneutral/sim.json",
+  "frames": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-nonneutral/frames.npz"
+}

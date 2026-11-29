@@ -1,0 +1,3320 @@
+{
+  "base": "8b58a36",
+  "scope": "All retained final-remote-validation data; previous rounds remain in place. Excludes this self-manifest, final patch and mutable delivery check to avoid recursive hashes.",
+  "files": [
+    {
+      "path": "evidence/final-remote-validation/A-basic-default/A-control-summary.json",
+      "bytes": 10306,
+      "sha256": "1d7fc55cbc9eb1165a9b63fef4705dd82cc48ba32598c7472cce35d234b48aae",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-basic-default/A-control.jsonl",
+      "bytes": 106132540,
+      "sha256": "a482bb7ba8d2a8616674acee0f491761642938c06c09ce01c8e3d6a32fc9b962",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-basic-default/A-control.log",
+      "bytes": 1820,
+      "sha256": "fb47a3d01ad1330d1f0402e4a679965042fde00c54203f5388f1d54d8f0a9a17",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-basic-default/commands-rx.jsonl",
+      "bytes": 731069,
+      "sha256": "79683a1843bbe17ed50ae281cb467d3bef26175f01195e38a012a545bd121c36",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-basic-default/control-start",
+      "bytes": 17,
+      "sha256": "f22dc1ecdc8442df256a1848c2accb889fb83af694f08770856c1edc1629dd09",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-basic-default/frames.npz",
+      "bytes": 1927797,
+      "sha256": "df994614d2cc039973b684561e79467f616d45f37bfa74f08d19090afe02290e",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-basic-default/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-basic-default/physics.jsonl",
+      "bytes": 45345447,
+      "sha256": "78d5fd03c64a2eaf859f2ca10a8f58bec8f08505810dc313da953c55393e5f03",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-basic-default/remote-tx.jsonl",
+      "bytes": 1365442,
+      "sha256": "ee6034ca51c741fc07bc843c4e482188680713c7b7dd87b243b99b89578866c2",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-basic-default/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-basic-default/sim.json",
+      "bytes": 1261,
+      "sha256": "8a5c485b935165f3f529651333e66291a06c9ede4c5f6d4c71a09c1fdab7737d",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-basic-default/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-basic-default/spec.json",
+      "bytes": 6637,
+      "sha256": "44f920f3540c7d3e9dcfa1f9239c991064e16be100443d38531f73ecff8b7fb2",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-basic-default/states-tx.jsonl",
+      "bytes": 3405937,
+      "sha256": "44cc73065dc9e73a17d3b6e932e4f752d368ed5fc74844b79df004c24912474f",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-basic-default/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-basic-default/summary.json",
+      "bytes": 1637,
+      "sha256": "b3301281f1273453cb9ee494dea0c7834dc7fe3f94a187c6487bc19b647bb3a9",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-basic-default-console.log",
+      "bytes": 1556,
+      "sha256": "4234ac409019749151f4a4b6fd0c01771b3e01e48c814a09a708c6c521d4457b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe/A-control-summary.json",
+      "bytes": 6158,
+      "sha256": "1608a131188fc779326b3ce15360a2a4dcceec6ef508fbe8024d6763444c06cf",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe/A-control.jsonl",
+      "bytes": 9189957,
+      "sha256": "f8768b84bef4ef5844fe346e39a2c2fb728f8fa68aa2a713b43f30aa077cafb0",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe/A-control.log",
+      "bytes": 1366,
+      "sha256": "e429b8aa70dc2baace280ead39074ab72dedc7c113954bce568a66b8e9fed594",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe/commands-rx.jsonl",
+      "bytes": 64177,
+      "sha256": "094aa1fe6a2a07d2d925c165bda3f08c24f703051778adcb0aaff04ec61e77e0",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe/control-start",
+      "bytes": 17,
+      "sha256": "5c46275522ec6557a3cdf5e6d2a9f5ae13b4c2d55ff90c95954cb8a100f5fa4b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe/frames.npz",
+      "bytes": 152334,
+      "sha256": "fa9b91c1687a4d19211fb24ab4968e807663f800003dab5cc004ec14fccedd02",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe/physics.jsonl",
+      "bytes": 4015004,
+      "sha256": "74c783b506bc5946ecb853d5514f3d2f20975be13d792f378835c96822c4652e",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe/remote-tx.jsonl",
+      "bytes": 133598,
+      "sha256": "e1c7ad12fd51bffc5dff7c3e09ad1448c407063dbc58e6c7268533032fbef621",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe/sim.json",
+      "bytes": 1744,
+      "sha256": "a266f8f86363d8db987dcc43a788f98a08f470cbc9b584d37e75e8e4a946a65a",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe/spec.json",
+      "bytes": 2566,
+      "sha256": "08e4b80ca6d59e1e4ebcb3e39b288f0c11cccd32848d9513b731354c1c137483",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe/states-tx.jsonl",
+      "bytes": 353258,
+      "sha256": "7695ec4169529185699533664eb50e184b84c7759731815891940d0fb62fa632",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe/summary.json",
+      "bytes": 2120,
+      "sha256": "2c78bcc2a9b890b449d82132dde454332a0a5d8e0aea9ef0957d93edc02c1d46",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-probe-console.log",
+      "bytes": 2038,
+      "sha256": "a37c03e339e02c995d18b4cd9f8a55a00334dac75d9d181d5162b29e2ff03b0c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short/A-control-summary.json",
+      "bytes": 6145,
+      "sha256": "01ba7cb59da69cba452679fe5256244d3e5316e896d577afa0a01d839a4da0df",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short/A-control.jsonl",
+      "bytes": 13211817,
+      "sha256": "e753e33d7a0540a4b3ef018ab66e4f6acfde35dbcbe6d7502e50df2ae1dd6a81",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short/A-control.log",
+      "bytes": 1354,
+      "sha256": "7aade9b68cc3be1cc31d442c7fd503206f5ce01a6a05f1476ecff4b32bc95f2d",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short/commands-rx.jsonl",
+      "bytes": 90537,
+      "sha256": "fbd1b88c8a83fa8892edd06621cf341a16cfe42575bd07d08859e58b21271b7e",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short/control-start",
+      "bytes": 17,
+      "sha256": "0d792354c489fc1e50022e20e98aa76fc585a99f69f6ac84692d6eeba64247c6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short/frames.npz",
+      "bytes": 223249,
+      "sha256": "e18f9ba8b037973c3add1cd206680d66b6c7c914fa903bdb6bffa295bdba84dd",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short/physics.jsonl",
+      "bytes": 5757466,
+      "sha256": "83958428857d1f076be7e129e59feb90eb08aac78e79903ace11fabd0c2bebe4",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short/remote-tx.jsonl",
+      "bytes": 187003,
+      "sha256": "678a041f3b4981a02e3e596e3217d6f0d05a0047cee71e14f32e69685621a9df",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short/sim.json",
+      "bytes": 1733,
+      "sha256": "7de448adca25b3310e018b9c56ae8f2ac93512e35d3975a4cc040b142f13d4a2",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short/spec.json",
+      "bytes": 2566,
+      "sha256": "dfd259cd2a308306bdca362fc9115d734c5750d4a3ed14ce9473d52af06c0b4e",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short/states-tx.jsonl",
+      "bytes": 478444,
+      "sha256": "6406c6aa1a895e0570dc2a8554d4a0a1fcfa2c2b3f2e3086cf8fd3079605cfff",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short/summary.json",
+      "bytes": 2108,
+      "sha256": "9cbf7568ebcba044376fbe00154fe2612ddfb20d28985a6bbdd9e6f9e00a0324",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-ground-contact-short-console.log",
+      "bytes": 2027,
+      "sha256": "b0f7f6b2ae287c75a299b41aefce324bf2f1109990c2fe5f95b420bf060d42e5",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default/A-control-summary.json",
+      "bytes": 10306,
+      "sha256": "3df7fae3d2e846065c5b778c407fa3b36d4fb60702cdecc404bf749b3c761665",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default/A-control.jsonl",
+      "bytes": 106134765,
+      "sha256": "1569fed9cb3d0b023cda7d9ae798e351ec7f07a8dca906f2e97cea0b95a7c47a",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default/A-control.log",
+      "bytes": 1820,
+      "sha256": "f9de4155fd051e0b86d3deb684fe2c2ff578edfdf4e729cc815347c905fddacc",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default/commands-rx.jsonl",
+      "bytes": 731067,
+      "sha256": "ca28bf893fa322635a1056f62a560251449c74ca81643a707ad52298f84b5e2b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default/control-start",
+      "bytes": 17,
+      "sha256": "89df7f19463b1a9a1ca10cb3e7d7b9d4e653a5343469efbe476a1f6c0408e0ed",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default/frames.npz",
+      "bytes": 1927237,
+      "sha256": "f740bf029842b1581dd6428a43c641c6f41772267d088545b7bc8016b48bd27f",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default/physics.jsonl",
+      "bytes": 45338591,
+      "sha256": "81d85e1bab6428b09c6315e4f3a5c559245f28c0d6147a46ed9120f6cf2e98f5",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default/remote-tx.jsonl",
+      "bytes": 1366129,
+      "sha256": "3bc9c171fcf70319cdb3d5fcaee4a3c5a230ba5e9cf89294f05a804dc014b2da",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default/sim.json",
+      "bytes": 1260,
+      "sha256": "a67b483e53facc4efaf3ed70ea4dfeaa67f6a8ffe2576d00437fa1b06f16a24c",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default/spec.json",
+      "bytes": 6673,
+      "sha256": "2d047e4d5a8bdd793198ade4cbea9569a84925da057bd4ecef06dacbc0492009",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default/states-tx.jsonl",
+      "bytes": 3407709,
+      "sha256": "ebc62c9f7685f71ad8c961e8fb5b88f0b6fdf505672fe6b735003dcc90561718",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default/summary.json",
+      "bytes": 1636,
+      "sha256": "5c7f4bf4bb4846f13e2c1f9be443ba0dea06bda51dbba201ba904bc00c48d83b",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-grounded-default-console.log",
+      "bytes": 1555,
+      "sha256": "718643517a7d2887ea1c43b817ed5dc0e95c2198a1277a58c8a8be2cb42de091",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause/A-control-summary.json",
+      "bytes": 7218,
+      "sha256": "dd8d3ff87774ef9b30bdb6a8ccf08c60bc248eec22966c72be56ff692ee7f905",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause/A-control.jsonl",
+      "bytes": 17147869,
+      "sha256": "e220f3a4fca53cd5c695bb8fb77757e2cb8db985ff975c2c9a8d615ee483e740",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause/A-control.log",
+      "bytes": 1597,
+      "sha256": "e2e35c459e5f9b26dcc91e77b8b8881a690885d830dcded9a1ba329fd2ebba82",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause/commands-rx.jsonl",
+      "bytes": 118142,
+      "sha256": "21f69eb16bd00e2d597838eb30c63407c7a54abf4737beb420be54c66a203cf3",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause/control-start",
+      "bytes": 17,
+      "sha256": "37b440519d28fd8e279b54f9058af411de310cb7381d5cac06dc697ef7a0c617",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause/frames.npz",
+      "bytes": 298656,
+      "sha256": "7f65149b9e55785d5c6b4e1c645fdbd26407b3a3273f6c3f5ec64016e234430b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause/physics.jsonl",
+      "bytes": 7367238,
+      "sha256": "0bd83bb832960975a7136f33fa4c983c5171a559e67a4d52b16f5481e132c2cf",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause/remote-tx.jsonl",
+      "bytes": 228839,
+      "sha256": "b2631107c479cfff1a8a7d018b610797c3a48d5ec6f34564d5076304621ac57d",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause/sim.json",
+      "bytes": 1257,
+      "sha256": "4be1f9a0da2ede65d941bd5d60add6b8040f774f344155a8bff921ce48c0779d",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause/spec.json",
+      "bytes": 3442,
+      "sha256": "e1db59d4f40b0e8c556306b43147988ca00778b931dc859c9cbee3b3cf5e2100",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause/states-tx.jsonl",
+      "bytes": 601724,
+      "sha256": "2b0b24a8390a8363cc3347b238ca3489e93577c4c94f328f8e44fbd13ce98132",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause/summary.json",
+      "bytes": 1633,
+      "sha256": "5d5cade334b42e77201ae12af934f4df1d9b4a9e9b6173c0690b955fae35dcb6",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/A-pause-console.log",
+      "bytes": 1551,
+      "sha256": "fbd67bde1bc9c92a2c743ac2f50b19df3bc6bf48ac4e45349c62e8a357548645",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-default/M-control.jsonl",
+      "bytes": 120082551,
+      "sha256": "51dffdcde6765ae74c8ee4885c50fd82de05130f80a1ff4fd03883cef6f06290",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-default/commands-rx.jsonl",
+      "bytes": 733003,
+      "sha256": "ae4f89249d5ac9823893cd249940cf2c8fc2333a7caec68391558b56056c4446",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-default/control-start",
+      "bytes": 17,
+      "sha256": "46e9743e573262fae0d3a07ad707055b86b51826532c13af8f210ad764c967f5",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-default/frames.npz",
+      "bytes": 1932342,
+      "sha256": "e5fb4e6eb0144e75723bef111939878e6225b5d2e1ef7ce9f9d44e13363385fb",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-default/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-default/physics.jsonl",
+      "bytes": 45347732,
+      "sha256": "5f4a2b57ef0eab0788504aa6416adb2f7c197634af89df047703097cd54e4b0d",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-default/remote-tx.jsonl",
+      "bytes": 1366294,
+      "sha256": "759a7d3b1008361d9884f76e6dc4170ee72e5f3467f492affb3955f2c291d51b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-default/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-default/sim.json",
+      "bytes": 1261,
+      "sha256": "295db95a6be9f08389821e149ef5606027bfe0a8777d31f2e352896bfda36e3b",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-default/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-default/spec.json",
+      "bytes": 6637,
+      "sha256": "fe0847060b3e522e8016b77ea2f5faedbdcb3f030365261bd393e143e804c420",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-default/states-tx.jsonl",
+      "bytes": 3407967,
+      "sha256": "061ca83b612427c5eea241acbb98d622a3bf2f7170261df8d3555cb906cc4dda",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-default/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-default/summary.json",
+      "bytes": 9816,
+      "sha256": "3093e91ef1f61cbbca1530e9bc6d7c4c32912b2bbef4f628e25df1ae688a44fe",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-default/timing.jsonl",
+      "bytes": 22961368,
+      "sha256": "52c0546c6e1ccaf3b30cfa6c2598a6e058bea44b11db9ac3baa105589b11b617",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-default-console.log",
+      "bytes": 2244,
+      "sha256": "803e29739d2da7dc6c32a47478c70032534f780f41462dcaef0ff6c917443207",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-perturbed/M-control.jsonl",
+      "bytes": 120029242,
+      "sha256": "e6a2e1200d99abdfa7db58cc15bb5b525fcc037876768f2f30335a0256975a47",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-perturbed/commands-rx.jsonl",
+      "bytes": 733119,
+      "sha256": "b7b45daf520fc6383f422f62e951d5ff0583d6f250e56827ad78cb30b6636f12",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-perturbed/control-start",
+      "bytes": 17,
+      "sha256": "bf19adc2b2a9fa50eff0666d42291c0ea8526387b7bda21741d604de0ebebffd",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-perturbed/frames.npz",
+      "bytes": 1932336,
+      "sha256": "30c51e616a0e2a4a0f961bf3fb83ce7a6dfe30d392d748106754cc94bbe87187",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-perturbed/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-perturbed/physics.jsonl",
+      "bytes": 45343638,
+      "sha256": "ff1cbd413d612fdce61e7d1f178d3313f8d12c359650dc18733b8609bff817fb",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-perturbed/remote-tx.jsonl",
+      "bytes": 1365964,
+      "sha256": "f629a26ffaaf5ee3b1d0767896a257cfdf15b706b8bcdacd772e3f30c81fcfa9",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-perturbed/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-perturbed/sim.json",
+      "bytes": 1736,
+      "sha256": "20c3b7cfad727752499bf1d7f2af8919490e52ce81be5e96c24f6e4b2fb30374",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-perturbed/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-perturbed/spec.json",
+      "bytes": 6663,
+      "sha256": "f0caec1bf62654a3b88a8b74eaed0184930009fce328d5107a5b311d69520e21",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-perturbed/states-tx.jsonl",
+      "bytes": 3406550,
+      "sha256": "ee9ad390413e8c798dc04a28b5dd677d5819549b54876dd7951f010f0857ff26",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-perturbed/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-perturbed/summary.json",
+      "bytes": 10284,
+      "sha256": "b878ae488fb7b95210d5037c5321719d6c8c45217ad40e8a7ebcfe3a874cb476",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-perturbed/timing.jsonl",
+      "bytes": 22953246,
+      "sha256": "b497a1aabe2f86627bd5948afc76164ccd9207bba1c04b8ce8edfb8bb4781bda",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-perturbed-console.log",
+      "bytes": 2719,
+      "sha256": "1290481da99b2306caa97c95953808598bace29f3c718011341e1feffef94ba3",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-upper/M-control.jsonl",
+      "bytes": 120081870,
+      "sha256": "9cdd1e3feb08418a3119fd7a7a1e896b6a97bd051686a9eb450013096b15be86",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-upper/commands-rx.jsonl",
+      "bytes": 733065,
+      "sha256": "3d105242648c2b7dcccba579a4c2e89f3e998192e7f2895d08ef99687a289f59",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-upper/control-start",
+      "bytes": 17,
+      "sha256": "13fd322d5fb8438a363bc3815f607b3277769a9f42438ee7132e31fafbad03b0",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-upper/frames.npz",
+      "bytes": 1932867,
+      "sha256": "9c8ef8faf298dd27deb227b696bd6540733222d62b93cfe5b23b8020b560ca83",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-upper/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-upper/physics.jsonl",
+      "bytes": 45335653,
+      "sha256": "37f1fb9d3b8f9c0076368deed3e14a97a0162e3ae680034425544b5779c5d21a",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-upper/remote-tx.jsonl",
+      "bytes": 1366220,
+      "sha256": "ad3647c60df4e35179763758288f78b4dc1373535e2619fe92838349ec5922ab",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-upper/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-upper/sim.json",
+      "bytes": 1489,
+      "sha256": "28b8f4568f8533ed3f951fac528ce4c69f0f2e241bee1ae332942fec13600531",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-upper/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-upper/spec.json",
+      "bytes": 6621,
+      "sha256": "098f4ce52db844af7833ac452e5a945187a521abfe287ef05a3e0c9410e63938",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-upper/states-tx.jsonl",
+      "bytes": 3407506,
+      "sha256": "1dbba03c0288a91e4c63c9d1190db8ce7e3974b1cc6459262c4da3214a9d2dc9",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-upper/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-upper/summary.json",
+      "bytes": 10024,
+      "sha256": "752a6a3ff19b0fa7a7fb476916d27d5b715919f5dcda85064403e060255aa761",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-upper/timing.jsonl",
+      "bytes": 22955430,
+      "sha256": "3e7d8def80e6a4692d70d77511da657bbfa3214c14ef660e2851f042b5f9162f",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-basic-upper-console.log",
+      "bytes": 2472,
+      "sha256": "5cd23c2dcf2c3c9f815a2fc897604ee2caf1a1906702b24a3970be476d5d160c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout/M-control.jsonl",
+      "bytes": 15829346,
+      "sha256": "68078148484e5a293e8be6556495938fc80362254e3153cc033c57b12e04c0fa",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout/commands-rx.jsonl",
+      "bytes": 96125,
+      "sha256": "a56c1b5456f2361419b49d89101d0d75448d8ca341e7daa4f64ec09a3659a285",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout/control-start",
+      "bytes": 17,
+      "sha256": "c9ae345037641c292fba81a6433423e09f52089954af0cb17fc47419c8d8e5b4",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout/frames.npz",
+      "bytes": 253156,
+      "sha256": "f635d09d927862823e38189c590f24a2dd57e221f2b779fdbb341e5d16f14887",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout/physics.jsonl",
+      "bytes": 6357404,
+      "sha256": "4ebd33a34bb9fea0a713451d3b3ea146367918ad94d1fa283b64b32b8ab7746b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout/remote-tx.jsonl",
+      "bytes": 200011,
+      "sha256": "f6e01d2bd584bdb4fb2902f396ddb65f2cf72ee5c87879edee8e09585e2c2af2",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout/sim.json",
+      "bytes": 1271,
+      "sha256": "30e5418ad8629906a1919ba235497c0aeec976e07de0d064461f9a0ec700ea57",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout/spec.json",
+      "bytes": 3893,
+      "sha256": "e1f24a0289ca094b52fba861d423421f79297577ae7891ab4ef1dad6e317f754",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout/states-tx.jsonl",
+      "bytes": 522078,
+      "sha256": "ebbcb98ac3893621275b3df0473bb34eed17929a9f0c69b20e0b42b83f9e2b6d",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout/summary.json",
+      "bytes": 10221,
+      "sha256": "4517278cfbeed8466b71eb91b75cda6c3a2bc198fb05d0a02ed3d16b2ab20b9a",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout/timing.jsonl",
+      "bytes": 3040684,
+      "sha256": "69e14627e1449c4fd2d1280ddaffe36141d17c9e19424f1fdae85f181ba96b7c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-console.log",
+      "bytes": 2286,
+      "sha256": "5e81f96465e85db97ac4039156374b55912523cf2e5e6611be2286f001793b6c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore/commands-rx.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore/frames.npz",
+      "bytes": 382,
+      "sha256": "a3182c1e4d2ee53b3df4ad92de27582e81b73f22b8a6d3f89ee8bf82f6866d7a",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore/physics.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore/remote-tx.jsonl",
+      "bytes": 24362,
+      "sha256": "ddf57a5b0b4a848c6e7ae05b2354f5dad4cafc032541705942ac5cf3e66ae22c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore/sim.json",
+      "bytes": 1248,
+      "sha256": "5443308d95e66e8156d1f2dba2dacffbd43bc78d7c5a1b52c22ab9eb639db709",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore/spec.json",
+      "bytes": 4071,
+      "sha256": "062af440c18a9fc077bc0067ea5444bc92b536481c34bdb9548c3c7071ebe28c",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore/states-tx.jsonl",
+      "bytes": 71008,
+      "sha256": "77cd909374605b1f1142d556a4e59f3b8627aa165d172111a9a58fd93ae88f11",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore/summary.json",
+      "bytes": 2312,
+      "sha256": "71081ebfc1f97a23d55c59d865df83fec415bb452e0c5bd4641b1b9d96ac51eb",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-002/M-control.jsonl",
+      "bytes": 15832298,
+      "sha256": "a17114cfe7bc347ef8aa4295d0c5cce2177e65a4762b902a477ec83f5d64a5a9",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-002/commands-rx.jsonl",
+      "bytes": 96127,
+      "sha256": "1e852fbb5dd67567d5c2c25e4de4648d5c520706ecca837322310b84bf2b393c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-002/control-start",
+      "bytes": 17,
+      "sha256": "281f662c280d1ff0865babc499078196b1ad804791d5d122696dcf6d359d51f4",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-002/frames.npz",
+      "bytes": 253119,
+      "sha256": "a3684f6e4c31e4af438757eb9bd38d9f6027bb9ee4676cc904481389c3945617",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-002/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-002/physics.jsonl",
+      "bytes": 6356543,
+      "sha256": "5c6615672669dad1e7414469197efee2e5095151851793d26e76151870d8c15c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-002/remote-tx.jsonl",
+      "bytes": 200079,
+      "sha256": "ee535ac74378ef2bab455abebb2b31652ca7b4cb9e59dd8b6549582cc853f666",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-002/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-002/sim.json",
+      "bytes": 1270,
+      "sha256": "c14759662f206571c74ba18b558c1e2a5ade21f2eaaa8e0f306ee053f833c6ff",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-002/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-002/spec.json",
+      "bytes": 4119,
+      "sha256": "eeba9f2865d9ab3063b41f3656dd6cc5ef38b9838fe3f249254071dc0e7b0a10",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-002/states-tx.jsonl",
+      "bytes": 522330,
+      "sha256": "a70a7508df85f00e3252f16b2d03caa18c8091818e36027d8de4ec57ea8ed586",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-002/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-002/summary.json",
+      "bytes": 10236,
+      "sha256": "5b9ef8a50db205d87034d2fcc472a97d043dc65a965ea5e2fa80425711ee5508",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-002/timing.jsonl",
+      "bytes": 3040230,
+      "sha256": "e5d0a5378fccb23884abc601b49681edca0bd806a4a03882e555a975bea4cf3f",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-002-console.log",
+      "bytes": 2285,
+      "sha256": "14bb3a796fe6b090a128f4a95fdf59c963c35db3d30539b660f43b7201f1e610",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-dropout-early-restore-console.log",
+      "bytes": 3277,
+      "sha256": "35e308d00c2b8cdd21be5b634c9aedcd9d72a4c76740183a520de9a8bf29a9ee",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-probe/M-control.jsonl",
+      "bytes": 9349978,
+      "sha256": "ee765de0b429dabee6706513940a7cb091a5f90867cde1340eb529db465bad9d",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-probe/commands-rx.jsonl",
+      "bytes": 57144,
+      "sha256": "f40116a07141caae15ac6d33f43c77bb34b012be016b964f0e7ce21ed50ff033",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-probe/control-start",
+      "bytes": 17,
+      "sha256": "8cf828ec4150093d341140eee7ca7f8fe124c2507ae62305eb534fa10e0fb14b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-probe/frames.npz",
+      "bytes": 134457,
+      "sha256": "045209966cc8249ea4ad79278afd27b2aab7ae626c90a839755094aa5f2eebe7",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-probe/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-probe/physics.jsonl",
+      "bytes": 3644858,
+      "sha256": "d27e5543a47244606ae378403a127a9b84b8baa1f6658d86b6c19587e6c507b7",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-probe/remote-tx.jsonl",
+      "bytes": 120283,
+      "sha256": "d799e2d8bb07223e2a44d62d87362034cd793bf93cf7ea8024ae3403060d045b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-probe/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-probe/sim.json",
+      "bytes": 1733,
+      "sha256": "04b1dd19a3d89890a3a63c0464667d965698b0ed952c67af97e452aa4e780706",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-probe/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-probe/spec.json",
+      "bytes": 2566,
+      "sha256": "eebcfd4676da58b2b6c1f65ce70477bcedb39b1070def968b1f0fc3722427635",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-probe/states-tx.jsonl",
+      "bytes": 321888,
+      "sha256": "77597d2236275191f98c9a74583d8773a809fc4f5347814c61bfe638f01b47e2",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-probe/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-probe/summary.json",
+      "bytes": 10702,
+      "sha256": "040a6dfd9c2e91a3b4367108d31c2c2d43c482581cd1ab3aa5b4c821a3f7b0e1",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-probe/timing.jsonl",
+      "bytes": 1814925,
+      "sha256": "9aac1b20ed9e672b5dcb89592511f56a4a2ac285cd1290ed0a60ac7e2e77c302",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-probe-console.log",
+      "bytes": 2748,
+      "sha256": "0c7cc1592d166def539733bff3b3a43a184e070714495edf2ddfe4865cb35b11",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-short/M-control.jsonl",
+      "bytes": 14962289,
+      "sha256": "915112bd70b58904ca881d64b49d7199d9a52d624b52e678abf7fcf73d71632a",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-short/commands-rx.jsonl",
+      "bytes": 90632,
+      "sha256": "b943d334f2be5f86f703ee369af245ea1ab1ee3502251c3f54fa22356defd55a",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-short/control-start",
+      "bytes": 17,
+      "sha256": "ccf678e2603f65fdf157a79f8ef0dbda777546288e1d224f794ee663ea1d8086",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-short/frames.npz",
+      "bytes": 223212,
+      "sha256": "cc7843f3bbc5d518af7fa2aeef21bc49dd5972a19b043b40817f49d775fe6f9d",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-short/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-short/physics.jsonl",
+      "bytes": 5782807,
+      "sha256": "ce508d5f867c719fa10fa0c28719b8f01c02c51aa386ca7835a1edb89001f076",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-short/remote-tx.jsonl",
+      "bytes": 187259,
+      "sha256": "5fa9f48bd82c7373c57feb3aca8ca78eca60c909becd31c23734a52d9afd2f63",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-short/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-short/sim.json",
+      "bytes": 1733,
+      "sha256": "1e6e0e0720192d3305a3d7f510f57f6f3068aa7b0160a374a10d3c2313eac223",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-short/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-short/spec.json",
+      "bytes": 2566,
+      "sha256": "373a7e4dbfc9011b7881a88c200d436db34030ce95b3675a9d460ca9ec7ec631",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-short/states-tx.jsonl",
+      "bytes": 479126,
+      "sha256": "3ef090d525a84247962a949891c15e1b7564f0a3deec1abf76b0385ead115437",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-short/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-short/summary.json",
+      "bytes": 10246,
+      "sha256": "d17f8654445d50b177c6a3c078a3bc88d65acc49231669941fb59ff473473fef",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-short/timing.jsonl",
+      "bytes": 2883473,
+      "sha256": "48a9fa7784e942d3d537ac267c1aee4e718cb4d50f6b145af589cf8db2b4ec5c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-ground-contact-short-console.log",
+      "bytes": 2715,
+      "sha256": "0ece57445ceedb8edd8dfdc214823e508e5fd2dc568d35930c5aae8a3fec5aca",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-default/M-control.jsonl",
+      "bytes": 120073729,
+      "sha256": "cb7b20ea27d41d15de4d0138bd700d422e9816db928b7e79ac2eebdb6a4682f8",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-default/commands-rx.jsonl",
+      "bytes": 733053,
+      "sha256": "ced66963db03521553edd22b7c05a0874aaca0bf0f9f9f1f79b511de90e6ed2d",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-default/control-start",
+      "bytes": 16,
+      "sha256": "9cb2d21c324405168b677e9d19131facf53eb37718474152b5ab9653c0152207",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-default/frames.npz",
+      "bytes": 1931126,
+      "sha256": "8f9e3caa27bcf0d7784b89a8869dff8a9ad30a5ad7c4e56ad087bd039d87f2fa",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-default/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-default/physics.jsonl",
+      "bytes": 45345167,
+      "sha256": "196bc9a89523319d59d753de4f0721b8b9a7f9299edc84729dfd56efd5ada60e",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-default/remote-tx.jsonl",
+      "bytes": 1366392,
+      "sha256": "a01ca947867e3874873fcec1ea36b342bb8a54526bf9e218c825228b2d5959a4",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-default/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-default/sim.json",
+      "bytes": 1261,
+      "sha256": "8030d9ade949f1f3ea570333dac3612cd0ae36798ad1cc38f74637c1a7159416",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-default/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-default/spec.json",
+      "bytes": 6673,
+      "sha256": "3211639e3f22920fb5e71a4270e8de4faa580b00c1b51eacb8a9511f05990a0b",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-default/states-tx.jsonl",
+      "bytes": 3408312,
+      "sha256": "6dca9b52ef1abf56c96f118016b90c81ac00d058fdc41e56d0cc0e0caec51f22",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-default/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-default/summary.json",
+      "bytes": 9800,
+      "sha256": "ae79d850acd6929717b1f713d6cf05771135fb234a58dc7707a02f7aa4318894",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-default/timing.jsonl",
+      "bytes": 22961837,
+      "sha256": "325c89bfe9dfe06758f3e7e91c4a61bd70e58eec78e172cbec4a24ce4e8eb8c5",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-default-console.log",
+      "bytes": 2244,
+      "sha256": "8db54a09630d190d51455704e4f5ce1aa4171b2f4dba8963a7e9ff84444846a8",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-perturbed/M-control.jsonl",
+      "bytes": 120026690,
+      "sha256": "d0295da0fb9168bcbbdaa42f6d7b2e4d9847aa993d41045a107966de5b41c029",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-perturbed/commands-rx.jsonl",
+      "bytes": 733038,
+      "sha256": "be4e49076b34a7f97b784f0911863c74cc40f3196c7cb1e07c6148d870c3ab07",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-perturbed/control-start",
+      "bytes": 17,
+      "sha256": "19c94afdef0a237931211abde74c32e3fe7a5c6418161b2a09fdbb7de5451d4c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-perturbed/frames.npz",
+      "bytes": 1932003,
+      "sha256": "2b13da66ad074876d8bbca04085dde9cfc2aea3553f4d8c2cb80c730c19e7ea1",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-perturbed/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-perturbed/physics.jsonl",
+      "bytes": 45339575,
+      "sha256": "0ef206e73538bd86010f46d695d59d9d3814d85b11c35858b899dc363b77318d",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-perturbed/remote-tx.jsonl",
+      "bytes": 1366447,
+      "sha256": "101e688ffbf7a9b79a88de7eb2a8b15f3ca88feba63a3c52b099089763713b5e",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-perturbed/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-perturbed/sim.json",
+      "bytes": 1749,
+      "sha256": "58bbe6384d8075642e504bf09470a7713155075575ffa8c204646f8cb3ea9470",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-perturbed/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-perturbed/spec.json",
+      "bytes": 6699,
+      "sha256": "3419bfe0706f6ebdd33e0dbe10611df9fac870466a8b38a5140c2959f5368fd8",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-perturbed/states-tx.jsonl",
+      "bytes": 3407942,
+      "sha256": "18d50e946e30904f49a5fbd48765b075529bc1f5f48fbe23fd3980fb34d58ffd",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-perturbed/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-perturbed/summary.json",
+      "bytes": 10293,
+      "sha256": "51e180d20486bb9a14a4fe8482f7f41c143f42db8c068897ecc86274ee9a2876",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-perturbed/timing.jsonl",
+      "bytes": 22953753,
+      "sha256": "584b35b674fcf5d083d5808b05fe28fc93df5c3e4819988cdb9a3d6f6f61e45e",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-perturbed-console.log",
+      "bytes": 2732,
+      "sha256": "43f22c13dd14d837658a1489bf2d2fa2a38a16b25d7e99dd0cfa9c245601025a",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-upper/M-control.jsonl",
+      "bytes": 120018082,
+      "sha256": "ed307c7495cd438b430132630d84bdbae67f342e94aef0624fbe5f67a8b88bde",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-upper/commands-rx.jsonl",
+      "bytes": 733146,
+      "sha256": "84aea8b641d0a99290b5f3f9c853f0f20f2c73a827400f9a94924d28ed375686",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-upper/control-start",
+      "bytes": 17,
+      "sha256": "c6f78b358daa6574fceeac0e58eae78e2dfc02e9ecb87afa2bc2369a4cb44214",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-upper/frames.npz",
+      "bytes": 1932412,
+      "sha256": "4fc43ba3126a1ad44a3312f01705eb647989868816fc1e4b63b206d02463529e",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-upper/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-upper/physics.jsonl",
+      "bytes": 45321008,
+      "sha256": "c51f59b1fa8ed8b4754df9686b20b78abb82e5ba0b9f62dcfdc0c6861ba6327a",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-upper/remote-tx.jsonl",
+      "bytes": 1366694,
+      "sha256": "f87d5e6391171b7a3561ad1e5c2b4f6cca2346f0ce46c922ca3c63d5feae53ce",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-upper/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-upper/sim.json",
+      "bytes": 1501,
+      "sha256": "60fd314be90ebb969f1e2d6c98aaba34e77789833c45ee9e9424641e1830a414",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-upper/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-upper/spec.json",
+      "bytes": 6657,
+      "sha256": "0051040feaaa032ac24024ba19b60135c0217fa8276a39d852d00c070d84c25e",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-upper/states-tx.jsonl",
+      "bytes": 3408545,
+      "sha256": "4e41aaac7f0b8bf2278233710bbba158324c03ade0ee94a4f4a37f1a9c308251",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-upper/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-upper/summary.json",
+      "bytes": 10040,
+      "sha256": "8aeb23683f290c85a7fb8fdd7ab654fb7cf36ede859dd59ed4f0bd4be8d1bcf1",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-upper/timing.jsonl",
+      "bytes": 22943491,
+      "sha256": "24396c3a0ddcbb008976ac927f0d42734a50b3a6686813f907d79d0d0b9f8787",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-grounded-upper-console.log",
+      "bytes": 2484,
+      "sha256": "8f24d626837937bf03fea4a8ea1d8ed7ed226edc65e86675c6357fad1161329a",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-held/M-control.jsonl",
+      "bytes": 21701546,
+      "sha256": "9ae08823526d49b7e40ad5d2731d129d4b0c5e8b211df12afad743217dc52668",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-held/commands-rx.jsonl",
+      "bytes": 131996,
+      "sha256": "3d41ec78b033614974fec7a68c04acb77296ecca67d79ca535b883b0c65c8e5c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-held/control-start",
+      "bytes": 17,
+      "sha256": "570cf6bd86367a87fad5df8d20fe721aae57694efed71810ef27b8b9b1871ab8",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-held/frames.npz",
+      "bytes": 336823,
+      "sha256": "5e795cd95965f345c099b46fcffb1164c1cf08e9e654fd37a2624ab4bd5e1fe4",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-held/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-held/physics.jsonl",
+      "bytes": 8314539,
+      "sha256": "dc40fcfab1429b5993ecc8e23f8282ab44926b10c820dc91e2cdb541b6b4df48",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-held/remote-tx.jsonl",
+      "bytes": 256820,
+      "sha256": "f21a0f33404ee95c82336a5a80362859c6faf4de7a0a14528985e8d4bee6bf44",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-held/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-held/sim.json",
+      "bytes": 1256,
+      "sha256": "19e5de68cabefb7c1e36abe82392443aaa5b7c37d1715cca8919aae90b48ceee",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-held/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-held/spec.json",
+      "bytes": 3798,
+      "sha256": "4b9c14bb5e26de044c304494a61bfb21da24098549d51cd513361990995d0f88",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-held/states-tx.jsonl",
+      "bytes": 666030,
+      "sha256": "796c1f2b50e70d1c8acc7de1a1cda1fca396906c19436dc7025f8828af72830a",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-held/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-held/summary.json",
+      "bytes": 9799,
+      "sha256": "3d5dcfb805013aa6c1c3cae1f6fb4842ce43b719474bd0d1ca7383710b1cdc84",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-held/timing.jsonl",
+      "bytes": 4155154,
+      "sha256": "45e3ed5086a3f2b3c9404604a82d4b1dc707dad3100c720d2414ad5fc1e6bc75",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-held-console.log",
+      "bytes": 2238,
+      "sha256": "c68a85f82acdf453f72615b2381b0b6486a989727364728c4ec3a4551210d89b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-nonneutral/M-control.jsonl",
+      "bytes": 18230119,
+      "sha256": "fd3729cf4b786676abc48c9de7c77f0b753d43ab574f48684a414eed2ceb9ec5",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-nonneutral/commands-rx.jsonl",
+      "bytes": 111326,
+      "sha256": "5982cf1bd1d619d191263e8bea1fbdeff2835e409ce194a2e6135e2d8d3e9df7",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-nonneutral/control-start",
+      "bytes": 17,
+      "sha256": "83035c9918ada814b7d2cabb8ef6fa3632e8458c5fe4f79f510475bf3a017a91",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-nonneutral/frames.npz",
+      "bytes": 273636,
+      "sha256": "5b588d82f1ad56fa4c93aedbbb1bcdc546466c59a2607b8fb9b413a249728709",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-nonneutral/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-nonneutral/physics.jsonl",
+      "bytes": 7013333,
+      "sha256": "1396e416d6a7747e14671857cfc9d68b418a3ab50d4638efd1595228a0a060d9",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-nonneutral/remote-tx.jsonl",
+      "bytes": 220149,
+      "sha256": "cd3db76b6e13d81d9eefcb61c8b070c3fca53530f6c0f49d9d975ad41e4bed09",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-nonneutral/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-nonneutral/sim.json",
+      "bytes": 1256,
+      "sha256": "32f3cf9e6e265ce9fb66bcef955a5df68c63cbb5df3cc4661aec29cfed50368c",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-nonneutral/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-nonneutral/spec.json",
+      "bytes": 3002,
+      "sha256": "04802545a85c2b9d5d4f7920cd050dc7827a538daa578397d74ac541308ecc53",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-nonneutral/states-tx.jsonl",
+      "bytes": 571852,
+      "sha256": "078badc3582a3e5990caefa90a5417d1a19a7a06a5c0ad790508514d733fb94c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-nonneutral/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-nonneutral/summary.json",
+      "bytes": 9799,
+      "sha256": "d4b9b796da39253d81406fa362e70ca095ed93b9b34f759813421389e91b4f8f",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-nonneutral/timing.jsonl",
+      "bytes": 3517090,
+      "sha256": "9c12f10e6b206968087c631c5f64b255f1b9616aff1f9f5064971cea09ebefde",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-nonneutral-console.log",
+      "bytes": 2238,
+      "sha256": "831db73d112fea95277f5075b378912295f8d83544864183b268625630bcdfc1",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-pause/M-control.jsonl",
+      "bytes": 25119875,
+      "sha256": "2b65a920807c2a51bc0077f2cb409a568d8073a0135b79be5094bc8f7323aba1",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-pause/commands-rx.jsonl",
+      "bytes": 152724,
+      "sha256": "d212d44287325203af6da76b16ead22807dd4d75361928b74dd3a4ee357fba5c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-pause/control-start",
+      "bytes": 16,
+      "sha256": "6d1ead6e626871bc8864004c42674a93b128f8253e28875d7dd6ad1b77d4a021",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-pause/frames.npz",
+      "bytes": 390487,
+      "sha256": "7ae71299afa8c66569f0dd7cce5ae65ee9581ddf4421cd77fa182fc2e69aeb72",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-pause/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-pause/physics.jsonl",
+      "bytes": 9607139,
+      "sha256": "725ca8194faab94d28738cd5457ffaed66c1e2c11021b960ad92732e86dc84bb",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-pause/remote-tx.jsonl",
+      "bytes": 293310,
+      "sha256": "abb43888c6dffcca0768dccf538b6252fcefa955edfcd62bf9b6d098c62f81bb",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-pause/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-pause/sim.json",
+      "bytes": 1257,
+      "sha256": "daf8f193f445ace41589de955f864300e3e4431315ce1bec0fd81a5bd1e6479d",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-pause/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-pause/spec.json",
+      "bytes": 3442,
+      "sha256": "d905f358898285b5fcaf029a4661a9eaf1c2a9634e8481664479d92a019da21b",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-pause/states-tx.jsonl",
+      "bytes": 760092,
+      "sha256": "7b5a57a89eee9b064dcec45581462500671dbe5ff24dc34153e355108e0b0de3",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-pause/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-pause/summary.json",
+      "bytes": 9783,
+      "sha256": "c447d04e72818445aafcc29ceb94f1fe3213543c7c7812cd5205e176ee4c70bd",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-pause/timing.jsonl",
+      "bytes": 4812094,
+      "sha256": "b7f7d24b368c4912631ec08f01b18525f6f1923680114f9dac16b3596590b605",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-pause-console.log",
+      "bytes": 2239,
+      "sha256": "e6d1eef7ac17d59ae7197c09d6f2838b21f886191a9c8e67539df710aee130e7",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-smoke-001/M-control.jsonl",
+      "bytes": 14975057,
+      "sha256": "5838a8ec8269068c618298cdce59949d550c0abba26e120bd74154cfcae17f2d",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-smoke-001/commands-rx.jsonl",
+      "bytes": 90645,
+      "sha256": "f31a702e93e34abd94ac0135f6e4f8457c00c5251254cec80010afd5e7bc1283",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-smoke-001/control-start",
+      "bytes": 17,
+      "sha256": "2c132e6e6971ce54d6be0b728d2b17d0fd651f7bac4542e3c9071ba17fdc20d4",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-smoke-001/frames.npz",
+      "bytes": 224177,
+      "sha256": "bccb36cc579889d5dcb230329092d011a9690c95c3569e1b97c5b8ad8674d820",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-smoke-001/inputs.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-smoke-001/physics.jsonl",
+      "bytes": 5782348,
+      "sha256": "3b1b132d0560ef85dd3edaf0eaa8cc5693881c943ea111822f95ab1ef1384246",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-smoke-001/remote-tx.jsonl",
+      "bytes": 186931,
+      "sha256": "0370652a3af9f0ff9fccd3519a42b55a6aac8815a9478e939500745d5ce054a0",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-smoke-001/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-smoke-001/sim.json",
+      "bytes": 1256,
+      "sha256": "cb6eec4cde6daaa7f155c8ba589cc4c1b537e93673a0f64f2bcf5e2acd336b61",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-smoke-001/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-smoke-001/spec.json",
+      "bytes": 2432,
+      "sha256": "4d00218c645139383499db8b19b41c53b12c0063c9fe5076a3043a8ec515efa6",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-smoke-001/states-tx.jsonl",
+      "bytes": 477964,
+      "sha256": "22a25c451146873d1701574811f1309340d2775ca54a85282c402ef6c6a635a8",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-smoke-001/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/M-smoke-001/summary.json",
+      "bytes": 9774,
+      "sha256": "42ef57d52acd16e4f2e9e907f45c536139501f5d092c7595a1295ccaadc78962",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/M-smoke-001/timing.jsonl",
+      "bytes": 2876539,
+      "sha256": "e6ca294ec45c7b56b56bb74e3544ac24901cdc1f5948ab9bad71d632828c3f5e",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/A-basic-default/legs-support.png",
+      "bytes": 704974,
+      "sha256": "4cb0990e535b61142a1a600a02fb7a63cad502b113be9b2b98071c0b35464675",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/A-basic-default/metrics.json",
+      "bytes": 5353224,
+      "sha256": "62cae7dd6841ab58ba60663be206d3e719f09edb4ab9765925a9486132438710",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/A-basic-default/path-contact.png",
+      "bytes": 156830,
+      "sha256": "e2c36b25ab2f9ebe8f6880e73509c83d2d6da714ac3a14a0d9aa98b278765ce8",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/A-basic-default/stance-wrists.png",
+      "bytes": 235483,
+      "sha256": "3bf8915256273a279a8c8edf2ec4696a8083b4a072b955107d7f8c7e6d17752f",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/A-basic-default/upper-body.png",
+      "bytes": 460321,
+      "sha256": "5062d664acf82ddda26274fac6f86b459b67bd40fa903ad2f7e016f593bf7fb3",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/A-basic-default/velocity.png",
+      "bytes": 282685,
+      "sha256": "cddab90dd65888da71280bf438853ea86f2d6e178b769c2c01bbdb69ba15d746",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/A-basic-default/wrists.png",
+      "bytes": 419378,
+      "sha256": "4071604d488f294c612d657e6e4d54a6e18b4b2340c78eaba6bb1c7c1d7d7caa",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/A-pause/legs-support.png",
+      "bytes": 523432,
+      "sha256": "58dfddf78d2656ae0e6b9ac90a44526dc7bc45b9562e2347517ec113a4636e03",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/A-pause/metrics.json",
+      "bytes": 1486028,
+      "sha256": "70a903106d3772e9f5d2e21ade4d3d093f77b9fbbf105e4567241bcf5f8f1675",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/A-pause/path-contact.png",
+      "bytes": 198529,
+      "sha256": "808a2d0a317856608daa7223e133b63e1990bf64e0a28dace33427c6d5515750",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/A-pause/stance-wrists.png",
+      "bytes": 306306,
+      "sha256": "277f1263ad922cced834851a7bd564e5d2b3727e12c0af7f79d7010dcc6f5582",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/A-pause/upper-body.png",
+      "bytes": 568666,
+      "sha256": "2f8f1402813c0384ea27cd9d0c482c6a15b9ff94e27912f3eefa8d6cbf10d30f",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/A-pause/velocity.png",
+      "bytes": 174990,
+      "sha256": "0c11ea7150ffa3dae6224c28e4f9b4a33fce9f3166e89debdec937a7d20fd0cf",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/A-pause/wrists.png",
+      "bytes": 516450,
+      "sha256": "802479a1b4c55e33cbe2bb047a92004d36c1af0e83d3461ecc3e179afb9d87a0",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-default/legs-support.png",
+      "bytes": 709028,
+      "sha256": "e54cc0bb5bba71c1ba72504858c4b611b3a84e0a0b1ad667b51b1b66355ec311",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-default/metrics.json",
+      "bytes": 5362788,
+      "sha256": "a5c57eff4a20b5c4acadeb8c722fcad18fe57c92f267950397644ac339484697",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-default/path-contact.png",
+      "bytes": 147054,
+      "sha256": "aba651b1b747fedc2f084df85cbbb7b5cc9407fb28638a413449f1ebc7850563",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-default/stance-wrists.png",
+      "bytes": 251712,
+      "sha256": "2d351571981d96d1ad2a2d7ec01f61c27f52bff5196f9f3553f9fb5a4c281a09",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-default/upper-body.png",
+      "bytes": 498192,
+      "sha256": "007dfd3dd32c2bff521869593c3fb6b360f311d6090902bc2b987ec5162173d4",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-default/velocity.png",
+      "bytes": 284126,
+      "sha256": "2bbae7910a94850081b262b06b5d25e27da89962cf3d2b9c96704cbd62bfeca8",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-default/wrists.png",
+      "bytes": 489709,
+      "sha256": "33fb246fa3b39c9645a7b756c54c456b4b782041f2d76290adaa4b39b1657387",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-perturbed/legs-support.png",
+      "bytes": 712315,
+      "sha256": "1d825ddcc8cc946b168561aead978ac73b4a38795828378cdb932cb7de4e8316",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-perturbed/metrics.json",
+      "bytes": 5362556,
+      "sha256": "8d71070623e20302bfbbc778a480a73ee731c79cb131ebbb7926820d96dd7eba",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-perturbed/path-contact.png",
+      "bytes": 143305,
+      "sha256": "ccf372512bb9b28e3f3f9f8f2f58ff7e8cd7fa47b893177b61abde9116212ce1",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-perturbed/stance-wrists.png",
+      "bytes": 247096,
+      "sha256": "4ab57b724d19ceff7549a540c66a0bba694994dc60ec478a33ea42ec3300a8ff",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-perturbed/upper-body.png",
+      "bytes": 498538,
+      "sha256": "16db433e3e89c160e0d0aead7374ff978ffff36564b61f23ea1d0b1b0c4fe665",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-perturbed/velocity.png",
+      "bytes": 275761,
+      "sha256": "8c69952b8e1522eba9e6d9d59169a602fa266375cd7afa313afe7ddf20141e7c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-perturbed/wrists.png",
+      "bytes": 485837,
+      "sha256": "d911f7cbc2dd31beee49a9f1749a3c713e32fe997c99de3b5ef8448969d0a34b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-upper/legs-support.png",
+      "bytes": 708837,
+      "sha256": "2c8ded06f32e6874124c4d862f2487059c6e25aeb8056eb5cd6304b57df9a65b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-upper/metrics.json",
+      "bytes": 5362369,
+      "sha256": "3f3e5fbf9b05e8d48ba895eecd48e5c3d3bc7b42354840c10a6d4591a851a744",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-upper/path-contact.png",
+      "bytes": 151067,
+      "sha256": "be86381c7b9700e76fd7bd036b5b80e61e7ca5fcfc9be197b84cdb631a88ac36",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-upper/stance-wrists.png",
+      "bytes": 249221,
+      "sha256": "0013b0de001447108aa8f1a2b14ea10457bff983044de751d92d99b3d53e5c9e",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-upper/upper-body.png",
+      "bytes": 502142,
+      "sha256": "a3d9ce64b172a80eb2a6c804b7336d53fc79f5335c61045c5e7ac4cfa9056530",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-upper/velocity.png",
+      "bytes": 284722,
+      "sha256": "3b0fc731a0e08276c71961f7ed53d331f7a10ee39ff485811a946670d4692eb6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-basic-upper/wrists.png",
+      "bytes": 491556,
+      "sha256": "da1e1b03c98e547b53f3afeb28c2a880403cae05a6510684fcf6767074236676",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-dropout/legs-support.png",
+      "bytes": 509506,
+      "sha256": "0c47a2f5fd58563ee4bc677f6e78c0f5f1070754dcfe6158d726c332aac73fbe",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-dropout/metrics.json",
+      "bytes": 1352767,
+      "sha256": "bc31320885f80be980ddf5f3a68f0800d7fab7aa9b99bd86c337864ba8e25653",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-dropout/path-contact.png",
+      "bytes": 187232,
+      "sha256": "b0b214b0e38444dfdb4b34d3e0f7ce2654535c4f0538db490450762f792d0782",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-dropout/stance-wrists.png",
+      "bytes": 310751,
+      "sha256": "974619f6e176bb02725e876e836932bf30107f31fe31714fa8c0c75a9bc21cdb",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-dropout/upper-body.png",
+      "bytes": 572348,
+      "sha256": "abfbe393f5ccf9f4fa84b704f8b3128aef2d32cb4c4f546366a6964c3c719892",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-dropout/velocity.png",
+      "bytes": 139714,
+      "sha256": "a06a91254f54e414e7d7c172b989675b7fd4ef6951690d0f0b61b7a5840fd812",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-dropout/wrists.png",
+      "bytes": 551442,
+      "sha256": "c4f0287eb3cffa62316cb608a90aae41acd9f7c310c1a1cf451bf3ba05ab155f",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-held/legs-support.png",
+      "bytes": 577396,
+      "sha256": "58df28ed846cbcaea1f6e09b83dc16c14d1bd66bcf09904044645379f92e1531",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-held/metrics.json",
+      "bytes": 2443641,
+      "sha256": "0a3d74178cf86b7865b7db1df862e57cdc702f952b50270c8297705926036212",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-held/path-contact.png",
+      "bytes": 182241,
+      "sha256": "54a622a07aaac35d55f02ffaa062850ad161c6b086759664fc8b8dbd4bca5253",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-held/stance-wrists.png",
+      "bytes": 332986,
+      "sha256": "dee39cda9fd72a8b1ad066494a288e8beaee96c6cd7b43ac962abdb3ce07250b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-held/upper-body.png",
+      "bytes": 576551,
+      "sha256": "71f1acec40ff066acf24d6648b80e1f2856a602e1a423708f8972f0df1f4503d",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-held/velocity.png",
+      "bytes": 182972,
+      "sha256": "b2d5cbfab86e26e630f3c9143324de2f538876713dee97216c123ede8f85f389",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-held/wrists.png",
+      "bytes": 567380,
+      "sha256": "4ca46725e0d1abcc28493eabfad20166eb51d179e0c817bf8e86b2d96867681b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-nonneutral/legs-support.png",
+      "bytes": 328071,
+      "sha256": "3975c4cca080f17d413712d40ee392a3af9cf0e9e69d8820fb7a63d37c4acbed",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-nonneutral/metrics.json",
+      "bytes": 938582,
+      "sha256": "ea86838745d9d43b5e6be05bbe4cea5ffa4e2e6669ae0d594f4baa0814eb5d6f",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-nonneutral/path-contact.png",
+      "bytes": 163086,
+      "sha256": "b84d207a8402e8cf4d84b28336514ce2248918b4b63b9bdb633169b7d979aaea",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-nonneutral/stance-wrists.png",
+      "bytes": 320013,
+      "sha256": "7006b951e77e39b04522b2b14273e4744aba95a2be1fc24374bf4f3d65e27d13",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-nonneutral/upper-body.png",
+      "bytes": 468363,
+      "sha256": "e70761c2793ae46283c284845abd2328b2d02ca36889d66398906609e46220e1",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-nonneutral/velocity.png",
+      "bytes": 97242,
+      "sha256": "f6098e34924fb3e2f197db0612a255568129984a936c73a3a1848da79c7c7718",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-nonneutral/wrists.png",
+      "bytes": 464934,
+      "sha256": "ef3ed5e74aa2d30752ed0c689960f8ae47955fc54a273fc58148071066922526",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-pause/legs-support.png",
+      "bytes": 573380,
+      "sha256": "d9acc53dfce23e78ca0d34f66a03981c41f5ae945cbc16b1e6582596c9333bfe",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-pause/metrics.json",
+      "bytes": 1698093,
+      "sha256": "eeedd23e293c91080cf7caa9d60de334720f0a3d1622e0bc381ce16a032ab8e4",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-pause/path-contact.png",
+      "bytes": 172925,
+      "sha256": "b328ba11c96b6a2ffeb5307e3c385455aee8314e5f68605e3bbc1cf9db4cd0f5",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-pause/stance-wrists.png",
+      "bytes": 321939,
+      "sha256": "ef5678e536d5abb1c48508b3349bc2049741b1af4826c27fcd1c56fbea27e039",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-pause/upper-body.png",
+      "bytes": 559684,
+      "sha256": "0c51c89df211cefc7adad984d3fc28b8ffd8e71c4e8be2e9002255dcf973aa9c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-pause/velocity.png",
+      "bytes": 184493,
+      "sha256": "e223f78cd5ffe631cd4f1d3929909574a3ac47d697271be9f0c90c53bb4d764d",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/M-pause/wrists.png",
+      "bytes": 556618,
+      "sha256": "d18393edfa03590d364db9d0bf2b42859e4386ff5f6a54eafe80518899e8a32c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/manifest.json",
+      "bytes": 9523,
+      "sha256": "0b2b40c256d7e76b49aac61636c8b5e405eb402bc17dca8ae2615fe8aa4b1ce8",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis/summary.json",
+      "bytes": 1310376,
+      "sha256": "c174af14854c662ee9d8e778748ee680a804c618db352021fb6af76609367e00",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/A-basic-default/legs-support.png",
+      "bytes": 704974,
+      "sha256": "4cb0990e535b61142a1a600a02fb7a63cad502b113be9b2b98071c0b35464675",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/A-basic-default/metrics.json",
+      "bytes": 5353624,
+      "sha256": "59a941fb6e364926e521b0b9535fe0c73da91fe2e6e3525ddc1551ba4a15c00e",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/A-basic-default/path-contact.png",
+      "bytes": 156830,
+      "sha256": "e2c36b25ab2f9ebe8f6880e73509c83d2d6da714ac3a14a0d9aa98b278765ce8",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/A-basic-default/stance-wrists.png",
+      "bytes": 235483,
+      "sha256": "3bf8915256273a279a8c8edf2ec4696a8083b4a072b955107d7f8c7e6d17752f",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/A-basic-default/upper-body.png",
+      "bytes": 460321,
+      "sha256": "5062d664acf82ddda26274fac6f86b459b67bd40fa903ad2f7e016f593bf7fb3",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/A-basic-default/velocity.png",
+      "bytes": 282685,
+      "sha256": "cddab90dd65888da71280bf438853ea86f2d6e178b769c2c01bbdb69ba15d746",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/A-basic-default/wrists.png",
+      "bytes": 419378,
+      "sha256": "4071604d488f294c612d657e6e4d54a6e18b4b2340c78eaba6bb1c7c1d7d7caa",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/A-pause/legs-support.png",
+      "bytes": 523432,
+      "sha256": "58dfddf78d2656ae0e6b9ac90a44526dc7bc45b9562e2347517ec113a4636e03",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/A-pause/metrics.json",
+      "bytes": 1486424,
+      "sha256": "73b3cafd45402aa0cbcda7f64394553f088ddab91aa66ad721e8156d9f6cd093",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/A-pause/path-contact.png",
+      "bytes": 198529,
+      "sha256": "808a2d0a317856608daa7223e133b63e1990bf64e0a28dace33427c6d5515750",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/A-pause/stance-wrists.png",
+      "bytes": 305725,
+      "sha256": "e8dd3411fa80a763c7a160f7a417380255579963895f4be477cb132952707361",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/A-pause/upper-body.png",
+      "bytes": 568666,
+      "sha256": "2f8f1402813c0384ea27cd9d0c482c6a15b9ff94e27912f3eefa8d6cbf10d30f",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/A-pause/velocity.png",
+      "bytes": 174990,
+      "sha256": "0c11ea7150ffa3dae6224c28e4f9b4a33fce9f3166e89debdec937a7d20fd0cf",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/A-pause/wrists.png",
+      "bytes": 516450,
+      "sha256": "802479a1b4c55e33cbe2bb047a92004d36c1af0e83d3461ecc3e179afb9d87a0",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-default/legs-support.png",
+      "bytes": 709028,
+      "sha256": "e54cc0bb5bba71c1ba72504858c4b611b3a84e0a0b1ad667b51b1b66355ec311",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-default/metrics.json",
+      "bytes": 5363187,
+      "sha256": "210f725032c87517c2dcdd74ddd28a592de350262b8fdaad6d2fe158b401eea6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-default/path-contact.png",
+      "bytes": 147054,
+      "sha256": "aba651b1b747fedc2f084df85cbbb7b5cc9407fb28638a413449f1ebc7850563",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-default/stance-wrists.png",
+      "bytes": 251712,
+      "sha256": "2d351571981d96d1ad2a2d7ec01f61c27f52bff5196f9f3553f9fb5a4c281a09",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-default/upper-body.png",
+      "bytes": 498192,
+      "sha256": "007dfd3dd32c2bff521869593c3fb6b360f311d6090902bc2b987ec5162173d4",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-default/velocity.png",
+      "bytes": 284126,
+      "sha256": "2bbae7910a94850081b262b06b5d25e27da89962cf3d2b9c96704cbd62bfeca8",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-default/wrists.png",
+      "bytes": 489709,
+      "sha256": "33fb246fa3b39c9645a7b756c54c456b4b782041f2d76290adaa4b39b1657387",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-perturbed/legs-support.png",
+      "bytes": 712315,
+      "sha256": "1d825ddcc8cc946b168561aead978ac73b4a38795828378cdb932cb7de4e8316",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-perturbed/metrics.json",
+      "bytes": 5362944,
+      "sha256": "f51f2d1add0fd737275c13fdb7ae3433d83fec03e50dac2c5ec6d51096968aa8",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-perturbed/path-contact.png",
+      "bytes": 143305,
+      "sha256": "ccf372512bb9b28e3f3f9f8f2f58ff7e8cd7fa47b893177b61abde9116212ce1",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-perturbed/stance-wrists.png",
+      "bytes": 247096,
+      "sha256": "4ab57b724d19ceff7549a540c66a0bba694994dc60ec478a33ea42ec3300a8ff",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-perturbed/upper-body.png",
+      "bytes": 498538,
+      "sha256": "16db433e3e89c160e0d0aead7374ff978ffff36564b61f23ea1d0b1b0c4fe665",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-perturbed/velocity.png",
+      "bytes": 275761,
+      "sha256": "8c69952b8e1522eba9e6d9d59169a602fa266375cd7afa313afe7ddf20141e7c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-perturbed/wrists.png",
+      "bytes": 485837,
+      "sha256": "d911f7cbc2dd31beee49a9f1749a3c713e32fe997c99de3b5ef8448969d0a34b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-upper/legs-support.png",
+      "bytes": 708837,
+      "sha256": "2c8ded06f32e6874124c4d862f2487059c6e25aeb8056eb5cd6304b57df9a65b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-upper/metrics.json",
+      "bytes": 5362764,
+      "sha256": "0184ce4bb8b2adfaacff5413491c18f7fd499d87adcdd69a5edd5bff01c899ab",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-upper/path-contact.png",
+      "bytes": 151067,
+      "sha256": "be86381c7b9700e76fd7bd036b5b80e61e7ca5fcfc9be197b84cdb631a88ac36",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-upper/stance-wrists.png",
+      "bytes": 249221,
+      "sha256": "0013b0de001447108aa8f1a2b14ea10457bff983044de751d92d99b3d53e5c9e",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-upper/upper-body.png",
+      "bytes": 502142,
+      "sha256": "a3d9ce64b172a80eb2a6c804b7336d53fc79f5335c61045c5e7ac4cfa9056530",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-upper/velocity.png",
+      "bytes": 284722,
+      "sha256": "3b0fc731a0e08276c71961f7ed53d331f7a10ee39ff485811a946670d4692eb6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-basic-upper/wrists.png",
+      "bytes": 491556,
+      "sha256": "da1e1b03c98e547b53f3afeb28c2a880403cae05a6510684fcf6767074236676",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-dropout/legs-support.png",
+      "bytes": 509506,
+      "sha256": "0c47a2f5fd58563ee4bc677f6e78c0f5f1070754dcfe6158d726c332aac73fbe",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-dropout/metrics.json",
+      "bytes": 1352760,
+      "sha256": "68d8fea25377319874206a2af31210f771b77c49344849efd5935c8f3bccff25",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-dropout/path-contact.png",
+      "bytes": 187232,
+      "sha256": "b0b214b0e38444dfdb4b34d3e0f7ce2654535c4f0538db490450762f792d0782",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-dropout/stance-wrists.png",
+      "bytes": 310058,
+      "sha256": "08759346ecabd0087d0e73cc3e53998d9c1c94b8b9bb7f1cbfe864e4d041a05e",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-dropout/upper-body.png",
+      "bytes": 572348,
+      "sha256": "abfbe393f5ccf9f4fa84b704f8b3128aef2d32cb4c4f546366a6964c3c719892",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-dropout/velocity.png",
+      "bytes": 139714,
+      "sha256": "a06a91254f54e414e7d7c172b989675b7fd4ef6951690d0f0b61b7a5840fd812",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-dropout/wrists.png",
+      "bytes": 551442,
+      "sha256": "c4f0287eb3cffa62316cb608a90aae41acd9f7c310c1a1cf451bf3ba05ab155f",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-dropout-early-restore-002/legs-support.png",
+      "bytes": 512249,
+      "sha256": "c156f301810db43902fe287f58a9076516f57524b89b346da1f6bdff2c05471f",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-dropout-early-restore-002/metrics.json",
+      "bytes": 1375715,
+      "sha256": "c936f8901d96be20c6a4df83d63122ebb9765bb8c2c7b0c7b7b299733af90caf",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-dropout-early-restore-002/path-contact.png",
+      "bytes": 189119,
+      "sha256": "1cfd7d05385faf07edd89e85aca266ae47fe4eb2a0c00f52991a784ecb2d4da4",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-dropout-early-restore-002/stance-wrists.png",
+      "bytes": 314065,
+      "sha256": "da9501bda59766eebd91a9c8920ee3100d2871dbc9b963c43db0a8ccda8163bd",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-dropout-early-restore-002/upper-body.png",
+      "bytes": 578051,
+      "sha256": "5dcc3adf072bad6488349583e9caa39771e89c8a7926a7e0cb5f0d1d34ed9e7b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-dropout-early-restore-002/velocity.png",
+      "bytes": 133351,
+      "sha256": "3e3f4c6e7af33f11c657def415fd0042630fe542b2b43c8d04d4f30436aa1e3e",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-dropout-early-restore-002/wrists.png",
+      "bytes": 555399,
+      "sha256": "334dba42a778043e95459dad8f28f987e3c670100a5008c1c6f7fe1882a778fa",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-held/legs-support.png",
+      "bytes": 577396,
+      "sha256": "58df28ed846cbcaea1f6e09b83dc16c14d1bd66bcf09904044645379f92e1531",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-held/metrics.json",
+      "bytes": 2444039,
+      "sha256": "a3b4fef173b7f8139b96f87d0c4c229881b3ee8060f69f6487d7116cd82f32e3",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-held/path-contact.png",
+      "bytes": 182241,
+      "sha256": "54a622a07aaac35d55f02ffaa062850ad161c6b086759664fc8b8dbd4bca5253",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-held/stance-wrists.png",
+      "bytes": 310810,
+      "sha256": "b3f6d587edc4fc1d2bdd35addbe302a17a9a41440bbc97e11d23de5777fd1d8e",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-held/upper-body.png",
+      "bytes": 576551,
+      "sha256": "71f1acec40ff066acf24d6648b80e1f2856a602e1a423708f8972f0df1f4503d",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-held/velocity.png",
+      "bytes": 182972,
+      "sha256": "b2d5cbfab86e26e630f3c9143324de2f538876713dee97216c123ede8f85f389",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-held/wrists.png",
+      "bytes": 567380,
+      "sha256": "4ca46725e0d1abcc28493eabfad20166eb51d179e0c817bf8e86b2d96867681b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-nonneutral/legs-support.png",
+      "bytes": 328071,
+      "sha256": "3975c4cca080f17d413712d40ee392a3af9cf0e9e69d8820fb7a63d37c4acbed",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-nonneutral/metrics.json",
+      "bytes": 936563,
+      "sha256": "1e122c91cde0ea1ad726ea807f7620e32d97927b81af498cf8c4e39b0a4e62dc",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-nonneutral/path-contact.png",
+      "bytes": 163086,
+      "sha256": "b84d207a8402e8cf4d84b28336514ce2248918b4b63b9bdb633169b7d979aaea",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-nonneutral/stance-wrists.png",
+      "bytes": 320493,
+      "sha256": "56605e27d2a40cd72bc75ebb5615607c310fd0d420c9abb6383adc1be0395ef1",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-nonneutral/upper-body.png",
+      "bytes": 468363,
+      "sha256": "e70761c2793ae46283c284845abd2328b2d02ca36889d66398906609e46220e1",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-nonneutral/velocity.png",
+      "bytes": 97242,
+      "sha256": "f6098e34924fb3e2f197db0612a255568129984a936c73a3a1848da79c7c7718",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-nonneutral/wrists.png",
+      "bytes": 464934,
+      "sha256": "ef3ed5e74aa2d30752ed0c689960f8ae47955fc54a273fc58148071066922526",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-pause/legs-support.png",
+      "bytes": 573380,
+      "sha256": "d9acc53dfce23e78ca0d34f66a03981c41f5ae945cbc16b1e6582596c9333bfe",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-pause/metrics.json",
+      "bytes": 1698489,
+      "sha256": "6d554270426ec289ce52db6cb4483edd8f680c49cf36aa1cf61521aa0a06086d",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-pause/path-contact.png",
+      "bytes": 172925,
+      "sha256": "b328ba11c96b6a2ffeb5307e3c385455aee8314e5f68605e3bbc1cf9db4cd0f5",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-pause/stance-wrists.png",
+      "bytes": 310672,
+      "sha256": "5cfd863f664fe0b4cffcc02b3e558806d5fee7dfff3a62361052bb8f3b43ee8b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-pause/upper-body.png",
+      "bytes": 559684,
+      "sha256": "0c51c89df211cefc7adad984d3fc28b8ffd8e71c4e8be2e9002255dcf973aa9c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-pause/velocity.png",
+      "bytes": 184493,
+      "sha256": "e223f78cd5ffe631cd4f1d3929909574a3ac47d697271be9f0c90c53bb4d764d",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/M-pause/wrists.png",
+      "bytes": 556618,
+      "sha256": "d18393edfa03590d364db9d0bf2b42859e4386ff5f6a54eafe80518899e8a32c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/manifest.json",
+      "bytes": 10713,
+      "sha256": "f2ec801abd0e844edcfabfbab6ec924b7f44abba6a9a69cbbca30d76881cecce",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-final/summary.json",
+      "bytes": 1379694,
+      "sha256": "c750305f83d77d7527332b5dc14288a0adc30b7bf9c2a826e10b571888dd43e1",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-ground-contact-probe/legs-support.png",
+      "bytes": 327519,
+      "sha256": "7caff56ffcbbb65da34ba68bb242db4b502bffc549eea2c9421b37ac5a493760",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-ground-contact-probe/metrics.json",
+      "bytes": 710812,
+      "sha256": "c3160280fe643ef24e83b7ad3af779add3334bdd37fffcf4c51ff751c81c1728",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-ground-contact-probe/path-contact.png",
+      "bytes": 179027,
+      "sha256": "33da39046a2c6caa7333214eda896e8a5dd46e5ccdbec7786dfdf03f552b76ff",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-ground-contact-probe/stance-wrists.png",
+      "bytes": 309128,
+      "sha256": "d2f2e2227f0c06102b54ef25396e51fbd1a78fa5b750f151d3afafa44ca535da",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-ground-contact-probe/upper-body.png",
+      "bytes": 203183,
+      "sha256": "e446eb784d75ef5ded72c93dbad96b5a2d6075a7ea5c0ca43abf884109f678fa",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-ground-contact-probe/velocity.png",
+      "bytes": 111662,
+      "sha256": "88537cffc609803b271426148461d4a623f4955b6b289998a5e5b8334d52d808",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-ground-contact-probe/wrists.png",
+      "bytes": 274041,
+      "sha256": "52e8a60799180c4407b2efc79e83e3b3ba6a0ed71dc1ffadcce45d4e71c5aba3",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-ground-contact-short/legs-support.png",
+      "bytes": 293893,
+      "sha256": "25e0ec4a7e6fb292f5ee7f8780b2bd218f1b2207103565f2e107623bb22317b9",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-ground-contact-short/metrics.json",
+      "bytes": 725859,
+      "sha256": "f814d71a62c38e052d3705ede1786df1e2fd940df93d577d69d2fecfb3627c98",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-ground-contact-short/path-contact.png",
+      "bytes": 153785,
+      "sha256": "9590f0ab11ccffbb0c0448b9d2775ce21c643ef94b1c8d82d5eafbb6d39aa824",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-ground-contact-short/stance-wrists.png",
+      "bytes": 303827,
+      "sha256": "c88eeb06fd3a6f7bb9e19801e80d78e6a360dabee7fb8c89aafc01a96f6b510e",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-ground-contact-short/upper-body.png",
+      "bytes": 421445,
+      "sha256": "a0f451d39d5c3d1258c07cda71fb78069e1e2963a6e543743dc8643b1cebc8f1",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-ground-contact-short/velocity.png",
+      "bytes": 108534,
+      "sha256": "33823037ade5733bc709c996da2e742920302fc8628a9f0c878f17f80b8961d5",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-ground-contact-short/wrists.png",
+      "bytes": 417319,
+      "sha256": "8316e7fabd534cd38a41a6397f13ce50313eb9218a52b066bb0d4967e12d362c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-grounded-default/legs-support.png",
+      "bytes": 687178,
+      "sha256": "224d58cd54526d58bbd650d3381625328cfdac477f05e8fdee15668bb3e5d799",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-grounded-default/metrics.json",
+      "bytes": 5352717,
+      "sha256": "aa7a1d84fbabb12ef314da5d31206b0de478b7ada9750ceb6a46c1dfdafe25ec",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-grounded-default/path-contact.png",
+      "bytes": 156475,
+      "sha256": "8943b26d7ec11be3d4867ce2749165dd705f7070d4bdb5f7acbaa68c87943edd",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-grounded-default/stance-wrists.png",
+      "bytes": 234881,
+      "sha256": "0c65c3eb297a0c377464a875d72f41a565bbdc008242b32d25b0b843ec498636",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-grounded-default/upper-body.png",
+      "bytes": 462475,
+      "sha256": "60128ce1a9930f66edbc37fe01cb719d83de38e1f8bc1482c600e365f73e0155",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-grounded-default/velocity.png",
+      "bytes": 284960,
+      "sha256": "9938a3d4da7e58a5543da7163460c269c03059a32287a8ac573a687f72991620",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/A-grounded-default/wrists.png",
+      "bytes": 415472,
+      "sha256": "9146f8c0432fd9c582cbab290ded48ae5dfa62190c17d7e8c3bdd14a02fed6eb",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-ground-contact-probe/legs-support.png",
+      "bytes": 284944,
+      "sha256": "5b271cecb2235765dae959739983ee1e0317a926994487abe6723cb16e360f7f",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-ground-contact-probe/metrics.json",
+      "bytes": 398518,
+      "sha256": "c3706516cf6b5b6f410b5fdf9688b716062e621d8b7cbbe279b155ee8c7fe48a",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-ground-contact-probe/path-contact.png",
+      "bytes": 167012,
+      "sha256": "9ce7261ca502f58811c9ccecfc9c88840ad7d9091bf7fbe72c36141cc363a6a7",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-ground-contact-probe/upper-body.png",
+      "bytes": 477100,
+      "sha256": "0c78cffecfc345f65ed12e7af379c6f9be5e71588fbc09990f4f43a89d887cb2",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-ground-contact-probe/velocity.png",
+      "bytes": 92879,
+      "sha256": "4c8cdce03efb826e56237708a791b8a191039aeeeab9033839b165a2df874eb8",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-ground-contact-probe/wrists.png",
+      "bytes": 440307,
+      "sha256": "90f0b05409b895a507b6ad1dad8df3668f0e000c74235d086b40c6d661907e06",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-ground-contact-short/legs-support.png",
+      "bytes": 311874,
+      "sha256": "83424363a6732267ad06c7aee766fb7738a74e4f602b00747b6f50e9c6dbcd7c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-ground-contact-short/metrics.json",
+      "bytes": 733898,
+      "sha256": "29c8be6cddf004b237adeb9f7674ca4e509c2f6d656a345f488bd2abfc354a8a",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-ground-contact-short/path-contact.png",
+      "bytes": 158991,
+      "sha256": "84425aec6d30ed076ab3419a697a8be5aea266928111d3e5f7454a0d29b37a98",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-ground-contact-short/stance-wrists.png",
+      "bytes": 303069,
+      "sha256": "2d3f923b3fdfef10a7e29538a00e427b08f61c92921ee8baff882e684ec43ebb",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-ground-contact-short/upper-body.png",
+      "bytes": 454949,
+      "sha256": "10670828a7e0ec24bf9f9c71b3dc449e4d3833cc595f4aacf5bdfdd95e1e272a",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-ground-contact-short/velocity.png",
+      "bytes": 112218,
+      "sha256": "f2f96ee624372fd92adfd62b6bc426e547ec2e333c805c188dec68ebe9acd589",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-ground-contact-short/wrists.png",
+      "bytes": 440140,
+      "sha256": "984486882d5f5e7bf20498402b3166766aa598a13a0df7f314ef4ad4197e2c66",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-default/legs-support.png",
+      "bytes": 702717,
+      "sha256": "bd567da453b9f67bf6c122826659183d45dc541b14c10b6672c578c8ab16f7a2",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-default/metrics.json",
+      "bytes": 5362393,
+      "sha256": "a2c2dbe91ef9b4f8a0afe81095c7ab7f609eb7eede9848afa7e3ea39b44d33df",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-default/path-contact.png",
+      "bytes": 151428,
+      "sha256": "0b3e05fea8e051e769a4beedc6833b31d478594b7cba421cf60f06ce66ba2197",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-default/stance-wrists.png",
+      "bytes": 226579,
+      "sha256": "f7a1601d71ef7c2bfd60959368b3c8d512532b97f74f1d628954d9091f758d9c",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-default/upper-body.png",
+      "bytes": 489438,
+      "sha256": "dc249b84a6e1846e270c15a8b7bdcdbe036bf8b3f89a767bf4378518123f5d88",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-default/velocity.png",
+      "bytes": 284661,
+      "sha256": "d34007208b7155f1823eb21fa650ff6eae3bb1a7edf98745aeaf3c32de806dc5",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-default/wrists.png",
+      "bytes": 491643,
+      "sha256": "81074dfe1524542e79755ef5b4f87ff4487795214d11c80cd0bfd1af93e44890",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-perturbed/legs-support.png",
+      "bytes": 705975,
+      "sha256": "be8752a571d7787cf8ae3198c473d54ebb7a2d0129f064a467bb77747dfcf4ab",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-perturbed/metrics.json",
+      "bytes": 5361694,
+      "sha256": "6ab34bc871ac6112a021689d9636ee72abe0834d402d8fe814c5f41c7c4ad790",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-perturbed/path-contact.png",
+      "bytes": 145203,
+      "sha256": "901fe505c96b0d86dab430ec52055c83f397f8c4ec12bb9dc24efbc1c6c34c23",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-perturbed/stance-wrists.png",
+      "bytes": 230601,
+      "sha256": "0fc834c0aac28bd55363330f717030df3be4538b7f56fe4b849e7e9984bc8552",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-perturbed/upper-body.png",
+      "bytes": 489116,
+      "sha256": "8047de9f342867336b3ad081dab3ab0870c16c7102b135688ca62f2c66213766",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-perturbed/velocity.png",
+      "bytes": 267814,
+      "sha256": "470ba6b4e4c10a9e7ebe16e5748024ea6f235da2222cc64eed6b87f075957737",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-perturbed/wrists.png",
+      "bytes": 496090,
+      "sha256": "77b1b3ab8a79aac71a0e79208fd4e069a04a0b2c057a01d76b1ea138f0e1d79f",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-upper/legs-support.png",
+      "bytes": 705489,
+      "sha256": "ad5c6aa9ad0767d729db19e9f80655fa41e551f255b0bb648315b6fc0d1fd62b",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-upper/metrics.json",
+      "bytes": 5361677,
+      "sha256": "f0fcd6ac22cd9f1e855fc8eabcc1be12214eed3c2979c672b83ad7c8245e9e6e",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-upper/path-contact.png",
+      "bytes": 142898,
+      "sha256": "1a950f4fa9d1975b3a8f7e991098acb251e86e0fe5ada6df2c2ab8c3f40de8ef",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-upper/stance-wrists.png",
+      "bytes": 254824,
+      "sha256": "6745818a9b651449176efa9126b9d2c28d9ff2b1c17a9fd2e0d385a9b665d95d",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-upper/upper-body.png",
+      "bytes": 505146,
+      "sha256": "6919611916b2254d937d185d8f4cb00e9af431862724c53711cfeff9dd454276",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-upper/velocity.png",
+      "bytes": 263098,
+      "sha256": "8b8eda85b68acd00b7c9bb98df1b045aac88ca18e5eea83ca73f5fc68553f009",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/M-grounded-upper/wrists.png",
+      "bytes": 508877,
+      "sha256": "919f314ee47289255dca4dfbc6319963d32848fa761dca8ece452cfe83d5364c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/manifest.json",
+      "bytes": 8740,
+      "sha256": "138efaa56420f80efc3882462e395dd5baeb2b8c3f8ac8bccae5268504aa7a45",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded/summary.json",
+      "bytes": 1065586,
+      "sha256": "1025a89baa49c0423466d31dcca0f7527478bbe6bb295f0483ed5011abcdeac5",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/analysis-grounded-console.log",
+      "bytes": 504,
+      "sha256": "130cf60d22e8e3669fb11645b8d77f23b7772c13c282ae0e3d8bc63e660f04d6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/contact-boundaries-console.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/final-integrity.json",
+      "bytes": 1453,
+      "sha256": "83a9b45484ce532eed908569dd82ef1cfbc3c022a570180c3ef2c3aa6a4c8eea",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/frozen-source.json",
+      "bytes": 408,
+      "sha256": "f19b58a444587cff8d8fb450d72165bf8e255023a494734c3990daaf8188ec4c",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/ground-contact-boundaries.json",
+      "bytes": 108434,
+      "sha256": "610ace8d1299f35856a42ff162d8568cec9ab22fa4d2253a13f3c84f47b30f1b",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/ground-contact-summary.json",
+      "bytes": 16673,
+      "sha256": "2dbeb64edb3360788a84c6776bb8c1724b4349e29339322e3637632dedd220ea",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/grounded-series-summary.json",
+      "bytes": 38424,
+      "sha256": "9c182ca3a3f342fd572feaf4cd1b1bfa291adc1572645fc694d7f23b500331e1",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/model-static.json",
+      "bytes": 2588,
+      "sha256": "82b6b1e5b034f31912a074a289b62f7401753e3045d48012b404751721a76b6d",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/render-grounded-console.log",
+      "bytes": 5584,
+      "sha256": "eed94b40ae162cf160a0aad8745b2c7cda973d76eed7d70f6b51d7a8c06c743a",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/series-summary.json",
+      "bytes": 84245,
+      "sha256": "52f77b9151a51188c268767a67838cd75a07d9fafeb40f93b0986052917f3f67",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/startup-extrema-invalid-write.partial",
+      "bytes": 4545,
+      "sha256": "01109cdbf28cd44e2cee81d737b0b288ce0785db18c5857b9b30fbb887430681",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/startup-extrema.json",
+      "bytes": 29811,
+      "sha256": "0d4b8e0cb223eb30bf99f67808fe97b667ad8b0bc5e79792ae3bcdbbf833ac43",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/tools/analyze.py",
+      "bytes": 42176,
+      "sha256": "761d8c336094395dc20819aba7aa6b0a1fb70b37facb4baa68eab7dc3f4f7162",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/tools/check_integrity.py",
+      "bytes": 1644,
+      "sha256": "a7b238ad17b45e6f74e58bc72871b4f8a867f0c27f84c44de6e022e6528b9730",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/tools/consolidate.py",
+      "bytes": 1952,
+      "sha256": "62e34de1232c1856a7741636a2977452262a0613b481c40850661c0438a65889",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/tools/contact_boundaries.py",
+      "bytes": 3694,
+      "sha256": "2e24377d8fdf235c30894b7ebea2b3a72fda06042c2faa11e931bdaf927d7e65",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/tools/dropout_recovery.py",
+      "bytes": 822,
+      "sha256": "76a6d23d45c07de725a1088189b9bdbf94fe4530b1021899ba5f42e65d539091",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/tools/inventory.py",
+      "bytes": 1179,
+      "sha256": "7bc8e3278f001e3b9269c55c2966f3faed348ed22454bb799050fefcb4298912",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/tools/render.py",
+      "bytes": 24485,
+      "sha256": "bf083a578286a7c678cd640a151aa668a1f8c15b6378629ff4846d14c922ff49",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/tools/run_ground_probes.py",
+      "bytes": 1068,
+      "sha256": "22e02b373f1cf8303210b07bc8b4dc8948c3513b53e07c886f3f4e5e57d5d74d",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/tools/run_grounded_basics.py",
+      "bytes": 1367,
+      "sha256": "c250c3328fbb9251874771cd845a59971e98c10a529906f10c56d56dddc24f56",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/tools/run_series.py",
+      "bytes": 1942,
+      "sha256": "0ccc1badfdbea4badeb3292b8273a5498d782d7ecdec69a3862eda6a869e8db4",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/tools/startup_extrema.py",
+      "bytes": 2176,
+      "sha256": "3f1401d7fec73fd5bff8864905c62ad72634262b1910ec5b44a965d35f7bdb78",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/video-qa.json",
+      "bytes": 8101,
+      "sha256": "dcade775b339d54401c7e3b87027155825282bd65a342f5e159135694a31d77b",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/videos/FALCON_FINAL_REMOTE_CONTROL.ffmpeg.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/videos/FALCON_FINAL_REMOTE_CONTROL.mp4",
+      "bytes": 41966660,
+      "sha256": "f4134be1d72f266969aeacdba608270a43f1330bd5fe5535f418473a62e9b484",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/videos/FALCON_ORIGINAL_VS_MODIFIED.ffmpeg.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/videos/FALCON_ORIGINAL_VS_MODIFIED.mp4",
+      "bytes": 47500923,
+      "sha256": "464f96eb4c2799bcebebe9759858fd238c9ac7b3c923970f9d985f5cf74743b6",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/videos/input-manifest.json",
+      "bytes": 5973,
+      "sha256": "3680453fe84791803c19d47867efeee9447d2b2975f1dab094826281f153837b",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/videos/manifest.json",
+      "bytes": 8449,
+      "sha256": "600362eb230b6ba28f09f11f3e10ef757e0012672475f4f557fc214b78bfd052",
+      "in_git": true
+    },
+    {
+      "path": "evidence/final-remote-validation/videos-release-11p1/FALCON_FINAL_REMOTE_CONTROL.ffmpeg.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/videos-release-11p1/FALCON_FINAL_REMOTE_CONTROL.mp4",
+      "bytes": 42086954,
+      "sha256": "b386e7f4cda035f95e570e174e424246847e76afca1c74af6b97448bf2afaba6",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/videos-release-11p1/FALCON_ORIGINAL_VS_MODIFIED.ffmpeg.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/videos-release-11p1/FALCON_ORIGINAL_VS_MODIFIED.mp4",
+      "bytes": 47436275,
+      "sha256": "999fc20d5a2a74f154d0fc412d2d0da43a2e6ab7e33d72b94532f241bcd51913",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/videos-release-11p1/input-manifest.json",
+      "bytes": 5965,
+      "sha256": "fbdd119af0c88290117bb5b48d5fb0659d3f6f97f6563219a1aba65d6ec73edb",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/videos-release-11p1/manifest.json",
+      "bytes": 8432,
+      "sha256": "927f4b50a2235b3f677633bc6b640f18f004c737bfb91044fc1ddb404f9b412c",
+      "in_git": false
+    },
+    {
+      "path": "evidence/final-remote-validation/videos-release-11p1/relocation.json",
+      "bytes": 465,
+      "sha256": "89410c2be92283c39d0205990be896a9ba69266c2b6690e2a7b135b74f3c4c2c",
+      "in_git": false
+    }
+  ],
+  "total_bytes": 2102854639,
+  "real_robot_authorized": false
+}

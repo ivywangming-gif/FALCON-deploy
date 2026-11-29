@@ -1,0 +1,217 @@
+{
+  "checked_at_utc": "2026-11-29T16:03:45.746225+00:00",
+  "scope": "Read-only validation of existing final grounded videos; no render, control, physics or source edit",
+  "video_directory": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/videos",
+  "manifest_sha256": "600362eb230b6ba28f09f11f3e10ef757e0012672475f4f557fc214b78bfd052",
+  "videos": [
+    {
+      "file": "FALCON_FINAL_REMOTE_CONTROL.mp4",
+      "sha256": "f4134be1d72f266969aeacdba608270a43f1330bd5fe5535f418473a62e9b484",
+      "sha256_matches_manifest": true,
+      "fully_decoded": true,
+      "decode_errors": "",
+      "width": 1920,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 4267,
+      "duration_s": 142.233333,
+      "format_matches_manifest": true,
+      "sections": [
+        {
+          "label": null,
+          "modified": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-grounded-default",
+          "original": null,
+          "source_end_elapsed_s": 142.18344114301726,
+          "frames": 4267,
+          "movie_interval_s": [
+            0.0,
+            142.23333333333332
+          ]
+        }
+      ]
+    },
+    {
+      "file": "FALCON_ORIGINAL_VS_MODIFIED.mp4",
+      "sha256": "464f96eb4c2799bcebebe9759858fd238c9ac7b3c923970f9d985f5cf74743b6",
+      "sha256_matches_manifest": true,
+      "fully_decoded": true,
+      "decode_errors": "",
+      "width": 1920,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 5174,
+      "duration_s": 172.466667,
+      "format_matches_manifest": true,
+      "sections": [
+        {
+          "label": "BASIC REMOTE CONTROL / CONTINUOUS RUN",
+          "modified": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-grounded-default",
+          "original": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-grounded-default",
+          "source_end_elapsed_s": 142.18344114301726,
+          "frames": 4267,
+          "movie_interval_s": [
+            0.0,
+            142.23333333333332
+          ]
+        },
+        {
+          "label": "INDEPENDENT PAUSE TEST / NEW RUN — experiment time restarts explicitly",
+          "modified": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-pause",
+          "original": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/A-pause",
+          "source_end_elapsed_s": 30.18165144091472,
+          "frames": 907,
+          "movie_interval_s": [
+            142.23333333333332,
+            172.46666666666667
+          ]
+        }
+      ]
+    }
+  ],
+  "source_hashes": {
+    "checked_files": 38,
+    "all_match_manifest": true
+  },
+  "frame_sources": [
+    {
+      "run": "M-grounded-default",
+      "npz_equals_physics_times_and_qpos": true,
+      "physical_frames": 7110,
+      "first_physical_elapsed_s": 0.0034449133090674877,
+      "last_physical_elapsed_s": 142.18344114301726,
+      "last_physical_height_m": 0.7425950347870983,
+      "sim_last_elapsed_s": 142.18844202999026,
+      "sim_fall": false,
+      "support_release_at_s": 11.0,
+      "postrelease_before_start": {
+        "samples": 5,
+        "both_feet_contact_samples": 5,
+        "minimum_left_force_N": 53.31545941899873,
+        "minimum_right_force_N": 73.70359174252883,
+        "support_off_all_samples": true
+      }
+    },
+    {
+      "run": "A-grounded-default",
+      "npz_equals_physics_times_and_qpos": true,
+      "physical_frames": 7105,
+      "first_physical_elapsed_s": 0.0017685131169855595,
+      "last_physical_elapsed_s": 142.0817680968903,
+      "last_physical_height_m": 0.7424328506850068,
+      "sim_last_elapsed_s": 142.0867648338899,
+      "sim_fall": false,
+      "support_release_at_s": 11.0,
+      "postrelease_before_start": {
+        "samples": 5,
+        "both_feet_contact_samples": 5,
+        "minimum_left_force_N": 14.939451656022673,
+        "minimum_right_force_N": 37.15194791446795,
+        "support_off_all_samples": true
+      }
+    },
+    {
+      "run": "A-pause",
+      "npz_equals_physics_times_and_qpos": true,
+      "physical_frames": 1169,
+      "first_physical_elapsed_s": 0.001454175915569067,
+      "last_physical_elapsed_s": 23.361458527855575,
+      "last_physical_height_m": 0.2621944773346602,
+      "sim_last_elapsed_s": 23.371458116918802,
+      "sim_fall": true,
+      "support_release_at_s": 11.1
+    },
+    {
+      "run": "M-pause",
+      "npz_equals_physics_times_and_qpos": true,
+      "physical_frames": 1510,
+      "first_physical_elapsed_s": 0.001654075924307108,
+      "last_physical_elapsed_s": 30.18165144091472,
+      "last_physical_height_m": 0.7423129383528096,
+      "sim_last_elapsed_s": 30.19665471697226,
+      "sim_fall": false,
+      "support_release_at_s": 11.1
+    }
+  ],
+  "speed_evidence": {
+    "manifest_speed": 1,
+    "video_frame_rate": "30/1",
+    "renderer_time_mapping": "per section experiment elapsed = local_frame_index/30; movie elapsed = global_frame_index/30",
+    "pose_selection": "latest actual recorded qpos <= experiment time; initial_qpos for zero tick before first physical sample; final pose held after source ends",
+    "interpolation": false,
+    "physics_integration": false
+  },
+  "pause_appendix": {
+    "included": true,
+    "label": "INDEPENDENT PAUSE TEST / NEW RUN — experiment time restarts explicitly",
+    "movie_interval_s": [
+      142.23333333333332,
+      172.46666666666667
+    ],
+    "original_last_saved_s": 23.361458527855575,
+    "modified_last_saved_s": 30.18165144091472
+  },
+  "visual_qa": {
+    "images_inspected": 10,
+    "sample_directory": "/tmp/falcon-final-grounded-video-qa",
+    "samples": [
+      {
+        "image": "main-first.png",
+        "movie_elapsed_s": 0
+      },
+      {
+        "image": "main-release.png",
+        "movie_elapsed_s": 11.066667
+      },
+      {
+        "image": "main-motion.png",
+        "movie_elapsed_s": 105
+      },
+      {
+        "image": "main-last.png",
+        "movie_elapsed_s": 142.2
+      },
+      {
+        "image": "comparison-first.png",
+        "movie_elapsed_s": 0
+      },
+      {
+        "image": "comparison-basic-last.png",
+        "movie_elapsed_s": 142.2
+      },
+      {
+        "image": "pause-first.png",
+        "movie_elapsed_s": 142.233333
+      },
+      {
+        "image": "pause-collapse.png",
+        "movie_elapsed_s": 165.566667
+      },
+      {
+        "image": "pause-fault-frozen.png",
+        "movie_elapsed_s": 169
+      },
+      {
+        "image": "comparison-last.png",
+        "movie_elapsed_s": 172.433333
+      }
+    ],
+    "observations": [
+      "Main front and side views contain full body and feet in sampled initial, released-ready and motion frames.",
+      "Fresh main motion105s shows M-grounded-default, ACTIVE/supportOFF/walking, TX/RX axes, target and actual velocities, heading and base height.",
+      "First frame uses initial_qpos with no received control sample; missing telemetry is n/a and long awaiting-sample text is truncated.",
+      "Main and comparison basic terminal frames show exact latest recorded sample times and END/LAST FRAME FROZEN.",
+      "Pause appendix starts at movie142.233s with test0 and explicit INDEPENDENT PAUSE TEST/NEW RUN label.",
+      "Pause original visibly collapses by test23.333s; later A-pause remains FAULT/END frozen at23.361s while M continues to30.182s.",
+      "Offline replay disclosure, experiment/movie clocks, 1x and30fps labels are visible.",
+      "Endpoint banners cover part of the torso; normal active views and pre-fault collapse frame remain unobscured."
+    ]
+  },
+  "limits": [
+    "Offline recorded MuJoCo qpos replay; no fresh simulation/control or camera footage.",
+    "All bytes decoded; manual visual review sampled10 frames rather than every frame.",
+    "A-pause final saved50Hz pose23.361459s precedes sim fall stop23.371458s by10ms; no later floor-impact pose fabricated.",
+    "Endpoint video-frame quantization adds approximately50ms of final presentation after the last source timestamp.",
+    "Primary basic runs release support at11.0s; independent pause appendix retains its separate11.1s release fixture."
+  ],
+  "qa_pass": true
+}

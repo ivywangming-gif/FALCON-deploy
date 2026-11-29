@@ -152,7 +152,7 @@ def run(spec, progress=None):
             resource_base = shared / "sim2real"
         for key in RESOURCE_KEYS:
             config[key] = str((resource_base / resources.get(key, config[key])).resolve())
-        config.update(DOMAIN_ID=177, INTERFACE="lo", USE_JOYSTICK=False)
+        config.update(DOMAIN_ID=177, INTERFACE="lo", USE_JOYSTICK=bool(spec.get("remote_events")))
         summary["model_sha256"] = hashlib.sha256(Path(config["model_path"]).read_bytes()).hexdigest()
         summary["resources"] = {key: config[key] for key in RESOURCE_KEYS}
         if spec.get("expected_model_sha256") and summary["model_sha256"] != spec["expected_model_sha256"]:
@@ -170,7 +170,8 @@ def run(spec, progress=None):
 
         UnitreeStateProcessor.LowStateHandler_hg = received_state
         # Keep the real rate handler. Suppress only the interactive input thread.
-        base_policy.BasePolicy._init_input_device = lambda self: setattr(self, "use_joystick", False)
+        if not spec.get("remote_events"):
+            base_policy.BasePolicy._init_input_device = lambda self: setattr(self, "use_joystick", False)
         constructed_ns = time.monotonic_ns()
         policy = LocoManipPolicy(config, config["model_path"], rl_rate=50, policy_action_scale=0.25)
         summary["construction_seconds"] = (time.monotonic_ns() - constructed_ns) / 1e9
@@ -209,6 +210,7 @@ def run(spec, progress=None):
             # This is the exact array read by policy_action, while DDS callbacks
             # may replace the processor's latest array concurrently.
             captured["state_q"] = state[0, 7:36].tolist()
+            captured["state_dq"] = state[0, 42:71].tolist()
             captured["state_quaternion"] = state[0, 3:7].tolist()
             captured["state_gyroscope"] = state[0, 39:42].tolist()
             return real_inference(state)
@@ -233,7 +235,11 @@ def run(spec, progress=None):
         if isinstance(events, dict):
             events = events["events"]
         events = sorted(events, key=lambda event: float(event["at"]))
+        if spec.get("remote_events") and events:
+            raise ValueError("remote experiment forbids scripted semantic or keyboard inputs")
         summary["inputs"] = events
+        summary["remote_events"] = spec.get("remote_events", [])
+        summary["input_source"] = "original WirelessController_ callback + original process_joystick_input" if spec.get("remote_events") else "semantic script"
         for signum in (signal.SIGINT, signal.SIGTERM):
             previous_handlers[signum] = signal.getsignal(signum)
             signal.signal(signum, lambda number, frame: stopping.update(reason=f"signal:{number}"))
@@ -265,6 +271,8 @@ def run(spec, progress=None):
                     break
             if stopping["reason"]:
                 break
+            if spec.get("remote_events") and policy.wc_msg is not None:
+                policy.process_joystick_input()
             captured.clear()
             frame_metadata = dict(received)
             phase = "INITIALIZING" if policy.get_ready_state else "ACTIVE" if policy.use_policy_action else "HOLD"
@@ -274,7 +282,8 @@ def run(spec, progress=None):
                 trace.write(json.dumps({"i": summary["cycles"], "elapsed": elapsed, "start_ns": cycle_start_ns, "end_ns": time.monotonic_ns(), "phase": phase, "events": applied, "state": frame_metadata, "error": f"{type(exc).__name__}: {exc}", **captured}, separators=(",", ":"), allow_nan=False) + "\n")
                 raise
             cycle_end_ns = time.monotonic_ns()
-            row = {"i": summary["cycles"], "elapsed": elapsed, "start_ns": cycle_start_ns, "end_ns": cycle_end_ns, "duration_ns": cycle_end_ns - cycle_start_ns, "interval_ns": None if last_start_ns is None else cycle_start_ns - last_start_ns, "phase": phase, "init_count": policy.init_count, "events": applied, "state": frame_metadata, "reference": policy.ref_upper_dof_pos.reshape(-1).tolist(), "desired_height": float(policy.base_height_command[0, 0]), "waist": policy.waist_dofs_command.reshape(-1).tolist(), "ee_left": policy.waypoints_left[0].translation.tolist(), "ee_right": policy.waypoints_right[0].translation.tolist(), "linear_velocity_command": policy.lin_vel_command.reshape(-1).tolist(), "angular_velocity_command": policy.ang_vel_command.reshape(-1).tolist(), "stand": int(policy.stand_command[0, 0]), **captured}
+            row = {"i": summary["cycles"], "elapsed": elapsed, "start_ns": cycle_start_ns, "end_ns": cycle_end_ns, "duration_ns": cycle_end_ns - cycle_start_ns, "interval_ns": None if last_start_ns is None else cycle_start_ns - last_start_ns, "phase": phase, "init_count": policy.init_count, "events": applied, "state": frame_metadata, "reference": policy.ref_upper_dof_pos.reshape(-1).tolist(), "desired_height": float(policy.base_height_command[0, 0]), "waist": policy.waist_dofs_command.reshape(-1).tolist(), "ee_left": policy.waypoints_left[0].translation.tolist(), "ee_right": policy.waypoints_right[0].translation.tolist(), "linear_velocity_command": policy.lin_vel_command.reshape(-1).tolist(), "angular_velocity_command": policy.ang_vel_command.reshape(-1).tolist(), "stand": int(policy.stand_command[0, 0]),
+                   "remote": None if not spec.get("remote_events") or policy.wc_msg is None else dict(keys=int(policy.wc_msg.keys),axes=[float(policy.wc_msg.lx),float(policy.wc_msg.ly),float(policy.wc_msg.rx),float(policy.wc_msg.ry)]), **captured}
             trace.write(json.dumps(row, separators=(",", ":"), allow_nan=False) + "\n")
             summary["cycles"] += 1
             last_start_ns = cycle_start_ns

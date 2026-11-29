@@ -1,0 +1,362 @@
+{
+  "out": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-basic-upper",
+  "seconds": 142.0,
+  "initial": "upper-perturbed",
+  "support": "fixed",
+  "release_at": 11.1,
+  "grounded": true,
+  "remote_scenario": "basic",
+  "remote_events": [
+    {
+      "at": 0,
+      "label": "neutral",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 0.2,
+      "label": "initialize A+X",
+      "keys": 1280,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 0.4,
+      "label": "neutral",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 11.1,
+      "label": "policy START",
+      "keys": 4,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 11.3,
+      "label": "static standing; height 0.75m",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 43,
+      "label": "walk toggle R2",
+      "keys": 16,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 43.2,
+      "label": "zero velocity; walking mode",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 45,
+      "label": "forward small",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 49,
+      "label": "forward representative",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.5,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 55,
+      "label": "backward",
+      "keys": 0,
+      "axes": [
+        0.0,
+        -0.4,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 61,
+      "label": "stick neutral",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 63,
+      "label": "left translation",
+      "keys": 0,
+      "axes": [
+        -0.3,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 69,
+      "label": "right translation",
+      "keys": 0,
+      "axes": [
+        0.3,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 75,
+      "label": "left yaw",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        -0.4,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 81,
+      "label": "right yaw",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.4,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 87,
+      "label": "forward + yaw",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.4,
+        -0.3,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 95,
+      "label": "forward + lateral",
+      "keys": 0,
+      "axes": [
+        -0.25,
+        0.4,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 103,
+      "label": "vx + vy + yaw",
+      "keys": 0,
+      "axes": [
+        0.25,
+        0.35,
+        0.3,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 111,
+      "label": "direction reversal 3D",
+      "keys": 0,
+      "axes": [
+        -0.2,
+        -0.25,
+        -0.25,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 119,
+      "label": "stick neutral; walking mode",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 124,
+      "label": "stance toggle R2",
+      "keys": 16,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 124.2,
+      "label": "stable stance",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 130,
+      "label": "walk toggle R2",
+      "keys": 16,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 130.2,
+      "label": "zero velocity; walking mode",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 131,
+      "label": "restart forward",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.3,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 135,
+      "label": "stick neutral",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 137,
+      "label": "stance toggle R2",
+      "keys": 16,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 137.2,
+      "label": "final stable stance",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    }
+  ],
+  "remote_trace": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-basic-upper/remote-tx.jsonl",
+  "observe_after_s": 0,
+  "start": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-basic-upper/control-start",
+  "stop": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-basic-upper/stop",
+  "command_delay_ms": 0,
+  "state_delay_ms": 0,
+  "delay_at": 16,
+  "command_trace": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-basic-upper/commands-rx.jsonl",
+  "state_trace": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-basic-upper/states-tx.jsonl",
+  "sim_ready": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-basic-upper/sim-ready",
+  "inputs": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-basic-upper/inputs.json",
+  "physics_trace": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-basic-upper/physics.jsonl",
+  "timing_trace": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-basic-upper/timing.jsonl",
+  "sim_result": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-basic-upper/sim.json",
+  "frames": "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/M-basic-upper/frames.npz"
+}
