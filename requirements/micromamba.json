@@ -1,0 +1,21 @@
+{
+  "version": "2.10.0",
+  "platforms": {
+    "linux-64": {
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/micromamba-2.10.0-0.tar.bz2",
+      "sha256": "9a97976244929bbae28fb1fae504e74a3e7e6d1932870e3a03321f01b7fbd07b"
+    },
+    "linux-aarch64": {
+      "url": "https://conda.anaconda.org/conda-forge/linux-aarch64/micromamba-2.10.0-0.tar.bz2",
+      "sha256": "890bc4906e6ab17f1b393f0da21547f75e000078e573a156316ec925b92a4a4c"
+    },
+    "osx-64": {
+      "url": "https://conda.anaconda.org/conda-forge/osx-64/micromamba-2.10.0-0.tar.bz2",
+      "sha256": "17b20c4271d65c030a5c86788f5ca86eb575187209f626edabdb8c6a875c6838"
+    },
+    "osx-arm64": {
+      "url": "https://conda.anaconda.org/conda-forge/osx-arm64/micromamba-2.10.0-0.tar.bz2",
+      "sha256": "acef4eaab19ec2174ad5a449e5aad981ca326270db819502ff096a92fc31caa6"
+    }
+  }
+}

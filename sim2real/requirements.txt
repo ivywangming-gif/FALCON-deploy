@@ -1,0 +1,2 @@
+# Use scripts/bootstrap.sh to obtain the original Pinocchio+CasADi IK build.
+-r ../requirements/runtime.lock

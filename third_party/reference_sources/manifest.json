@@ -1,0 +1,79 @@
+[
+  {
+    "repo": "unitreerobotics/unitree_rl_gym",
+    "commit": "276801e46c5d433564f24658bac64f254b7d2d4b",
+    "path": "third_party/reference_sources/unitreerobotics_unitree_rl_gym/LICENSE",
+    "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_rl_gym/276801e46c5d433564f24658bac64f254b7d2d4b/LICENSE",
+    "sha256": "aef6394ba1597725a68308167324e675f562e6606027404deb1b9da254c2b9c1"
+  },
+  {
+    "repo": "unitreerobotics/unitree_rl_gym",
+    "commit": "276801e46c5d433564f24658bac64f254b7d2d4b",
+    "path": "third_party/reference_sources/unitreerobotics_unitree_rl_gym/deploy/deploy_real/deploy_real.py",
+    "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_rl_gym/276801e46c5d433564f24658bac64f254b7d2d4b/deploy/deploy_real/deploy_real.py",
+    "sha256": "f83954d37a8d0fab4fb1453f59ed29f7054911adbaa25b07b05ae0f47416a15c"
+  },
+  {
+    "repo": "unitreerobotics/unitree_rl_gym",
+    "commit": "276801e46c5d433564f24658bac64f254b7d2d4b",
+    "path": "third_party/reference_sources/unitreerobotics_unitree_rl_gym/deploy/deploy_real/README.md",
+    "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_rl_gym/276801e46c5d433564f24658bac64f254b7d2d4b/deploy/deploy_real/README.md",
+    "sha256": "84c30c9259c2ed6efeb3c4a833dd99497f073942723dd243852065e524887ca2"
+  },
+  {
+    "repo": "unitreerobotics/unitree_rl_gym",
+    "commit": "276801e46c5d433564f24658bac64f254b7d2d4b",
+    "path": "third_party/reference_sources/unitreerobotics_unitree_rl_gym/deploy/deploy_real/configs/g1.yaml",
+    "url": "https://raw.githubusercontent.com/unitreerobotics/unitree_rl_gym/276801e46c5d433564f24658bac64f254b7d2d4b/deploy/deploy_real/configs/g1.yaml",
+    "sha256": "fb6fd920c9180baf9a50c389c8119a9f25e0096626de7de982c127ecfbffad78"
+  },
+  {
+    "repo": "hang0610/unitree_sdk2",
+    "commit": "1f777c346fb78c92ab725447f4f8fef8ac286ff7",
+    "path": "third_party/reference_sources/hang0610_unitree_sdk2/LICENSE",
+    "url": "https://raw.githubusercontent.com/hang0610/unitree_sdk2/1f777c346fb78c92ab725447f4f8fef8ac286ff7/LICENSE",
+    "sha256": "3e83dbd580cc82cfb666b0d1db48e2511fc092b4e2666b8f1d1ad5bedad65dbf"
+  },
+  {
+    "repo": "hang0610/unitree_sdk2",
+    "commit": "1f777c346fb78c92ab725447f4f8fef8ac286ff7",
+    "path": "third_party/reference_sources/hang0610_unitree_sdk2/python_binding/CMakeLists.txt",
+    "url": "https://raw.githubusercontent.com/hang0610/unitree_sdk2/1f777c346fb78c92ab725447f4f8fef8ac286ff7/python_binding/CMakeLists.txt",
+    "sha256": "62dbfad5aa4130bcf215aa98b1e174835108ce34541e943e695f8a3726210022"
+  },
+  {
+    "repo": "hang0610/unitree_sdk2",
+    "commit": "1f777c346fb78c92ab725447f4f8fef8ac286ff7",
+    "path": "third_party/reference_sources/hang0610_unitree_sdk2/python_binding/unitree_interface.hpp",
+    "url": "https://raw.githubusercontent.com/hang0610/unitree_sdk2/1f777c346fb78c92ab725447f4f8fef8ac286ff7/python_binding/unitree_interface.hpp",
+    "sha256": "a2172f2e367d61de70910f1332ae82a7c074f77bb2fbaa3c139e01f1bbe1d0f1"
+  },
+  {
+    "repo": "hang0610/unitree_sdk2",
+    "commit": "1f777c346fb78c92ab725447f4f8fef8ac286ff7",
+    "path": "third_party/reference_sources/hang0610_unitree_sdk2/python_binding/unitree_interface.cpp",
+    "url": "https://raw.githubusercontent.com/hang0610/unitree_sdk2/1f777c346fb78c92ab725447f4f8fef8ac286ff7/python_binding/unitree_interface.cpp",
+    "sha256": "bd4b069d4bce74bcdc16527b1c6f470b0069a4bd6047eaa9bebb98eb7cc1ce19"
+  },
+  {
+    "repo": "hang0610/unitree_sdk2",
+    "commit": "1f777c346fb78c92ab725447f4f8fef8ac286ff7",
+    "path": "third_party/reference_sources/hang0610_unitree_sdk2/python_binding/unitree_interface_bindings.cpp",
+    "url": "https://raw.githubusercontent.com/hang0610/unitree_sdk2/1f777c346fb78c92ab725447f4f8fef8ac286ff7/python_binding/unitree_interface_bindings.cpp",
+    "sha256": "e26dd5053aea57bc255574d0a7c41a40959c9926f97d3ed32223e8dcef0b96f4"
+  },
+  {
+    "repo": "LeCAR-Lab/FALCON",
+    "commit": "a967a6d8494f57777cf8d266a644ac8e45833301",
+    "path": "third_party/reference_sources/LeCAR-Lab_FALCON/LICENSE",
+    "url": "https://raw.githubusercontent.com/LeCAR-Lab/FALCON/a967a6d8494f57777cf8d266a644ac8e45833301/LICENSE",
+    "sha256": "c99b024ae87f7e792cc9ba179c73043b1ce2ced4705cca7e899f7bb14036ddb3"
+  },
+  {
+    "repo": "LeCAR-Lab/FALCON",
+    "commit": "a967a6d8494f57777cf8d266a644ac8e45833301",
+    "path": "third_party/reference_sources/LeCAR-Lab_FALCON/sim2real/README.md",
+    "url": "https://raw.githubusercontent.com/LeCAR-Lab/FALCON/a967a6d8494f57777cf8d266a644ac8e45833301/sim2real/README.md",
+    "sha256": "3f1b5d289166ee94ec5c0ceda3ae5be1249c3a66c834e7f354d575c85efef398"
+  }
+]

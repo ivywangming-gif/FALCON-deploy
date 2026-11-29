@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "source_workspace_available": false,
+  "python_prefix": "/tmp/falcon-final-migration-20261127-r1/.venv",
+  "deployment_module": "/tmp/falcon-final-migration-20261127-r1/sim2real/deployment.py",
+  "native_module": "/tmp/falcon-final-migration-20261127-r1/.venv/lib/python3.11/site-packages/falcon_sdk2_native.cpython-311-aarch64-linux-gnu.so",
+  "model_path": "/tmp/falcon-final-migration-20261127-r1/sim2real/models/falcon/g1_29dof.onnx",
+  "dds_initialized": false,
+  "real_robot_authorized": false
+}

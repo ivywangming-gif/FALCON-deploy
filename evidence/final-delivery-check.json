@@ -1,0 +1,15 @@
+{
+  "D_baseline_unchanged_files": 322,
+  "D_drift": [],
+  "models_equal_recorded_A_B_C_D_final": true,
+  "protected_original_sources_equal_D": 8,
+  "changed_files_current_sha_matches_manifest": 72,
+  "patch_sha256": "12711d5657c43f4ce8c8dd71c38c587789ba0e534f9394910a62a90e7cccb005",
+  "final_deployment_sha256": "e80673a7536586256dbc58542eb50b8a13eb97a3386d995fbfe5e0cfbd9f55f2",
+  "final_performance_source_digest_matches": true,
+  "local_document_links_checked": 95,
+  "runtime_vm_stopped_evidence": "linux-vm-final-stop.log",
+  "strict_600s": "NOT_MET",
+  "real_robot_authorized": false,
+  "publication_note": "GitHub source publication metadata updated; runtime deployment source, models and configuration unchanged. Raw local evidence and fetched SDK/environment trees excluded from Git."
+}

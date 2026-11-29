@@ -1,0 +1,532 @@
+{
+  "baseline": "/Users/ivywang/Downloads/FALCON-sdk-special-20261127",
+  "final": "/Users/ivywang/Downloads/FALCON-G1-Deployment-Final",
+  "excluded": [
+    ".cache",
+    ".devtools",
+    ".git",
+    ".lima",
+    ".local",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    "__pycache__",
+    "build",
+    "dist",
+    "evidence",
+    "logs",
+    "outputs",
+    "reference",
+    "references",
+    "stages",
+    "third_party",
+    "vendor"
+  ],
+  "changes": [
+    {
+      "path": ".gitignore",
+      "status": "modified",
+      "before_sha256": "9937c6ad084e8f44f8fa3e4820bbfff9b692616dd0de57455a9a615303c2a9ab",
+      "after_sha256": "e70a850cc50674f7fbdc641c209869a5d9d40fe7d678c49fe98582154cd52dc3",
+      "text_diff": true
+    },
+    {
+      "path": "CHANGELOG_FINAL.md",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "e49bb492549a7a3b5aa5e8affc479397057af5de2bd4961a6fa3aa91f8ad660a",
+      "text_diff": true
+    },
+    {
+      "path": "CHINESE_DEPLOYMENT_GUIDE.md",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "97848450f496ad211acaf98993bca44b49ac4c712a79d245e6a7448219cd942d",
+      "text_diff": true
+    },
+    {
+      "path": "FINAL_DEPLOYMENT_REPORT.md",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "d5cbadad5b709bcf084697a529e49fceae667c04f02b254d9ce897eaef561bcb",
+      "text_diff": true
+    },
+    {
+      "path": "HARDWARE_READINESS.md",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "92d1acc78792a5987d368c22891e88041651f674c75ec35f873a172754799000",
+      "text_diff": true
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "before_sha256": "9e7e23c4805820b9d191e3d88d08c38bcba0d604a0d0d8a71b22e741f2ad7a01",
+      "after_sha256": "a6ec44fd7324c18480e98a0dea8b1df9170985cce8364d5cac174c1485ca4267",
+      "text_diff": true
+    },
+    {
+      "path": "ROUND2_VERSIONS.json",
+      "status": "omitted",
+      "before_sha256": "07575ac792576e89c6e201328f1a6a83918b922fd20fdd301c7a8cf5f2ab4b3d",
+      "after_sha256": null,
+      "text_diff": true
+    },
+    {
+      "path": "SDK_MIGRATION_REPORT.md",
+      "status": "omitted",
+      "before_sha256": "bf967344d58f59806bfeef6bc9c3d3d199db35f09d2486569acbab80c07bc0fa",
+      "after_sha256": null,
+      "text_diff": true
+    },
+    {
+      "path": "native/NOTICE",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "3dd3cbe412c8ae641155bb4e3a91ad4ea0efee8a0de385a5135bebd918002cf0",
+      "text_diff": true
+    },
+    {
+      "path": "native/cpp_sdk_binding/CMakeLists.txt",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "bdfa8e58792a905d14828d408015324d04e1206f2b0919950fd6711e4cd220dd",
+      "text_diff": true
+    },
+    {
+      "path": "native/cpp_sdk_binding/bindings.cpp",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "a2966105ce23c7f77944973f7afc09a2223b909c5ab310b280266f9ea70d5d86",
+      "text_diff": true
+    },
+    {
+      "path": "native/cpp_sdk_binding/protocol_smoke.cpp",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "1a906ad9dca99d57e529cd06f314ff08c0c2192e5eb3cf7b211ecb886c24e971",
+      "text_diff": true
+    },
+    {
+      "path": "native/cpp_sdk_binding/test_native.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "9ce800f2ee63f287283cac947c014087eaa4d8c2a07cbf5af11e6cc5e11e8f99",
+      "text_diff": true
+    },
+    {
+      "path": "native/cpp_sdk_binding/transport.cpp",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "c5370e858545098935208a875d52cee54039fd765e36f0b0b045faa5577900ce",
+      "text_diff": true
+    },
+    {
+      "path": "native/cpp_sdk_binding/transport.hpp",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "4bb7531f493a0f5a3d3840681bd302633f3379db3aca7e8505fb7f694526d764",
+      "text_diff": true
+    },
+    {
+      "path": "pyproject.toml",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "fec174d87a88f3cf1ad2eae54b95ef8eca2c1c6fe76863c353f6e255850b2a4d",
+      "text_diff": true
+    },
+    {
+      "path": "requirements/build.lock",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "6322af4b76576935923d485af0f3e30cb724fb4caf772ddc88d747751ed6ceec",
+      "text_diff": true
+    },
+    {
+      "path": "requirements/conda-linux-aarch64.lock",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "a23ca77b8a95fb2ed99baf788cc2d906ba978418eb75b1f46352c3e9fce74896",
+      "text_diff": true
+    },
+    {
+      "path": "requirements/conda-osx-arm64.lock",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "c0e8e1ede8353c6bd343c376023e7c4c261ab6179b0b1b7425284e45194e7b80",
+      "text_diff": true
+    },
+    {
+      "path": "requirements/environment.yml",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "57458e2612dacfeb3c9ac4305b3569da9bcbe33c5efec86bf5ced2c3cb93467e",
+      "text_diff": true
+    },
+    {
+      "path": "requirements/micromamba.json",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "a44977ca2793f272a39bbfe26a95d40092e1b508333329431bbaf2200fafd066",
+      "text_diff": true
+    },
+    {
+      "path": "requirements/pip-constraints.lock",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "89829cb9a9eb424eaa1f7a14dcb57cedf7363d37febf2bb1f18a545b7873fc21",
+      "text_diff": true
+    },
+    {
+      "path": "requirements/runtime.lock",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "836aed911f354e05cb9c4de499a293c5313d05c9314240930436f8e4da6db914",
+      "text_diff": true
+    },
+    {
+      "path": "requirements/sdk-sources.lock.json",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "4fc9a533787afcd0b6e6a788f4faedd2850c2dcce0030ad97b610a5c4031108c",
+      "text_diff": true
+    },
+    {
+      "path": "scripts/bootstrap.sh",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "ea9e113f4cc326beacece75641fd8b67d743ba84cb7ea132b761dc936631c8cf",
+      "text_diff": true
+    },
+    {
+      "path": "scripts/build_sdk.sh",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "38cb342c2bff844a634bbf1bee0c85e84fd7ba8be02d100c692dbfea47321f25",
+      "text_diff": true
+    },
+    {
+      "path": "scripts/check_platform.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "78a37f4142cef595d208e42cdab8b2fb1f1390dbeca106d99a06d19c40a9c2be",
+      "text_diff": true
+    },
+    {
+      "path": "scripts/common.sh",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "aeacc152d9f1b4df13865b088dacb599f3d95b6ab96f5431b391d45a1fb7fdf5",
+      "text_diff": true
+    },
+    {
+      "path": "scripts/create_migration_copy.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "2c706682493849d67bbf68c352f1c30a741288b1e7847ae7714549ab1a0e693f",
+      "text_diff": true
+    },
+    {
+      "path": "scripts/export_final_diff.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "f30b6c918a0eaaf5898c41964d0783a1eae1a6f1a1afd5d71ca38b1f8654fe79",
+      "text_diff": true
+    },
+    {
+      "path": "scripts/get_sdk.sh",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "856cc6ef9c726e6367b7e550e36fde83689ba6eddd52b62a01c2eb72147688a6",
+      "text_diff": true
+    },
+    {
+      "path": "scripts/install_sdk_python_resources.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "cb8850a1ac4ec21d3189b1dbbf2e13f3d13f62d6c48661ac8f04d366f4cb1c47",
+      "text_diff": true
+    },
+    {
+      "path": "scripts/profile_production.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "6bda05bef0340f0c1156d394014559fe5a67b522c31b7535efc87129bfe068d3",
+      "text_diff": true
+    },
+    {
+      "path": "scripts/project_setup.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "8f4f3caed668cb58713adfc12d7da914357ceaf00e059c6d67ff0a3f9a182906",
+      "text_diff": true
+    },
+    {
+      "path": "scripts/run.sh",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "6761ecf4e14669af2b3ade7f9ec46caabcebe4d606e88a6b18ebd01d334c2510",
+      "text_diff": true
+    },
+    {
+      "path": "scripts/self_check.sh",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "dca9f7ce1b074dada21d4a357177bea46b4a66ca1e4d0211d7964fd6a0ed8928",
+      "text_diff": true
+    },
+    {
+      "path": "scripts/test.sh",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "e960ed776b5ba763860da0d4689e08044c65b4ef0eb38b289e62cac10f297256",
+      "text_diff": true
+    },
+    {
+      "path": "scripts/test_all.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "b6d7aaaa9387bfd65fb67256ae64445f4aa820166f5e05c58d1b246fbd82f2e2",
+      "text_diff": true
+    },
+    {
+      "path": "sdk_tests/sdk_diagnostics.py",
+      "status": "modified",
+      "before_sha256": "3f66765d4dcc7a51fada76b0482f978db5798e195173b02a00dfb2e67df5f90b",
+      "after_sha256": "f237774e9e0443a6ece9b8dc2cff3a42d72b8bc339512afffb35841d4718b230",
+      "text_diff": true
+    },
+    {
+      "path": "sdk_tests/test_backend_independent.py",
+      "status": "modified",
+      "before_sha256": "08da16f4e422ca5a13fe774dcaa9b17e8dd648ec2c41d6463a8aab09497f8449",
+      "after_sha256": "5cbfff7e866fa31139a7085d354804efc32430e5e2d7de49dd41616fd6993a33",
+      "text_diff": true
+    },
+    {
+      "path": "setup.py",
+      "status": "modified",
+      "before_sha256": "6e8609d94b8dcf06d0c7737ba9e40e0421c5078893e0886be5d11a6b682d7a74",
+      "after_sha256": "8f06a978bbb0b2640cbc5c9118a2852f67ea9984d1ee286969e5df1c79c387d2",
+      "text_diff": true
+    },
+    {
+      "path": "sim2real/README.md",
+      "status": "modified",
+      "before_sha256": "00c8137b2aa9fcc307ed6516eb0117b2030d990cf848a763655dce61acb5f1ad",
+      "after_sha256": "41c0724d1fcd5f1a16d4ca82b18f9768ae5bee5ad3bd9803b218f3d376c295dc",
+      "text_diff": true
+    },
+    {
+      "path": "sim2real/admission.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "3e2056e100397659845641029c81e38dbeecf777766800f104c0ef871d390943",
+      "text_diff": true
+    },
+    {
+      "path": "sim2real/commands.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "9bcf5d919850ad2e9c102eb957e6cca2897479acc543d9c6eef9824993da16cd",
+      "text_diff": true
+    },
+    {
+      "path": "sim2real/deployment.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "c5994ee59603c1c5c60f95d997faf67a58e68e95c633a8d38456f56f4b6aac93",
+      "text_diff": true
+    },
+    {
+      "path": "sim2real/minimal/__main__.py",
+      "status": "modified",
+      "before_sha256": "d1ecccfb8043608b1d3ae44ceb808a776b2af101dfc13e13123acc7ca59f6842",
+      "after_sha256": "b27eefd032c23b0e74e9ff47945ee04ff7beb84e27b4273b31cdac78a372c8e4",
+      "text_diff": true
+    },
+    {
+      "path": "sim2real/minimal/engine.py",
+      "status": "modified",
+      "before_sha256": "feab823f6458db4de07a995cb007af9c0f75870f8327bb8a281b26ebf742f2a4",
+      "after_sha256": "abe8336c090df9227c47754b6ce7a325662cfdb410e2153761360aa7fdcee0dd",
+      "text_diff": true
+    },
+    {
+      "path": "sim2real/minimal/runner.py",
+      "status": "modified",
+      "before_sha256": "941c05a646f57e7e7f646fdc7d2d741a8b71e30736d71adc0f35e1a5ae819425",
+      "after_sha256": "1a0be0ae1b2e0ca3ceb870cf15d38ee97d54eef10a29b1921a13d98bd251523d",
+      "text_diff": true
+    },
+    {
+      "path": "sim2real/minimal/sdk_backend.py",
+      "status": "modified",
+      "before_sha256": "a2b8cbd080499beea9e46c8415b03851d23cb9e97342d50f6a2696ef550ae9ea",
+      "after_sha256": "4f17d5c8d18667c68b588fd6b2a5c6f61e12723cda6a377fa947eb16a43bc240",
+      "text_diff": true
+    },
+    {
+      "path": "sim2real/minimal/state.py",
+      "status": "modified",
+      "before_sha256": "66e80d9a408666335528849c5a6d8c07dfc02768c94a2b948ef02fee864469e5",
+      "after_sha256": "ad2c2fce39551034c8add6d4e7f0afde67fe573b94bce4da0056eaf9dc89f14d",
+      "text_diff": true
+    },
+    {
+      "path": "sim2real/requirements.txt",
+      "status": "modified",
+      "before_sha256": "592c2fe8459a449d8816c5da587014d46548fb56f74030fb28f0beaf2264d10e",
+      "after_sha256": "df60dc947304b61fbb679917c10a5701ce1de355c76876140e92d81852857959",
+      "text_diff": true
+    },
+    {
+      "path": "sim2real/round2/study_simulation.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "ff0e06f64f26a3eec6959757b0de95fa0b8677fb52210768b97f1509822d2671",
+      "text_diff": true
+    },
+    {
+      "path": "sim2real/round2/tests/test_engine_faults.py",
+      "status": "modified",
+      "before_sha256": "3a004af25cc41115ba1df2cb46ce63d30ada586e60901d7ffaad387765e2def6",
+      "after_sha256": "3571925f17044f3a621a0aaf1cdba3a336c2b6d6fbbb5b84867dadfa41a7b60b",
+      "text_diff": true
+    },
+    {
+      "path": "sim2real/round2/tests/test_inputs_contract.py",
+      "status": "modified",
+      "before_sha256": "e8a7d62c6d13c066f60b6d6a2d44fcdb7dfb849f64a0fd216e000231475ee2fa",
+      "after_sha256": "a2d450614afd83ed458634cf8452a32339d9a19b16c6d4289cb620f137722691",
+      "text_diff": true
+    },
+    {
+      "path": "sim2real/round2/tests/test_integrity.py",
+      "status": "modified",
+      "before_sha256": "d3734799e16d789bf18034f40506d6d17d71b26542d7c01d82ae4c307090aec0",
+      "after_sha256": "32d856e631aa8fb221cd7350a7fbcc7332713348f833d0d0caf4a656e118e4bb",
+      "text_diff": true
+    },
+    {
+      "path": "sim2real/round2/tests/test_sdk_unmatched.py",
+      "status": "modified",
+      "before_sha256": "4bc734e6ada2dddd9878e182ef7ff8f03f8e1a8b768b144693d84daee47f4c79",
+      "after_sha256": "8275c42eb6b7bee90d4b43c6ac6176e86111e593ca98d7959c1f56774d7ce52f",
+      "text_diff": true
+    },
+    {
+      "path": "tests/reference_original/LICENSE",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "c99b024ae87f7e792cc9ba179c73043b1ce2ced4705cca7e899f7bb14036ddb3",
+      "text_diff": true
+    },
+    {
+      "path": "tests/reference_original/manifest.json",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "67816b732e3b47583c8a87966c3678f94305aecbd809b9b39f55f438c524665a",
+      "text_diff": true
+    },
+    {
+      "path": "tests/reference_original/sim2real/rl_policy/base_policy.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "feeb3969560bf8480314e1e981f76a37ad142d6b1ccbff3d7c42dc5c6e420b7a",
+      "text_diff": true
+    },
+    {
+      "path": "tests/reference_original/sim2real/rl_policy/dec_loco/dec_loco.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "9b919e4a8669352a1b98029442c69fdae5d2e05da859d7671265594ae684c5c5",
+      "text_diff": true
+    },
+    {
+      "path": "tests/reference_original/sim2real/rl_policy/loco_manip/loco_manip.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "2d9ffa61d3bf223efe1b99b472128c9860aae48b42d74706cd124c397b1ea823",
+      "text_diff": true
+    },
+    {
+      "path": "tests/reference_original/sim2real/utils/arm_ik/robot_arm_ik.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "59ffd2d066a966fada986ff5b2ff648720049f341237768e40b7fb0231801a64",
+      "text_diff": true
+    },
+    {
+      "path": "tests/reference_original/sim2real/utils/arm_ik/robot_arm_ik_g1_23dof.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "582519dc21702f2b5a7d3e39d0b93035b7753ff82dc8024fe915a44fb50c9143",
+      "text_diff": true
+    },
+    {
+      "path": "tests/reference_original/sim2real/utils/arm_ik/weighted_moving_filter.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "a69930b4e158ac0ab5d12381c4ed3748b56fa761db290915f128d852b6b4d271",
+      "text_diff": true
+    },
+    {
+      "path": "tests/reference_original/sim2real/utils/math.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "412aafcc8ccc302950c715d65cf2d0897f40ab442bf7786149c8723b526d65ac",
+      "text_diff": true
+    },
+    {
+      "path": "tests/reference_original/sim2real/utils/robot.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "d8b7ae7d3634b8dc2374791212aacacbb424531b573d628aaa561eb082cb9f66",
+      "text_diff": true
+    },
+    {
+      "path": "tests/test_deployment_admission.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "4f58f3b6dd9d95d51f7d214879f04f810ff6882d56e18415bfdd486675544e7c",
+      "text_diff": true
+    },
+    {
+      "path": "tests/test_deployment_core.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "a44291a18d1cf64654cc7278b05162fd0931032eee6beb63ed839503bf04125f",
+      "text_diff": true
+    },
+    {
+      "path": "tests/test_native_production.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "ba8c913e5553a4ef8b218d605ef8f2d15acf4218817b22697094167edfab6771",
+      "text_diff": true
+    },
+    {
+      "path": "tests/test_profiler_storage.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "c19baf8fe06ef9ddfb5d9443b915e04d216af86f9278e932cf1215a53e76809d",
+      "text_diff": true
+    },
+    {
+      "path": "tests/test_sdk_cycle_deadlines.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "4599f798851c55b3342fe24c9ea9f70de678b5d24615da7d861dda0d1a713806",
+      "text_diff": true
+    },
+    {
+      "path": "tests/test_sdk_final_gates.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "3deba56a7e5fbaaa36d70562735cd0bbcf9ea4e25559fb93e0ebc9c871212564",
+      "text_diff": true
+    }
+  ],
+  "patch_sha256": "12711d5657c43f4ce8c8dd71c38c587789ba0e534f9394910a62a90e7cccb005"
+}

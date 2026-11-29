@@ -1,0 +1,19 @@
+{
+  "unitree_sdk2": {
+    "repository": "unitreerobotics/unitree_sdk2",
+    "commit": "b7fec6020eb93d4c059a6edf19905e12a75a8d3d",
+    "version": "2.0.0"
+  },
+  "unitree_sdk2_python": {
+    "repository": "unitreerobotics/unitree_sdk2_python",
+    "commit": "814556d15970dd2ecf1c9984e845ca02ab07e206",
+    "version": "1.0.1",
+    "archive_sha256": "5224e774cf7a2ff784b957685225300f9e9627eb0b4fe5a76b8146a4fcbf4743"
+  },
+  "cyclonedds": {
+    "repository": "eclipse-cyclonedds/cyclonedds",
+    "commit": "9995905bce6c4cf9f740d6438bbf7fcfd1c83dfd",
+    "version": "0.10.2",
+    "archive_sha256": "fea1397b081de990b21f4ae9fa496d7911734a479f90a41acbbdcff67086afec"
+  }
+}

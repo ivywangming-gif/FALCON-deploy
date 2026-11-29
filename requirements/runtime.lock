@@ -1,0 +1,13 @@
+# Runtime versions tested with the original ONNX and original CasADi IK.
+# pinocchio/casadi are supplied by the conda explicit lock, including casadi bindings.
+numpy==2.3.5
+PyYAML==6.0.3
+scipy==1.17.1
+onnxruntime==1.23.2
+meshcat==0.3.2
+termcolor==2.5.0
+mujoco==3.2.7
+cryptography==46.0.3
+opencv-python==4.11.0.86
+psutil==7.2.2
+threadpoolctl==3.6.0

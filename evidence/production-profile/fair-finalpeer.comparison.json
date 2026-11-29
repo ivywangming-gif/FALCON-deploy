@@ -1,0 +1,37 @@
+{
+  "runs": [
+    {
+      "backend": "python_sdk",
+      "exitcode": 0,
+      "passed_full_window": true,
+      "control_workflow_completed": true,
+      "summary": "/workspace/evidence/production-profile/fair-finalpeer-python_sdk.summary.json",
+      "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "config_sha256": "65dcd17c6478e32513e79a63968165cdbebc24f2d4fa6eb6eed8f4a5cf163a6f",
+      "deployment_sha256": "e80673a7536586256dbc58542eb50b8a13eb97a3386d995fbfe5e0cfbd9f55f2",
+      "original_ik": true,
+      "input_script_sha256": "e5731c07f185a7cf24c8186fafa5339b4ff103ff1907235ec62e5935e97fef6e"
+    },
+    {
+      "backend": "cpp_sdk",
+      "exitcode": 0,
+      "passed_full_window": true,
+      "control_workflow_completed": true,
+      "summary": "/workspace/evidence/production-profile/fair-finalpeer-cpp_sdk.summary.json",
+      "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "config_sha256": "65dcd17c6478e32513e79a63968165cdbebc24f2d4fa6eb6eed8f4a5cf163a6f",
+      "deployment_sha256": "e80673a7536586256dbc58542eb50b8a13eb97a3386d995fbfe5e0cfbd9f55f2",
+      "original_ik": true,
+      "input_script_sha256": "e5731c07f185a7cf24c8186fafa5339b4ff103ff1907235ec62e5935e97fef6e"
+    }
+  ],
+  "same_model": true,
+  "same_config": true,
+  "same_deployment": true,
+  "same_ik": true,
+  "same_input_script": true,
+  "same_frequency_hz": 50,
+  "serial_fresh_processes": true,
+  "both_completed_workflow": true,
+  "performance_claim": "Inspect full distributions and all failed/skipped cycles; no target Jetson qualification."
+}

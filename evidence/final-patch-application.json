@@ -1,0 +1,9 @@
+{
+  "patch_exit_code": 0,
+  "changed_files": 72,
+  "text_changes_checked": 72,
+  "patch_sha256": "12711d5657c43f4ce8c8dd71c38c587789ba0e534f9394910a62a90e7cccb005",
+  "content_mismatches": [],
+  "baseline_modified": false,
+  "scope": "Actual text application with patch -p1 -E to a new disposable baseline copy after GitHub publication metadata updates; environments, upstream trees and file permissions are outside this text-patch check."
+}

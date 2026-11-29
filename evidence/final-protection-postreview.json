@@ -1,0 +1,40 @@
+{
+  "models": {
+    "sim2real/models/falcon/g1_29dof.onnx": {
+      "A": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "B": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "C": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "D": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "Final": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0"
+    },
+    "sim2real/models/falcon/t1_29dof.onnx": {
+      "A": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21",
+      "B": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21",
+      "C": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21",
+      "D": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21",
+      "Final": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21"
+    },
+    "sim2real/models/dec_loco/g1_29dof.onnx": {
+      "A": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+      "B": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+      "C": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+      "D": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+      "Final": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e"
+    }
+  },
+  "all_model_hashes_identical": true,
+  "D_baseline_files_checked": 322,
+  "D_source_drift": [],
+  "protected_algorithm_source_equal_D": {
+    "sim2real/config/g1/g1_29dof_falcon.yaml": true,
+    "sim2real/utils/math.py": true,
+    "sim2real/utils/arm_ik/robot_arm_ik.py": true,
+    "sim2real/utils/arm_ik/robot_arm_ik_g1_23dof.py": true,
+    "sim2real/utils/arm_ik/weighted_moving_filter.py": true,
+    "sim2real/rl_policy/base_policy.py": true,
+    "sim2real/rl_policy/dec_loco/dec_loco.py": true,
+    "sim2real/rl_policy/loco_manip/loco_manip.py": true
+  },
+  "scope": "Read-only baseline comparison; no A/B/C/D source mutation performed",
+  "checked_after": "Absolute SDK send deadline implementation and final wheel rebuild"
+}

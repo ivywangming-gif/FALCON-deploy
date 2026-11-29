@@ -1,0 +1,171 @@
+{
+  "source": "evidence/production-profile/cpp600-gc-audit.profile.json",
+  "sha256": "92aab28d14def48ac664a6b582008669d16b5da049eabe44d6ea7e816e326626",
+  "failed_cycle": {
+    "index": 1199,
+    "started_at": 23744.715984308,
+    "phase_before": "ACTIVE",
+    "sent_before": 1198,
+    "commits_before": 1198,
+    "operations": {
+      "sampling_interval_s": [
+        0.020068887999514118
+      ],
+      "safety_authority_s": [
+        3.907000063918531e-06
+      ],
+      "safety_authority_thread_cpu_s": [
+        5.082999999572735e-06
+      ],
+      "safety_integrity_s": [
+        5.4199990699999034e-06
+      ],
+      "safety_integrity_thread_cpu_s": [
+        6.124999998746716e-06
+      ],
+      "feedback_interval_s": [
+        0.02055733700035489
+      ],
+      "safety_watchdog_s": [
+        3.7809986679349095e-06
+      ],
+      "safety_watchdog_thread_cpu_s": [
+        4.208000000005541e-06
+      ],
+      "safety_physical_s": [
+        2.9492999601643533e-05
+      ],
+      "safety_physical_thread_cpu_s": [
+        3.0250000000009436e-05
+      ],
+      "ik_call_s": [
+        0.002213020001363475
+      ],
+      "ik_call_thread_cpu_s": [
+        0.0021980000000016986
+      ],
+      "observation_construct_s": [
+        0.026396922003186774
+      ],
+      "observation_construct_thread_cpu_s": [
+        0.02587195799999975
+      ],
+      "onnx_call_s": [
+        0.0002791379993141163
+      ],
+      "onnx_call_thread_cpu_s": [
+        0.0002568749999998232
+      ],
+      "complete_cycle_s": [
+        0.03116990799753694
+      ],
+      "engine_thread_cpu_s": [
+        0.030254707999999297
+      ],
+      "engine_wall_minus_thread_cpu_s": [
+        0.0005860240007979911
+      ],
+      "pre_engine_wall_s": [
+        0.00032808399919304065
+      ],
+      "pre_engine_thread_cpu_s": [
+        0.0003203750000011496
+      ],
+      "pre_engine_wall_minus_thread_cpu_s": [
+        7.708999191891053e-06
+      ],
+      "transport_poll_s": [
+        0.0002379649995418731
+      ],
+      "transport_poll_thread_cpu_s": [
+        0.00023554200000042158
+      ],
+      "failed_complete_cycle_s": [
+        0.03116990799753694
+      ],
+      "core/state_read_s": [
+        2.2939999325899407e-05
+      ],
+      "core/policy_snapshot_s": [
+        5.0205999286845326e-05
+      ],
+      "core/ik_s": [
+        0.002221968003141228
+      ],
+      "core/collision_s": [
+        0.0013623719969473314
+      ],
+      "core/reachability_s": [
+        5.957500252407044e-05
+      ],
+      "core/observation_and_onnx_s": [
+        0.02677302699885331
+      ],
+      "core/onnx_s": [
+        0.00021994100097799674
+      ],
+      "core/observation_and_action_postprocess_s": [
+        0.026553085997875314
+      ],
+      "core/candidate_snapshot_s": [
+        5.0920003559440374e-05
+      ],
+      "core/candidate_rollback_s": [
+        1.3485998351825401e-05
+      ],
+      "core/before_send_s": [
+        0.031103232999157626
+      ],
+      "core/failure_elapsed_s": [
+        0.031112098000448896
+      ]
+    },
+    "phase_after": "FAULT",
+    "reason": "TimeoutError: end-to-end budget before send",
+    "sent": 1198,
+    "commits": 1198,
+    "engine_call_s": 0.03084073200079729,
+    "engine_thread_cpu_s": 0.030254707999999297,
+    "engine_wall_minus_thread_cpu_s": 0.0005860240007979911,
+    "complete_cycle_s": 0.03116990799753694,
+    "timing": {
+      "state_read_s": 2.2939999325899407e-05,
+      "policy_snapshot_s": 5.0205999286845326e-05,
+      "ik_s": 0.002221968003141228,
+      "collision_s": 0.0013623719969473314,
+      "reachability_s": 5.957500252407044e-05,
+      "observation_and_onnx_s": 0.02677302699885331,
+      "onnx_s": 0.00021994100097799674,
+      "observation_and_action_postprocess_s": 0.026553085997875314,
+      "candidate_snapshot_s": 5.0920003559440374e-05,
+      "candidate_rollback_s": 1.3485998351825401e-05,
+      "before_send_s": 0.031103232999157626,
+      "failure_elapsed_s": 0.031112098000448896
+    },
+    "outcome": "failed",
+    "pre_engine_wall_s": 0.00032808399919304065,
+    "pre_engine_thread_cpu_s": 0.0003203750000011496,
+    "over_20ms": true
+  },
+  "overlapping_gc_events": [
+    {
+      "started_at": 23744.720284013,
+      "duration_s": 0.026234664997900836,
+      "thread_cpu_s": 0.025710124999999806,
+      "generation": 2,
+      "thread_id": 281473211394752,
+      "collected": 5,
+      "uncollectable": 0
+    }
+  ],
+  "gc_pause_metrics": {
+    "count": 93,
+    "p50_ms": 0.49737499648472294,
+    "p95_ms": 3.682285601098556,
+    "p99_ms": 6.2627401211647875,
+    "p99_9_ms": 24.237472510227263,
+    "max_ms": 26.234664997900836
+  },
+  "assessment": "This attempt directly observes a generation-2 GC pause of 26.2347ms inside the failed 31.1699ms cycle. The instrumentation retained per-cycle nested tracked containers; this observation motivates compact retention. It does not establish the cause of every earlier failure. GC remains enabled with unchanged thresholds.",
+  "qualification": "NOT_MET"
+}

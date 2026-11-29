@@ -1,0 +1,19 @@
+{
+  "source": "https://github.com/LeCAR-Lab/FALCON",
+  "commit": "a967a6d8494f57777cf8d266a644ac8e45833301",
+  "role": "Preserved original A algorithm reference. Only tests compile class AST; network-aware constructors are never called. Model is the project-owned identical file, checked by SHA-256.",
+  "files": {
+    "rl_policy/base_policy.py": "feeb3969560bf8480314e1e981f76a37ad142d6b1ccbff3d7c42dc5c6e420b7a",
+    "rl_policy/dec_loco/dec_loco.py": "9b919e4a8669352a1b98029442c69fdae5d2e05da859d7671265594ae684c5c5",
+    "rl_policy/loco_manip/loco_manip.py": "2d9ffa61d3bf223efe1b99b472128c9860aae48b42d74706cd124c397b1ea823",
+    "utils/robot.py": "d8b7ae7d3634b8dc2374791212aacacbb424531b573d628aaa561eb082cb9f66",
+    "utils/math.py": "412aafcc8ccc302950c715d65cf2d0897f40ab442bf7786149c8723b526d65ac",
+    "utils/arm_ik/robot_arm_ik.py": "59ffd2d066a966fada986ff5b2ff648720049f341237768e40b7fb0231801a64",
+    "utils/arm_ik/robot_arm_ik_g1_23dof.py": "582519dc21702f2b5a7d3e39d0b93035b7753ff82dc8024fe915a44fb50c9143",
+    "utils/arm_ik/weighted_moving_filter.py": "a69930b4e158ac0ab5d12381c4ed3748b56fa761db290915f128d852b6b4d271"
+  },
+  "model": {
+    "path": "sim2real/models/falcon/g1_29dof.onnx",
+    "sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0"
+  }
+}

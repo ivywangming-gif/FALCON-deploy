@@ -1,0 +1,233 @@
+{
+  "status": "FAIL",
+  "serial_fresh_process_per_file": true,
+  "files": [
+    {
+      "file": "sdk_tests/test_backend_independent.py",
+      "exitcode": 0,
+      "elapsed_s": 1.7689247349990183,
+      "log": "00-test_backend_independent.log",
+      "junit": "00-test_backend_independent.xml",
+      "counts": {
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "sim2real/round2/tests/test_engine_faults.py",
+      "exitcode": 0,
+      "elapsed_s": 1.303215377003653,
+      "log": "01-test_engine_faults.log",
+      "junit": "01-test_engine_faults.xml",
+      "counts": {
+        "tests": 57,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "sim2real/round2/tests/test_foot_contact_stage5.py",
+      "exitcode": 0,
+      "elapsed_s": 0.7937415870037512,
+      "log": "02-test_foot_contact_stage5.log",
+      "junit": "02-test_foot_contact_stage5.xml",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "sim2real/round2/tests/test_inputs_contract.py",
+      "exitcode": 0,
+      "elapsed_s": 6.711260468000546,
+      "log": "03-test_inputs_contract.log",
+      "junit": "03-test_inputs_contract.xml",
+      "counts": {
+        "tests": 96,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "sim2real/round2/tests/test_integrity.py",
+      "exitcode": 1,
+      "elapsed_s": 1.2678339800040703,
+      "log": "04-test_integrity.log",
+      "junit": "04-test_integrity.xml",
+      "counts": {
+        "tests": 14,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "sim2real/round2/tests/test_protocol.py",
+      "exitcode": 0,
+      "elapsed_s": 0.690507774001162,
+      "log": "05-test_protocol.log",
+      "junit": "05-test_protocol.xml",
+      "counts": {
+        "tests": 53,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "sim2real/round2/tests/test_revocation_stage5.py",
+      "exitcode": 0,
+      "elapsed_s": 13.225382423996052,
+      "log": "06-test_revocation_stage5.log",
+      "junit": "06-test_revocation_stage5.xml",
+      "counts": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "sim2real/round2/tests/test_runner_release.py",
+      "exitcode": 0,
+      "elapsed_s": 1.3439903230027994,
+      "log": "07-test_runner_release.log",
+      "junit": "07-test_runner_release.xml",
+      "counts": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "sim2real/round2/tests/test_sdk_unmatched.py",
+      "exitcode": 0,
+      "elapsed_s": 0.7685451360011939,
+      "log": "08-test_sdk_unmatched.log",
+      "junit": "08-test_sdk_unmatched.xml",
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "sim2real/round2/tests/test_supervisor.py",
+      "exitcode": 0,
+      "elapsed_s": 3.9807787790050497,
+      "log": "09-test_supervisor.log",
+      "junit": "09-test_supervisor.xml",
+      "counts": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "sim2real/round2/tests/test_transaction_review.py",
+      "exitcode": 0,
+      "elapsed_s": 12.660373063001316,
+      "log": "10-test_transaction_review.log",
+      "junit": "10-test_transaction_review.xml",
+      "counts": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_deployment_admission.py",
+      "exitcode": 0,
+      "elapsed_s": 2.1303092669986654,
+      "log": "11-test_deployment_admission.log",
+      "junit": "11-test_deployment_admission.xml",
+      "counts": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_deployment_core.py",
+      "exitcode": 0,
+      "elapsed_s": 6.368607270000211,
+      "log": "12-test_deployment_core.log",
+      "junit": "12-test_deployment_core.xml",
+      "counts": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_native_production.py",
+      "exitcode": 1,
+      "elapsed_s": 33.90791089599952,
+      "log": "13-test_native_production.log",
+      "junit": "13-test_native_production.xml",
+      "counts": {
+        "tests": 10,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_profiler_storage.py",
+      "exitcode": 0,
+      "elapsed_s": 0.09677298699534731,
+      "log": "14-test_profiler_storage.log",
+      "junit": "14-test_profiler_storage.xml",
+      "counts": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_sdk_cycle_deadlines.py",
+      "exitcode": 0,
+      "elapsed_s": 0.40759638799499953,
+      "log": "15-test_sdk_cycle_deadlines.log",
+      "junit": "15-test_sdk_cycle_deadlines.xml",
+      "counts": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/test_sdk_final_gates.py",
+      "exitcode": 0,
+      "elapsed_s": 0.39874221000354737,
+      "log": "16-test_sdk_final_gates.log",
+      "junit": "16-test_sdk_final_gates.xml",
+      "counts": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "counts": {
+    "tests": 387,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0
+  }
+}

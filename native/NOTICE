@@ -1,0 +1,17 @@
+This binding integrates the official Unitree SDK2 at commit
+b7fec6020eb93d4c059a6edf19905e12a75a8d3d. Official G1 examples and generated HG
+types provide the protocol and CRC reference. Retained upstream copyright,
+conditions and disclaimer are in ../third_party/unitree_sdk2/LICENSE after
+running scripts/get_sdk.sh; upstream
+headers, sources and bundled libraries retain their own notices.
+
+The hang0610 SDK2 fork at 1f777c346fb78c92ab725447f4f8fef8ac286ff7 was reviewed
+as an interface and scheduling reference. Its source snapshots and license are
+in ../third_party/reference_sources/hang0610_unitree_sdk2/.
+
+Cyclone DDS source and license are downloaded to ../third_party/cyclonedds/.
+The Git source distribution excludes these fetched upstream trees. The pinned
+fetch/build scripts restore them together with their original license files.
+Third-party portions retain their original terms; the root FALCON MIT license
+does not replace those terms. Exact source URLs and hashes are recorded in
+../requirements/sdk-sources.lock.json and the reference_sources manifest.

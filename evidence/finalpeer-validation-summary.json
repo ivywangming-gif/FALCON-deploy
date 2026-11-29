@@ -1,0 +1,58 @@
+{
+  "status": "IMPLEMENTED_WITH_RECORDED_REALTIME_VALIDATION_FAILURES",
+  "linux": {
+    "tests": 387,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 385
+  },
+  "linux_evidence": "full-independent-peerfinal-linux/summary.json",
+  "macos": {
+    "tests": 387,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 10,
+    "passed": 377
+  },
+  "macos_evidence": "full-peerfinal-macos.xml",
+  "native_isolated_20": {
+    "passed": 20,
+    "evidence": "native-arm64-final311-tests.log",
+    "scope": "Earlier independent native test job; C++ source unchanged, separate from final Python production-suite timing failures"
+  },
+  "target_jetson": "NOT TESTED",
+  "continuous_600s": "NOT_MET",
+  "real_robot_authorized": false,
+  "no_failed_or_skipped_tests_hidden": true,
+  "revision_note": "Final code digest e80673a7536586256dbc58542eb50b8a13eb97a3386d995fbfe5e0cfbd9f55f2; final Mac full suite and independent Linux full suite, followed by 14-case timestamp-fixture correction and actual new fair/600 attempts. No all-green or real-time qualification claim.",
+  "latest_independent_migration": {
+    "self_check": "PASS",
+    "source_workspace_available": false,
+    "whole_suite": {
+      "tests": 387,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 385
+    },
+    "whole_suite_evidence": "full-independent-peerfinal-linux/summary.json",
+    "native_subset": {
+      "tests": 10,
+      "passed": 9,
+      "failures": 1
+    },
+    "remaining_failure": "Before Engine entry, 29.0972ms wall/28.7787ms policy thread CPU; complete-cycle budget refused inference and new Write.",
+    "path_evidence": "peerfinal-path-proof.json"
+  },
+  "followup_integrity": {
+    "tests": 14,
+    "passed": 14,
+    "evidence": "peerfinal-integrity-fixed.log",
+    "change": "Deterministic temporary file timestamp change; production monitor unchanged"
+  },
+  "final_independent_scope": "Whole 387-case suite with /workspace unmounted, no historical workspace dependency",
+  "final_performance": "finalpeer-performance.json",
+  "latest_600_reason": "TimeoutError: end-to-end budget before send",
+  "latest_600_profile_seconds": 36.05062405299395
+}
