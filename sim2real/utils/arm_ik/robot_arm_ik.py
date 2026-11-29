@@ -209,32 +209,16 @@ class G1_29_ArmIK:  # noqa: N801
                 )
 
     def check_self_collision(self, q):
-        """Check for self-collisions in the given configuration."""
-        # pin.updateGeometryPlacements(self.reduced_robot.model,
-        # self.reduced_robot.data,
-        # self.reduced_robot.collision_model,
-        # self.collision_data, q)
-        collision_detected = False
+        """Return whether any configured pair collides, stopping at the first.
 
-        # Compute all the collisions
-        pin.computeCollisions(self.reduced_robot.model, self.data, self.geom_model, self.geom_data, q, False)
-
-        # print("Start checking collision")
-        # Print the status of collision for all collision pairs
-        for k in range(len(self.geom_model.collisionPairs)):
-            cr = self.geom_data.collisionResults[k]
-            cp = self.geom_model.collisionPairs[k]
-            if cr.isCollision():
-                collision_detected = True
-                print(
-                    "Collision detected between %s: %s and %s: %s",
-                    cp.first,
-                    self.geom_model.geometryObjects[cp.first].name,
-                    cp.second,
-                    self.geom_model.geometryObjects[cp.second].name,
-                )
-
-        return collision_detected
+        Only the Boolean verdict is consumed by the control path. Keep the
+        original geometry and pair set; avoid computing the remaining pairs
+        and traversing/printing all results after rejection is already certain.
+        """
+        return bool(pin.computeCollisions(
+            self.reduced_robot.model, self.data, self.geom_model,
+            self.geom_data, q, True,
+        ))
 
     def solve_ik(
         self,

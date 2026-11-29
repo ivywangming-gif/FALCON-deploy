@@ -1,0 +1,1224 @@
+{
+  "backend": "cpp_sdk",
+  "case": "healthy",
+  "scenario": "lifecycle",
+  "requested_seconds": 600.0,
+  "interface": "lo",
+  "domain": 177,
+  "real_robot_authorized": false,
+  "same_dds_bundle": "/home/ivy/robotics/FALCON-deploy/build/profile-dds-x86_64",
+  "python": "/home/ivy/robotics/FALCON-deploy/.venv/bin/python",
+  "platform": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+  "supervisor": {
+    "status": "COMPLETED",
+    "reason": "bounded final result received",
+    "result": {
+      "status": "PASS",
+      "reason": "",
+      "production_entry": true,
+      "mode": "sdk-test",
+      "backend": "cpp_sdk",
+      "network_initialized": true,
+      "isolated": true,
+      "real_robot_authorized": false,
+      "real_readonly_authorized": false,
+      "qualification_scope": "production lifecycle execution; target 600s and physical acceptance require independent laboratory evidence",
+      "cycles": 30000,
+      "successful_cycles": 30000,
+      "failed_cycles": 0,
+      "skipped_cycles": 0,
+      "inputs_applied": 8,
+      "skipped_periods": 0,
+      "phases": {
+        "HOLD": 1,
+        "INITIALIZING": 500,
+        "READY": 54,
+        "ACTIVE": 29445
+      },
+      "sent": 30000,
+      "history_commits": 30000,
+      "timing": {
+        "whole_control_cycle_s": {
+          "count": 30000,
+          "mean_s": 0.0025788741579124085,
+          "p50_s": 0.002491414314135909,
+          "p95_s": 0.0034822945250198244,
+          "p99_s": 0.004146110797300934,
+          "p99_9_s": 0.005169319744687688,
+          "max_s": 0.012300901114940643,
+          "over_20ms_count": 0,
+          "over_20ms_ratio": 0.0
+        },
+        "state_read_s": {
+          "count": 30000,
+          "mean_s": 1.3742672652006149e-05,
+          "p50_s": 1.17418821901083e-05,
+          "p95_s": 2.0118406973779193e-05,
+          "p99_s": 2.5218352675437927e-05,
+          "p99_9_s": 5.992355709895645e-05,
+          "max_s": 0.00011066719889640808,
+          "over_20ms_count": 0,
+          "over_20ms_ratio": 0.0
+        },
+        "policy_snapshot_s": {
+          "count": 30000,
+          "mean_s": 3.094546153830985e-05,
+          "p50_s": 2.8822803869843483e-05,
+          "p95_s": 5.78609528020024e-05,
+          "p99_s": 9.128895588219154e-05,
+          "p99_9_s": 0.00013111405028030327,
+          "max_s": 0.0004310980439186096,
+          "over_20ms_count": 0,
+          "over_20ms_ratio": 0.0
+        },
+        "ik_s": {
+          "count": 30000,
+          "mean_s": 0.0013095096220572789,
+          "p50_s": 0.0012620952911674976,
+          "p95_s": 0.0017942482838407157,
+          "p99_s": 0.0021534746047109352,
+          "p99_9_s": 0.0027110880939290203,
+          "max_s": 0.004911684896796942,
+          "over_20ms_count": 0,
+          "over_20ms_ratio": 0.0
+        },
+        "collision_s": {
+          "count": 30000,
+          "mean_s": 0.00024729719849613804,
+          "p50_s": 0.00024016806855797768,
+          "p95_s": 0.0003232504706829786,
+          "p99_s": 0.0003847989998757829,
+          "p99_9_s": 0.0004861737093888225,
+          "max_s": 0.0034275888465344906,
+          "over_20ms_count": 0,
+          "over_20ms_ratio": 0.0
+        },
+        "reachability_s": {
+          "count": 30000,
+          "mean_s": 2.5648146619399387e-05,
+          "p50_s": 2.3715198040008545e-05,
+          "p95_s": 3.913193941116333e-05,
+          "p99_s": 5.520332604646681e-05,
+          "p99_9_s": 0.00010158202750608637,
+          "max_s": 0.00026736315339803696,
+          "over_20ms_count": 0,
+          "over_20ms_ratio": 0.0
+        },
+        "observation_and_onnx_s": {
+          "count": 30000,
+          "mean_s": 0.00026326272410030164,
+          "p50_s": 0.00024907663464546204,
+          "p95_s": 0.0003942762501537799,
+          "p99_s": 0.0005385406641289591,
+          "p99_9_s": 0.001254763790871985,
+          "max_s": 0.0036625880748033524,
+          "over_20ms_count": 0,
+          "over_20ms_ratio": 0.0
+        },
+        "onnx_s": {
+          "count": 30000,
+          "mean_s": 0.00013263706962267558,
+          "p50_s": 0.00012570573017001152,
+          "p95_s": 0.00021600727923214434,
+          "p99_s": 0.0002934748260304329,
+          "p99_9_s": 0.0006920951395295829,
+          "max_s": 0.0033492138609290123,
+          "over_20ms_count": 0,
+          "over_20ms_ratio": 0.0
+        },
+        "observation_and_action_postprocess_s": {
+          "count": 30000,
+          "mean_s": 0.00013062565447762608,
+          "p50_s": 0.00012317323125898838,
+          "p95_s": 0.00018701255321502684,
+          "p99_s": 0.00024088453035801629,
+          "p99_9_s": 0.0010934226084501073,
+          "max_s": 0.0034807692281901836,
+          "over_20ms_count": 0,
+          "over_20ms_ratio": 0.0
+        },
+        "before_send_s": {
+          "count": 30000,
+          "mean_s": 0.00219940761787196,
+          "p50_s": 0.00212874892167747,
+          "p95_s": 0.00300086229108274,
+          "p99_s": 0.003572600479237735,
+          "p99_9_s": 0.004397474960424009,
+          "max_s": 0.008836172986775637,
+          "over_20ms_count": 0,
+          "over_20ms_ratio": 0.0
+        },
+        "final_gate_s": {
+          "count": 30000,
+          "mean_s": 4.182862575786809e-05,
+          "p50_s": 3.881286829710007e-05,
+          "p95_s": 5.8459583669900894e-05,
+          "p99_s": 8.39087553322314e-05,
+          "p99_9_s": 0.0001258376576006436,
+          "max_s": 0.0027688569389283657,
+          "over_20ms_count": 0,
+          "over_20ms_ratio": 0.0
+        },
+        "send_s": {
+          "count": 30000,
+          "mean_s": 6.831314493902028e-05,
+          "p50_s": 6.290245801210403e-05,
+          "p95_s": 0.00010474508162587881,
+          "p99_s": 0.00014020322356373034,
+          "p99_9_s": 0.00019314540643245446,
+          "max_s": 0.0032570306211709976,
+          "over_20ms_count": 0,
+          "over_20ms_ratio": 0.0
+        },
+        "end_to_end_s": {
+          "count": 30000,
+          "mean_s": 0.00231318839682887,
+          "p50_s": 0.0022362254094332457,
+          "p95_s": 0.003154559922404587,
+          "p99_s": 0.003759753154590723,
+          "p99_9_s": 0.004708167844917633,
+          "max_s": 0.011780057102441788,
+          "over_20ms_count": 0,
+          "over_20ms_ratio": 0.0
+        },
+        "record_s": {
+          "count": 30000,
+          "mean_s": 0.00012281277496367692,
+          "p50_s": 0.00011884374544024467,
+          "p95_s": 0.00015603108331561084,
+          "p99_s": 0.00019274359103292222,
+          "p99_9_s": 0.0002507419167086485,
+          "max_s": 0.003193885087966919,
+          "over_20ms_count": 0,
+          "over_20ms_ratio": 0.0
+        },
+        "whole_loop_s": {
+          "count": 30000,
+          "mean_s": 0.002506249702954665,
+          "p50_s": 0.0024220040068030357,
+          "p95_s": 0.00339571600779891,
+          "p99_s": 0.004049302348867056,
+          "p99_9_s": 0.005077233396936213,
+          "max_s": 0.01215722318738699,
+          "over_20ms_count": 0,
+          "over_20ms_ratio": 0.0
+        },
+        "actual_period_s": {
+          "count": 29999,
+          "mean_s": 0.019999996459893227,
+          "p50_s": 0.01999998325482011,
+          "p95_s": 0.020010285079479218,
+          "p99_s": 0.020044211419299244,
+          "p99_9_s": 0.020054079744033518,
+          "max_s": 0.02290215715765953,
+          "over_20ms_count": 14897,
+          "over_20ms_ratio": 0.49658321944064804
+        }
+      },
+      "trace": "/home/ivy/robotics/FALCON-deploy/evidence/linux-x86_64/M-final-runtime-stress/M600final-trace.jsonl",
+      "code_sha256": "c8751e10fdfd991f9defa32587bdd03f1d692ffe461fb6a815c6d61786cbf904",
+      "config_sha256": "65dcd17c6478e32513e79a63968165cdbebc24f2d4fa6eb6eed8f4a5cf163a6f",
+      "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "config_path": "/home/ivy/robotics/FALCON-deploy/sim2real/config/g1/g1_29dof_falcon.yaml"
+    },
+    "progress_cycles": 30000,
+    "startup_s": 2.247775456868112,
+    "elapsed_s": 602.6483245468698,
+    "cleanup_s": 0.11971653299406171,
+    "child_exitcode": 0,
+    "child_alive": false,
+    "isolated_process_group": 210291,
+    "subprocess_cleanup": {
+      "signal_errors": [],
+      "owned_group_remaining": []
+    },
+    "forwarded_signals": [],
+    "startup_timeout_s": 30,
+    "stall_timeout_s": 0.1,
+    "cleanup_timeout_s": 3.0,
+    "quiescent_seen": true,
+    "threshold_review": "TEST ONLY liveness bounds",
+    "scope": "Whole-loop liveness only; child must enforce its own 20ms complete cycle gate. In-flight SDK writes cannot be recalled; no hardware stop guarantee."
+  },
+  "peer_exit": 0,
+  "artifacts": {
+    "profile": "/home/ivy/robotics/FALCON-deploy/evidence/linux-x86_64/M-final-runtime-stress/M600final.profile.json",
+    "capture": "/home/ivy/robotics/FALCON-deploy/evidence/linux-x86_64/M-final-runtime-stress/M600final.profile.json.capture.zip",
+    "peer": "/home/ivy/robotics/FALCON-deploy/evidence/linux-x86_64/M-final-runtime-stress/M600final.peer.json",
+    "trace": "/home/ivy/robotics/FALCON-deploy/evidence/linux-x86_64/M-final-runtime-stress/M600final-trace.jsonl"
+  },
+  "profile_export_complete": true,
+  "profile": {
+    "loaded_dds_libraries": {
+      "/home/ivy/robotics/FALCON-deploy/.venv/lib/python3.11/site-packages/.falcon_sdk2_libs/libddscxx.so": "d3e7c1b03123c2745839f2465041777ded090ad66d62f1372949209254f7ebe5",
+      "/home/ivy/robotics/FALCON-deploy/.venv/lib/python3.11/site-packages/.falcon_sdk2_libs/libddsc.so": "4038630c231412f7b34a2ea60df192bbdebd0a57f22ac7f35c1b6d28323e695c"
+    },
+    "script_sha256": "ec34b6df6b939e8d5c696c6fa89f54877269faa2d5e0a9f7a28f6a68b32f6484",
+    "backend": "cpp_sdk",
+    "requested_seconds": 600.0,
+    "started_monotonic": 2185241.01806502,
+    "ended_monotonic": 2185841.180712559,
+    "outcomes": {
+      "successful": 30000
+    },
+    "cycle_count": 30000,
+    "over_20ms": 0,
+    "garbage_collection_events": [
+      {
+        "started_at": 2185241.040752662,
+        "duration_s": 5.902722477912903e-05,
+        "thread_cpu_s": 5.909099999978906e-05,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 90,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185241.320182041,
+        "duration_s": 0.0001204092986881733,
+        "thread_cpu_s": 0.00012040600000018387,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185241.618160137,
+        "duration_s": 0.00023286417126655579,
+        "thread_cpu_s": 0.00023296700000008386,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185241.938394269,
+        "duration_s": 0.00017223414033651352,
+        "thread_cpu_s": 0.0001724040000001814,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185242.900436514,
+        "duration_s": 0.0005682860501110554,
+        "thread_cpu_s": 0.0005684079999999092,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185244.879583784,
+        "duration_s": 0.0014275829307734966,
+        "thread_cpu_s": 0.0014276330000000392,
+        "generation": 1,
+        "thread_id": 128766033618752,
+        "collected": 95,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185246.859206457,
+        "duration_s": 0.000589404720813036,
+        "thread_cpu_s": 0.0005893669999998963,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185257.319624391,
+        "duration_s": 0.0008151689544320107,
+        "thread_cpu_s": 0.0008154119999996823,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185270.980069516,
+        "duration_s": 0.0009790188632905483,
+        "thread_cpu_s": 0.00097937999999953,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185284.640621535,
+        "duration_s": 0.0009614299051463604,
+        "thread_cpu_s": 0.0009616579999995878,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185298.300867702,
+        "duration_s": 0.0007153810001909733,
+        "thread_cpu_s": 0.0007155240000003005,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185311.960105891,
+        "duration_s": 0.0008516032248735428,
+        "thread_cpu_s": 0.0008518409999993537,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185325.620104899,
+        "duration_s": 0.0008520148694515228,
+        "thread_cpu_s": 0.0008522410000004754,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185339.279836051,
+        "duration_s": 0.0009383456781506538,
+        "thread_cpu_s": 0.0009387449999991304,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185352.939549133,
+        "duration_s": 0.0007982989773154259,
+        "thread_cpu_s": 0.0007984510000014211,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185366.599716131,
+        "duration_s": 0.0009069507941603661,
+        "thread_cpu_s": 0.0009071749999982615,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185380.259685872,
+        "duration_s": 0.0008978256955742836,
+        "thread_cpu_s": 0.0008979869999983237,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185393.919776762,
+        "duration_s": 0.0008367053233087063,
+        "thread_cpu_s": 0.0008369930000000636,
+        "generation": 1,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185407.580107675,
+        "duration_s": 0.0010276292450726032,
+        "thread_cpu_s": 0.0010280719999968824,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185421.240182261,
+        "duration_s": 0.0009708469733595848,
+        "thread_cpu_s": 0.0009710140000009915,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185434.900900698,
+        "duration_s": 0.0008279732428491116,
+        "thread_cpu_s": 0.0008282870000009268,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185448.559829889,
+        "duration_s": 0.0008297981694340706,
+        "thread_cpu_s": 0.0008299799999988977,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185462.22008643,
+        "duration_s": 0.0010689529590308666,
+        "thread_cpu_s": 0.0010690890000013553,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185475.879890883,
+        "duration_s": 0.0010875691659748554,
+        "thread_cpu_s": 0.0010877849999992861,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185489.540267993,
+        "duration_s": 0.0008775009773671627,
+        "thread_cpu_s": 0.000877658999996811,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185503.199690857,
+        "duration_s": 0.0008581662550568581,
+        "thread_cpu_s": 0.0008583230000027697,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185516.859566286,
+        "duration_s": 0.0011380775831639767,
+        "thread_cpu_s": 0.0011382900000000973,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185530.519691666,
+        "duration_s": 0.0008849478326737881,
+        "thread_cpu_s": 0.0008851329999970403,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185544.179771376,
+        "duration_s": 0.0011887960135936737,
+        "thread_cpu_s": 0.0011889539999998533,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185557.840221272,
+        "duration_s": 0.0011747111566364765,
+        "thread_cpu_s": 0.0011748579999988351,
+        "generation": 1,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185571.500322101,
+        "duration_s": 0.0010501500219106674,
+        "thread_cpu_s": 0.0010503439999993702,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185585.159592877,
+        "duration_s": 0.0008208337239921093,
+        "thread_cpu_s": 0.0008209729999961723,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185598.819713383,
+        "duration_s": 0.0010018330067396164,
+        "thread_cpu_s": 0.001002092999996762,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185612.480759689,
+        "duration_s": 0.001030276995152235,
+        "thread_cpu_s": 0.0010305970000032971,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185626.139786616,
+        "duration_s": 0.0010355389676988125,
+        "thread_cpu_s": 0.0010358070000009434,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185639.800209739,
+        "duration_s": 0.001051599159836769,
+        "thread_cpu_s": 0.001052016999999239,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185653.459759363,
+        "duration_s": 0.0010059447959065437,
+        "thread_cpu_s": 0.0009830580000027567,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185667.119988086,
+        "duration_s": 0.0013206158764660358,
+        "thread_cpu_s": 0.0013209330000023556,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185680.77990208,
+        "duration_s": 0.0010188608430325985,
+        "thread_cpu_s": 0.0010190350000058856,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185694.44028467,
+        "duration_s": 0.001571590080857277,
+        "thread_cpu_s": 0.001572215000003041,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185708.100549819,
+        "duration_s": 0.0009571881964802742,
+        "thread_cpu_s": 0.0009573889999998642,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185721.760081975,
+        "duration_s": 0.0016697579994797707,
+        "thread_cpu_s": 0.0016702490000000125,
+        "generation": 1,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185735.420387291,
+        "duration_s": 0.0011944961734116077,
+        "thread_cpu_s": 0.0011948159999946029,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185749.079952825,
+        "duration_s": 0.0011185542680323124,
+        "thread_cpu_s": 0.001118692999995119,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185762.739941537,
+        "duration_s": 0.0012713219039142132,
+        "thread_cpu_s": 0.0012714300000027379,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185776.399826735,
+        "duration_s": 0.0009856862016022205,
+        "thread_cpu_s": 0.0009858430000093676,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185790.059638396,
+        "duration_s": 0.000983221922069788,
+        "thread_cpu_s": 0.0009835090000080982,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185803.720135438,
+        "duration_s": 0.001329244114458561,
+        "thread_cpu_s": 0.001329529000003049,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185817.379861621,
+        "duration_s": 0.0010987208224833012,
+        "thread_cpu_s": 0.0010993560000116531,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185831.040618755,
+        "duration_s": 0.0009768018499016762,
+        "thread_cpu_s": 0.000977286999997773,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185841.022429649,
+        "duration_s": 0.0017753480933606625,
+        "thread_cpu_s": 0.0017750260000042317,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "started_at": 2185841.025511422,
+        "duration_s": 0.00012777093797922134,
+        "thread_cpu_s": 0.00012715900000159763,
+        "generation": 0,
+        "thread_id": 128766033618752,
+        "collected": 0,
+        "uncollectable": 0
+      }
+    ],
+    "observed_state_sequence_gaps": 0,
+    "exception": null,
+    "production_core": true,
+    "original_ik": true,
+    "original_onnx": true,
+    "policy_frequency_hz": 50,
+    "cycle_budget_s": 0.02,
+    "logger_enabled": true,
+    "integrity_monitor_enabled": true,
+    "supervisor_enabled": true,
+    "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+    "deployment_sha256": "48adf3632a6b993ecb465279af2d136b890ffcb11df205e4c852088d2c17d76e",
+    "native_receipts": true,
+    "real_robot_authorized": false,
+    "qualifications": {
+      "target_jetson_600s": "NOT TESTED",
+      "physical_robot": "NOT TESTED"
+    },
+    "definitions": {
+      "complete_cycle_s": "From production complete_start (before poll/input/logging) through the original Engine.cycle return, before profiler row encoding. Retained for comparison with earlier evidence; never the final qualification boundary.",
+      "sampler": "sampler_encode_s includes JSON encoding and retaining the encoded row. sampler_postprocess_s covers wrapper postprocessing through that encoding. complete_with_sampler_s/thread_cpu_with_sampler_s include this work, except the final metric appends/return. The production whole_control_cycle_s measured after wrapper return includes all sampler work and remains the final 20ms qualification boundary. Rows are JSON strings and raw metrics are double arrays during control; the parent reconstructs the identical report schema only after supervised resource shutdown.",
+      "thread_cpu": "thread_time on the policy thread; wall minus thread CPU includes descheduling, GIL/lock waits and blocking native work. It does not identify those causes separately or account for CPU consumed by other native threads.",
+      "pre_engine": "Wall time from production complete_start to Engine entry; policy thread CPU starts at the immediately following transport.poll entry, excluding the few instructions between those timestamps. Poll timings are separate, not extra work or a changed gate.",
+      "observation_construct_s": "Original get_current_obs_buffer_dict, including observation/history work; delegated exactly once.",
+      "safety": "Physical, integrity, authority and watchdog calls timed individually. core/final_gate_s includes overlapping final checks; do not sum it with those components.",
+      "lowcmd_build_excluding_crc_s": "Python full original HG construction+validation minus nested CRC. C++ receipt build_ns covers native structural validation/HG construction; Python Adapter validation remains in core/send_s. Different layer boundaries are explicit.",
+      "sdk_raw_write_s": "Python DataWriter.write versus official C++ DdsWriter.Write(0), including each native boundary; local DDS acceptance only.",
+      "feedback_interval_s": "Receive timestamps from distinct snapshots observed by the same Engine snapshot calls, not a claim that every DDS callback was sampled; sequence gaps are reported.",
+      "failure": "Failed and skipped Engine calls remain in cycles/raw samples; fault ends sending and this session, never fills a 600s window with readonly samples."
+    },
+    "metrics": {
+      "safety_authority_s": {
+        "count": 90000,
+        "p50_ms": 0.0017131678760051727,
+        "p95_ms": 0.002744607627391815,
+        "p99_ms": 0.004227738827466965,
+        "p99_9_ms": 0.007404034491628486,
+        "max_ms": 3.1752903014421463
+      },
+      "safety_authority_thread_cpu_s": {
+        "count": 90000,
+        "p50_ms": 0.0020840000019006766,
+        "p95_ms": 0.00396699999782868,
+        "p99_ms": 0.005760999999724348,
+        "p99_9_ms": 0.01002927100911781,
+        "max_ms": 0.07642399999951976
+      },
+      "safety_integrity_s": {
+        "count": 60000,
+        "p50_ms": 0.001492910087108612,
+        "p95_ms": 0.003436603583395479,
+        "p99_ms": 0.004839152097702026,
+        "p99_9_ms": 0.007193100173026219,
+        "max_ms": 0.03702007234096527
+      },
+      "safety_integrity_thread_cpu_s": {
+        "count": 60000,
+        "p50_ms": 0.001843999999806556,
+        "p95_ms": 0.004097999998009527,
+        "p99_ms": 0.005651000000401751,
+        "p99_9_ms": 0.00900707100271323,
+        "max_ms": 0.05119700000477678
+      },
+      "safety_watchdog_s": {
+        "count": 60000,
+        "p50_ms": 0.001492910087108612,
+        "p95_ms": 0.0030659139156341553,
+        "p99_ms": 0.00389711931347847,
+        "p99_9_ms": 0.005461294203996594,
+        "max_ms": 0.03713928163051605
+      },
+      "safety_watchdog_thread_cpu_s": {
+        "count": 60000,
+        "p50_ms": 0.001984000000732067,
+        "p95_ms": 0.0037670000025968875,
+        "p99_ms": 0.004789000001892418,
+        "p99_9_ms": 0.008115020999976892,
+        "max_ms": 0.05793799999764815
+      },
+      "safety_physical_s": {
+        "count": 60000,
+        "p50_ms": 0.014427118003368378,
+        "p95_ms": 0.024124979972839355,
+        "p99_ms": 0.03188895527273417,
+        "p99_9_ms": 0.045856095384806055,
+        "max_ms": 0.13490300625562668
+      },
+      "safety_physical_thread_cpu_s": {
+        "count": 60000,
+        "p50_ms": 0.014888000000823354,
+        "p95_ms": 0.025026999999600008,
+        "p99_ms": 0.0328810099956911,
+        "p99_9_ms": 0.045034040995787304,
+        "max_ms": 0.13723800000065012
+      },
+      "ik_call_s": {
+        "count": 30000,
+        "p50_ms": 1.257715979591012,
+        "p95_ms": 1.7873512115329502,
+        "p99_ms": 2.1472155628725886,
+        "p99_9_ms": 2.704851298127324,
+        "max_ms": 4.901966080069542
+      },
+      "ik_call_thread_cpu_s": {
+        "count": 30000,
+        "p50_ms": 1.2473240000012709,
+        "p95_ms": 1.7764465000002616,
+        "p99_ms": 2.117963009999712,
+        "p99_9_ms": 2.6404768599959576,
+        "max_ms": 3.0213580000051365
+      },
+      "observation_construct_s": {
+        "count": 30000,
+        "p50_ms": 0.05838903598487377,
+        "p95_ms": 0.08368729613721371,
+        "p99_ms": 0.10830830782651898,
+        "p99_9_ms": 0.960613987874242,
+        "max_ms": 1.7963950522243977
+      },
+      "observation_construct_thread_cpu_s": {
+        "count": 30000,
+        "p50_ms": 0.059291000006567174,
+        "p95_ms": 0.08462949999987755,
+        "p99_ms": 0.10957540999623198,
+        "p99_9_ms": 0.961568131000116,
+        "max_ms": 1.7999119999956292
+      },
+      "onnx_call_s": {
+        "count": 30000,
+        "p50_ms": 0.14569098129868507,
+        "p95_ms": 0.24703710805624723,
+        "p99_ms": 0.33345186151564044,
+        "p99_9_ms": 0.7628111676312983,
+        "max_ms": 3.3689606934785843
+      },
+      "onnx_call_thread_cpu_s": {
+        "count": 30000,
+        "p50_ms": 0.13747799999919152,
+        "p95_ms": 0.23238655000703545,
+        "p99_ms": 0.31377011999808213,
+        "p99_9_ms": 0.704477633992053,
+        "max_ms": 1.1123099999963415
+      },
+      "complete_cycle_s": {
+        "count": 30000,
+        "p50_ms": 2.4233751464635134,
+        "p95_ms": 3.397060162387788,
+        "p99_ms": 4.051245283335445,
+        "p99_9_ms": 5.078896614722908,
+        "max_ms": 12.162362225353718
+      },
+      "engine_thread_cpu_s": {
+        "count": 30000,
+        "p50_ms": 2.218854999998854,
+        "p95_ms": 3.1006889499998636,
+        "p99_ms": 3.6746189900007575,
+        "p99_9_ms": 4.493311656996733,
+        "max_ms": 5.05222299999275
+      },
+      "engine_wall_minus_thread_cpu_s": {
+        "count": 30000,
+        "p50_ms": 0.02708096855563724,
+        "p95_ms": 0.07041937055491942,
+        "p99_ms": 0.1032219621462715,
+        "p99_9_ms": 0.3220758351603685,
+        "max_ms": 5.843172904548055
+      },
+      "pre_engine_wall_s": {
+        "count": 30000,
+        "p50_ms": 0.17613056115806103,
+        "p95_ms": 0.2974600298330187,
+        "p99_ms": 0.3918593190610405,
+        "p99_9_ms": 0.5092799621634191,
+        "max_ms": 1.6565071418881416
+      },
+      "pre_engine_thread_cpu_s": {
+        "count": 30000,
+        "p50_ms": 0.17436749999788503,
+        "p95_ms": 0.29372400000200466,
+        "p99_ms": 0.38664858999915425,
+        "p99_9_ms": 0.5014130500020642,
+        "max_ms": 0.639692000000025
+      },
+      "pre_engine_wall_minus_thread_cpu_s": {
+        "count": 30000,
+        "p50_ms": 0.0015119327181345454,
+        "p95_ms": 0.003807094038066338,
+        "p99_ms": 0.006561878393469528,
+        "p99_9_ms": 0.02420561753056738,
+        "max_ms": 1.16866014188588
+      },
+      "transport_poll_s": {
+        "count": 30000,
+        "p50_ms": 0.12785219587385654,
+        "p95_ms": 0.22490522824227802,
+        "p99_ms": 0.3014109004288907,
+        "p99_9_ms": 0.3977430691011251,
+        "max_ms": 0.5788868293166161
+      },
+      "transport_poll_thread_cpu_s": {
+        "count": 30000,
+        "p50_ms": 0.1276099999998337,
+        "p95_ms": 0.2237724499982718,
+        "p99_ms": 0.3000848000027644,
+        "p99_9_ms": 0.3954430000003857,
+        "max_ms": 0.4960119999992685
+      },
+      "successful_complete_cycle_s": {
+        "count": 30000,
+        "p50_ms": 2.4233751464635134,
+        "p95_ms": 3.397060162387788,
+        "p99_ms": 4.051245283335445,
+        "p99_9_ms": 5.078896614722908,
+        "max_ms": 12.162362225353718
+      },
+      "core/state_read_s": {
+        "count": 30000,
+        "p50_ms": 0.0117418821901083,
+        "p95_ms": 0.020118406973779195,
+        "p99_ms": 0.025218352675437927,
+        "p99_9_ms": 0.059923557098955,
+        "max_ms": 0.11066719889640808
+      },
+      "core/policy_snapshot_s": {
+        "count": 30000,
+        "p50_ms": 0.028822803869843483,
+        "p95_ms": 0.0578609528020024,
+        "p99_ms": 0.09128895588219153,
+        "p99_9_ms": 0.1311140502803028,
+        "max_ms": 0.4310980439186096
+      },
+      "core/ik_s": {
+        "count": 30000,
+        "p50_ms": 1.2620952911674976,
+        "p95_ms": 1.7942482838407157,
+        "p99_ms": 2.153474604710935,
+        "p99_9_ms": 2.7110880939289945,
+        "max_ms": 4.911684896796942
+      },
+      "core/collision_s": {
+        "count": 30000,
+        "p50_ms": 0.24016806855797768,
+        "p95_ms": 0.32325047068297863,
+        "p99_ms": 0.3847989998757829,
+        "p99_9_ms": 0.4861737093888223,
+        "max_ms": 3.4275888465344906
+      },
+      "core/reachability_s": {
+        "count": 30000,
+        "p50_ms": 0.023715198040008545,
+        "p95_ms": 0.03913193941116333,
+        "p99_ms": 0.05520332604646681,
+        "p99_9_ms": 0.10158202750608342,
+        "max_ms": 0.26736315339803696
+      },
+      "core/observation_and_onnx_s": {
+        "count": 30000,
+        "p50_ms": 0.24907663464546204,
+        "p95_ms": 0.3942762501537799,
+        "p99_ms": 0.5385406641289591,
+        "p99_9_ms": 1.25476379087195,
+        "max_ms": 3.6625880748033524
+      },
+      "core/onnx_s": {
+        "count": 30000,
+        "p50_ms": 0.12570573017001152,
+        "p95_ms": 0.21600727923214436,
+        "p99_ms": 0.2934748260304329,
+        "p99_9_ms": 0.6920951395295575,
+        "max_ms": 3.3492138609290123
+      },
+      "core/observation_and_action_postprocess_s": {
+        "count": 30000,
+        "p50_ms": 0.12317323125898838,
+        "p95_ms": 0.18701255321502683,
+        "p99_ms": 0.2408845303580163,
+        "p99_9_ms": 1.0934226084500578,
+        "max_ms": 3.4807692281901836
+      },
+      "core/before_send_s": {
+        "count": 30000,
+        "p50_ms": 2.12874892167747,
+        "p95_ms": 3.00086229108274,
+        "p99_ms": 3.572600479237735,
+        "p99_9_ms": 4.397474960424006,
+        "max_ms": 8.836172986775637
+      },
+      "core/final_gate_s": {
+        "count": 30000,
+        "p50_ms": 0.03881286829710007,
+        "p95_ms": 0.058459583669900894,
+        "p99_ms": 0.0839087553322314,
+        "p99_9_ms": 0.12583765760064136,
+        "max_ms": 2.7688569389283657
+      },
+      "core/send_s": {
+        "count": 30000,
+        "p50_ms": 0.06290245801210403,
+        "p95_ms": 0.10474508162587881,
+        "p99_ms": 0.14020322356373033,
+        "p99_9_ms": 0.19314540643245007,
+        "max_ms": 3.2570306211709976
+      },
+      "core/end_to_end_s": {
+        "count": 30000,
+        "p50_ms": 2.2362254094332457,
+        "p95_ms": 3.1545599224045873,
+        "p99_ms": 3.759753154590723,
+        "p99_9_ms": 4.708167844917625,
+        "max_ms": 11.780057102441788
+      },
+      "core/record_s": {
+        "count": 30000,
+        "p50_ms": 0.11884374544024467,
+        "p95_ms": 0.15603108331561083,
+        "p99_ms": 0.1927435910329222,
+        "p99_9_ms": 0.25074191670864826,
+        "max_ms": 3.193885087966919
+      },
+      "core/whole_loop_s": {
+        "count": 30000,
+        "p50_ms": 2.4220040068030357,
+        "p95_ms": 3.39571600779891,
+        "p99_ms": 4.049302348867056,
+        "p99_9_ms": 5.077233396936208,
+        "max_ms": 12.15722318738699
+      },
+      "lowcmd_build_excluding_crc_s": {
+        "count": 30000,
+        "p50_ms": 0.000932,
+        "p95_ms": 0.001643,
+        "p99_ms": 0.002144,
+        "p99_9_ms": 0.004589039000000007,
+        "max_ms": 0.033282
+      },
+      "crc_s": {
+        "count": 30000,
+        "p50_ms": 0.007364,
+        "p95_ms": 0.007584,
+        "p99_ms": 0.010660089999999985,
+        "p99_9_ms": 0.014888010000000004,
+        "max_ms": 0.040435
+      },
+      "sdk_raw_write_s": {
+        "count": 30000,
+        "p50_ms": 0.024686,
+        "p95_ms": 0.04974444999999999,
+        "p99_ms": 0.07069306999999998,
+        "p99_9_ms": 0.09809500900000001,
+        "max_ms": 3.2001239999999997
+      },
+      "sampler_encode_s": {
+        "count": 30000,
+        "p50_ms": 0.049301888793706894,
+        "p95_ms": 0.06629389245063066,
+        "p99_ms": 0.08004060015082352,
+        "p99_9_ms": 0.11242215195670731,
+        "max_ms": 0.6685708649456501
+      },
+      "sampler_postprocess_s": {
+        "count": 30000,
+        "p50_ms": 0.06472179666161537,
+        "p95_ms": 0.08917793165892363,
+        "p99_ms": 0.11309187859296783,
+        "p99_9_ms": 0.17795523069798994,
+        "max_ms": 0.6815348751842976
+      },
+      "complete_with_sampler_s": {
+        "count": 30000,
+        "p50_ms": 2.4883064907044172,
+        "p95_ms": 3.4778893925249577,
+        "p99_ms": 4.1404488030821085,
+        "p99_9_ms": 5.164014830254018,
+        "max_ms": 12.294318992644548
+      },
+      "thread_cpu_with_sampler_s": {
+        "count": 30000,
+        "p50_ms": 2.284156999998288,
+        "p95_ms": 3.181683450004158,
+        "p99_ms": 3.7770414300018,
+        "p99_9_ms": 4.620293960998556,
+        "max_ms": 5.178569999998217
+      },
+      "sampling_interval_s": {
+        "count": 29999,
+        "p50_ms": 19.99998325482011,
+        "p95_ms": 20.010285079479218,
+        "p99_ms": 20.044211419299245,
+        "p99_9_ms": 20.054079744033515,
+        "max_ms": 22.90215715765953
+      },
+      "feedback_interval_s": {
+        "count": 29999,
+        "p50_ms": 19.998683128505945,
+        "p95_ms": 20.07553488947451,
+        "p99_ms": 20.133545007556677,
+        "p99_9_ms": 20.243339221924543,
+        "max_ms": 21.993296686559916
+      },
+      "garbage_collection_pause_s": {
+        "count": 52,
+        "p50_ms": 0.9779103565961123,
+        "p95_ms": 1.492386148311197,
+        "p99_ms": 1.7214971454814079,
+        "p99_9_ms": 1.7699629985727368,
+        "max_ms": 1.7753480933606625
+      }
+    }
+  },
+  "peer": {
+    "case": "healthy",
+    "counts": {
+      "state_local_accept": 30136,
+      "remote_local_accept": 30136
+    },
+    "native_build": {
+      "sdk_commit": "b7fec6020eb93d4c059a6edf19905e12a75a8d3d",
+      "sdk_version": "2.0.0",
+      "backend": "official C++ SDK2",
+      "qos_profile": "Reliable(max_blocking_time=0),Volatile,KeepLast(1),ResourceLimits(1,1,1),Lifespan(20ms)",
+      "background_command_writer": false,
+      "lowcmd_size": 1004,
+      "lowstate_size": 2092
+    },
+    "closed": true,
+    "error": null,
+    "received_sequence": 30000,
+    "feedback_publish_interval": {
+      "count": 30135,
+      "p50_ms": 19.99930990859866,
+      "p95_ms": 20.031526777893305,
+      "p99_ms": 20.0557604059577,
+      "p99_9_ms": 20.096722916699946,
+      "max_ms": 21.9325739890337
+    },
+    "sampler_metrics": {
+      "command_encode_s": {
+        "count": 29996,
+        "p50_ms": 0.043711159378290176,
+        "p95_ms": 0.07150322198867798,
+        "p99_ms": 0.08691339753568171,
+        "p99_9_ms": 0.10650591924786708,
+        "max_ms": 1.3076169416308403
+      },
+      "loop_work_s": {
+        "count": 30136,
+        "p50_ms": 0.1251809298992157,
+        "p95_ms": 0.20192749798297882,
+        "p99_ms": 0.24453261867165568,
+        "p99_9_ms": 0.3178583364933743,
+        "max_ms": 2.0464458502829075
+      },
+      "garbage_collection_pause_s": {
+        "count": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "p99_9_ms": null,
+        "max_ms": null
+      }
+    },
+    "garbage_collection_events": [],
+    "gc_enabled": true,
+    "gc_thresholds": [
+      700,
+      10,
+      10
+    ],
+    "gc_thresholds_unchanged": true,
+    "sampler_definition": "Atomic JSON command strings and double arrays are retained. Encoding occurs before pacing and is included in loop work and subsequent actual loop-start intervals. Intervals mark loop starts, not exact publish instants; loop work excludes pacing and sleep. No GC or pacing threshold is changed; final report work follows peer.close.",
+    "native_actual_peer": true,
+    "fixed_state": true,
+    "command_following": false,
+    "control_start": 2185241.01806502,
+    "standard_robot_topics_used": false,
+    "interface": "lo",
+    "domain": 177,
+    "real_robot_authorized": false
+  },
+  "control_workflow_completed": true,
+  "functional_window_complete": true,
+  "compute_deadline_qualified": true,
+  "strict_50hz_period_qualified": false,
+  "no_skipped_cycles": true,
+  "passed_full_window": true,
+  "continuous_600s_qualified": false,
+  "continuous_600s_scope": "NOT_MET",
+  "target_jetson_600s": "NOT TESTED"
+}

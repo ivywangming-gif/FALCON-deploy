@@ -1099,6 +1099,7 @@ def main():
         "--backend", choices=("both", "cpp_sdk", "python_sdk"), default="both"
     )
     parser.add_argument("--seconds", type=float, default=30)
+    parser.add_argument("--pressure", action="store_true", help="reuse existing two CPU workers and 128MiB memory worker")
     parser.add_argument(
         "--output-dir", type=Path, default=ROOT / "evidence/production-profile"
     )
@@ -1138,6 +1139,7 @@ def main():
                     label,
                     "--scenario",
                     args.scenario,
+                    *(["--pressure"] if args.pressure else []),
                     "--case",
                     args.case,
                 ],
@@ -1194,14 +1196,19 @@ def main():
             ),
         )
         return 0 if all(s["exitcode"] == 0 for s in summaries) else 1
-    report = run_backend(
-        args.backend,
-        args.seconds,
-        args.output_dir,
-        args.label,
-        case=args.case,
-        scenario=args.scenario,
-    )
+    pressure = None
+    if args.pressure:
+        from sim2real.minimal.runner import Pressure
+
+        pressure = Pressure()
+    try:
+        report = run_backend(
+            args.backend, args.seconds, args.output_dir, args.label,
+            case=args.case, scenario=args.scenario,
+        )
+    finally:
+        if pressure is not None:
+            write_json(args.output_dir / (args.label + ".pressure.json"), pressure.close())
     print(
         json.dumps(
             {

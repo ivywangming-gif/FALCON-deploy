@@ -195,7 +195,11 @@ def test_sampling_skip_cannot_drop_pending_real_takeover_review(
     """Real permission type, memory transport only; no SDK/DDS or lab approval."""
     from sim2real.minimal.engine import Engine, MemoryRobot
 
-    path, config = signed_review()
+    # The entry ramp reduces the first step; the independently reviewed bound
+    # still applies to that actual step, including after a skipped cycle.
+    path, config = signed_review(
+        lambda p: p["conditions"].__setitem__("takeover_max_delta_rad", 0.001)
+    )
     permit = admission.verify_review(path, config, scope="motion")
     permit.attach_monitor(Monitor())
     now = [1.0]

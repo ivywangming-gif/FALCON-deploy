@@ -1,0 +1,17 @@
+{
+  "sim2real/models/dec_loco/g1_29dof.onnx": {
+    "sha256": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+    "original_equal": true,
+    "baseline_equal": true
+  },
+  "sim2real/models/falcon/g1_29dof.onnx": {
+    "sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+    "original_equal": true,
+    "baseline_equal": true
+  },
+  "sim2real/models/falcon/t1_29dof.onnx": {
+    "sha256": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21",
+    "original_equal": true,
+    "baseline_equal": true
+  }
+}

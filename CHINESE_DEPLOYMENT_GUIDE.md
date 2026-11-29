@@ -38,7 +38,7 @@ Python SDK 的全局 participant 属于单次受监督进程：先关闭本次�
 ./scripts/run.sh --help
 ```
 
-已固定 Pinocchio 3.2.0（必须包含 `pinocchio.casadi`）、CasADi 3.6.7、ONNX Runtime 1.23.2、MuJoCo 3.2.7、pybind11 2.13.6 等；实际完整列表见 `requirements/*lock`。Mac ARM64 与 Linux ARM64 有经过安装验证的精确 conda URL／SHA 锁。其他支持架构在首次求解后导出锁，不能据此宣称该架构环境已测试。Python SDK 的官方 CRC 原生资源由安装流程核验来源、SHA 和架构后安装到项目环境。
+已固定 Pinocchio 3.2.0（必须包含 `pinocchio.casadi`）、CasADi 3.6.7、ONNX Runtime 1.23.2、MuJoCo 3.2.7、pybind11 2.13.6 等；实际完整列表见 `requirements/*lock`。Mac ARM64、Linux ARM64 保留原锁；本次补充并实际安装验证 `requirements/conda-linux-64.lock`（精确 URL／SHA）。此 x86_64 锁含 microarch level 4，适用于本次 Ryzen 9950X；不宣称覆盖缺少相应 CPU 指令的旧 x86_64 机器。Python SDK 的官方 CRC 原生资源由安装流程核验来源、SHA 和架构后安装到项目环境。
 
 同一源目录同时挂载在 Mac 与 Linux 时，使用不同前缀，避免混用二进制：
 
@@ -63,6 +63,8 @@ export FALCON_LOCAL_PREFIX="$PWD/.local-linux"
 ```
 
 `build_sdk.sh` 使用同一固定官方 SDK 树的头文件、`libunitree_sdk2.a` 和对应架构 Cyclone DDS 库，并将扩展及专用 DDS 库安装到当前项目环境。构建／安装 RPATH 用于解析扩展的专用库及当前环境 libstdc++；不要求覆盖系统 SDK。`scripts/check_platform.py --require-native` 会检查扩展导入、SDK build metadata、Python ABI、`ldd`、资源和三个 ONNX 哈希，不创建通信对象。
+
+Linux 的已验证 SDK 运行环境必须先执行 `build_sdk.sh`，再使用 `scripts/run.sh`／`scripts/test.sh`。`common.sh` 使 Python 诊断路径加载已安装 C++ SDK 所带的同一 DDS 库；已有目录或跨环境链接不匹配会报错。bootstrap 自编译的旧 CycloneDDS 只用于安装 Python 包，存在本机已复现的配置日志格式化缺陷。直接执行裸 Python 而不经脚本不属于本次运行库修复的保证范围。
 
 只导入扩展或构造 Transport 不启用 DDS，也不启动运动命令线程。实际通信必须显式 `open()`；真实配置还需有效的独立审核权限。
 

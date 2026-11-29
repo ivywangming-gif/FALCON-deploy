@@ -1,0 +1,124 @@
+{
+  "project_root": "/home/ivy/robotics/FALCON-deploy",
+  "python": "/home/ivy/robotics/FALCON-deploy/.venv/bin/python",
+  "python_version": "3.11.17",
+  "platform": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+  "cpu": "x86_64",
+  "python_abi": "cpython-311-x86_64-linux-gnu",
+  "real_robot_authorized": false,
+  "communication_initialized": false,
+  "versions": {
+    "numpy": "2.3.5",
+    "PyYAML": "6.0.3",
+    "scipy": "1.17.1",
+    "onnxruntime": "1.23.2",
+    "casadi": "3.6.7",
+    "meshcat": "0.3.2",
+    "mujoco": "3.2.7",
+    "cryptography": "46.0.3",
+    "pybind11": "2.13.6",
+    "psutil": "7.2.2",
+    "threadpoolctl": "3.6.0",
+    "cyclonedds": "0.10.2",
+    "unitree_sdk2py": "1.0.1",
+    "pinocchio": "3.2.0"
+  },
+  "errors": [],
+  "models": {
+    "sim2real/models/falcon/g1_29dof.onnx": {
+      "sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "expected": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "unchanged": true
+    },
+    "sim2real/models/falcon/t1_29dof.onnx": {
+      "sha256": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21",
+      "expected": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21",
+      "unchanged": true
+    },
+    "sim2real/models/dec_loco/g1_29dof.onnx": {
+      "sha256": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+      "expected": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+      "unchanged": true
+    }
+  },
+  "python_sdk_crc": {
+    "status": "PASS",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "crc": 3193264897,
+    "independent_crc": 3193264897,
+    "native_library": "/home/ivy/robotics/FALCON-deploy/.venv/lib/python3.11/site-packages/unitree_sdk2py/utils/lib/crc_amd64.so",
+    "native_library_sha256": "b136a91a7e99c5cf914f465e131f63c897a17107939184a6f85d1a57cf315ade",
+    "hg_slots": 35,
+    "distinct_active_values": 29,
+    "dds_participant_initialized": false
+  },
+  "original_ik_casadi_bindings": true,
+  "resources": {
+    "config_path": "/home/ivy/robotics/FALCON-deploy/sim2real/config/g1/g1_29dof_falcon.yaml",
+    "model_path": "/home/ivy/robotics/FALCON-deploy/sim2real/models/falcon/g1_29dof.onnx",
+    "ASSET_FILE": "/home/ivy/robotics/FALCON-deploy/humanoidverse/data/robots/g1/g1_29dof.urdf",
+    "ASSET_ROOT": "/home/ivy/robotics/FALCON-deploy/humanoidverse/data/robots/g1",
+    "ROBOT_SCENE": "/home/ivy/robotics/FALCON-deploy/humanoidverse/data/robots/g1/scene_g1_29dof_freebase.xml"
+  },
+  "native": {
+    "available": true,
+    "module": "/home/ivy/robotics/FALCON-deploy/.venv/lib/python3.11/site-packages/falcon_sdk2_native.cpython-311-x86_64-linux-gnu.so",
+    "metadata": {
+      "sdk_commit": "b7fec6020eb93d4c059a6edf19905e12a75a8d3d",
+      "sdk_version": "2.0.0",
+      "backend": "official C++ SDK2",
+      "qos_profile": "Reliable(max_blocking_time=0),Volatile,KeepLast(1),ResourceLimits(1,1,1),Lifespan(20ms)",
+      "background_command_writer": false,
+      "lowcmd_size": 1004,
+      "lowstate_size": 2092
+    },
+    "imported_without_construction": true,
+    "ldd": "\tlinux-vdso.so.1 (0x00007ffdbe0d2000)\n\tlibddsc.so.0 => /home/ivy/robotics/FALCON-deploy/.venv/lib/python3.11/site-packages/.falcon_sdk2_libs/libddsc.so.0 (0x00007525624ef000)\n\tlibddscxx.so.0 => /home/ivy/robotics/FALCON-deploy/.venv/lib/python3.11/site-packages/.falcon_sdk2_libs/libddscxx.so.0 (0x0000752562200000)\n\tlibstdc++.so.6 => /home/ivy/robotics/FALCON-deploy/.venv/lib/python3.11/site-packages/../../libstdc++.so.6 (0x0000752561e00000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000752562117000)\n\tlibgcc_s.so.1 => /home/ivy/robotics/FALCON-deploy/.venv/lib/python3.11/site-packages/../../libgcc_s.so.1 (0x0000752562a95000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000752561a00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x0000752562adb000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x0000752562a90000)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x0000752562a8b000)\n"
+  },
+  "status": "PASS"
+}
+/home/ivy/robotics/FALCON-deploy/sim2real/utils/arm_ik/robot_arm_ik_g1_23dof.py:85: UserWarning: You passed package dir(s) via argument geometry_model and provided package_dirs.
+  self.geom_model = pin.buildGeomFromUrdf(
+num collision pairs - initial: 408
+Number of geometry objects: 39
+(8, 1)
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+{
+  "status": "COMPLETED",
+  "reason": "bounded final result received",
+  "result": {
+    "status": "PASS",
+    "scope": "one actual model/IK memory cycle; not full acceptance",
+    "reference": "original",
+    "code_sha256": "c8751e10fdfd991f9defa32587bdd03f1d692ffe461fb6a815c6d61786cbf904",
+    "config_sha256": "65dcd17c6478e32513e79a63968165cdbebc24f2d4fa6eb6eed8f4a5cf163a6f",
+    "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+    "config_path": "/home/ivy/robotics/FALCON-deploy/sim2real/config/g1/g1_29dof_falcon.yaml",
+    "network_initialized": false
+  },
+  "progress_cycles": 0,
+  "startup_s": null,
+  "elapsed_s": 2.047194490674883,
+  "cleanup_s": 0.08321262896060944,
+  "child_exitcode": 0,
+  "child_alive": false,
+  "isolated_process_group": 209080,
+  "subprocess_cleanup": {
+    "signal_errors": [],
+    "owned_group_remaining": []
+  },
+  "forwarded_signals": [],
+  "startup_timeout_s": 30.0,
+  "stall_timeout_s": 0.1,
+  "cleanup_timeout_s": 3.0,
+  "quiescent_seen": false,
+  "threshold_review": "TEST ONLY liveness bounds",
+  "scope": "Whole-loop liveness only; child must enforce its own 20ms complete cycle gate. In-flight SDK writes cannot be recalled; no hardware stop guarantee."
+}

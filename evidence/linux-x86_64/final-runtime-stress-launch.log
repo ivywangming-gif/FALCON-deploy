@@ -1,0 +1,21 @@
+/home/ivy/robotics/FALCON-deploy/sim2real/utils/arm_ik/robot_arm_ik_g1_23dof.py:85: UserWarning: You passed package dir(s) via argument geometry_model and provided package_dirs.
+  self.geom_model = pin.buildGeomFromUrdf(
+num collision pairs - initial: 408
+Number of geometry objects: 39
+(8, 1)
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+{
+  "backend": "cpp_sdk",
+  "requested_seconds": 600.0,
+  "functional_window_complete": true,
+  "compute_deadline_qualified": true,
+  "strict_50hz_period_qualified": false,
+  "no_skipped_cycles": true,
+  "continuous_600s_scope": "NOT_MET"
+}

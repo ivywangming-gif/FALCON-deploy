@@ -1,0 +1,22 @@
+{
+  "cpu_workers": 2,
+  "memory_bytes": 134217728,
+  "started_at_monotonic": 2184197.219100602,
+  "ready_at_monotonic": 2184197.716872631,
+  "pids": [
+    186148,
+    186149,
+    186150
+  ],
+  "exitcodes": [
+    0,
+    0,
+    0
+  ],
+  "workers_alive": [
+    false,
+    false,
+    false
+  ],
+  "cleanup_s": 0.05906799016520381
+}

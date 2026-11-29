@@ -1,0 +1,458 @@
+{
+  "started_utc": "2026-11-29T11:15:27.427649+00:00",
+  "platform": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+  "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "casadi": "3.6.7",
+    "onnxruntime": "1.23.2",
+    "mujoco": "3.2.7"
+  },
+  "implementation_files": {
+    "sim2real.rl_policy.base_policy": "/home/ivy/robotics/FALCON-deploy/sim2real/rl_policy/base_policy.py",
+    "sim2real.rl_policy.dec_loco.dec_loco": "/home/ivy/robotics/FALCON-deploy/sim2real/rl_policy/dec_loco/dec_loco.py",
+    "sim2real.utils.arm_ik.robot_arm_ik": "/home/ivy/robotics/FALCON-deploy/sim2real/utils/arm_ik/robot_arm_ik.py",
+    "sim2real.utils.arm_ik.robot_arm_ik_g1_23dof": "/home/ivy/robotics/FALCON-deploy/sim2real/utils/arm_ik/robot_arm_ik_g1_23dof.py",
+    "sim2real.rl_policy.loco_manip.loco_manip": "/home/ivy/robotics/FALCON-deploy/sim2real/rl_policy/loco_manip/loco_manip.py"
+  },
+  "thread_cpu": {
+    "n": 1600,
+    "p50_ms": 2.1498955000001096,
+    "p95_ms": 2.911653400000125,
+    "p99_ms": 3.397439169999852,
+    "max_ms": 4.251669999999486,
+    "over_20ms": 0
+  },
+  "engine_timings": {
+    "state_read_s": {
+      "n": 1590,
+      "p50_ms": 0.0006509944796562195,
+      "p95_ms": 0.0012421747669577599,
+      "p99_ms": 0.001555597409605978,
+      "max_ms": 0.002054031938314438,
+      "over_20ms": 0
+    },
+    "policy_snapshot_s": {
+      "n": 1590,
+      "p50_ms": 0.02877088263630867,
+      "p95_ms": 0.05269309040158987,
+      "p99_ms": 0.06870683748275021,
+      "max_ms": 0.10031601414084435,
+      "over_20ms": 0
+    },
+    "ik_s": {
+      "n": 1590,
+      "p50_ms": 1.3548724818974733,
+      "p95_ms": 1.8838339950889347,
+      "p99_ms": 2.2050939733162522,
+      "max_ms": 3.455718979239464,
+      "over_20ms": 0
+    },
+    "collision_s": {
+      "n": 1590,
+      "p50_ms": 0.29046135023236275,
+      "p95_ms": 0.3601685166358948,
+      "p99_ms": 0.42217927519231996,
+      "max_ms": 0.6113229319453239,
+      "over_20ms": 0
+    },
+    "reachability_s": {
+      "n": 1590,
+      "p50_ms": 0.02700788900256157,
+      "p95_ms": 0.03945371136069298,
+      "p99_ms": 0.0539580732583999,
+      "max_ms": 0.14215800911188126,
+      "over_20ms": 0
+    },
+    "observation_and_onnx_s": {
+      "n": 1590,
+      "p50_ms": 0.25360495783388615,
+      "p95_ms": 0.3729771124199033,
+      "p99_ms": 0.5146930413320657,
+      "max_ms": 1.4466834254562855,
+      "over_20ms": 0
+    },
+    "onnx_s": {
+      "n": 1590,
+      "p50_ms": 0.1286654733121395,
+      "p95_ms": 0.20239918958395717,
+      "p99_ms": 0.2807962009683249,
+      "max_ms": 0.6673107855021954,
+      "over_20ms": 0
+    },
+    "observation_and_action_postprocess_s": {
+      "n": 1590,
+      "p50_ms": 0.12434273958206177,
+      "p95_ms": 0.16777210403233767,
+      "p99_ms": 0.22329996339976768,
+      "max_ms": 1.2300810776650906,
+      "over_20ms": 0
+    },
+    "before_send_s": {
+      "n": 1590,
+      "p50_ms": 2.063450403511524,
+      "p95_ms": 2.7956803562119603,
+      "p99_ms": 3.2775610871613003,
+      "max_ms": 4.568879958242178,
+      "over_20ms": 0
+    },
+    "final_gate_s": {
+      "n": 1590,
+      "p50_ms": 0.01964811235666275,
+      "p95_ms": 0.025871465913951393,
+      "p99_ms": 0.037867180071771145,
+      "max_ms": 0.052412040531635284,
+      "over_20ms": 0
+    },
+    "send_s": {
+      "n": 1590,
+      "p50_ms": 0.0019636936485767365,
+      "p95_ms": 0.0025460729375481597,
+      "p99_ms": 0.0035869888961315155,
+      "max_ms": 0.018807128071784973,
+      "over_20ms": 0
+    },
+    "end_to_end_s": {
+      "n": 1590,
+      "p50_ms": 2.0873313769698143,
+      "p95_ms": 2.821766585111618,
+      "p99_ms": 3.3170853788033123,
+      "max_ms": 4.623645916581154,
+      "over_20ms": 0
+    },
+    "record_s": {
+      "n": 1590,
+      "p50_ms": 0.010961433872580528,
+      "p95_ms": 0.017164531163871285,
+      "p99_ms": 0.02171712461858982,
+      "max_ms": 0.03839470446109772,
+      "over_20ms": 0
+    },
+    "whole_loop_s": {
+      "n": 1590,
+      "p50_ms": 2.153174951672554,
+      "p95_ms": 2.9112156480550766,
+      "p99_ms": 3.399804709479212,
+      "max_ms": 4.771925043314695,
+      "over_20ms": 0
+    }
+  },
+  "variant": "M",
+  "source": "/home/ivy/robotics/FALCON-deploy",
+  "source_commit": "e35d262794a2c0e250cf452ba48c479991a91227",
+  "policy_source_sha256": "4e7c883224d0df4a1ce8f05c2c333ca041dba02ba212d67d473873bd089c6003",
+  "engine_source_sha256": "331236a30dc52c9ad9b2e26c0af2c0216a1a99f83d65383cea057120d5092858",
+  "ik_source_sha256": "f18a3f843e20b37267be257a3026bcd495f8981e8df24d8c5c092bf83338d1b6",
+  "active_ik_source_sha256": "af69e0b9ddf4fa5fd7f14319d06a96f5570969012a9340d87a54afadda982d60",
+  "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+  "shared_plant_sha256": "1a0be0ae1b2e0ca3ceb870cf15d38ee97d54eef10a29b1921a13d98bd251523d",
+  "original_config_sha256": "65dcd17c6478e32513e79a63968165cdbebc24f2d4fa6eb6eed8f4a5cf163a6f",
+  "mode": "closed-loop",
+  "ablation": "checks-on",
+  "wall_clock": true,
+  "diagnostic_deadline_gate_disabled": true,
+  "note": "No SDK/transport/admission exercised. Physical bounds retained; extra collision/reachability checks are controlled solely by the named offline ablation. Timing disabled only in this isolated comparison.",
+  "steps": 1600,
+  "requested_steps": 1600,
+  "logical_seconds": 32.0,
+  "elapsed_s": 32.06755913794041,
+  "error": null,
+  "compute_all": {
+    "n": 1600,
+    "p50_ms": 2.1553393453359604,
+    "p95_ms": 2.9183123726397753,
+    "p99_ms": 3.4079319704324007,
+    "max_ms": 4.789238795638084,
+    "over_20ms": 0
+  },
+  "warmup_discarded": 10,
+  "compute": {
+    "n": 1590,
+    "p50_ms": 2.159586874768138,
+    "p95_ms": 2.9195142444223166,
+    "p99_ms": 3.409069022163748,
+    "max_ms": 4.789238795638084,
+    "over_20ms": 0
+  },
+  "intervals": {
+    "n": 1589,
+    "p50_ms": 19.999634008854628,
+    "p95_ms": 20.07974637672305,
+    "p99_ms": 20.12640906497836,
+    "max_ms": 20.20218688994646,
+    "over_20ms": 773
+  },
+  "components": {
+    "get_q_tau": {
+      "n": 1590,
+      "p50_ms": 1.353034283965826,
+      "p95_ms": 1.881116162985563,
+      "p99_ms": 2.2018684213981032,
+      "max_ms": 3.451279830187559,
+      "over_20ms": 0
+    },
+    "check_self_collision": {
+      "n": 1590,
+      "p50_ms": 0.28935447335243225,
+      "p95_ms": 0.3583802143111825,
+      "p99_ms": 0.4202656168490644,
+      "max_ms": 0.6064730696380138,
+      "over_20ms": 0
+    },
+    "get_target_waypoint_error": {
+      "n": 1590,
+      "p50_ms": 0.021110987290740013,
+      "p95_ms": 0.030436343513429158,
+      "p99_ms": 0.04256843589246269,
+      "max_ms": 0.09409431368112564,
+      "over_20ms": 0
+    },
+    "onnx": {
+      "n": 1590,
+      "p50_ms": 0.1370671670883894,
+      "p95_ms": 0.2155587309971451,
+      "p99_ms": 0.29355331789702144,
+      "max_ms": 0.6794850341975689,
+      "over_20ms": 0
+    }
+  },
+  "collision_calls_per_cycle": [
+    1
+  ],
+  "max_target_delta_rad": 0.414375901222229,
+  "takeover_delta_rad": 0.008655867397785191,
+  "pause_pd": {
+    "step": 900,
+    "phase": "ACTIVE",
+    "duration_s": 0.003325246274471283,
+    "timing": {
+      "state_read_s": 1.0621733963489532e-06,
+      "policy_snapshot_s": 4.7451816499233246e-05,
+      "ik_s": 0.0019950708374381065,
+      "collision_s": 0.0004353192634880543,
+      "reachability_s": 5.4646749049425125e-05,
+      "observation_and_onnx_s": 0.0005074292421340942,
+      "onnx_s": 0.0003020903095602989,
+      "observation_and_action_postprocess_s": 0.00020533893257379532,
+      "before_send_s": 0.003176855854690075,
+      "final_gate_s": 3.0007679015398026e-05,
+      "send_s": 2.2151507437229156e-06,
+      "end_to_end_s": 0.0032106321305036545,
+      "record_s": 1.1702999472618103e-05,
+      "whole_loop_s": 0.0033169700764119625
+    },
+    "kp_min": 4.0,
+    "kd_min": 0.1
+  },
+  "transition_rows": [
+    {
+      "step": 0,
+      "phase": "INITIALIZING",
+      "duration_s": 0.0017759958282113075,
+      "timing": {
+        "state_read_s": 1.1222437024116516e-06,
+        "policy_snapshot_s": 1.7384067177772522e-05,
+        "ik_s": 0.0011114692315459251,
+        "collision_s": 0.00024891598150134087,
+        "reachability_s": 2.432800829410553e-05,
+        "observation_and_onnx_s": 0.00019648391753435135,
+        "onnx_s": 9.37730073928833e-05,
+        "observation_and_action_postprocess_s": 0.00010271091014146805,
+        "before_send_s": 0.0016885548830032349,
+        "final_gate_s": 1.8865801393985748e-05,
+        "send_s": 2.5848858058452606e-06,
+        "end_to_end_s": 0.001711058896034956,
+        "record_s": 7.310882210731506e-07,
+        "whole_loop_s": 0.0017709857784211636
+      },
+      "kp_min": 4.0,
+      "kd_min": 0.1
+    },
+    {
+      "step": 499,
+      "phase": "INITIALIZING",
+      "duration_s": 0.0019841110333800316,
+      "timing": {
+        "state_read_s": 6.114132702350616e-07,
+        "policy_snapshot_s": 2.4188309907913208e-05,
+        "ik_s": 0.0012692860327661037,
+        "collision_s": 0.0002805772237479687,
+        "reachability_s": 2.5659799575805664e-05,
+        "observation_and_onnx_s": 0.0002275640144944191,
+        "onnx_s": 0.00011012516915798187,
+        "observation_and_action_postprocess_s": 0.00011743884533643723,
+        "before_send_s": 0.001899906899780035,
+        "final_gate_s": 1.9737984985113144e-05,
+        "send_s": 1.7741695046424866e-06,
+        "end_to_end_s": 0.0019222800619900227,
+        "record_s": 1.0080169886350632e-05,
+        "whole_loop_s": 0.00197872007265687
+      },
+      "kp_min": 4.0,
+      "kd_min": 0.1
+    },
+    {
+      "step": 500,
+      "phase": "READY",
+      "duration_s": 0.002031161915510893,
+      "timing": {
+        "state_read_s": 7.320195436477661e-07,
+        "policy_snapshot_s": 2.6411376893520355e-05,
+        "ik_s": 0.0013017193414270878,
+        "collision_s": 0.0002748160623013973,
+        "reachability_s": 2.5068875402212143e-05,
+        "observation_and_onnx_s": 0.00022585131227970123,
+        "onnx_s": 0.0001080213114619255,
+        "observation_and_action_postprocess_s": 0.00011783000081777573,
+        "before_send_s": 0.0019315476529300213,
+        "final_gate_s": 1.9668135792016983e-05,
+        "send_s": 2.103857696056366e-06,
+        "end_to_end_s": 0.0019541317597031593,
+        "record_s": 9.698793292045593e-06,
+        "whole_loop_s": 0.0020258217118680477
+      },
+      "kp_min": 4.0,
+      "kd_min": 0.1
+    },
+    {
+      "step": 549,
+      "phase": "READY",
+      "duration_s": 0.002034118864685297,
+      "timing": {
+        "state_read_s": 6.309710443019867e-07,
+        "policy_snapshot_s": 2.3916829377412796e-05,
+        "ik_s": 0.001268946100026369,
+        "collision_s": 0.00030504539608955383,
+        "reachability_s": 3.532925620675087e-05,
+        "observation_and_onnx_s": 0.00024250289425253868,
+        "onnx_s": 0.00011497363448143005,
+        "observation_and_action_postprocess_s": 0.00012752925977110863,
+        "before_send_s": 0.001949133351445198,
+        "final_gate_s": 1.9547995179891586e-05,
+        "send_s": 1.742970198392868e-06,
+        "end_to_end_s": 0.001971255987882614,
+        "record_s": 9.078066796064377e-06,
+        "whole_loop_s": 0.0020288079977035522
+      },
+      "kp_min": 4.0,
+      "kd_min": 0.1
+    },
+    {
+      "step": 550,
+      "phase": "ACTIVE",
+      "duration_s": 0.002445921767503023,
+      "timing": {
+        "state_read_s": 1.0919757187366486e-06,
+        "policy_snapshot_s": 4.417635500431061e-05,
+        "ik_s": 0.0015896419063210487,
+        "collision_s": 0.0002886829897761345,
+        "reachability_s": 2.5238841772079468e-05,
+        "observation_and_onnx_s": 0.00026980601251125336,
+        "onnx_s": 0.00013383105397224426,
+        "observation_and_action_postprocess_s": 0.0001359749585390091,
+        "before_send_s": 0.002354063093662262,
+        "final_gate_s": 1.8235761672258377e-05,
+        "send_s": 1.7830170691013336e-06,
+        "end_to_end_s": 0.0023750141263008118,
+        "record_s": 1.0509975254535675e-05,
+        "whole_loop_s": 0.0024390090256929398
+      },
+      "kp_min": 4.0,
+      "kd_min": 0.1
+    },
+    {
+      "step": 551,
+      "phase": "ACTIVE",
+      "duration_s": 0.002402756828814745,
+      "timing": {
+        "state_read_s": 6.309710443019867e-07,
+        "policy_snapshot_s": 3.036903217434883e-05,
+        "ik_s": 0.0015704031102359295,
+        "collision_s": 0.0002963482402265072,
+        "reachability_s": 2.725282683968544e-05,
+        "observation_and_onnx_s": 0.00026460597291588783,
+        "onnx_s": 0.0001232200302183628,
+        "observation_and_action_postprocess_s": 0.00014138594269752502,
+        "before_send_s": 0.0022915201261639595,
+        "final_gate_s": 2.032984048128128e-05,
+        "send_s": 2.445187419652939e-06,
+        "end_to_end_s": 0.002315416932106018,
+        "record_s": 9.719282388687134e-06,
+        "whole_loop_s": 0.002396706026047468
+      },
+      "kp_min": 4.0,
+      "kd_min": 0.1
+    },
+    {
+      "step": 900,
+      "phase": "ACTIVE",
+      "duration_s": 0.003325246274471283,
+      "timing": {
+        "state_read_s": 1.0621733963489532e-06,
+        "policy_snapshot_s": 4.7451816499233246e-05,
+        "ik_s": 0.0019950708374381065,
+        "collision_s": 0.0004353192634880543,
+        "reachability_s": 5.4646749049425125e-05,
+        "observation_and_onnx_s": 0.0005074292421340942,
+        "onnx_s": 0.0003020903095602989,
+        "observation_and_action_postprocess_s": 0.00020533893257379532,
+        "before_send_s": 0.003176855854690075,
+        "final_gate_s": 3.0007679015398026e-05,
+        "send_s": 2.2151507437229156e-06,
+        "end_to_end_s": 0.0032106321305036545,
+        "record_s": 1.1702999472618103e-05,
+        "whole_loop_s": 0.0033169700764119625
+      },
+      "kp_min": 4.0,
+      "kd_min": 0.1
+    },
+    {
+      "step": 901,
+      "phase": "ACTIVE",
+      "duration_s": 0.0033563971519470215,
+      "timing": {
+        "state_read_s": 1.543201506137848e-06,
+        "policy_snapshot_s": 7.705111056566238e-05,
+        "ik_s": 0.0020884033292531967,
+        "collision_s": 0.0003620358183979988,
+        "reachability_s": 4.540802910923958e-05,
+        "observation_and_onnx_s": 0.00043556978926062584,
+        "onnx_s": 0.00024466821923851967,
+        "observation_and_action_postprocess_s": 0.00019090157002210617,
+        "before_send_s": 0.003201503772288561,
+        "final_gate_s": 3.560865297913551e-05,
+        "send_s": 2.816319465637207e-06,
+        "end_to_end_s": 0.003241451922804117,
+        "record_s": 1.34357251226902e-05,
+        "whole_loop_s": 0.0033431206829845905
+      },
+      "kp_min": 4.0,
+      "kd_min": 0.1
+    },
+    {
+      "step": 1050,
+      "phase": "ACTIVE",
+      "duration_s": 0.0021895202808082104,
+      "timing": {
+        "state_read_s": 5.611218512058258e-07,
+        "policy_snapshot_s": 2.8104986995458603e-05,
+        "ik_s": 0.0013766149058938026,
+        "collision_s": 0.00028052693232893944,
+        "reachability_s": 2.7453992515802383e-05,
+        "observation_and_onnx_s": 0.0002870699390769005,
+        "onnx_s": 0.00015727663412690163,
+        "observation_and_action_postprocess_s": 0.00012979330494999886,
+        "before_send_s": 0.002079205121845007,
+        "final_gate_s": 2.0409002900123596e-05,
+        "send_s": 1.8039718270301819e-06,
+        "end_to_end_s": 0.002102289814502001,
+        "record_s": 1.4759134501218796e-05,
+        "whole_loop_s": 0.002184550743550062
+      },
+      "kp_min": 4.0,
+      "kd_min": 0.1
+    }
+  ],
+  "base_height_min": 0.7290351018601331,
+  "base_height_final": 0.7423225389345703
+}

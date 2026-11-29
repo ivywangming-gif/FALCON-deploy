@@ -1,0 +1,25 @@
+test_01_import_and_constructor_have_no_dds_threads (__main__.NativeTests.test_01_import_and_constructor_have_no_dds_threads) ... ok
+test_02_isolation_boundary (__main__.NativeTests.test_02_isolation_boundary) ... ok
+test_03_actual_qos_and_atomic_hg_state (__main__.NativeTests.test_03_actual_qos_and_atomic_hg_state) ... ok
+test_04_one_shot_actual_command_35_slots (__main__.NativeTests.test_04_one_shot_actual_command_35_slots) ... ok
+test_05_invalid_crc_replaces_latest_and_latches (__main__.NativeTests.test_05_invalid_crc_replaces_latest_and_latches) ... ok
+test_06_duplicate_and_out_of_order_source (__main__.NativeTests.test_06_duplicate_and_out_of_order_source) ... ok
+test_07_source_tick_wrap (__main__.NativeTests.test_07_source_tick_wrap) ... ok
+test_08_nan_and_motor_health_invalid (__main__.NativeTests.test_08_nan_and_motor_health_invalid) ... ok
+test_09_expired_command_and_no_auto_resume (__main__.NativeTests.test_09_expired_command_and_no_auto_resume) ... ok
+test_10_stale_source_and_revocation (__main__.NativeTests.test_10_stale_source_and_revocation) ... ok
+test_11_fresh_new_frame_does_not_invalidate_source_frame (__main__.NativeTests.test_11_fresh_new_frame_does_not_invalidate_source_frame) ... ok
+test_12_missing_source_and_gains_latch (__main__.NativeTests.test_12_missing_source_and_gains_latch) ... ok
+test_13_remote_official_message (__main__.NativeTests.test_13_remote_official_message) ... ok
+test_14_unmatched_timeout_releases_gil_and_latches (__main__.NativeTests.test_14_unmatched_timeout_releases_gil_and_latches) ... ok
+test_15_close_and_manual_revoke (__main__.NativeTests.test_15_close_and_manual_revoke) ... ok
+test_16_disconnect_and_reconnect_do_not_resume (__main__.NativeTests.test_16_disconnect_and_reconnect_do_not_resume) ... ok
+test_17_duplicate_does_not_refresh_source_progress (__main__.NativeTests.test_17_duplicate_does_not_refresh_source_progress) ... ok
+test_18_direct_real_binding_requires_review_before_dds (__main__.NativeTests.test_18_direct_real_binding_requires_review_before_dds) ... ok
+test_19_import_has_no_dds_entities_or_threads (__main__.NativeTests.test_19_import_has_no_dds_entities_or_threads) ... ok
+test_20_repeated_close_releases_native_threads (__main__.NativeTests.test_20_repeated_close_releases_native_threads) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 6.925s
+
+OK

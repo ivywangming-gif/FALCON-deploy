@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "common_sha256": "f251b8c58bdf2f14a537d659760c0e0c4dae3a3daa3e9c3793422eaecc796d07",
+  "dds_initialized": false,
+  "cases": [
+    {
+      "case": "create",
+      "exitcode": 0,
+      "stdout": "/home/ivy/robotics/FALCON-deploy/build/runtime-selection-6e3rmope/sdk2-dds\n",
+      "stderr": ""
+    },
+    {
+      "case": "reuse",
+      "exitcode": 0,
+      "stdout": "/home/ivy/robotics/FALCON-deploy/build/runtime-selection-6e3rmope/sdk2-dds\n",
+      "stderr": ""
+    },
+    {
+      "case": "reject-other-environment",
+      "exitcode": 2,
+      "stdout": "",
+      "stderr": "SDK DDS runtime points to a different environment\n"
+    },
+    {
+      "case": "reject-directory",
+      "exitcode": 2,
+      "stdout": "",
+      "stderr": "SDK DDS runtime must be the installed SDK library symlink\n"
+    }
+  ]
+}

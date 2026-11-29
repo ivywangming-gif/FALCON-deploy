@@ -1,0 +1,41 @@
+{
+  "scope": "Read-only diagnosis and temporary dependency-copy experiment; only lo in fresh user/network namespace; no standard robot topics/control/authority release.",
+  "cause": "CycloneDDS 0.10.2 do_print_uint32_bitset passes 256 to snprintf after resp has advanced. GCC 13.3.0 / glibc 2.39 FORTIFY catches the mismatch during SDK default config tracing, before NIC validation.",
+  "gdb_proof": {
+    "maxlen": 256,
+    "object_remaining_bytes": 251,
+    "function": "do_print_uint32_bitset -> pf_tracemask -> print_configitems -> rtps_config_prep -> dds_create_domain"
+  },
+  "isolation_result": {
+    "lo_config_trace": "SIGABRT in bootstrap-built DDS",
+    "missing_nic_no_trace": "False; participant None; initialized False",
+    "same_python_sdk_official_sdk_dds": "False; participant None; initialized False"
+  },
+  "upstream_fix": "https://github.com/eclipse-cyclonedds/cyclonedds/commit/7c5e790091b923db60aec82e777c28ef8aaf4dc3",
+  "upstream_fix_title": "Resolve snprintf buffer overflow under GCC 12.3.0 (#1817)",
+  "temp_only_fix": "Two snprintf length arguments changed to sizeof(res) - (size_t)(resp-res); no compiler flag or trace change.",
+  "temp_only_fix_results": {
+    "falc_missing0": {
+      "exit": 0,
+      "init": false
+    },
+    "falcon_round2_missing_loopback": {
+      "exit": 0,
+      "init": false
+    },
+    "lo": {
+      "exit": 0,
+      "init": true
+    }
+  },
+  "classification": "Existing pinned upstream dependency defect exposed by native Linux compiler/libc; not an ONNX/IK/action/29-axis/C++ Binding defect. Different runtime binaries caused the observed C++/Python behavior difference.",
+  "installed_dependency_modified": false,
+  "deployment_source_modified": false,
+  "preferred_runtime_resolution": "Use the same pinned official SDK DDS runtime as existing C++ Binding, then rerun protocol and production validation. Parent owns implementation.",
+  "sha256": {
+    "third_party/cyclonedds/src/core/ddsi/src/ddsi_config.c": "8d92bac67380c63fe3a52c5d730a2d8dd352a448e11fdf92717b4b99f74a0e46",
+    ".local/cyclonedds/lib/libddsc.so.0.10.2": "26fe8ba61024cbc7b4e1b997e452e66a0dc7d059e95d6745d61e44bfe9bc8eea",
+    "third_party/unitree_sdk2/thirdparty/lib/x86_64/libddsc.so": "4038630c231412f7b34a2ea60df192bbdebd0a57f22ac7f35c1b6d28323e695c",
+    ".venv/lib/python3.11/site-packages/.falcon_sdk2_libs/libddsc.so": "4038630c231412f7b34a2ea60df192bbdebd0a57f22ac7f35c1b6d28323e695c"
+  }
+}

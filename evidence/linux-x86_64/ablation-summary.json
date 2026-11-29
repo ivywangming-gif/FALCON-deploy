@@ -1,0 +1,293 @@
+{
+  "scope": "Offline diagnostic only, private lo namespace, timing gates disabled only for comparison; formal protections unchanged",
+  "runs": {
+    "ablation-collision-off": {
+      "local_artifact": "evidence/minimal-linux/chains/ablation-collision-off/replay-comparison.json",
+      "sha256": "9615e3a6de33105ce7d87e5fd75744e5cba278651dc7b73739468c97f6fc07f9",
+      "compute": {
+        "A": {
+          "n": 1190,
+          "p50_ms": 1.0560518130660057,
+          "p95_ms": 1.1539752129465342,
+          "p99_ms": 1.373285376466809,
+          "max_ms": 1.6631181351840496,
+          "over_20ms": 0
+        },
+        "E": {
+          "n": 1190,
+          "p50_ms": 1.1738159228116274,
+          "p95_ms": 1.2649051612243056,
+          "p99_ms": 1.4613864850252862,
+          "max_ms": 1.8786359578371048,
+          "over_20ms": 0
+        },
+        "M": {
+          "n": 1190,
+          "p50_ms": 1.1625331826508045,
+          "p95_ms": 1.2557338690385222,
+          "p99_ms": 1.4654843136668194,
+          "max_ms": 1.8379339016973972,
+          "over_20ms": 0
+        }
+      },
+      "same_input_comparison": {
+        "E": {
+          "targets": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "observations": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "actions": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "references": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          }
+        },
+        "M": {
+          "targets": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "observations": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "actions": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "references": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          }
+        }
+      },
+      "versions": {
+        "A": {
+          "source_commit": "a967a6d8494f57777cf8d266a644ac8e45833301",
+          "engine_source_sha256": null,
+          "ik_source_sha256": "59ffd2d066a966fada986ff5b2ff648720049f341237768e40b7fb0231801a64",
+          "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0"
+        },
+        "E": {
+          "source_commit": "e35d262794a2c0e250cf452ba48c479991a91227",
+          "engine_source_sha256": null,
+          "ik_source_sha256": "01aa145cbe4241b14182770b530d654c54f07421afe66f40a8fa67f305288ce0",
+          "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0"
+        },
+        "M": {
+          "source_commit": "e35d262794a2c0e250cf452ba48c479991a91227",
+          "engine_source_sha256": null,
+          "ik_source_sha256": "f18a3f843e20b37267be257a3026bcd495f8981e8df24d8c5c092bf83338d1b6",
+          "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0"
+        }
+      }
+    },
+    "ablation-reachability-off": {
+      "local_artifact": "evidence/minimal-linux/chains/ablation-reachability-off/replay-comparison.json",
+      "sha256": "5f6ef26f9b2363970ad7cd6dd0de6f49f656ad432083111234f5296dfbc597bd",
+      "compute": {
+        "A": {
+          "n": 1190,
+          "p50_ms": 1.0525467805564404,
+          "p95_ms": 1.2525464175269008,
+          "p99_ms": 1.5244533447548736,
+          "max_ms": 2.6078959926962852,
+          "over_20ms": 0
+        },
+        "E": {
+          "n": 1190,
+          "p50_ms": 1.8018789123743773,
+          "p95_ms": 2.4034581612795587,
+          "p99_ms": 2.8848887467756836,
+          "max_ms": 4.585162736475468,
+          "over_20ms": 0
+        },
+        "M": {
+          "n": 1190,
+          "p50_ms": 1.345569035038352,
+          "p95_ms": 1.5662969555705786,
+          "p99_ms": 1.8757779430598018,
+          "max_ms": 2.334840130060911,
+          "over_20ms": 0
+        }
+      },
+      "same_input_comparison": {
+        "E": {
+          "targets": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "observations": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "actions": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "references": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          }
+        },
+        "M": {
+          "targets": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "observations": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "actions": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "references": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          }
+        }
+      },
+      "versions": {
+        "A": {
+          "source_commit": "a967a6d8494f57777cf8d266a644ac8e45833301",
+          "engine_source_sha256": null,
+          "ik_source_sha256": "59ffd2d066a966fada986ff5b2ff648720049f341237768e40b7fb0231801a64",
+          "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0"
+        },
+        "E": {
+          "source_commit": "e35d262794a2c0e250cf452ba48c479991a91227",
+          "engine_source_sha256": null,
+          "ik_source_sha256": "01aa145cbe4241b14182770b530d654c54f07421afe66f40a8fa67f305288ce0",
+          "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0"
+        },
+        "M": {
+          "source_commit": "e35d262794a2c0e250cf452ba48c479991a91227",
+          "engine_source_sha256": null,
+          "ik_source_sha256": "f18a3f843e20b37267be257a3026bcd495f8981e8df24d8c5c092bf83338d1b6",
+          "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0"
+        }
+      }
+    },
+    "ablation-both-off": {
+      "local_artifact": "evidence/minimal-linux/chains/ablation-both-off/replay-comparison.json",
+      "sha256": "0ff7b657c61e861b0208ddfb9c13dcd79b1f807d04c833db9220e5c734585ceb",
+      "compute": {
+        "A": {
+          "n": 1190,
+          "p50_ms": 1.0576990898698568,
+          "p95_ms": 1.2918653897941113,
+          "p99_ms": 1.4762026723474237,
+          "max_ms": 72.06660695374012,
+          "over_20ms": 1
+        },
+        "E": {
+          "n": 1190,
+          "p50_ms": 1.1644060723483562,
+          "p95_ms": 1.4651143457740543,
+          "p99_ms": 1.7870653793215743,
+          "max_ms": 3.03853303194046,
+          "over_20ms": 0
+        },
+        "M": {
+          "n": 1190,
+          "p50_ms": 1.136374892666936,
+          "p95_ms": 1.3304996537044642,
+          "p99_ms": 1.7217056406661861,
+          "max_ms": 2.455613110214472,
+          "over_20ms": 0
+        }
+      },
+      "same_input_comparison": {
+        "E": {
+          "targets": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "observations": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "actions": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "references": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          }
+        },
+        "M": {
+          "targets": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "observations": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "actions": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          },
+          "references": {
+            "compared_rows": 1200,
+            "max_abs_error": 0.0,
+            "equal_shape": true
+          }
+        }
+      },
+      "versions": {
+        "A": {
+          "source_commit": "a967a6d8494f57777cf8d266a644ac8e45833301",
+          "engine_source_sha256": null,
+          "ik_source_sha256": "59ffd2d066a966fada986ff5b2ff648720049f341237768e40b7fb0231801a64",
+          "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0"
+        },
+        "E": {
+          "source_commit": "e35d262794a2c0e250cf452ba48c479991a91227",
+          "engine_source_sha256": null,
+          "ik_source_sha256": "01aa145cbe4241b14182770b530d654c54f07421afe66f40a8fa67f305288ce0",
+          "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0"
+        },
+        "M": {
+          "source_commit": "e35d262794a2c0e250cf452ba48c479991a91227",
+          "engine_source_sha256": null,
+          "ik_source_sha256": "f18a3f843e20b37267be257a3026bcd495f8981e8df24d8c5c092bf83338d1b6",
+          "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0"
+        }
+      }
+    }
+  }
+}

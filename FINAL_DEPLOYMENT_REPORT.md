@@ -1,196 +1,159 @@
-# FALCON G1 最终部署实现与验收报告
+# FALCON 最小部署修改与原生 Linux 验证报告
 
-本次在独立目录 `FALCON-G1-Deployment-Final` 完成正式部署源码、官方 C++ SDK2 Binding、两个 Adapter、独立准入、项目级安装和实际 Linux 隔离执行。A/B/C/D 未作为开发目录。**真实机器人未连接、未释放控制权、未运动，也未获得运行资格。** 完整实现、软件验证范围、实时性和物理授权分别报告。
+日期：2026-11-29。结论：**当前源码可完成隔离 C++ SDK 正式调用链和原始模型的 MuJoCo 闭环，严格 600 秒实时验收仍为 NOT_MET，不具备真实机器人运动验收结论。** 原始 ONNX 完全未改；未连接机器人、释放真实控制权或绕过运动准入。本报告替代本分支旧报告；旧报告和旧失败证据仍在 `e35d262` 基准中完整保留。
 
-阅读入口：[修改前后一一对照](CHANGELOG_FINAL.md)、[中文安装操作指南](CHINESE_DEPLOYMENT_GUIDE.md)、[硬件准入清单](HARDWARE_READINESS.md)。逐行补丁和逐文件 SHA 见 `evidence/final-changes.patch`／`.json`。
+## 1. 版本、环境与保护范围
 
-## 1. 最终结论与范围
-
-| 问题 | 结论及证据范围 |
+| 对照 | 固定来源与实际执行范围 |
 | --- | --- |
-| 采用哪条 SDK 路线？ | **方案 B**：固定官方 C++ SDK2，参考官方 G1 HG 示例与作者 fork，编写面向 G1 的轻量完整 Binding。 |
-| C++ 是真实实现吗？ | **IMPLEMENTED**。`native/cpp_sdk_binding` 为实际官方 HG／DDS／MotionSwitcher；`cpp_sdk` 不再是占位函数，也无静默 Python 回退。 |
-| 实际编译了吗？ | **BUILD VERIFIED**：Linux ARM64、最终项目 Python 3.11 的 pybind 扩展；x86_64 的通信核心已交叉编译。 |
-| 实际 Native 执行了吗？ | **NATIVE VERIFIED（限定环境）**：Linux ARM64 VZ 虚拟机实际执行 20 项原生测试和正式生产链；x86 核心在 QEMU 指令模拟中实际执行 HG 收发。 |
-| 正式入口接入了吗？ | **IMPLEMENTED**。统一 `falcon-g1`／`scripts/run.sh` → `deployment.run_session` → 原始 IK／ONNX／Engine → 真实 Adapter → 单次 Write。隔离测试调用这一生产核心。 |
-| 能独立迁移吗？ | 提供项目相对资源、固定依赖、获取／构建／检查及新目录复制工具；实际迁移结果在下节证据表中记录。 |
-| Python 后端保留了吗？ | 是。固定官方 Python SDK、完整功能与对照测试；修复其漏装 CRC 资源和空读取／交付队列边界，未修改系统包。 |
-| 三个 ONNX 完全不变吗？ | 是，三个 SHA 固定；最终与 A/C/D 的实际比对见哈希证据。 |
-| 原始正常算法一致吗？ | 真实原始 IK／ONNX、中间 Observation／History／Action 对照和事务回归保持；115×5=575、29、0.25、正常 PD 与 50Hz 不变。 |
-| 600 秒实时性如何？ | **未通过**。短时 Native 通过不能替代 600 秒；实际尝试、终止点和根因见性能节。目标 Jetson 为 **NOT TESTED**。 |
-| 已解决哪些问题？ | C++ 空缺、正式调用链接入、前置审核、项目路径／环境、真实编译链接、HG 同帧／CRC／映射、实际控制接口、最终 Write 竞态、跳周期漏接管检查、官方 Python 包漏资源及空读取、统计旧 receipt 重复计数、采样器 GC 放大、Adapter 重新起发送期限及 Python 晚接受提交边界。 |
-| 尚存哪些问题？ | 当前 VM 存在原始 IK 长尾和采样抖动，严格实时标准未通过；原策略约 1.2rad 接管目标跳变仍存在；实际固件频率／QoS／保护行为待确认。 |
-| 哪些依赖硬件？ | 实物型号／模式／索引、Jetson ABI、反馈频率、50Hz 单发是否可用、失联与断电行为、真实遥控、物理参数、目标 600 秒、独立急停、防跌落和人工批准。 |
-| 完整部署源码具备了吗？ | 是，包含真实通信、控制查询／显式经授权释放、准入、上层输入、策略、门禁、账本、监督器与退出；无待补的关键 `cpp_sdk` 占位接口。 |
-| 获得真实机器人资格了吗？ | **否／BLOCKED**。项目没有可信审核私钥、公钥部署或实验室运动批准；真实模式默认在 DDS 对象创建前拒绝。 |
+| A：原始 FALCON | [LeCAR-Lab/FALCON](https://github.com/LeCAR-Lab/FALCON)，固定 `a967a6d8494f57777cf8d266a644ac8e45833301`；独立目录 `../FALCON-original`，源码未改 |
+| E：任务开始时部署版 | [FALCON-deploy](https://github.com/ivywangming-gif/FALCON-deploy)，固定 `e35d262794a2c0e250cf452ba48c479991a91227`；独立 detached worktree `../FALCON-deploy-e35d262`，跟踪源码未改 |
+| M：必要修改候选 | 独立分支 `verify/minimal-linux-x86_64`；本报告及 `evidence/linux-x86_64/final-source-hashes.json` 绑定最终文件 |
 
-## 2. SDK 选择、来源和技术决策
+原生主机：AMD Ryzen 9 9950X、32 逻辑 CPU、RTX 5090；Linux `6.8.0-139-generic`、glibc 2.39，普通内核而非已验证的硬实时平台。策略使用 ONNX Runtime CPU 单线程进行公平对照，**未将 RTX 5090 当作策略加速性能证明**。系统还有用户其他后台任务，没有擅自终止。早期 E 长测与诊断任务、首组 M 压力与物理仿真存在并发负载，均不是空闲主机基准。
 
-作者 fork 的 Binding 在构造阶段初始化 Domain 0，并启动 2000µs 周期缓存写线程；其 G1 默认增益与 FALCON 原始增益不同，电机、IMU 分开缓冲。直接沿用还需重新处理完整快照、实际发送结果、撤权、命令期限和资源停止。方案 B 保留官方 HG／RPC／DDS，接口更窄，便于验证每次发送与 Engine 事务的关系。作者 fork 作为明确参考，没有混用 fork 头文件和官方二进制。
+复用原有 bootstrap/build/self-check/test/profile/runner。实际安装 Python 3.11.17、Pinocchio 3.2.0（含 CasADi binding）、CasADi 3.6.7、ONNX Runtime 1.23.2、MuJoCo 3.2.7；新增 `requirements/conda-linux-64.lock`，保存实际安装的精确 URL 和 SHA。该锁含 x86_64 microarch level 4，适用于本机，不能声称兼容所有旧 x86_64 CPU。安装、构建和自检日志在本地 `evidence/linux-x86_64/`。
 
-| 来源 | 实际固定 commit／版本 | 用途 |
-| --- | --- | --- |
-| [官方 C++ SDK2](https://github.com/unitreerobotics/unitree_sdk2/tree/b7fec6020eb93d4c059a6edf19905e12a75a8d3d) | `b7fec6020eb93d4c059a6edf19905e12a75a8d3d`，2.0.0 | 同一源码树的 HG、G1 示例、MotionSwitcher、对应 CPU 静态库与 Cyclone DDS 0.10.2 |
-| [官方 Python SDK2](https://github.com/unitreerobotics/unitree_sdk2_python/tree/814556d15970dd2ecf1c9984e845ca02ab07e206) | `814556d15970dd2ecf1c9984e845ca02ab07e206`，1.0.1 | Python Adapter、IDL／CDR／CRC 独立对照 |
-| [Cyclone DDS](https://github.com/eclipse-cyclonedds/cyclonedds/tree/9995905bce6c4cf9f740d6438bbf7fcfd1c83dfd) | `9995905bce6c4cf9f740d6438bbf7fcfd1c83dfd`，0.10.2 | Mac／Python 可复现构建；性能对照另统一使用官方 SDK 捆绑的同版 DDS 二进制 |
-| [作者 Binding](https://github.com/hang0610/unitree_sdk2/tree/1f777c346fb78c92ab725447f4f8fef8ac286ff7/python_binding) | `1f777c346fb78c92ab725447f4f8fef8ac286ff7` | 接口、G1 HG、500Hz 缓存机制的实际对照 |
-| [FALCON 部署说明](https://github.com/LeCAR-Lab/FALCON/blob/a967a6d8494f57777cf8d266a644ac8e45833301/sim2real/README.md) | `a967a6d8494f57777cf8d266a644ac8e45833301` | 实时推理推荐 C++ Binding 的原始说明；不能据此假定硬实时通过 |
-| [官方 RL 部署](https://github.com/unitreerobotics/unitree_rl_gym/tree/276801e46c5d433564f24658bac64f254b7d2d4b/deploy/deploy_real) | `276801e46c5d433564f24658bac64f254b7d2d4b` | HG／GO 区分、mode_machine、CRC 与关节映射参考；不拿它的另一套策略 Observation 替换 FALCON |
+SDK 固定版本不变：C++ SDK `b7fec6020eb93d4c059a6edf19905e12a75a8d3d`，Python SDK `814556d15970dd2ecf1c9984e845ca02ab07e206`。`native/cpp_sdk_binding` 与 E 逐文件无差异；正式后端仍默认 C++，扩展缺失明确报错，不静默回退。
 
-实际参考文件、原始许可证及每个文件 URL／SHA 保留在 `third_party/reference_sources/manifest.json`；完整官方 SDK 源树也保留许可证。官方 support.unitree.com 门户需要客户端页面，本次未取得可核验的具体固件频率页面，因此未据其空页面编造 G1 固件要求。
+所有 DDS 测试置于独立 user/network namespace，仅启用 `lo`，Domain 177，使用 `rt/falcon_round2/*` 测试 Topic。只读源码检查、安装和编译不初始化 DDS。实际通信的对象是隔离原生 peer。
 
-通信采用 **50Hz 策略每周期一次发送**。启动时完成匹配，周期内官方 C++ `DdsWriter.Write(msg,0)` 只调用一次；Python 保留 D 的无 100ms 匹配等待路径。没有运动命令缓存后台续发、无限重试或恢复后自动继续。实际 QoS 读取核验 Reliable(0)、Volatile、KeepLast1、ResourceLimits1、Lifespan20ms；这只是已实现 profile，真实固件兼容性和 50Hz 单发要求须独立审查。
+## 2. 算法和原始 A 基线是否真实
 
-原生 LowState 是同一消息的原子快照：35 槽、IMU、tick、模式、CRC、健康与双温度字段、实际本地接收时间、接收序号与源进展分别保留。无效帧覆盖有效旧帧，重复 tick 不刷新源进展时间。29 轴映射与 6 槽零命令经不同数值及官方 Python 字节／CDR／CRC 实测核对。遥控器完整保留四轴和按键，输入仍由同一 Engine 处理。
+G1 FALCON ONNX SHA-256：
 
-生命周期、发送、快照、匹配与 QoS 等原生段按需释放 GIL；C++ 回调不进入 Python，不在原生状态锁内做 Python 对象转换。撤权为不等待 Write 的原子操作；close 对正在执行的 Write 可能等待，整个业务由原监督器管理。原生 Write 及在途消息不可抢占或回滚：本地接受后超时／撤权保留 sent 账本，算法／History／IK 不提交，不宣称机器人已经执行或安全停机。
+`8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0`
 
-## 3. 原始模型和算法保护
+另两份原始 ONNX、115×5 Observation、History、Action Scale 0.25、正常 PD 数值、29 轴数值顺序及 50Hz 策略频率均保持。三模型与 A/E 的哈希对照见 [models.json](evidence/linux-x86_64/models.json)。髋关节名称修正在 E 已存在，仅纠正元数据标签，未交换电机或数值向量。
 
-| 模型 | SHA-256 |
+新增的离线对照脚本 `scripts/compare_control_chains.py` 实际导入 A 的完整构造、`policy_action()`、真实 IK、Observation/History、ONNX 及 `BasicCommandSender` 电机打包；不是只替换初始化公式。设备收发、键盘和限频器在边界被隔离替代，ONNX 统一 CPU 单线程、输入和相位时钟相同；报告记录实际导入文件路径及哈希。A 的原始通信和原始 RateLimiter 不在此离线对照的验证范围内，C++ 通信另测。
+
+1200 帧稳态同输入回放：A/E/M 的 575 维模型输入、29 维原始动作、IK reference、最终目标均逐值相等，最大误差 0。**这证明稳态算法一致，不证明新接管过渡与原始控制行为相同。** M 刻意改变启动发送目标，物理闭环后的 Observation 自然也改变。
+
+首轮串行回放统计（剔除前 10 帧，仅用于诊断，不作为完整部署或实时合格证明）：
+
+| 控制链 | P50 / P99 / 最大计算时间 ms |
 | --- | --- |
-| `sim2real/models/falcon/g1_29dof.onnx` | `8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0` |
-| `sim2real/models/falcon/t1_29dof.onnx` | `164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21` |
-| `sim2real/models/dec_loco/g1_29dof.onnx` | `ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e` |
+| A | 1.032 / 1.175 / 1.340 |
+| E | 1.647 / 2.109 / 2.991 |
+| M（碰撞及事务简化后、最终接管边界修改前） | 1.321 / 1.664 / 2.269 |
 
-最终项目不重新导出、不修改权重、不以固定动作替代 ONNX。真实原始 IK 的 Pinocchio 3.2.0／CasADi 3.6.7 组合在新环境实际加载，未用无 IK 的 fixed reference 代替原生生产测试。对照原始夹具的回归检查 Observation 排列／Scale、History 滚动、575 输入、29 输出、Residual 和正常目标；原始正常 PD、默认姿态和 Action Scale 0.25 保留。
+证据：[首轮 replay-comparison.json](evidence/linux-x86_64/chains-final/replay-comparison.json)。该 M Engine 哈希是 `f5f86dc8…`，不冒充最终文件。最终冻结版再次执行同样1200帧，四项输出仍全部最大误差0；A/E/M计算P50分别1.040/1.687/1.329ms，P99为1.713/2.372/1.808ms，最大2.351/3.133/2.701ms。最终M Engine SHA `b2e382d0…` 与当前文件一致，见 [冻结版回放](evidence/linux-x86_64/chains-frozen/replay-comparison.json)。
 
-最终只读核验见 [final-protection-postreview.json](evidence/final-protection-postreview.json)：A/B/C/D／最终三个模型逐项 SHA 全相同；D 的 322 个已记录基线文件无漂移；最终 YAML、原始 Policy 类、数学及 IK 共 8 个受保护源码与 D 逐字节一致。
+## 3. 额外碰撞检查的来源、范围和消融
 
-有意增加的差异为拒绝未满足条件的执行：真实准入、非法协议字段／非有限备用槽、无效反馈锁存、首次 ACTIVE 接管拒发门禁及发送后撤权事务处理。它们不改变正常策略计算。真实模式不能使用 fixed reference、无预算、改频率、离线诊断高度／腰部或研究限速参数。
+原始 `get_q_tau()` 显式传 `collision_check=False`。正式 29DoF 策略实例化的是 `G1_29_ArmIK_NoWrists`；其覆写的 `solve_ik()` 本来就使用短路 `and`。因此活跃 A 每周期没有碰撞查询，E/M 额外执行一次外层查询。父类中的位运算 `&` 不是这条活跃路径的重复计算根因，本轮没有据此改 IK 求解公式。
 
-## 4. 已执行的软件验证
+来源追踪能证明：这项外层碰撞、可达性和原双快照机制在 **C 轮最小部署 `FALCON-minimal-round2-20261125-231114` 或更早** 已存在；D 轮说明 Engine 未改，已有 `final-changes.patch` 的 D→final 差异也没有首次加入这些机制。仓库 `e35d262` 是根提交，发布树缺少声称的 `ROUND2_VERSIONS.json` 和 B/C 连续提交，故**无法凭现有证据精确断定首次加入轮次**，不编造提交归因。
 
-所有 DDS 实际执行使用回环、Domain 177、`rt/falcon_round2/*` 测试 Topic；Linux 实际 DDS 作业额外在 `unshare -n`、仅 lo 的独立网络命名空间。VM 采用 NAT，不桥接机器人网络。没有发送真实 Topic、调用真实控制权释放或生成实验室准入。
+保护范围必须限定：当前几何检查是 **8 个肩/肘 IK 参考轴、其余 21 轴锁零** 的碰撞对判定。它没有检查真实全身姿态、最终 29 轴 ONNX residual 目标、接管插值轨迹、扫掠体积或外部障碍物。可达性仅核对本周期原始插值目标的双手位置残差 ≤0.05m，不验证朝向和最终手部 waypoint。它们能拒绝部分无效参考，不能称为全身运动安全证明。
 
-| 实际作业 | 结果与含义 | 原始证据 |
+历史严格 600 秒失败原件保持：第 1797 次尝试前仅 1796 次成功，约 36 秒中止；碰撞查询 **20.9338ms**，完整周期含外围采样 **27.4173ms**，没有该失败周期的新 Write。原有证据 [finalpeer-600-analysis.json](evidence/finalpeer-600-analysis.json) 中 Engine 包装边界另记 27.3539ms；两者测量边界不同，不混用。该次高线程 CPU 开销不能仅凭本轮优化就归因为 Python 遍历；主机/VM/求解器尾延迟仍需分别看。
+
+完全离线 lo-only 消融逐项关闭额外检查，保留相同输入、真实 ONNX/IK和数值对照；这些开关只存在于诊断脚本，正式路径没有新增关保护参数。各 1200 帧：
+
+| 离线诊断 | E P50 ms | M P50 ms | 数值结果 |
+| --- | --- | --- | --- |
+| 碰撞关闭 | 1.174 | 1.163 | 与 A 相等 |
+| 可达性关闭 | 1.802 | 1.346 | 与 A 相等 |
+| 两者关闭 | 1.164 | 1.136 | 与 A 相等 |
+
+跨次运行有噪声，不能把表格相减当作严格因果上界。直接组件测量中，E 碰撞约 0.472ms，M 约 0.180ms，可达性约 0.013ms；双关闭试验中 A 仍保留一次 72.067ms 的 IK 尾延迟，关闭新增检查不保证实时。原始消融日志保留在本地 `evidence/minimal-linux/chains/ablation-*`。
+
+## 4. 最小修改与保留的保护
+
+| 机制 | 本轮处理、依据与成本 |
+| --- | --- |
+| 碰撞 | 改用 Pinocchio 原生 `stopAtFirstCollision=True` 返回布尔值；模型、q、几何、碰撞对和外层拒绝不变。生产只消费布尔值，无消费者依赖遍历后的全部 collisionResults。无碰撞时原生仍须检查全部碰撞对；正常通过路径主要省去Python逐对读取/遍历，不能声称所有周期的原生几何工作都提前结束。201 个确定性配置（含碰撞/无碰撞）及实际插值 IK，与独立“全算后 OR”逐项一致 |
+| Snapshot/Rollback | 删除候选状态的第二份快照、恢复旧状态再恢复候选的往返；保留唯一周期前快照，任意拒发/异常/迟到/撤权恢复。策略数值状态由控制线程独占，发送成功且最终复核通过才提交 History/初始化/接管进度 |
+| 可达性 | 保留原插值位置残差检查，没有改成比较远端 waypoint；成本小，范围有限，如上一节 |
+| 日志 | 保留有界队列、深拷贝隔离、写线程健康、磁盘预算和故障环；未改写日志体系。SDK 压力运行前台 record P50 约 0.121ms，最大 2.965ms；后台磁盘等待不应当直接算为控制线程执行时间，也未隐藏 |
+| 其他计算 | 初始化/HOLD 仍运行原 IK/ONNX并维护 History；不跳过这些计算。保留发送前新鲜度、权限、完整性复核，避免推理期间变化漏检；不缓存真实状态假装更新 |
+| 接管 | 增加仅入口期的短过渡，详见下一节；每次成功接受才推进，最多 50 个接受周期，未收敛故障停发 |
+| Linux 依赖 | 补 x86_64 锁，统一到已有固定官方 DDS 运行库，未改 SDK/Binding/上游源码 |
+| 测量与回归 | 对原 profile 工具增加复用现有 Pressure 的选项；增加一份 A/E/M 离线脚本和少量直接验证本轮行为的用例，不增加运行工程模块 |
+
+实际长测中 M 碰撞 P50 0.271ms / max 3.451ms，单快照 P50 0.029ms / max 0.628ms，可达性 P50 0.027ms / max 2.638ms。不同姿态与负载下不能以稳态中位数承诺最坏执行时间。
+
+## 5. 原始风险、既有修复与剩余限制
+
+| 风险 | 原始 A 的问题 | E/M 的处理与验证边界 |
 | --- | --- | --- |
-| Mac 新项目独立安装、wheel 资源与不相关 cwd 自检 | 实际环境建立、原始 IK／模型资源可用；wheel 包含 3 模型及 G1 资源 | `evidence/installation/`，`installation-bootstrap-macos.log` |
-| 原始算法专项 | 96 项通过，真实 ONNX／IK，中间量与原始源码夹具对照 | `evidence/installation/algorithm-project-env.xml` |
-| 正式准入／生产核心及修复回归 | 已执行原正式测试和 95 项相关修复测试；夹具测试明确不冒充 Native | `production-core-junit.xml`、`production-core-single-instance-junit.xml`、`final-fixes.xml` |
-| Linux 最终 Python 3.11 C++ 构建、安装、原生优先导入 | 实际 ELF 链接、安装 RPATH、native→Pinocchio→Engine 导入成功 | `linux-final-build-rpath.log` |
-| 较早 Linux ARM64 原生专项 | 20/20，Native C++ 源码此后未改，实际官方 SDK／DDS、GIL、资源、失效与恢复锁存 | `native-arm64-final311-tests.log` |
-| 较早 Native 生产链专项 | 10/10，实际 HG／CRC／CDR、真实 IK／ONNX、501 初始化／READY／ACTIVE、遥控／反馈故障及关闭 | `native-production-r2.xml`、对应 `-cases/` 原始 trace |
-| Python 订阅与协议修复 | Linux 90 项通过，实际 Python DDS 与协议；单元边界另明确标注 | `python-reader-linux.xml`、`final-sdk-unit.xml` |
-| Linux x86_64 核心 | 交叉编译成功，QEMU x86_64 中实际 HG 隔离收发；不是物理 x86 原生 pybind 测试 | `native-x86_64-cross-build.log`、`native-x86_64-qemu-smoke.log` |
-| 实际 Mac 12 秒 Sim2Sim | 600 周期／600 接受／600 提交，初始化后移除支撑并进入 ACTIVE；只是该短样本功能完成 | `sim/final-sim-r2.json`、trace、`sim-final-r2.log` |
-| 最终 Mac 全套 | **377 通过、10 明确 Linux 专用跳过、0 失败**，包含 20 项原周期期限与 8 项紧凑采样回归 | `full-peerfinal-macos.xml`／`.log` |
-| Linux 主工作区全套 | 当轮 **385 通过、0 跳过、0 失败**；最后 peer 修复前的完整范围，不能代替下一行独立副本结果 | `full-postreview-linux/summary.json` |
-| 最终 Linux 独立副本全套 | **387 项：385 通过、2 失败、0 跳过**，原工作区不可见；一项测试时间戳假设随后修复并 14/14 通过，另一项为进入 Engine 前约 29ms 超预算拒发 | `full-independent-peerfinal-linux/summary.json`、`peerfinal-path-proof.json`、`peerfinal-integrity-fixed.log` |
-| 独立迁移的前一版追加复测 | 原工作区不可见时自检通过；Native **9 通过、1 失败**，健康生命周期被原始 IK 78.9ms 长尾触发完整预算故障，未将它写成全通过 | `migration-postreview-selfcheck-native.log`、`migration-postreview-native.xml`、`migration-postreview-cases/` |
-| 最终 wheel | 当前源码与模型／资源逐字节匹配检查，不使用修复前旧 wheel 作为最终包 | `installation/postreview-wheel-resources.json` |
-| 正式 CLI 从 `/tmp` 调用 | 默认自检／help／dry-run 成功；真实／只读无审核及错误配置均按预期失败；真实拒绝时 progress=0 | `cli-final/summary.json` 和各日志 |
+| 首帧缺失 | 状态初始为 None，控制调用直接取用 | 有效首帧等待最多 0.5s，无有效首帧不发；原生 missing/CRC 用例覆盖 |
+| 状态陈旧 | 复用最近帧，无接收年龄、CRC和源 tick 进度门禁 | 原子帧及原始接收时间；60ms 年龄/进度门禁，坏帧、重复/乱序、NaN 和失联锁存；60ms 是部署阈值，未称为固件保证 |
+| 髋名称错误 | YAML 把索引 0/2、6/8 的 pitch/yaw 名称写反；训练和 SDK 索引为 pitch/roll/yaw | E 已改标签并校验顺序；数值/恒等映射未重排，不能声称原始此链实际交换了电机 |
+| 控制冲突 | 无 MotionSwitcher 检查和独立运动准入 | E 已有启动查询、显式 release 权限、单实例与最终本地撤权检查；本轮没有真实 release。运行中本地 control_confirmed 不能自动发现其他主机新 writer/外部抢占，仍需硬件验证与现场排他 |
+| 初始化 | 每步从最新实际 q 向默认姿态插值，时序和末端不明确 | E 固定首帧 init_start，501 接受样本覆盖 500 周期，正常 PD；初始化/拒发进度回归保留 |
+| 普通停止 | no_action 分支把 kp/kd 清零 | E/M pause 清运动命令、保持 ACTIVE 平衡和正常 PD；是暂停运动，不是断电急停。A 闭环 stop900 后917跌倒，E/M能继续 |
+| 异常退出 | 只处理 KeyboardInterrupt，没有统一 finally 清理/故障联动 | 故障锁存、撤权、关闭通信、监督器/信号清理，不自动恢复；在途已接受包不能撤回，停发不等于硬件安全停机 |
+| IK 异常 | 原始活跃求解器捕获错误后返回有限 fallback，可能继续用于策略 | **E 已将异常重新抛出**，原 fallback 后续不可达；M 未改此机制。外围 shape/finite、碰撞/残差及事务回滚保留。实际IK正常链、求解后异常注入、ONNX异常及拒发/迟到回滚用例覆盖；原生求解器异常抛出机制经源码核实 |
+| SDK 通信失败 | Write 结果未检查，收包停滞无 watchdog | 匹配、首帧、CRC、新鲜度、绝对发送期限、接受账本、迟到撤权；无自动 Python fallback/旧运动重发。隔离通信成功不证明真实固件、RPC、急停全正确 |
 
-第一轮失败证据没有覆盖：`native-production-r1` 的 Linux Python CRC 库漏包已由项目安装流程修复；健康流程测试曾错误要求每个周期都发送，现按原有采样门禁计入合法跳过。`full-macos` 首轮为 343 通过、10 个 Linux 专用跳过、2 个旧集成失败，分别为旧“永久阻断”异常断言和 D 缺少的 MuJoCo 统计模块；均已修复并运行相关回归。Sim2Sim 首轮缺少 threadpoolctl，补入明确依赖后第二轮完成。最终全套及独立迁移结果见本报告补充证据节。
+上述必要状态、模型校验、测试和部署组织在 E 大部分已完成，本轮复核后保留。仓库固定参考材料（包括 `hang0610/unitree_sdk2` binding 与官方 `unitree_rl_gym`）只用于必要接口/首帧/默认姿态/部署组织对照；未移植无关感知、规划、相机或新运行架构。
 
-后续 Linux 全套还捕获了真实的快照时钟竞态：原生线程可在周期开始保存 now 之后、读取快照结束之前收到新帧，最后样本比 Engine 入口晚约 **9.9µs**，旧 now 因而误报 `stale or future state`。修复为在快照读取后取当前时钟做新鲜度检查，周期／预算仍使用原始起点；只读生产路径一并修复，没有增加未来时间容差或放宽年龄。对应确定性回归及 Engine／生产／回放相关 **90 项通过**，证据为 `snapshot-clock-race-macos.xml`。旧 `full-final-linux-split-r2` 的这项失败保留，不能写成已通过。
+## 6. 初始化与 Policy 接管的原始模型闭环
 
-Linux 单进程全套曾因重复 CasADi／Pinocchio 求解器分配累积约 **5.7GiB**，被 6GiB VM 的 OOM 机制终止，内核原始记录为 `linux-kernel-final.log`。提供 `test.sh --split-files` 后，当轮全部 359 项按文件在新进程中串行执行通过，追加第一次复审回归后共 385 项通过；最终独立副本追加 peer 回归后的 387 项及失败另行列出；这是测试资源管理修复，没有放宽实际控制门禁。root 身份下测试临时公钥文件不再假设一定属于普通用户，测试显式设置不可信写权限验证拒绝；生产信任根和规则没有改变。最终汇总见 [finalpeer-validation-summary.json](evidence/finalpeer-validation-summary.json)。
+此前 E 的约 1.2rad 跳变是实际目标差异，单靠运动准入拒发不算解决。A/E 同场景诊断中首步分别约 1.347/1.194rad。离线研究还发现：2 秒全轴慢过渡虽把首步压至约 0.000378rad，却在约 1.02 秒 ACTIVE 后发生倾角故障；持续限制训练平衡响应会破坏平衡，不采用。保留 `transition-study.json` 与参数 sweep 失败原件。
 
-这些是内部交叉复审和实测驱动修复，不是独立第三方安全认证或实验室批准。复审还修复了 match 查询后权限／状态竞态、跳周期丢失首次接管检查、Adapter 从 send 入口重新起 20ms 的期限缺口，以及 Python 晚接受后的撤权事务边界。Engine 原周期的剩余时长保守换算为单调时钟绝对截止时间，传至两 Adapter 最终 Write；不假定 perf_counter 与 monotonic 具有相同 epoch。20 项新期限用例、8 项采样器用例和完整回归均已执行。Mac 追加回归首轮有一项旧事件名称断言失败，已更新为同时检查晚接受、撤权、已接受账本及零提交，该轮最终 375 通过，peer 修复后再次全量为 377 通过；原失败保留。
+M 方案：READY→ACTIVE 记录上一已接受目标；20 个接受周期 smoothstep 混入每周期最新原始策略目标，仅接管期间每轴最多 0.2rad/接受周期；实际加入 live policy 后立即恢复原始响应，不做全程限速。50 个接受周期仍未接上则故障，禁止无限过渡。20/50/0.2 是根据本次 MuJoCo 研究选定的经验部署参数，**不是官方训练或硬件速度/力矩安全界限**。实际准入另行签名的最大接管步长继续逐包检查，没有调大或绕过。
 
-实际 Native 测试包括首帧缺失、错误 CRC、源 tick 重复／乱序／回绕、错误模式、NaN／健康、反馈与遥控失联、未匹配／过期发送、撤权、断连重连不续发、部分初始化、幂等关闭及线程释放。Python 故障回归另覆盖 IK／ONNX 异常、发送失败／延迟、日志与完整性、监督器、事务回滚和接受后撤权。原生故障测试不声称故意让官方 Write 永久卡死；合成阻塞监督器测试与实际 Write 测量是不同证据。
+最终当前核心的 600 秒 MuJoCo trace：首个 ACTIVE 目标步长 **0.008776rad**，第 22 个接受周期接轨，入口期间最大约 0.2rad。初始化阶段显式支撑 fixture，10.020s 接管后撤除；使用原始模型、IK、PD、0.005s×4 物理步，之后周期性前后/侧向/转向及暂停，完成 600 秒、不跌倒。最小高度 0.7233m、最大倾角 0.0542rad、无力矩裁剪；最大跟踪误差仍 **0.966rad**，全程后续目标单步最大 **0.4345rad**。不能称为全程 0.2rad 限制或已证明硬件力矩安全。
 
-## 5. 公平性能对照与 600 秒判定
+完整 A 对照保留：相同植入初始扰动、初始化/撤支撑/走动/暂停脚本中，A 因暂停清零 PD 在第917步跌倒；E 能完成24秒、但首步仍1.194rad。M 32秒诊断首步0.008656rad、暂停正常PD并完成；这份旧 Engine 仅差后续50周期未收敛边界，不用其文件哈希冒充当前版，当前版由上述600秒trace和新增对抗用例覆盖。离线公平比较关闭 deadline 门仅用于诊断，正式部署及600秒验收没有关闭这些门禁。 最终冻结源码再次串行执行完整A/E/M同场景32秒比较：A仍在917步因暂停后跌倒，E与M均完成1600步；首步分别1.346819/1.193913/0.008656rad，M最小高度0.7290m，暂停PD正常。M文件SHA与当前一致，见 [冻结版闭环对照](evidence/linux-x86_64/closedloop-frozen/closed-loop-comparison.json)。
 
-环境为 Apple ARM64 宿主上的 Ubuntu 22.04／Linux aarch64 **VZ 硬件虚拟机**，4 vCPU、6GiB，项目 Python 3.11。不是 Jetson，不是 ARM 指令 QEMU。Lima、Ubuntu 镜像与工具校验记录在 `evidence/linux-host-tools.json`、`ubuntu-jammy-SHA256SUMS`。x86 的 QEMU 作业另列，不能混成目标 ARM 性能。
+## 7. C++ SDK 与依赖故障的真实结果
 
-`scripts/profile_production.py` 串行启动独立 Python／C++ 业务进程与相同原生 peer，使用相同模型、配置、真实原始 IK／ONNX、输入脚本、50Hz、完整 20ms 门禁、监视、日志及监督器。反馈源是固定姿态 HG 测试端，不是物理机器人。DDS 使用同一官方 SDK 捆绑版本，实际加载库路径与 SHA 在报告中保留。功能窗口还要求监督器／子进程及 peer 正常退出、资源关闭且无异常、原始采样导出完整。
+实际 Linux 编译、Binding 导入、HG/CDR、独立 CRC、29 个不同轴值、35 slot 中末6轴全零、匹配和实际单次 Write/peer 接收通过。现有原生协议测试 **20/20**，完整生产链原生用例 **10/10**；测试进入 `sim2real.deployment.run_session`、原 IK/ONNX、Engine、最终门禁、真实 C++ Write 和监督清理。
 
-最终对照为 [fair-finalpeer.comparison.json](evidence/production-profile/fair-finalpeer.comparison.json)，模型／配置／部署源码／IK／输入脚本一致字段全部为 True，部署 digest 为 `e80673a7536586256dbc58542eb50b8a13eb97a3386d995fbfe5e0cfbd9f55f2`。**两后端均完成 30 秒、1500 成功、0 失败、0 跳过、8 条生命周期输入。** 包含采样器全部开销的完整周期最大 Python **9.9561ms**、C++ **11.5921ms**；实际采样最大分别 **24.2867ms／23.9846ms**，计算门限在这两个短窗口通过，严格 20ms 采样周期均不合格。两次最终 peer 均未观察到 GC 事件，GC 保持开启、阈值未改。
+早期 E/M 回归出现 missing-NIC 子进程 `SIGABRT`。定位为 bootstrap 自编译 CycloneDDS 0.10.2 在配置日志中向移动后的缓冲区指针仍传 `snprintf(...,256,...)`，触发本机 GCC/glibc FORTIFY；合法 `lo` 配置同样可触发，与网卡名长度无关。上游已有[对应修复](https://github.com/eclipse-cyclonedds/cyclonedds/commit/7c5e790091b923db60aec82e777c28ef8aaf4dc3)。临时副本只修剩余长度后两个不存在网卡及 lo 均正常，原已装依赖未被打补丁，编译保护/日志未关闭。[诊断原件](evidence/linux-x86_64/sdk-error/diagnosis.json)
 
-下表单位 **ms**，每格为 **样本数；P50 / P95 / P99 / P99.9 / max**。完整周期取正式生产 `whole_control_cycle_s`，在采样器 wrapper 返回后计时，包含行编码和所有采样收尾成本。历史 `complete_cycle_s` 仅到原 Engine 返回、早于行编码，不作为最终完整周期。安全指标存在嵌套，不能相加；Python 构造与 C++ receipt 原生构造边界不同，Adapter 校验仍在完整周期内。peer 间隔为其循环起点之间的时间，包含启动阶段，非 publish 调用瞬时。
+这是旧依赖缺陷被本机编译/平台暴露，加上安装组织允许两套 DDS 运行库，不归为 ONNX 或 C++ Binding 缺陷。本轮 `common.sh` 使 Python 诊断加载已安装 C++ SDK 同一官方库，拒绝已有错误目录/跨环境链接；官方库 SHA `4038630c231412f7b34a2ea60df192bbdebd0a57f22ac7f35c1b6d28323e695c`。脚本实测加载路径与 SHA 已记录，missing-NIC 测试保持原样通过。Linux 必须先 build，再通过项目脚本运行；裸 Python 的未统一环境不在保证内。
 
-| 指标 | Python SDK | C++ SDK |
-| --- | --- | --- |
-| 状态 poll（含原生摄取／遥控） | n=1500；0.0061 / 0.0170 / 0.0246 / 0.0307 / 0.0453 | n=1500；0.2562 / 0.4437 / 0.5811 / 0.9106 / 1.0460 |
-| Engine 状态读取 | n=1500；0.0030 / 0.0056 / 0.0078 / 0.0496 / 0.0682 | n=1500；0.0264 / 0.0644 / 0.0974 / 0.1939 / 0.2294 |
-| 原始 IK 调用 | n=1500；1.5273 / 2.4136 / 2.8178 / 3.6612 / 5.3557 | n=1500；2.1488 / 3.5036 / 3.9934 / 4.4187 / 4.6535 |
-| Observation 构造 | n=1500；0.0784 / 0.1329 / 0.1804 / 0.2798 / 1.2322 | n=1500；0.1034 / 0.1515 / 0.1997 / 1.0467 / 1.7417 |
-| ONNX | n=1500；0.2479 / 0.4632 / 0.6285 / 1.1252 / 1.5579 | n=1500；0.3495 / 0.5468 / 0.7081 / 1.9425 / 5.3203 |
-| 物理安全检查（每次） | n=3000；0.0213 / 0.0416 / 0.0553 / 0.1600 / 1.8909 | n=3000；0.0296 / 0.0560 / 0.0705 / 0.0942 / 0.2950 |
-| 完整性检查（每次） | n=3000；0.0027 / 0.0070 / 0.0092 / 0.0194 / 0.0685 | n=3000；0.0035 / 0.0085 / 0.0107 / 0.0213 / 0.0324 |
-| 权限检查（每次） | n=4500；0.0032 / 0.0060 / 0.0100 / 0.0253 / 0.2341 | n=4500；0.0037 / 0.0078 / 0.0119 / 0.0276 / 0.1979 |
-| Watchdog（每次） | n=3000；0.0027 / 0.0046 / 0.0064 / 0.0310 / 0.1070 | n=3000；0.0032 / 0.0069 / 0.0087 / 0.0159 / 0.0220 |
-| LowCmd 构造（扣 CRC） | n=1500；0.3695 / 0.5276 / 0.6623 / 0.9911 / 1.1982 | n=1500；0.0007 / 0.0010 / 0.0013 / 0.0034 / 0.0495 |
-| CRC | n=1500；0.1572 / 0.2331 / 0.2807 / 0.4348 / 3.3436 | n=1500；0.0174 / 0.0257 / 0.0258 / 0.0372 / 0.0392 |
-| 原始 SDK Write | n=1500；0.1958 / 0.2694 / 0.3304 / 0.4482 / 0.8888 | n=1500；0.0529 / 0.1007 / 0.1315 / 0.2480 / 0.6663 |
-| 观察到的反馈间隔 | n=1499；20.0018 / 21.1514 / 21.8550 / 23.4441 / 25.9197 | n=1499；19.9947 / 20.6491 / 21.2507 / 22.7724 / 23.5705 |
-| 采样器收尾（含行编码） | n=1500；0.0898 / 0.1211 / 0.1462 / 0.2304 / 0.9444 | n=1500；0.1152 / 0.1493 / 0.1806 / 0.3977 / 0.4587 |
-| 完整周期（含全部采样成本） | n=1500；4.5343 / 6.3106 / 7.1999 / 9.2722 / 9.9561 | n=1500；5.4477 / 7.9247 / 8.7919 / 9.9354 / 11.5921 |
-| 实际采样周期 | n=1499；20.0025 / 20.3840 / 22.4328 / 23.4719 / 24.2867 | n=1499；19.9995 / 20.8301 / 21.6089 / 22.9842 / 23.9846 |
-| peer 循环起点间隔 | n=1669；19.9990 / 21.0514 / 21.2510 / 23.5952 / 23.6656 | n=1648；19.9971 / 20.6535 / 21.2431 / 22.6130 / 23.0117 |
-| peer 命令采样编码 | n=1500；0.0541 / 0.0833 / 0.1027 / 0.4977 / 1.2795 | n=1500；0.0694 / 0.1075 / 0.1371 / 0.2310 / 1.0040 |
+完整回归：[M-runtime-suite/summary.json](evidence/linux-x86_64/M-runtime-suite/summary.json) **394/394 通过，0 跳过**。保留所有早期失败：E 387项中2失败；M首轮391项中1失败；M-final-suite394项中2失败（DDS缺陷及并发任务占用单实例锁、该次remote-invalid实际为0周期），后续串行复测不删除这些记录。通过数量只用于证明既有路径被执行，不能代替实时或硬件结论。
 
-C++ 在命令构造／CRC／Write 分项有较小开销，但该样本的完整周期分布没有证明总体更快。两个接收路径的 poll 成本不同；不能以局部 C++ 微秒级指标推断整体提升。反馈间隔是同一 Engine 观察到的不同快照间隔，并报告序号缺口，不表示捕获每个 DDS 回调。拒绝的尝试、失败和跳过仍完整保留；未调用 Write 的 receipt 不作为零耗时 Write 样本，旧 receipt 也不会在跳过周期重复计数。
+## 8. 600 秒与实时性验收
 
-复审定位并修复了采样器自身的长期 GC 放大：`cpp600-gc-audit` 的第 1199 行完整 **31.1699ms** 中，实际观察到 gen2 回收 **26.2347ms**、线程 CPU **25.7101ms**，与失败周期重叠，ONNX 仅 **0.2199ms**。详见 [gc-audit-analysis.json](evidence/gc-audit-analysis.json)。初版每周期保留约 43 个操作小列表及嵌套字典；现改为 JSON 行字符串与 double 数组。没有关停 GC、修改回收阈值或隐藏编码开销。子进程关闭资源后仅写原始捕获，父进程在监督回收及 peer 关闭后计算分位并流式整理报告；原 3 秒清理门限不变。前一轮 `fair-postreview` 的 30 秒 GC 最大 Python **1.1704ms**、C++ **2.0253ms**；最终分布保留在新 profile 中。这证明本轮采样器问题被定位并修复，不反推所有历史超时都是 GC。
+严格规则保持：功能满600秒、完整计算≤20ms、实际采样间隔≤20ms、零跳过分别判定；全部满足才称严格通过。测量边界、采样器开销、每次成功/跳过/失败均保留，不重启补足失败窗口。
 
-旧 `fair-final-r1/r2/r3`、`fair-release`、`cpp600-final-r1/r2`、`cpp600-release` 及 GC audit 都保留。初版单后端 spawn 找不到 scripts 的 0 周期也保留，不算控制长测；较早 12.055s 和 61.987s 的 600 秒尝试分别因 20.8075ms／45.8146ms 超时退出。最终结论采用本节修复后新测量，旧分布只用于复盘，不挑选重试或拼接成合格窗口。
+| 运行与范围 | 周期/功能 | 完整计算最大 ms | 实际间隔最大 ms；超20ms数 | 严格结论 |
+| --- | --- | --- | --- | --- |
+| 历史 VM finalpeer 600s 申请 | 约36秒、1796成功后失败 | 27.4173 | 原失败原件保留 | NOT_MET |
+| 本机 E 600s HOLD + C++ 固定状态 peer | 30000成功、0跳过 | 10.8769 | 23.9574；15006/29999 | NOT_MET |
+| 本机当前 M 600s 压力生命周期 + C++ 固定状态 peer | 30000成功、0跳过 | 9.3664 | 23.4905；14989/29999 | NOT_MET |
+| 最终冻结 M 600s 压力生命周期 + C++ 固定状态 peer | 30000成功、0跳过 | 12.3009 | 22.9022；14897/29999 | NOT_MET |
+| 本机当前 M 600s MuJoCo运动，无DDS | 30000成功、0跳过 | 10.7315，含物理步 | 24.4336；15119/29999 | NOT_MET |
 
-600 秒分别要求：功能连续完成、全部完整计算 ≤20ms、严格实际采样间隔 ≤20ms、零跳过。仅全部满足才为该隔离环境合格；原有 25ms 故障容忍不替代严格 20ms 验收。不降频、不删安全检查、不改模型／IK 数学，不在故障后继续只读补齐时长。已经进入原生 Write 的调用仍不可抢占或撤回；贯穿原周期的绝对截止时间阻止新的过期 Write，晚接受保留账本并禁止策略提交。
+M压力使用已有2个CPU worker和128MiB内存worker，完整初始化/READY/接管/速度/暂停，peer收到30000包、无错误并关闭；**peer反馈固定、不跟随目标，不是物理运动证据**。MuJoCo验证物理运动但没有DDS；两项首组同时运行，不能拼成“同一次DDS闭环机器人600秒”。最终冻结版再次串行压力运行结果在下方补记。
 
-第一处采样器修复后的 `cpp600-postreview` 请求实际运行 **549.607s**，27476 次尝试＝26876 成功＋599 跳过＋1 失败。完整计算最大 **13.9352ms**、零计算超时，但实际采样最大 **26.7073ms**，功能窗口／严格周期／零跳过均不合格；最终快照年龄 **75.8373ms** 超过原 60ms 门限而拒发。失败周期只有 **0.3407ms**，没有重叠 GC。peer 同次循环起点间隔最大 **88.8045ms**；该指标是循环起点，不是 Native publish 调用瞬时。原始结论见 `postreview-600-analysis.json` 与该次完整报告，没有在故障后补齐时长。
+另外，`M-final-profile/M600` 申请600秒但仅4568接受、4569次FAULT，因为我在运行期间修改了 Engine，完整性监视正确中止。该次约91秒，既不是600秒通过，也不是碰撞计算超时；保留原件。初次M600启动与其他任务的单实例竞争也保留，不当作完成性能测试。
 
-随后发现 peer 的命令采样仍长期保留六组 35 槽向量。以真实 Native `command_snapshot` 转换生成 3 万帧、两次独立进程且不打开 DDS 的结构诊断中，旧结构保留 222516 个受 GC 跟踪的对象、RSS **295.3MB**，自动 gen2 GC 最大 **26.4032ms**；编码结构约 12523 个跟踪对象、RSS **52.6MB**、无自动 GC。结束后显式诊断扫描分别 **28.0144ms／1.9207ms**，这是离线手动扫描，不是控制周期成绩。全部保持默认开启 GC 和原阈值，源码与结果为 `peer-gc-diagnostic.py`、`peer-gc-retained.json`、`peer-gc-encoded.json`。这些结果支持消除 peer 的对象增长，不能证明上次 88.8ms 延迟全部来自 GC。
+**严格实时性不合格。** 有训练/原始实现依据的是名义50Hz：[原始BasePolicy](https://github.com/LeCAR-Lab/FALCON/blob/a967a6d8494f57777cf8d266a644ac8e45833301/sim2real/rl_policy/base_policy.py) 默认50Hz，[训练/仿真配置](https://github.com/LeCAR-Lab/FALCON/blob/a967a6d8494f57777cf8d266a644ac8e45833301/humanoidverse/config/simulator/mujoco.yaml) 为200Hz/4。未找到“每次实际唤醒必须绝对≤20.000ms”的官方训练/固件规定。官方固定 SDK [G1低层示例](https://github.com/unitreerobotics/unitree_sdk2/blob/b7fec6020eb93d4c059a6edf19905e12a75a8d3d/example/g1/low_level/g1_ankle_swing_example.cpp) 使用2ms周期，不能据此推导50Hz直接发包已经符合所有固件要求。目标G1 watchdog与单次50Hz写入的真实约束仍未验证。
 
-最终 peer 也改为原子 JSON 行和 double 数组，编码仍在 pacing 之前，成本进入真实循环节拍；关闭后才整理报告。新增独立 peer GC 事件、编码／循环工作统计及原始数组。`feedback_publish_interval` 明确定义为循环起点间隔，`loop_work` 不含 pacing／sleep 尾部；Engine 的真实接收时间／原始 60ms 年龄门禁不变。
+补充评价建议独立于原通过标准：同时记录绝对计划时刻偏差、实际周期分布、完整执行时间/线程CPU、最坏连续丢期、反馈年龄、通信匹配/送达和固定模型闭环稳定性。普通Linux绝对sleep存在唤醒/时钟抖动；A/E/M的短时同机闭环即使计算远小于20ms，也都有间隔超过20ms。该证据支持分别诊断执行预算与调度抖动，**不授权放宽原标准，也未将25ms现有跳过门槛改称新验收标准**。应在目标控制电脑/实时调度配置及实际固件确认后，另立可验证的容差；本次不宣布新的实时等级合格。
 
-**最终冻结代码的 600 秒请求：NOT_MET。** [cpp600-finalpeer.summary.json](evidence/production-profile/cpp600-finalpeer.summary.json) 和 [逐周期诊断](evidence/finalpeer-600-analysis.json) 记录实际运行 **36.0506 秒**，1797 次尝试＝**1796 成功＋0 跳过＋1 失败**；已完成全部 8 条生命周期输入。原生 peer 正常关闭、退出码 0，监督器正常回收，完整原始捕获导出成功。失败为 `end-to-end budget before send`：失败周期到原 Engine 返回 **27.3539ms**，包含采样器全部开销的正式完整周期 **27.4173ms**；原始碰撞检查 **20.9338ms**，IK **1.7533ms**，ONNX 调用 **1.5375ms**。策略 Engine 线程 CPU **24.7558ms**、墙钟 **24.9453ms**，故障周期没有重叠 GC，peer 本次也没有观察到 GC。该周期没有新 SDK Write，发送／History 提交保持 **1796**。不能把此失败继续归因于已修复的采样器，也不能据线程 CPU 一项把所有长尾归因于操作系统。
+最终冻结版 C++ 压力运行：[M600final.summary.json](evidence/linux-x86_64/M-final-runtime-stress/M600final.summary.json)。完整600秒、30000接受/History/peer接收，0失败、0跳过、8个生命周期输入；计算P50 2.491ms / P99 4.146ms / max 12.301ms。实际间隔P99 20.044ms / max 22.902ms，14897/29999超过20ms，仍为NOT_MET，工具退出码1是严格判定失败。压力worker全部正常退出，监督子进程关闭。此轮没有与本任务的物理仿真或回放并发；未消除系统其他用户任务。冻结核心digest `c8751e10…`、完整部署digest `48adf363…`，与当前源码一致。
 
-本次所有实际 Write 最大 **0.1702ms**，完整计算门限／严格采样周期均不合格，零跳过条件单独满足也不能判成 600 秒完成。测试没有重启、续发或补齐剩余时间。以下为最终长测尝试的部分关键分布，单位 ms；全部阶段、原始值、失败行、GC 和 peer 数据仍在原始 profile／peer 报告中。
+## 9. 是否完整、还缺什么
 
-| 指标 | 样本数 | P50 / P95 / P99 / P99.9 / max（ms） |
-| --- | --- | --- |
-| 状态读取 | 1797 | 0.0260 / 0.0583 / 0.0881 / 0.1756 / 0.1795 |
-| 原始 IK | 1797 | 2.3377 / 3.7325 / 4.0886 / 4.6642 / 6.4431 |
-| 碰撞检查 | 1797 | 1.2955 / 1.7818 / 2.0032 / 2.5761 / 20.9338 |
-| ONNX | 1797 | 0.3915 / 0.5789 / 0.7453 / 1.3260 / 1.5375 |
-| SDK Write（实际调用） | 1796 | 0.0446 / 0.0748 / 0.1109 / 0.1386 / 0.1702 |
-| 观察到的反馈间隔 | 1796 | 20.0202 / 21.1442 / 21.6999 / 22.3020 / 22.5903 |
-| 完整周期（全部尝试） | 1797 | 5.8387 / 8.1118 / 8.8971 / 11.0695 / 27.4173 |
-| 实际采样周期 | 1796 | 20.0001 / 22.1213 / 23.1970 / 23.4873 / 23.5158 |
+现有软件部署调用链完整：安装锁、构建、模型资源、入口、原策略/IK、反馈/控制状态、C++通信、最终门禁、日志、异常监督与退出均实际执行；本轮没有重新工程化，也没有改写已有Binding。普通暂停保持PD，异常撤权与清理经必要注入验证；SDK已接受的包不可撤回，这一边界未被“事务回滚”掩盖。
 
-当前环境观察到的原始 IK／碰撞 CPU 长尾、进入 Engine 前延迟及严格采样抖动仍未获得满足原标准的验证结果。SDK 构建、完整调用链、采样器增长点与确定性边界已实现／修复；没有修改受保护的求解数学、删减碰撞检查、降低频率或改模型来制造通过。目标 Jetson、真实固件和物理机器人仍需独立验收，本报告不授予运动资格。
+尚未验收：目标G1/Jetson或最终控制机、实际NIC与网络负载、固件版本/模式、MotionSwitcher真实查询与释放、其他主机writer争用、实际关节符号/零位、50Hz单次发送与固件watchdog、SDK/QoS的真实送达和停发后行为、独立急停、支撑撤除/接管的实际力矩速度、摔倒保护、物体接触/外力任务，以及全身碰撞和路径安全。**当前代码可以继续离线验证，不能据本报告授予真实运动权限。**
 
+## 10. 复现与证据保留
 
-## 6. 准入、接管与硬件限制
-
-正式 `real`／`real-readonly` 在真实 DDS 创建前验证独立 Ed25519 审核。固定 `/etc/falcon/trusted_reviewers.json` 管理员信任根，签名绑定源码／模型／配置、机器、Python ABI、依赖、实际 Native 二进制、网卡、Domain0、标准 Topic、权限与最长 24h 窗口。connect／readonly／release／motion 分离；运动需要全部硬件条件严格为 True。`--release-control` 是显式请求，仍需 release scope 和复核；构造、import、启动均不无条件释放控制权。
-
-实验室审核必须实测确认条件是否真实。软件检查签名不等于检测现场、阻止任意其他第三方程序或提供硬实时承诺；Python 进程不是恶意本地代码的权限隔离沙箱。完整性轮询也有检测间隔。项目没有生成任何真实批准或篡改管理员信任。
-
-历史 C 仿真在约 10.02s READY→ACTIVE、关节 20 left_wrist_pitch 的目标跳变约 1.198803rad，最大跟踪误差约 1.207139rad；来源为 C 的 RANGE_STUDY／SIMULATION_STUDY 原证据。本次 12 秒新仿真也观察到约 1.21rad 跟踪误差及一次力矩裁剪，不能据短时 PASS 认定接管物理安全。真实模式新增独立审核的 `takeover_max_delta_rad` **拒发上限**，不插入平滑轨迹，不修改动作缩放或 PD；跳周期后仍必须检查首次 ACTIVE。这个门禁不消除原始跳变，不保证上限以内的动作安全。
-
-目标 Jetson 的型号、JetPack、L4T、glibc、Python ABI、固件和真实反馈／命令频率均未知，目标原生执行和 600 秒均为 **NOT TESTED**。真实 QoS、mode_machine=5、电机 PR 模式、50Hz 一次发送、失联／崩溃／断电反应、遥控器轴向、第三方控制器排除、实际阈值、独立急停、防跌落、实验区域和人工批准仍为准入阻断。停止发送、固定 PD、零力矩、阻尼或停止进程都不是通用安全停车保证。
-
-## 7. 独立迁移与交付完整性
-
-第一份独立副本位于 Linux VM 的 `/tmp/falcon-final-migration-20261127-r1`。它从源码及资源创建自己的 `.venv` 和 `.local`，实际安装、构建及 `ldd` 全部成功；在单独 mount namespace 中卸载原 `/workspace` 后，自检和 10 项实际 Native 生产链全部通过。路径证明见 [migration-path-proof.json](evidence/migration-path-proof.json)，原始 JUnit／trace 见 `migration-independent/`，构建和执行记录见 `migration-build.log`、`migration-selfcheck-native.log`。这比只搜索旧绝对路径更直接地验证源工作区不可用时仍能运行。
-
-快照时钟修复后又建立第二份独立源码副本 `/tmp/falcon-final-migration-20261127-r2`。上游工具下载 SHA 不匹配及 Anaconda TLS EOF 均被保留，未改版本／哈希；使用先前已核验的包下载／解包缓存重新建立环境，没有复制旧 Python prefix。中断暴露的 history 存在但 Python 缺失问题已在安装器修复，最终 `migration-bootstrap-recovered.log` 明确记录新前缀安装成功，资源路径全部指向新目录。第二份构建和原生复验证据保存在 `evidence/migration-final/` 及以下日志。
-
-新项目运行不需要 A/B/C/D 的目录。必要原始算法对照源码作为带许可证／SHA 的测试夹具保留，第三方 SDK 作为带来源／许可证的源树保留。开发 VM、缓存、已安装环境和构建产物不属于迁移源码，复制工具将其排除。源码／锁／脚本／模型是独立交付内容；`dist` 中最终 wheel 也已按当前源码重建并逐文件检查，旧 wheel 留在初轮安装证据中。
-
-第二份最终副本已完成 `migration-build-final.log` 的实际构建，并在先切换到新路径、卸载 `/workspace`、确认原源码不可见的 mount namespace 中执行 self-check 和 **10/10 实际 Native 生产测试通过**，详见 `migration-selfcheck-native-final-r2.log`。第一次卸载命令因当前目录仍在挂载内而返回 busy，未将该次当作验收通过；修正工作目录后使用 `set -e` 完整执行并保留两个日志。安装器在依赖协调阶段真实修复了残缺 prefix，SDK CRC、原始 IK、模型、Native 链接均检查通过。这不是复制一个已安装 conda 环境。
-
-最后两项修复后，向 R2 独立环境同步了 375 个最终源码／资源文件并逐项比对 SHA，未复制任何已安装 prefix，见 `migration-postreview-final-source.json`。再次在原 `/workspace` 不可见的独立网络／挂载 namespace 中自检通过；10 项原生回归为 **9 PASS、1 FAIL**，详见 `migration-postreview-native.xml` 和原始用例目录。失败健康流程运行约 8.6 秒，完整周期 **84.4668ms**，其中原始 IK 调用 **78.8390ms／线程 CPU 77.1093ms**，未观察到重叠 GC；该周期没有新 Write，发送／提交保持 430。其他故障回归按预期拒发／不续发。本次结果证明最终源码能在独立路径实际运行，但未完成该次完整生命周期；不能用此前两次 10/10 或主工作区 385/385 掩盖这次时序失败。没有为拿到绿色结果重复尝试。
-
-peer 紧凑采样完成后，R2 又在原工作区不可见的命名空间执行了 **完整 387 项 Linux 回归**，而非只执行 Native 子集。结果为 **385 PASS、2 FAIL、0 SKIP**：完整性测试依赖即时 touch 产生不同 mtime，在 Linux 文件系统同一时间戳粒度内未形成其假设的元数据变化；现用显式 mtime 更新建立前置条件、内容不变，独立副本复测 **14/14 PASS**，没有更改监视器。另一项 Native 健康生命周期在第 177 次尝试前置阶段耗时 **29.0972ms／线程 CPU 28.7787ms**，poll 最大 **0.8725ms**、无重叠长 GC，完整门禁在推理及新 Write 前拒绝。其余所有文件均执行，安装／资源／路径没有缺失，路径证明 digest 与最终公平测量一致。这项时序失败仍保留，不将完整 Linux 回归写成全绿。最终两后端另各完成 30 秒生产生命周期，也不能消除该次失败或替代严格实时验收。
-
-## 8. 复现命令
-
-安装、构建、模式和迁移完整步骤见中文指南。以下为实际验证职责对应的命令；共享 Mac/Linux 目录中必须按指南设置独立 Linux prefix：
+先安装、构建，再在只含lo的namespace串行测试；每次使用新输出目录/label，不覆盖失败：
 
 ```sh
 ./scripts/bootstrap.sh
 ./scripts/build_sdk.sh
 ./scripts/self_check.sh
-sudo unshare -n bash -lc 'set -e; ip link set lo up; FALCON_NATIVE_TESTS=1 ./scripts/test.sh --split-files --output-dir evidence/regression-new -- -q'
-sudo unshare -n bash -lc 'ip link set lo up; FALCON_NATIVE_TESTS=1 ./scripts/test.sh tests/test_native_production.py -q'
-sudo unshare -n bash -lc 'ip link set lo up; .venv/bin/python native/cpp_sdk_binding/test_native.py'
-sudo unshare -n bash -lc 'ip link set lo up; .venv/bin/python scripts/profile_production.py --backend both --seconds 30 --scenario lifecycle --label fair-new'
-sudo unshare -n bash -lc 'ip link set lo up; .venv/bin/python scripts/profile_production.py --backend cpp_sdk --seconds 600 --scenario lifecycle --label cpp600-new'
+unshare --user --map-root-user --net bash -lc 'set -euo pipefail; ip link set lo up; FALCON_NATIVE_TESTS=1 scripts/test.sh --split-files --output-dir evidence/recheck-001 -- -q'
+unshare --user --map-root-user --net bash -lc 'set -euo pipefail; ip link set lo up; source scripts/common.sh; "$FALCON_PYTHON" native/cpp_sdk_binding/test_native.py'
+unshare --user --map-root-user --net bash -lc 'set -euo pipefail; ip link set lo up; source scripts/common.sh; "$FALCON_PYTHON" scripts/compare_control_chains.py --mode replay --steps 1200 --output-dir evidence/chains-001'
+unshare --user --map-root-user --net bash -lc 'set -euo pipefail; ip link set lo up; source scripts/common.sh; "$FALCON_PYTHON" scripts/profile_production.py --backend cpp_sdk --seconds 600 --scenario lifecycle --pressure --label cpp600-001 --output-dir evidence/cpp600-001'
+unshare --user --map-root-user --net bash -lc 'set -euo pipefail; ip link set lo up; scripts/run.sh sim --seconds 600 --label sim600-001 --output-dir evidence/sim600-001'
 ```
 
-每次新 label；原日志不覆盖。生成物都在新项目自身，历史目录只用于最终只读比较与来源追溯，不是运行依赖。
+A/E离线比较需先取得第1节固定的两个独立源码目录；脚本允许显式 `--original`/`--existing`，不把这些目录作为正式部署运行依赖。
+
+单份本报告附机器可读摘要，完整逐周期trace/peer/采样zip与日志在本机 `evidence/linux-x86_64` 和 `evidence/minimal-linux` 保留（GB级原件未全部加入Git）。基准原始600秒失败证据不变；没有清理/篡改失败，Git仅保留必要源码、精简摘要与来源哈希。

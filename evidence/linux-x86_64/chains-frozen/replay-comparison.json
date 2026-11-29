@@ -1,0 +1,1158 @@
+{
+  "A": {
+    "started_utc": "2026-11-29T11:47:38.878883+00:00",
+    "platform": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+    "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "casadi": "3.6.7",
+      "onnxruntime": "1.23.2",
+      "mujoco": "3.2.7"
+    },
+    "implementation_files": {
+      "sim2real.rl_policy.base_policy": "/home/ivy/robotics/FALCON-original/sim2real/rl_policy/base_policy.py",
+      "sim2real.rl_policy.dec_loco.dec_loco": "/home/ivy/robotics/FALCON-original/sim2real/rl_policy/dec_loco/dec_loco.py",
+      "sim2real.utils.arm_ik.robot_arm_ik": "/home/ivy/robotics/FALCON-original/sim2real/utils/arm_ik/robot_arm_ik.py",
+      "sim2real.utils.arm_ik.robot_arm_ik_g1_23dof": "/home/ivy/robotics/FALCON-original/sim2real/utils/arm_ik/robot_arm_ik_g1_23dof.py",
+      "sim2real.rl_policy.loco_manip.loco_manip": "/home/ivy/robotics/FALCON-original/sim2real/rl_policy/loco_manip/loco_manip.py"
+    },
+    "thread_cpu": {
+      "n": 1200,
+      "p50_ms": 1.0392580000000429,
+      "p95_ms": 1.2966982000001792,
+      "p99_ms": 1.7114623099997806,
+      "max_ms": 6.467473999999918,
+      "over_20ms": 0
+    },
+    "engine_timings": {},
+    "variant": "A",
+    "source": "/home/ivy/robotics/FALCON-original",
+    "source_commit": "a967a6d8494f57777cf8d266a644ac8e45833301",
+    "policy_source_sha256": "2d9ffa61d3bf223efe1b99b472128c9860aae48b42d74706cd124c397b1ea823",
+    "engine_source_sha256": null,
+    "ik_source_sha256": "59ffd2d066a966fada986ff5b2ff648720049f341237768e40b7fb0231801a64",
+    "active_ik_source_sha256": "582519dc21702f2b5a7d3e39d0b93035b7753ff82dc8024fe915a44fb50c9143",
+    "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+    "shared_plant_sha256": "1a0be0ae1b2e0ca3ceb870cf15d38ee97d54eef10a29b1921a13d98bd251523d",
+    "original_config_sha256": "d56f9a633b925ce6ca7355a85615610cc9a0246e04aaf5a695e02756641f18af",
+    "mode": "replay",
+    "ablation": "checks-on",
+    "wall_clock": false,
+    "diagnostic_deadline_gate_disabled": true,
+    "note": "No SDK/transport/admission exercised. Physical bounds retained; extra collision/reachability checks are controlled solely by the named offline ablation. Timing disabled only in this isolated comparison.",
+    "steps": 1200,
+    "requested_steps": 1200,
+    "logical_seconds": 24.0,
+    "elapsed_s": 1.3779663629829884,
+    "error": null,
+    "compute_all": {
+      "n": 1200,
+      "p50_ms": 1.0401138570159674,
+      "p95_ms": 1.300166291184723,
+      "p99_ms": 1.713031968101859,
+      "max_ms": 6.4796763472259045,
+      "over_20ms": 0
+    },
+    "warmup_discarded": 10,
+    "compute": {
+      "n": 1190,
+      "p50_ms": 1.039758324623108,
+      "p95_ms": 1.2967363465577364,
+      "p99_ms": 1.7126479465514421,
+      "max_ms": 2.3507289588451385,
+      "over_20ms": 0
+    },
+    "intervals": null,
+    "components": {
+      "get_q_tau": {
+        "n": 1190,
+        "p50_ms": 0.8609804790467024,
+        "p95_ms": 1.063580974005162,
+        "p99_ms": 1.4551194664090872,
+        "max_ms": 1.9041961058974266,
+        "over_20ms": 0
+      },
+      "onnx": {
+        "n": 1190,
+        "p50_ms": 0.05324045196175575,
+        "p95_ms": 0.07390219252556561,
+        "p99_ms": 0.1319863647222516,
+        "max_ms": 0.365701038390398,
+        "over_20ms": 0
+      }
+    },
+    "collision_calls_per_cycle": [
+      0
+    ],
+    "max_target_delta_rad": 1.0186999140739441,
+    "takeover_delta_rad": 0.17792761325836182,
+    "pause_pd": {
+      "step": 900,
+      "phase": "ACTIVE",
+      "duration_s": 0.0010750503279268742,
+      "timing": {},
+      "kp_min": 4.0,
+      "kd_min": 0.1
+    },
+    "transition_rows": [
+      {
+        "step": 0,
+        "phase": "ACTIVE",
+        "duration_s": 0.0064796763472259045,
+        "timing": {},
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 499,
+        "phase": "ACTIVE",
+        "duration_s": 0.0010499530471861362,
+        "timing": {},
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 500,
+        "phase": "ACTIVE",
+        "duration_s": 0.0010137241333723068,
+        "timing": {},
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 549,
+        "phase": "ACTIVE",
+        "duration_s": 0.0010240040719509125,
+        "timing": {},
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 550,
+        "phase": "ACTIVE",
+        "duration_s": 0.0010181129910051823,
+        "timing": {},
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 551,
+        "phase": "ACTIVE",
+        "duration_s": 0.0010410756804049015,
+        "timing": {},
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 900,
+        "phase": "ACTIVE",
+        "duration_s": 0.0010750503279268742,
+        "timing": {},
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 901,
+        "phase": "ACTIVE",
+        "duration_s": 0.0010937252081930637,
+        "timing": {},
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 1050,
+        "phase": "ACTIVE",
+        "duration_s": 0.0010279719717800617,
+        "timing": {},
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      }
+    ],
+    "base_height_min": 0.79,
+    "base_height_final": 0.79
+  },
+  "E": {
+    "started_utc": "2026-11-29T11:47:42.466831+00:00",
+    "platform": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+    "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "casadi": "3.6.7",
+      "onnxruntime": "1.23.2",
+      "mujoco": "3.2.7"
+    },
+    "implementation_files": {
+      "sim2real.rl_policy.base_policy": "/home/ivy/robotics/FALCON-deploy-e35d262/sim2real/rl_policy/base_policy.py",
+      "sim2real.rl_policy.dec_loco.dec_loco": "/home/ivy/robotics/FALCON-deploy-e35d262/sim2real/rl_policy/dec_loco/dec_loco.py",
+      "sim2real.utils.arm_ik.robot_arm_ik": "/home/ivy/robotics/FALCON-deploy-e35d262/sim2real/utils/arm_ik/robot_arm_ik.py",
+      "sim2real.utils.arm_ik.robot_arm_ik_g1_23dof": "/home/ivy/robotics/FALCON-deploy-e35d262/sim2real/utils/arm_ik/robot_arm_ik_g1_23dof.py",
+      "sim2real.rl_policy.loco_manip.loco_manip": "/home/ivy/robotics/FALCON-deploy-e35d262/sim2real/rl_policy/loco_manip/loco_manip.py"
+    },
+    "thread_cpu": {
+      "n": 1200,
+      "p50_ms": 1.6864645000000955,
+      "p95_ms": 2.018501100000014,
+      "p99_ms": 2.3601554000003624,
+      "max_ms": 3.110876999999679,
+      "over_20ms": 0
+    },
+    "engine_timings": {
+      "state_read_s": {
+        "n": 1190,
+        "p50_ms": 0.00029010698199272156,
+        "p95_ms": 0.00035064294934272766,
+        "p99_ms": 0.00042239669710397634,
+        "max_ms": 0.004567671567201614,
+        "over_20ms": 0
+      },
+      "policy_snapshot_s": {
+        "n": 1190,
+        "p50_ms": 0.011452008038759232,
+        "p95_ms": 0.014207581989467144,
+        "p99_ms": 0.0184647738933563,
+        "max_ms": 0.03803102299571037,
+        "over_20ms": 0
+      },
+      "ik_s": {
+        "n": 1190,
+        "p50_ms": 0.9003705345094204,
+        "p95_ms": 1.0808666935190558,
+        "p99_ms": 1.287839519791302,
+        "max_ms": 1.9326196052134037,
+        "over_20ms": 0
+      },
+      "collision_s": {
+        "n": 1190,
+        "p50_ms": 0.48325234092772007,
+        "p95_ms": 0.5401584785431623,
+        "p99_ms": 0.7278387248516073,
+        "max_ms": 0.915908720344305,
+        "over_20ms": 0
+      },
+      "reachability_s": {
+        "n": 1190,
+        "p50_ms": 0.017192214727401733,
+        "p95_ms": 0.024055759422481057,
+        "p99_ms": 0.03555466420948504,
+        "max_ms": 0.07305806502699852,
+        "over_20ms": 0
+      },
+      "observation_and_onnx_s": {
+        "n": 1190,
+        "p50_ms": 0.14250422827899456,
+        "p95_ms": 0.1872664783149957,
+        "p99_ms": 0.3112238692119652,
+        "max_ms": 1.2287409044802189,
+        "over_20ms": 0
+      },
+      "onnx_s": {
+        "n": 1190,
+        "p50_ms": 0.05621090531349182,
+        "p95_ms": 0.08522591087967157,
+        "p99_ms": 0.14870352577417945,
+        "max_ms": 0.3260951489210129,
+        "over_20ms": 0
+      },
+      "observation_and_action_postprocess_s": {
+        "n": 1190,
+        "p50_ms": 0.08511613123118877,
+        "p95_ms": 0.10408009402453898,
+        "p99_ms": 0.13408926781266847,
+        "max_ms": 1.143831294029951,
+        "over_20ms": 0
+      },
+      "candidate_snapshot_s": {
+        "n": 1190,
+        "p50_ms": 0.014837831258773804,
+        "p95_ms": 0.019191554747521874,
+        "p99_ms": 0.024265106767415993,
+        "max_ms": 0.07421988993883133,
+        "over_20ms": 0
+      },
+      "candidate_rollback_s": {
+        "n": 1190,
+        "p50_ms": 0.004027970135211945,
+        "p95_ms": 0.00527526717633009,
+        "p99_ms": 0.007588076405227136,
+        "max_ms": 0.01781294122338295,
+        "over_20ms": 0
+      },
+      "before_send_s": {
+        "n": 1190,
+        "p50_ms": 1.6221334226429462,
+        "p95_ms": 1.9468759885057807,
+        "p99_ms": 2.2844591271132177,
+        "max_ms": 3.0676228925585747,
+        "over_20ms": 0
+      },
+      "final_gate_s": {
+        "n": 1190,
+        "p50_ms": 0.014416873455047607,
+        "p95_ms": 0.01869916450232267,
+        "p99_ms": 0.023290757089853252,
+        "max_ms": 0.07691513746976852,
+        "over_20ms": 0
+      },
+      "send_s": {
+        "n": 1190,
+        "p50_ms": 0.0010111834853887558,
+        "p95_ms": 0.001307367347180843,
+        "p99_ms": 0.0019485410302877387,
+        "max_ms": 0.003016088157892227,
+        "over_20ms": 0
+      },
+      "end_to_end_s": {
+        "n": 1190,
+        "p50_ms": 1.6390248201787472,
+        "p95_ms": 1.9673316972330215,
+        "p99_ms": 2.3051722999662094,
+        "max_ms": 3.0870800837874413,
+        "over_20ms": 0
+      },
+      "record_s": {
+        "n": 1190,
+        "p50_ms": 0.008802162483334541,
+        "p95_ms": 0.014042528346180916,
+        "p99_ms": 0.017474661581218187,
+        "max_ms": 0.032822135835886,
+        "over_20ms": 0
+      },
+      "whole_loop_s": {
+        "n": 1190,
+        "p50_ms": 1.684375572949648,
+        "p95_ms": 2.019596751779318,
+        "p99_ms": 2.367426962591697,
+        "max_ms": 3.130050841718912,
+        "over_20ms": 0
+      }
+    },
+    "variant": "E",
+    "source": "/home/ivy/robotics/FALCON-deploy-e35d262",
+    "source_commit": "e35d262794a2c0e250cf452ba48c479991a91227",
+    "policy_source_sha256": "4e7c883224d0df4a1ce8f05c2c333ca041dba02ba212d67d473873bd089c6003",
+    "engine_source_sha256": "abe8336c090df9227c47754b6ce7a325662cfdb410e2153761360aa7fdcee0dd",
+    "ik_source_sha256": "01aa145cbe4241b14182770b530d654c54f07421afe66f40a8fa67f305288ce0",
+    "active_ik_source_sha256": "af69e0b9ddf4fa5fd7f14319d06a96f5570969012a9340d87a54afadda982d60",
+    "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+    "shared_plant_sha256": "1a0be0ae1b2e0ca3ceb870cf15d38ee97d54eef10a29b1921a13d98bd251523d",
+    "original_config_sha256": "65dcd17c6478e32513e79a63968165cdbebc24f2d4fa6eb6eed8f4a5cf163a6f",
+    "mode": "replay",
+    "ablation": "checks-on",
+    "wall_clock": false,
+    "diagnostic_deadline_gate_disabled": true,
+    "note": "No SDK/transport/admission exercised. Physical bounds retained; extra collision/reachability checks are controlled solely by the named offline ablation. Timing disabled only in this isolated comparison.",
+    "steps": 1200,
+    "requested_steps": 1200,
+    "logical_seconds": 24.0,
+    "elapsed_s": 2.156799179967493,
+    "error": null,
+    "compute_all": {
+      "n": 1200,
+      "p50_ms": 1.6877371817827225,
+      "p95_ms": 2.024330012500286,
+      "p99_ms": 2.360918433405458,
+      "max_ms": 3.1333081424236298,
+      "over_20ms": 0
+    },
+    "warmup_discarded": 10,
+    "compute": {
+      "n": 1190,
+      "p50_ms": 1.6874016728252172,
+      "p95_ms": 2.0225526532158256,
+      "p99_ms": 2.371543566696335,
+      "max_ms": 3.1333081424236298,
+      "over_20ms": 0
+    },
+    "intervals": null,
+    "components": {
+      "get_q_tau": {
+        "n": 1190,
+        "p50_ms": 0.8994441013783216,
+        "p95_ms": 1.0796300135552883,
+        "p99_ms": 1.2860693503171174,
+        "max_ms": 1.9307872280478477,
+        "over_20ms": 0
+      },
+      "check_self_collision": {
+        "n": 1190,
+        "p50_ms": 0.48258644528687,
+        "p95_ms": 0.5393951432779431,
+        "p99_ms": 0.7265269057825198,
+        "max_ms": 0.9142272174358368,
+        "over_20ms": 0
+      },
+      "get_target_waypoint_error": {
+        "n": 1190,
+        "p50_ms": 0.013325130566954613,
+        "p95_ms": 0.01857087481766939,
+        "p99_ms": 0.026386328972876037,
+        "max_ms": 0.0524190254509449,
+        "over_20ms": 0
+      },
+      "onnx": {
+        "n": 1190,
+        "p50_ms": 0.06256811320781708,
+        "p95_ms": 0.0928104156628251,
+        "p99_ms": 0.1601302297785866,
+        "max_ms": 0.3347317688167095,
+        "over_20ms": 0
+      }
+    },
+    "collision_calls_per_cycle": [
+      1
+    ],
+    "max_target_delta_rad": 1.0186999140739441,
+    "takeover_delta_rad": 0.17792761325836182,
+    "pause_pd": {
+      "step": 900,
+      "phase": "ACTIVE",
+      "duration_s": 0.0017031473107635975,
+      "timing": {
+        "state_read_s": 2.5099143385887146e-07,
+        "policy_snapshot_s": 1.1731870472431183e-05,
+        "ik_s": 0.0008890288881957531,
+        "collision_s": 0.000466199591755867,
+        "reachability_s": 1.7323065549135208e-05,
+        "observation_and_onnx_s": 0.00017680414021015167,
+        "onnx_s": 6.926106289029121e-05,
+        "observation_and_action_postprocess_s": 0.00010754307731986046,
+        "candidate_snapshot_s": 1.79242342710495e-05,
+        "candidate_rollback_s": 5.42961061000824e-06,
+        "before_send_s": 0.001629076898097992,
+        "final_gate_s": 1.760292798280716e-05,
+        "send_s": 1.0021030902862549e-06,
+        "end_to_end_s": 0.0016485140658915043,
+        "record_s": 1.0068994015455246e-05,
+        "whole_loop_s": 0.001700111199170351
+      },
+      "kp_min": 4.0,
+      "kd_min": 0.1
+    },
+    "transition_rows": [
+      {
+        "step": 0,
+        "phase": "ACTIVE",
+        "duration_s": 0.00219139875844121,
+        "timing": {
+          "state_read_s": 9.317882359027863e-07,
+          "policy_snapshot_s": 1.9866973161697388e-05,
+          "ik_s": 0.0011486690491437912,
+          "collision_s": 0.0005326359532773495,
+          "reachability_s": 2.6199035346508026e-05,
+          "observation_and_onnx_s": 0.0002443511039018631,
+          "onnx_s": 0.00012672878801822662,
+          "observation_and_action_postprocess_s": 0.00011762231588363647,
+          "candidate_snapshot_s": 1.8444843590259552e-05,
+          "candidate_rollback_s": 7.263850420713425e-06,
+          "before_send_s": 0.00208229199051857,
+          "final_gate_s": 2.446630969643593e-05,
+          "send_s": 2.7846544981002808e-06,
+          "end_to_end_s": 0.0021109459921717644,
+          "record_s": 7.91158527135849e-07,
+          "whole_loop_s": 0.0021849158219993114
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 499,
+        "phase": "ACTIVE",
+        "duration_s": 0.0016613178886473179,
+        "timing": {
+          "state_read_s": 2.7008354663848877e-07,
+          "policy_snapshot_s": 1.0950956493616104e-05,
+          "ik_s": 0.0008853129111230373,
+          "collision_s": 0.0004851757548749447,
+          "reachability_s": 1.6652047634124756e-05,
+          "observation_and_onnx_s": 0.00014053471386432648,
+          "onnx_s": 5.8409757912158966e-05,
+          "observation_and_action_postprocess_s": 8.212495595216751e-05,
+          "candidate_snapshot_s": 1.4466699212789536e-05,
+          "candidate_rollback_s": 3.7676654756069183e-06,
+          "before_send_s": 0.0015966957435011864,
+          "final_gate_s": 1.4236662536859512e-05,
+          "send_s": 1.0021030902862549e-06,
+          "end_to_end_s": 0.00161260599270463,
+          "record_s": 8.174683898687363e-06,
+          "whole_loop_s": 0.0016585830599069595
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 500,
+        "phase": "ACTIVE",
+        "duration_s": 0.00191836291924119,
+        "timing": {
+          "state_read_s": 3.110617399215698e-07,
+          "policy_snapshot_s": 1.138215884566307e-05,
+          "ik_s": 0.0010167909786105156,
+          "collision_s": 0.0005553988739848137,
+          "reachability_s": 2.3564789444208145e-05,
+          "observation_and_onnx_s": 0.00016890885308384895,
+          "onnx_s": 7.965974509716034e-05,
+          "observation_and_action_postprocess_s": 8.924910798668861e-05,
+          "candidate_snapshot_s": 2.2182241082191467e-05,
+          "candidate_rollback_s": 4.2067840695381165e-06,
+          "before_send_s": 0.0018458757549524307,
+          "final_gate_s": 1.5208963304758072e-05,
+          "send_s": 1.1329539120197296e-06,
+          "end_to_end_s": 0.0018628877587616444,
+          "record_s": 1.233397051692009e-05,
+          "whole_loop_s": 0.0019153868779540062
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 549,
+        "phase": "ACTIVE",
+        "duration_s": 0.0016606859862804413,
+        "timing": {
+          "state_read_s": 2.7101486921310425e-07,
+          "policy_snapshot_s": 1.1061318218708038e-05,
+          "ik_s": 0.0008749319240450859,
+          "collision_s": 0.0004781433381140232,
+          "reachability_s": 1.6201287508010864e-05,
+          "observation_and_onnx_s": 0.000156535767018795,
+          "onnx_s": 5.6898221373558044e-05,
+          "observation_and_action_postprocess_s": 9.963754564523697e-05,
+          "candidate_snapshot_s": 1.476844772696495e-05,
+          "candidate_rollback_s": 4.1476450860500336e-06,
+          "before_send_s": 0.0015956233255565166,
+          "final_gate_s": 1.4448072761297226e-05,
+          "send_s": 1.0021030902862549e-06,
+          "end_to_end_s": 0.0016117431223392487,
+          "record_s": 9.628012776374817e-06,
+          "whole_loop_s": 0.001657830085605383
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 550,
+        "phase": "ACTIVE",
+        "duration_s": 0.0016547958366572857,
+        "timing": {
+          "state_read_s": 2.5099143385887146e-07,
+          "policy_snapshot_s": 1.0671094059944153e-05,
+          "ik_s": 0.0008818861097097397,
+          "collision_s": 0.0004799659363925457,
+          "reachability_s": 1.6001053154468536e-05,
+          "observation_and_onnx_s": 0.00013825204223394394,
+          "onnx_s": 5.644606426358223e-05,
+          "observation_and_action_postprocess_s": 8.180597797036171e-05,
+          "candidate_snapshot_s": 1.4987774193286896e-05,
+          "candidate_rollback_s": 3.998167812824249e-06,
+          "before_send_s": 0.0015855338424444199,
+          "final_gate_s": 1.412583515048027e-05,
+          "send_s": 1.0118819773197174e-06,
+          "end_to_end_s": 0.0016013141721487045,
+          "record_s": 1.1331867426633835e-05,
+          "whole_loop_s": 0.001651759259402752
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 551,
+        "phase": "ACTIVE",
+        "duration_s": 0.0016433442942798138,
+        "timing": {
+          "state_read_s": 2.9103830456733704e-07,
+          "policy_snapshot_s": 1.0869931429624557e-05,
+          "ik_s": 0.0008792001754045486,
+          "collision_s": 0.00048171961680054665,
+          "reachability_s": 1.6340985894203186e-05,
+          "observation_and_onnx_s": 0.00013840198516845703,
+          "onnx_s": 5.299970507621765e-05,
+          "observation_and_action_postprocess_s": 8.540228009223938e-05,
+          "candidate_snapshot_s": 1.4417804777622223e-05,
+          "candidate_rollback_s": 3.927387297153473e-06,
+          "before_send_s": 0.0015849829651415348,
+          "final_gate_s": 1.3975892215967178e-05,
+          "send_s": 9.723007678985596e-07,
+          "end_to_end_s": 0.001600643154233694,
+          "record_s": 7.073860615491867e-06,
+          "whole_loop_s": 0.001640418078750372
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 900,
+        "phase": "ACTIVE",
+        "duration_s": 0.0017031473107635975,
+        "timing": {
+          "state_read_s": 2.5099143385887146e-07,
+          "policy_snapshot_s": 1.1731870472431183e-05,
+          "ik_s": 0.0008890288881957531,
+          "collision_s": 0.000466199591755867,
+          "reachability_s": 1.7323065549135208e-05,
+          "observation_and_onnx_s": 0.00017680414021015167,
+          "onnx_s": 6.926106289029121e-05,
+          "observation_and_action_postprocess_s": 0.00010754307731986046,
+          "candidate_snapshot_s": 1.79242342710495e-05,
+          "candidate_rollback_s": 5.42961061000824e-06,
+          "before_send_s": 0.001629076898097992,
+          "final_gate_s": 1.760292798280716e-05,
+          "send_s": 1.0021030902862549e-06,
+          "end_to_end_s": 0.0016485140658915043,
+          "record_s": 1.0068994015455246e-05,
+          "whole_loop_s": 0.001700111199170351
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 901,
+        "phase": "ACTIVE",
+        "duration_s": 0.0017060521058738232,
+        "timing": {
+          "state_read_s": 2.812594175338745e-07,
+          "policy_snapshot_s": 1.188274472951889e-05,
+          "ik_s": 0.0009457156993448734,
+          "collision_s": 0.00046251295134425163,
+          "reachability_s": 1.6991980373859406e-05,
+          "observation_and_onnx_s": 0.00013965414837002754,
+          "onnx_s": 5.3170137107372284e-05,
+          "observation_and_action_postprocess_s": 8.648401126265526e-05,
+          "candidate_snapshot_s": 1.5408731997013092e-05,
+          "candidate_rollback_s": 4.37907874584198e-06,
+          "before_send_s": 0.0016390960663557053,
+          "final_gate_s": 1.457706093788147e-05,
+          "send_s": 9.220093488693237e-07,
+          "end_to_end_s": 0.001655316911637783,
+          "record_s": 8.896924555301666e-06,
+          "whole_loop_s": 0.0017030970193445683
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 1050,
+        "phase": "ACTIVE",
+        "duration_s": 0.0021038432605564594,
+        "timing": {
+          "state_read_s": 2.9103830456733704e-07,
+          "policy_snapshot_s": 1.4687888324260712e-05,
+          "ik_s": 0.0011645699851214886,
+          "collision_s": 0.0004972689785063267,
+          "reachability_s": 2.7752015739679337e-05,
+          "observation_and_onnx_s": 0.0002176719717681408,
+          "onnx_s": 0.00010586995631456375,
+          "observation_and_action_postprocess_s": 0.00011180201545357704,
+          "candidate_snapshot_s": 2.0679086446762085e-05,
+          "candidate_rollback_s": 5.920883268117905e-06,
+          "before_send_s": 0.0020015710033476353,
+          "final_gate_s": 2.006813883781433e-05,
+          "send_s": 1.6530975699424744e-06,
+          "end_to_end_s": 0.0020246440544724464,
+          "record_s": 1.2904871255159378e-05,
+          "whole_loop_s": 0.0020998758263885975
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      }
+    ],
+    "base_height_min": 0.79,
+    "base_height_final": 0.79
+  },
+  "M": {
+    "started_utc": "2026-11-29T11:47:46.824434+00:00",
+    "platform": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+    "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "casadi": "3.6.7",
+      "onnxruntime": "1.23.2",
+      "mujoco": "3.2.7"
+    },
+    "implementation_files": {
+      "sim2real.rl_policy.base_policy": "/home/ivy/robotics/FALCON-deploy/sim2real/rl_policy/base_policy.py",
+      "sim2real.rl_policy.dec_loco.dec_loco": "/home/ivy/robotics/FALCON-deploy/sim2real/rl_policy/dec_loco/dec_loco.py",
+      "sim2real.utils.arm_ik.robot_arm_ik": "/home/ivy/robotics/FALCON-deploy/sim2real/utils/arm_ik/robot_arm_ik.py",
+      "sim2real.utils.arm_ik.robot_arm_ik_g1_23dof": "/home/ivy/robotics/FALCON-deploy/sim2real/utils/arm_ik/robot_arm_ik_g1_23dof.py",
+      "sim2real.rl_policy.loco_manip.loco_manip": "/home/ivy/robotics/FALCON-deploy/sim2real/rl_policy/loco_manip/loco_manip.py"
+    },
+    "thread_cpu": {
+      "n": 1200,
+      "p50_ms": 1.3227514999998302,
+      "p95_ms": 1.4775747499998766,
+      "p99_ms": 1.8054618600002748,
+      "max_ms": 2.508865000000249,
+      "over_20ms": 0
+    },
+    "engine_timings": {
+      "state_read_s": {
+        "n": 1190,
+        "p50_ms": 0.00029010698199272156,
+        "p95_ms": 0.0003310851752758026,
+        "p99_ms": 0.00036978628486394877,
+        "max_ms": 0.0006109476089477539,
+        "over_20ms": 0
+      },
+      "policy_snapshot_s": {
+        "n": 1190,
+        "p50_ms": 0.013566110283136368,
+        "p95_ms": 0.0163674121722579,
+        "p99_ms": 0.021997066214680613,
+        "max_ms": 0.038072001188993454,
+        "over_20ms": 0
+      },
+      "ik_s": {
+        "n": 1190,
+        "p50_ms": 0.8756690658628941,
+        "p95_ms": 0.944589520804584,
+        "p99_ms": 1.095963642001148,
+        "max_ms": 1.9480697810649872,
+        "over_20ms": 0
+      },
+      "collision_s": {
+        "n": 1190,
+        "p50_ms": 0.1822893973439932,
+        "p95_ms": 0.20453338511288166,
+        "p99_ms": 0.22840525954961763,
+        "max_ms": 1.332396175712347,
+        "over_20ms": 0
+      },
+      "reachability_s": {
+        "n": 1190,
+        "p50_ms": 0.017372891306877136,
+        "p95_ms": 0.02213395200669765,
+        "p99_ms": 0.03364459611475465,
+        "max_ms": 0.07010204717516899,
+        "over_20ms": 0
+      },
+      "observation_and_onnx_s": {
+        "n": 1190,
+        "p50_ms": 0.13719918206334114,
+        "p95_ms": 0.17321752384305,
+        "p99_ms": 0.35593303386121894,
+        "max_ms": 1.2365463189780712,
+        "over_20ms": 0
+      },
+      "onnx_s": {
+        "n": 1190,
+        "p50_ms": 0.05423207767307758,
+        "p95_ms": 0.07812331896275282,
+        "p99_ms": 0.201296699233353,
+        "max_ms": 0.340042170137167,
+        "over_20ms": 0
+      },
+      "observation_and_action_postprocess_s": {
+        "n": 1190,
+        "p50_ms": 0.0819892156869173,
+        "p95_ms": 0.09687547571957111,
+        "p99_ms": 0.1378600532189004,
+        "max_ms": 1.1451835744082928,
+        "over_20ms": 0
+      },
+      "before_send_s": {
+        "n": 1190,
+        "p50_ms": 1.2709004804491997,
+        "p95_ms": 1.4072113204747438,
+        "p99_ms": 1.7514256481081238,
+        "max_ms": 2.6410375721752644,
+        "over_20ms": 0
+      },
+      "final_gate_s": {
+        "n": 1190,
+        "p50_ms": 0.014026416465640068,
+        "p95_ms": 0.017009605653584003,
+        "p99_ms": 0.027458295226097038,
+        "max_ms": 0.05396176129579544,
+        "over_20ms": 0
+      },
+      "send_s": {
+        "n": 1190,
+        "p50_ms": 0.0010719522833824158,
+        "p95_ms": 0.001212419010698795,
+        "p99_ms": 0.002119275741279111,
+        "max_ms": 0.005390029400587082,
+        "over_20ms": 0
+      },
+      "end_to_end_s": {
+        "n": 1190,
+        "p50_ms": 1.2866249307990074,
+        "p95_ms": 1.425109314732253,
+        "p99_ms": 1.7674700496718276,
+        "max_ms": 2.657379023730755,
+        "over_20ms": 0
+      },
+      "record_s": {
+        "n": 1190,
+        "p50_ms": 0.00829482451081276,
+        "p95_ms": 0.013360334560275078,
+        "p99_ms": 0.01853600610047577,
+        "max_ms": 0.03777071833610535,
+        "over_20ms": 0
+      },
+      "whole_loop_s": {
+        "n": 1190,
+        "p50_ms": 1.326009863987565,
+        "p95_ms": 1.4826626982539892,
+        "p99_ms": 1.8052686471492032,
+        "max_ms": 2.6987269520759583,
+        "over_20ms": 0
+      }
+    },
+    "variant": "M",
+    "source": "/home/ivy/robotics/FALCON-deploy",
+    "source_commit": "e35d262794a2c0e250cf452ba48c479991a91227",
+    "policy_source_sha256": "4e7c883224d0df4a1ce8f05c2c333ca041dba02ba212d67d473873bd089c6003",
+    "engine_source_sha256": "b2e382d0d41467c467e4b3286aa876cbc1754d6ed603734f7fc93c054c20925f",
+    "ik_source_sha256": "f18a3f843e20b37267be257a3026bcd495f8981e8df24d8c5c092bf83338d1b6",
+    "active_ik_source_sha256": "af69e0b9ddf4fa5fd7f14319d06a96f5570969012a9340d87a54afadda982d60",
+    "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+    "shared_plant_sha256": "1a0be0ae1b2e0ca3ceb870cf15d38ee97d54eef10a29b1921a13d98bd251523d",
+    "original_config_sha256": "65dcd17c6478e32513e79a63968165cdbebc24f2d4fa6eb6eed8f4a5cf163a6f",
+    "mode": "replay",
+    "ablation": "checks-on",
+    "wall_clock": false,
+    "diagnostic_deadline_gate_disabled": true,
+    "note": "No SDK/transport/admission exercised. Physical bounds retained; extra collision/reachability checks are controlled solely by the named offline ablation. Timing disabled only in this isolated comparison.",
+    "steps": 1200,
+    "requested_steps": 1200,
+    "logical_seconds": 24.0,
+    "elapsed_s": 1.7013124586082995,
+    "error": null,
+    "compute_all": {
+      "n": 1200,
+      "p50_ms": 1.3287344481796026,
+      "p95_ms": 1.4889799058437345,
+      "p99_ms": 1.827015047892928,
+      "max_ms": 2.7014221996068954,
+      "over_20ms": 0
+    },
+    "warmup_discarded": 10,
+    "compute": {
+      "n": 1190,
+      "p50_ms": 1.3286445755511522,
+      "p95_ms": 1.4852933818474412,
+      "p99_ms": 1.808331045322118,
+      "max_ms": 2.7014221996068954,
+      "over_20ms": 0
+    },
+    "intervals": null,
+    "components": {
+      "get_q_tau": {
+        "n": 1190,
+        "p50_ms": 0.8746718522161245,
+        "p95_ms": 0.9435917949303985,
+        "p99_ms": 1.0948051186278425,
+        "max_ms": 1.94636732339859,
+        "over_20ms": 0
+      },
+      "check_self_collision": {
+        "n": 1190,
+        "p50_ms": 0.1815978903323412,
+        "p95_ms": 0.20375759340822697,
+        "p99_ms": 0.22746410220861418,
+        "max_ms": 1.3304715976119041,
+        "over_20ms": 0
+      },
+      "get_target_waypoint_error": {
+        "n": 1190,
+        "p50_ms": 0.01340499147772789,
+        "p95_ms": 0.016550137661397454,
+        "p99_ms": 0.025946982204914086,
+        "max_ms": 0.0544227659702301,
+        "over_20ms": 0
+      },
+      "onnx": {
+        "n": 1190,
+        "p50_ms": 0.06013805978000164,
+        "p95_ms": 0.084443436935544,
+        "p99_ms": 0.2089737728238104,
+        "max_ms": 0.3470047377049923,
+        "over_20ms": 0
+      }
+    },
+    "collision_calls_per_cycle": [
+      1
+    ],
+    "max_target_delta_rad": 1.0186999140739441,
+    "takeover_delta_rad": 0.17792761325836182,
+    "pause_pd": {
+      "step": 900,
+      "phase": "ACTIVE",
+      "duration_s": 0.0013235798105597496,
+      "timing": {
+        "state_read_s": 2.998858690261841e-07,
+        "policy_snapshot_s": 1.3395212590694427e-05,
+        "ik_s": 0.0008632298558950424,
+        "collision_s": 0.00016287807375192642,
+        "reachability_s": 1.6721896827220917e-05,
+        "observation_and_onnx_s": 0.00014378177002072334,
+        "onnx_s": 6.275763735175133e-05,
+        "observation_and_action_postprocess_s": 8.102413266897202e-05,
+        "before_send_s": 0.0012383288703858852,
+        "final_gate_s": 1.4827586710453033e-05,
+        "send_s": 1.0617077350616455e-06,
+        "end_to_end_s": 0.001254810020327568,
+        "record_s": 2.07400880753994e-05,
+        "whole_loop_s": 0.0013211560435593128
+      },
+      "kp_min": 4.0,
+      "kd_min": 0.1
+    },
+    "transition_rows": [
+      {
+        "step": 0,
+        "phase": "ACTIVE",
+        "duration_s": 0.0018825759179890156,
+        "timing": {
+          "state_read_s": 1.2819655239582062e-06,
+          "policy_snapshot_s": 1.9357074052095413e-05,
+          "ik_s": 0.0012026317417621613,
+          "collision_s": 0.0002301447093486786,
+          "reachability_s": 2.653989940881729e-05,
+          "observation_and_onnx_s": 0.00022009573876857758,
+          "onnx_s": 9.809527546167374e-05,
+          "observation_and_action_postprocess_s": 0.00012200046330690384,
+          "before_send_s": 0.0017882771790027618,
+          "final_gate_s": 1.942599192261696e-05,
+          "send_s": 3.0761584639549255e-06,
+          "end_to_end_s": 0.001811671070754528,
+          "record_s": 6.309710443019867e-07,
+          "whole_loop_s": 0.0018769651651382446
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 499,
+        "phase": "ACTIVE",
+        "duration_s": 0.0013495488092303276,
+        "timing": {
+          "state_read_s": 2.8032809495925903e-07,
+          "policy_snapshot_s": 1.3935845345258713e-05,
+          "ik_s": 0.0008990387432277203,
+          "collision_s": 0.00018438836559653282,
+          "reachability_s": 1.7662998288869858e-05,
+          "observation_and_onnx_s": 0.00013878196477890015,
+          "onnx_s": 5.700811743736267e-05,
+          "observation_and_action_postprocess_s": 8.177384734153748e-05,
+          "before_send_s": 0.0012921309098601341,
+          "final_gate_s": 1.4187302440404892e-05,
+          "send_s": 1.0523945093154907e-06,
+          "end_to_end_s": 0.001307900995016098,
+          "record_s": 9.307172149419785e-06,
+          "whole_loop_s": 0.0013469839468598366
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 500,
+        "phase": "ACTIVE",
+        "duration_s": 0.0013265260495245457,
+        "timing": {
+          "state_read_s": 3.110617399215698e-07,
+          "policy_snapshot_s": 1.3295095413923264e-05,
+          "ik_s": 0.000872377771884203,
+          "collision_s": 0.00018465938046574593,
+          "reachability_s": 1.6982201486825943e-05,
+          "observation_and_onnx_s": 0.0001356862485408783,
+          "onnx_s": 5.41219487786293e-05,
+          "observation_and_action_postprocess_s": 8.156429976224899e-05,
+          "before_send_s": 0.0012612426653504372,
+          "final_gate_s": 1.3886019587516785e-05,
+          "send_s": 1.0719522833824158e-06,
+          "end_to_end_s": 0.0012767915613949299,
+          "record_s": 8.956994861364365e-06,
+          "whole_loop_s": 0.0013239607214927673
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 549,
+        "phase": "ACTIVE",
+        "duration_s": 0.0013689459301531315,
+        "timing": {
+          "state_read_s": 2.60770320892334e-07,
+          "policy_snapshot_s": 1.3295095413923264e-05,
+          "ik_s": 0.0009075039997696877,
+          "collision_s": 0.00018656300380825996,
+          "reachability_s": 1.772260293364525e-05,
+          "observation_and_onnx_s": 0.000146517064422369,
+          "onnx_s": 6.407080218195915e-05,
+          "observation_and_action_postprocess_s": 8.244626224040985e-05,
+          "before_send_s": 0.001309082843363285,
+          "final_gate_s": 1.4116056263446808e-05,
+          "send_s": 1.0817311704158783e-06,
+          "end_to_end_s": 0.0013247719034552574,
+          "record_s": 7.865019142627716e-06,
+          "whole_loop_s": 0.0013663307763636112
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 550,
+        "phase": "ACTIVE",
+        "duration_s": 0.0013276180252432823,
+        "timing": {
+          "state_read_s": 2.798624336719513e-07,
+          "policy_snapshot_s": 1.3566110283136368e-05,
+          "ik_s": 0.0008688010275363922,
+          "collision_s": 0.00018247496336698532,
+          "reachability_s": 1.6872305423021317e-05,
+          "observation_and_onnx_s": 0.00015081511810421944,
+          "onnx_s": 5.95729798078537e-05,
+          "observation_and_action_postprocess_s": 9.124213829636574e-05,
+          "before_send_s": 0.0012702387757599354,
+          "final_gate_s": 1.4056917279958725e-05,
+          "send_s": 1.0421499609947205e-06,
+          "end_to_end_s": 0.001286068931221962,
+          "record_s": 8.055008947849274e-06,
+          "whole_loop_s": 0.0013249926269054413
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 551,
+        "phase": "ACTIVE",
+        "duration_s": 0.0013687149621546268,
+        "timing": {
+          "state_read_s": 2.598389983177185e-07,
+          "policy_snapshot_s": 1.3204757124185562e-05,
+          "ik_s": 0.0009066527709364891,
+          "collision_s": 0.00018515996634960175,
+          "reachability_s": 1.812400296330452e-05,
+          "observation_and_onnx_s": 0.00014019478112459183,
+          "onnx_s": 5.808938294649124e-05,
+          "observation_and_action_postprocess_s": 8.210539817810059e-05,
+          "before_send_s": 0.0013015978038311005,
+          "final_gate_s": 1.4266930520534515e-05,
+          "send_s": 1.0621733963489532e-06,
+          "end_to_end_s": 0.0013175089843571186,
+          "record_s": 1.157168298959732e-05,
+          "whole_loop_s": 0.0013662097044289112
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 900,
+        "phase": "ACTIVE",
+        "duration_s": 0.0013235798105597496,
+        "timing": {
+          "state_read_s": 2.998858690261841e-07,
+          "policy_snapshot_s": 1.3395212590694427e-05,
+          "ik_s": 0.0008632298558950424,
+          "collision_s": 0.00016287807375192642,
+          "reachability_s": 1.6721896827220917e-05,
+          "observation_and_onnx_s": 0.00014378177002072334,
+          "onnx_s": 6.275763735175133e-05,
+          "observation_and_action_postprocess_s": 8.102413266897202e-05,
+          "before_send_s": 0.0012383288703858852,
+          "final_gate_s": 1.4827586710453033e-05,
+          "send_s": 1.0617077350616455e-06,
+          "end_to_end_s": 0.001254810020327568,
+          "record_s": 2.07400880753994e-05,
+          "whole_loop_s": 0.0013211560435593128
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 901,
+        "phase": "ACTIVE",
+        "duration_s": 0.001326295081526041,
+        "timing": {
+          "state_read_s": 3.608874976634979e-07,
+          "policy_snapshot_s": 1.3425014913082123e-05,
+          "ik_s": 0.0008947299793362617,
+          "collision_s": 0.00017012236639857292,
+          "reachability_s": 1.7271842807531357e-05,
+          "observation_and_onnx_s": 0.0001352960243821144,
+          "onnx_s": 5.45429065823555e-05,
+          "observation_and_action_postprocess_s": 8.075311779975891e-05,
+          "before_send_s": 0.0012699086219072342,
+          "final_gate_s": 1.4177057892084122e-05,
+          "send_s": 1.082196831703186e-06,
+          "end_to_end_s": 0.0012857690453529358,
+          "record_s": 8.4657222032547e-06,
+          "whole_loop_s": 0.001323740929365158
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      },
+      {
+        "step": 1050,
+        "phase": "ACTIVE",
+        "duration_s": 0.0012897257693111897,
+        "timing": {
+          "state_read_s": 2.7101486921310425e-07,
+          "policy_snapshot_s": 1.3384968042373657e-05,
+          "ik_s": 0.0008554859086871147,
+          "collision_s": 0.00016961991786956787,
+          "reachability_s": 1.622084528207779e-05,
+          "observation_and_onnx_s": 0.00013603735715150833,
+          "onnx_s": 5.648704245686531e-05,
+          "observation_and_action_postprocess_s": 7.955031469464302e-05,
+          "before_send_s": 0.0012284000404179096,
+          "final_gate_s": 1.4015939086675644e-05,
+          "send_s": 1.1119991540908813e-06,
+          "end_to_end_s": 0.0012440793216228485,
+          "record_s": 9.80868935585022e-06,
+          "whole_loop_s": 0.001287391409277916
+        },
+        "kp_min": 4.0,
+        "kd_min": 0.1
+      }
+    ],
+    "base_height_min": 0.79,
+    "base_height_final": 0.79
+  },
+  "same_input_comparison": {
+    "E": {
+      "targets": {
+        "compared_rows": 1200,
+        "max_abs_error": 0.0,
+        "equal_shape": true
+      },
+      "observations": {
+        "compared_rows": 1200,
+        "max_abs_error": 0.0,
+        "equal_shape": true
+      },
+      "actions": {
+        "compared_rows": 1200,
+        "max_abs_error": 0.0,
+        "equal_shape": true
+      },
+      "references": {
+        "compared_rows": 1200,
+        "max_abs_error": 0.0,
+        "equal_shape": true
+      }
+    },
+    "M": {
+      "targets": {
+        "compared_rows": 1200,
+        "max_abs_error": 0.0,
+        "equal_shape": true
+      },
+      "observations": {
+        "compared_rows": 1200,
+        "max_abs_error": 0.0,
+        "equal_shape": true
+      },
+      "actions": {
+        "compared_rows": 1200,
+        "max_abs_error": 0.0,
+        "equal_shape": true
+      },
+      "references": {
+        "compared_rows": 1200,
+        "max_abs_error": 0.0,
+        "equal_shape": true
+      }
+    }
+  }
+}

@@ -427,6 +427,8 @@ class Engine:
         # A sampling skip may consume the policy event before the first ACTIVE
         # command. Keep its takeover check pending until that command commits.
         self.takeover_pending = False
+        self.takeover_origin = None
+        self.takeover_steps = 0
         self.init_start = None
         self.init_count = 0
         self.history_commits = 0
@@ -637,6 +639,11 @@ class Engine:
             elif "policy" in events and self.phase == "READY":
                 self.phase = "ACTIVE"
                 self.takeover_pending = True
+                self.takeover_origin = (
+                    snapshot.data[0, 7:36].copy()
+                    if self.last_target is None else self.last_target.copy()
+                )
+                self.takeover_steps = 0
             if self.phase == "WAITING":
                 return None
             if period is not None and (not math.isfinite(period) or period < 0):
@@ -683,6 +690,8 @@ class Engine:
             q = data[0, 7:36]
             dq = data[0, 42:71]
             self.physical_check(snapshot)
+            if self.takeover_pending and self.takeover_steps >= 50:
+                raise TimeoutError("policy takeover did not converge within 50 accepted cycles")
             t = time.perf_counter()
             before = self.core.transaction_state()
             timing["policy_snapshot_s"] = time.perf_counter() - t
@@ -690,12 +699,10 @@ class Engine:
                 data, collision_check=self.collision_check
             )
             timing.update(parts)
-            t = time.perf_counter()
-            candidate = self.core.transaction_state()
-            timing["candidate_snapshot_s"] = time.perf_counter() - t
-            t = time.perf_counter()
-            self.core.restore(before)
-            timing["candidate_rollback_s"] = time.perf_counter() - t
+            # The control thread exclusively owns policy state. Keep the live
+            # candidate until Write is accepted; any rejection below restores
+            # the one pre-cycle snapshot in the exception handler. Copying the
+            # candidate and restoring both versions adds no rejection coverage.
             if self.phase == "INITIALIZING":
                 # Samples 0..500 span exactly 500 periods (10s at 50Hz).
                 alpha = min(self.init_count, 500) / 500.0
@@ -715,8 +722,23 @@ class Engine:
                 raise ValueError("invalid target")
             raw = target.copy()
             target = np.clip(target, self.lo, self.hi)
+            takeover_complete = False
             if self.takeover_pending and self.phase == "ACTIVE":
+                # Entry only: ramp the live, unchanged policy target over 20
+                # accepted periods; allow at most 50 to join it. A slow
+                # all-axis ramp destabilized the original policy in MuJoCo;
+                # this shorter transient is validated separately from steady
+                # algorithm equivalence. Never rate-limit normal balance.
+                alpha = min(self.takeover_steps + 1, 20) / 20.0
+                alpha = alpha * alpha * (3 - 2 * alpha)
+                origin = q if self.takeover_origin is None else self.takeover_origin
+                proposed = origin + alpha * (target - origin)
                 previous_target = q if self.last_target is None else self.last_target
+                policy_target = target
+                target = previous_target + np.clip(proposed - previous_target, -0.2, 0.2)
+                takeover_complete = alpha == 1 and np.allclose(
+                    target, policy_target, rtol=0, atol=1e-8
+                )
                 takeover_delta = float(np.max(abs(target - previous_target)))
                 if (
                     self.real_mode
@@ -833,12 +855,12 @@ class Engine:
                 raise TimeoutError(
                     "SDK completed after 20ms; accepted packet cannot be recalled"
                 )
-            self.core.restore(candidate)
             before = None
             self.last_target = actual
             self.history_commits += 1
-            if self.phase == "ACTIVE":
-                self.takeover_pending = False
+            if self.phase == "ACTIVE" and self.takeover_pending:
+                self.takeover_steps += 1
+                self.takeover_pending = not takeover_complete
             if self.phase == "INITIALIZING":
                 self.init_count = min(self.init_count + 1, 501)
                 if (
@@ -863,6 +885,8 @@ class Engine:
                 kd=self.kd.tolist(),
                 timing=timing,
                 takeover_delta_rad=takeover_delta,
+                takeover_pending=self.takeover_pending,
+                takeover_steps=self.takeover_steps,
                 sent=self.robot.total_sent,
             )
             log_start = time.perf_counter()

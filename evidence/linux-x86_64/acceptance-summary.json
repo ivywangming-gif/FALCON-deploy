@@ -1,0 +1,410 @@
+{
+  "claim": "Native Linux software/control validation only; strict 600-second acceptance NOT_MET; no real robot authority",
+  "original_commit": "a967a6d8494f57777cf8d266a644ac8e45833301",
+  "baseline_commit": "e35d262794a2c0e250cf452ba48c479991a91227",
+  "branch": "verify/minimal-linux-x86_64",
+  "models": {
+    "sim2real/models/dec_loco/g1_29dof.onnx": {
+      "sha256": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+      "original_equal": true,
+      "baseline_equal": true
+    },
+    "sim2real/models/falcon/g1_29dof.onnx": {
+      "sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "original_equal": true,
+      "baseline_equal": true
+    },
+    "sim2real/models/falcon/t1_29dof.onnx": {
+      "sha256": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21",
+      "original_equal": true,
+      "baseline_equal": true
+    }
+  },
+  "final_source_files": {
+    "scripts/common.sh": "f251b8c58bdf2f14a537d659760c0e0c4dae3a3daa3e9c3793422eaecc796d07",
+    "scripts/profile_production.py": "ec34b6df6b939e8d5c696c6fa89f54877269faa2d5e0a9f7a28f6a68b32f6484",
+    "scripts/compare_control_chains.py": "bdb53c747bafc2f8ba8dfe1d0283d071dea6a1e90e82ac8179dbd7992b1b8f31",
+    "sim2real/minimal/engine.py": "b2e382d0d41467c467e4b3286aa876cbc1754d6ed603734f7fc93c054c20925f",
+    "sim2real/utils/arm_ik/robot_arm_ik.py": "f18a3f843e20b37267be257a3026bcd495f8981e8df24d8c5c092bf83338d1b6",
+    "requirements/conda-linux-64.lock": "13445176082677796e8cde2d639c30e0bbe71015699093b629b45ac42614cc14"
+  },
+  "core_digest": "c8751e10fdfd991f9defa32587bdd03f1d692ffe461fb6a815c6d61786cbf904",
+  "host": {
+    "cpu": "AMD Ryzen 9 9950X",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "policy_provider": "CPUExecutionProvider",
+    "kernel": "6.8.0-139-generic",
+    "glibc": "2.39",
+    "python": "3.11.17",
+    "network": "separate user/network namespace, lo only, domain177, custom topics"
+  },
+  "suite": {
+    "artifact": "M-runtime-suite/summary.json",
+    "tests": 394,
+    "passed": 394,
+    "failures": 0,
+    "skipped": 0
+  },
+  "cpp_protocol": {
+    "passed": 20,
+    "artifact": "protocol-native-final.log",
+    "binding_source_modified": false
+  },
+  "preserved_failures": {
+    "E-suite": {
+      "tests": 387,
+      "failures": 2
+    },
+    "M-suite": {
+      "tests": 391,
+      "failures": 1
+    },
+    "M-final-suite": {
+      "tests": 394,
+      "failures": 2
+    },
+    "M-final-profile": "4568 accepted cycles then source integrity drift; not600s"
+  },
+  "hardware_motion_authorized": false,
+  "real_robot_release_performed": false,
+  "strict_600s_status": "NOT_MET",
+  "initial_candidate_cpp_stress": {
+    "artifact": "M-stress/M600stress.summary.json",
+    "functional": true,
+    "strict_period": false,
+    "skips": false,
+    "accepted": 30000,
+    "compute": {
+      "count": 30000,
+      "mean_s": 0.002742153863965844,
+      "p50_s": 0.002653698669746518,
+      "p95_s": 0.003596496605314314,
+      "p99_s": 0.004270275556482372,
+      "p99_9_s": 0.005447312725707896,
+      "max_s": 0.009366434067487717,
+      "over_20ms_count": 0,
+      "over_20ms_ratio": 0.0
+    },
+    "interval": {
+      "count": 29999,
+      "mean_s": 0.019999998211505502,
+      "p50_s": 0.019999997224658728,
+      "p95_s": 0.020011709071695805,
+      "p99_s": 0.020030250074341893,
+      "p99_9_s": 0.020109583657234923,
+      "max_s": 0.023490456864237785,
+      "over_20ms_count": 14989,
+      "over_20ms_ratio": 0.49964998833294444
+    },
+    "fixed_state_peer": true,
+    "physical": false,
+    "deployment_digest": "0527098f946c4a6044f823a7657aa939f66c87e0101864b22f54686aa5b40503"
+  },
+  "baseline_cpp_hold": {
+    "artifact": "E-profile/E600.summary.json",
+    "functional": true,
+    "strict_period": false,
+    "skips": false,
+    "accepted": 30000,
+    "compute": {
+      "count": 30000,
+      "mean_s": 0.0031798008567964038,
+      "p50_s": 0.0030673195142298937,
+      "p95_s": 0.004208435490727424,
+      "p99_s": 0.0049818868655711395,
+      "p99_9_s": 0.006753178928978753,
+      "max_s": 0.010876876302063465,
+      "over_20ms_count": 0,
+      "over_20ms_ratio": 0.0
+    },
+    "interval": {
+      "count": 29999,
+      "mean_s": 0.019999999047643734,
+      "p50_s": 0.020000000949949026,
+      "p95_s": 0.02001259047538042,
+      "p99_s": 0.02002140154130757,
+      "p99_9_s": 0.020114721641875857,
+      "max_s": 0.023957400117069483,
+      "over_20ms_count": 15006,
+      "over_20ms_ratio": 0.5002166738891296
+    },
+    "fixed_state_peer": true,
+    "physical": false,
+    "deployment_digest": "e80673a7536586256dbc58542eb50b8a13eb97a3386d995fbfe5e0cfbd9f55f2"
+  },
+  "mujoco_600s": {
+    "status": "PASS",
+    "cycles": 30000,
+    "sent": 30000,
+    "history_commits": 30000,
+    "source_unchanged": true,
+    "code_sha256": "c8751e10fdfd991f9defa32587bdd03f1d692ffe461fb6a815c6d61786cbf904",
+    "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+    "compute_deadline_qualified": true,
+    "strict_50hz_period_qualified": false,
+    "physics": {
+      "min_height": 0.7233264704401637,
+      "max_tilt": 0.054170597273082995,
+      "max_tracking_error": 0.9659638077749249,
+      "max_torque": [
+        42.03136362678687,
+        38.10943974135,
+        30.64402039648047,
+        79.15617989583009,
+        17.672238595516898,
+        4.9717492616011105,
+        35.148364128157624,
+        39.56457629522236,
+        27.48481572422928,
+        73.66719844202119,
+        19.536454087559864,
+        4.209097506341121,
+        22.83573097926039,
+        27.20880923562739,
+        21.207285910514415,
+        5.33123741901071,
+        3.530468095745498,
+        1.4563945831699003,
+        4.539880159306484,
+        0.29032234903770393,
+        1.4385696824560865,
+        0.5627701797478376,
+        6.98702231475451,
+        3.462133935024247,
+        2.9294279293981975,
+        4.575438985492322,
+        0.18463919221253983,
+        0.949480971726621,
+        0.596636688887254
+      ],
+      "torque_clips": 0
+    },
+    "artifact": "M-sim/Msim600.json",
+    "compute": {
+      "count": 30000,
+      "mean_s": 0.0030766430668377628,
+      "p50_s": 0.0029823980294167995,
+      "p95_s": 0.003965661698020994,
+      "p99_s": 0.004624641207046804,
+      "p99_9_s": 0.005648916971404248,
+      "max_s": 0.010731516405940056,
+      "over_20ms_count": 0,
+      "over_20ms_ratio": 0.0
+    },
+    "interval": {
+      "count": 29999,
+      "mean_s": 0.020000001221842194,
+      "p50_s": 0.02000003634020686,
+      "p95_s": 0.0200141086243093,
+      "p99_s": 0.020029863324016333,
+      "p99_9_s": 0.02007651680707933,
+      "max_s": 0.024433561600744724,
+      "over_20ms_count": 15119,
+      "over_20ms_ratio": 0.5039834661155372
+    },
+    "first_active_step_rad": 0.008776174,
+    "joined_accepted_cycle": 22
+  },
+  "final_frozen_cpp_stress": {
+    "artifact": "M-final-runtime-stress/M600final.summary.json",
+    "functional": true,
+    "strict_period": false,
+    "accepted": 30000,
+    "history_commits": 30000,
+    "peer_received": 30000,
+    "failed_cycles": 0,
+    "no_skipped_cycles": true,
+    "compute": {
+      "count": 30000,
+      "mean_s": 0.0025788741579124085,
+      "p50_s": 0.002491414314135909,
+      "p95_s": 0.0034822945250198244,
+      "p99_s": 0.004146110797300934,
+      "p99_9_s": 0.005169319744687688,
+      "max_s": 0.012300901114940643,
+      "over_20ms_count": 0,
+      "over_20ms_ratio": 0.0
+    },
+    "interval": {
+      "count": 29999,
+      "mean_s": 0.019999996459893227,
+      "p50_s": 0.01999998325482011,
+      "p95_s": 0.020010285079479218,
+      "p99_s": 0.020044211419299244,
+      "p99_9_s": 0.020054079744033518,
+      "max_s": 0.02290215715765953,
+      "over_20ms_count": 14897,
+      "over_20ms_ratio": 0.49658321944064804
+    },
+    "fixed_state_peer": true,
+    "physical": false,
+    "core_digest": "c8751e10fdfd991f9defa32587bdd03f1d692ffe461fb6a815c6d61786cbf904",
+    "deployment_digest": "48adf3632a6b993ecb465279af2d136b890ffcb11df205e4c852088d2c17d76e",
+    "tool_exitcode": 1
+  },
+  "final_frozen_replay": {
+    "artifact": "chains-frozen/replay-comparison.json",
+    "same_input_comparison": {
+      "E": {
+        "targets": {
+          "compared_rows": 1200,
+          "max_abs_error": 0.0,
+          "equal_shape": true
+        },
+        "observations": {
+          "compared_rows": 1200,
+          "max_abs_error": 0.0,
+          "equal_shape": true
+        },
+        "actions": {
+          "compared_rows": 1200,
+          "max_abs_error": 0.0,
+          "equal_shape": true
+        },
+        "references": {
+          "compared_rows": 1200,
+          "max_abs_error": 0.0,
+          "equal_shape": true
+        }
+      },
+      "M": {
+        "targets": {
+          "compared_rows": 1200,
+          "max_abs_error": 0.0,
+          "equal_shape": true
+        },
+        "observations": {
+          "compared_rows": 1200,
+          "max_abs_error": 0.0,
+          "equal_shape": true
+        },
+        "actions": {
+          "compared_rows": 1200,
+          "max_abs_error": 0.0,
+          "equal_shape": true
+        },
+        "references": {
+          "compared_rows": 1200,
+          "max_abs_error": 0.0,
+          "equal_shape": true
+        }
+      }
+    },
+    "compute": {
+      "A": {
+        "n": 1190,
+        "p50_ms": 1.039758324623108,
+        "p95_ms": 1.2967363465577364,
+        "p99_ms": 1.7126479465514421,
+        "max_ms": 2.3507289588451385,
+        "over_20ms": 0
+      },
+      "E": {
+        "n": 1190,
+        "p50_ms": 1.6874016728252172,
+        "p95_ms": 2.0225526532158256,
+        "p99_ms": 2.371543566696335,
+        "max_ms": 3.1333081424236298,
+        "over_20ms": 0
+      },
+      "M": {
+        "n": 1190,
+        "p50_ms": 1.3286445755511522,
+        "p95_ms": 1.4852933818474412,
+        "p99_ms": 1.808331045322118,
+        "max_ms": 2.7014221996068954,
+        "over_20ms": 0
+      }
+    },
+    "candidate_engine_sha256": "b2e382d0d41467c467e4b3286aa876cbc1754d6ed603734f7fc93c054c20925f"
+  },
+  "final_frozen_closedloop": {
+    "artifact": "closedloop-frozen/closed-loop-comparison.json",
+    "variants": {
+      "A": {
+        "steps": 917,
+        "error": "plant fell below 0.25m or nonfinite state",
+        "engine_source_sha256": null,
+        "takeover_delta_rad": 1.3468186855316162,
+        "max_target_delta_rad": 1.3468186855316162,
+        "base_height_min": 0.29702589188370637,
+        "base_height_final": 0.23938571562317787,
+        "compute": {
+          "n": 907,
+          "p50_ms": 1.592298038303852,
+          "p95_ms": 2.277537388727069,
+          "p99_ms": 2.584199821576475,
+          "max_ms": 3.6292760632932186,
+          "over_20ms": 0
+        },
+        "intervals": {
+          "n": 906,
+          "p50_ms": 19.99815762974322,
+          "p95_ms": 20.082487259060144,
+          "p99_ms": 20.177893922664225,
+          "max_ms": 20.36408521234989,
+          "over_20ms": 425
+        }
+      },
+      "E": {
+        "steps": 1600,
+        "error": null,
+        "engine_source_sha256": "abe8336c090df9227c47754b6ce7a325662cfdb410e2153761360aa7fdcee0dd",
+        "takeover_delta_rad": 1.1939127445220947,
+        "max_target_delta_rad": 1.1939127445220947,
+        "base_height_min": 0.7231073834256784,
+        "base_height_final": 0.7423236097723483,
+        "compute": {
+          "n": 1590,
+          "p50_ms": 2.360511803999543,
+          "p95_ms": 3.3780473284423347,
+          "p99_ms": 4.244890958070754,
+          "max_ms": 6.985766813158989,
+          "over_20ms": 0
+        },
+        "intervals": {
+          "n": 1589,
+          "p50_ms": 19.999293610453606,
+          "p95_ms": 20.091013330966234,
+          "p99_ms": 20.150452014058825,
+          "max_ms": 20.372567232698202,
+          "over_20ms": 768
+        }
+      },
+      "M": {
+        "steps": 1600,
+        "error": null,
+        "engine_source_sha256": "b2e382d0d41467c467e4b3286aa876cbc1754d6ed603734f7fc93c054c20925f",
+        "takeover_delta_rad": 0.008655867397785191,
+        "max_target_delta_rad": 0.414375901222229,
+        "base_height_min": 0.7290351018601331,
+        "base_height_final": 0.7423225389345703,
+        "compute": {
+          "n": 1590,
+          "p50_ms": 1.9954107701778412,
+          "p95_ms": 2.8023642720654602,
+          "p99_ms": 3.4707659436389786,
+          "max_ms": 5.403594113886356,
+          "over_20ms": 0
+        },
+        "intervals": {
+          "n": 1589,
+          "p50_ms": 19.999070093035698,
+          "p95_ms": 20.093117374926805,
+          "p99_ms": 20.146419070661068,
+          "max_ms": 20.22593282163143,
+          "over_20ms": 764
+        }
+      }
+    }
+  },
+  "artifact_notes": {
+    "full_local_evidence_preserved": true,
+    "large_traces_not_committed": true,
+    "single_report": "FINAL_DEPLOYMENT_REPORT.md",
+    "runtime_selection": "runtime-selection.json",
+    "cpp_protocol_test_count": 20,
+    "raw_install_log": "install-bootstrap.log",
+    "final_protected_core_source_unchanged": true
+  }
+}
