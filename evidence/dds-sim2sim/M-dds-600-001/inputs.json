@@ -1,0 +1,1330 @@
+[
+  {
+    "at": 0.02,
+    "kind": "initialize"
+  },
+  {
+    "at": 11.1,
+    "kind": "policy"
+  },
+  {
+    "at": 14,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 14.2,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 18,
+    "kind": "velocity",
+    "value": [
+      -0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 22,
+    "kind": "velocity",
+    "value": [
+      0,
+      0.1,
+      0
+    ]
+  },
+  {
+    "at": 26,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      0.1
+    ]
+  },
+  {
+    "at": 30,
+    "kind": "pause"
+  },
+  {
+    "at": 33,
+    "kind": "stand",
+    "value": false
+  },
+  {
+    "at": 34,
+    "kind": "height",
+    "value": 0.7
+  },
+  {
+    "at": 38,
+    "kind": "height",
+    "value": 0.75
+  },
+  {
+    "at": 42,
+    "kind": "waist",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 45,
+    "kind": "waist",
+    "value": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 47,
+    "kind": "hand_delta",
+    "value": [
+      0.01,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 50,
+    "kind": "hand_delta",
+    "value": [
+      -0.01,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 56,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 56.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 60,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 64,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 68,
+    "kind": "pause"
+  },
+  {
+    "at": 72,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 72.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 76,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 80,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 84,
+    "kind": "pause"
+  },
+  {
+    "at": 88,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 88.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 92,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 96,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 100,
+    "kind": "pause"
+  },
+  {
+    "at": 104,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 104.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 108,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 112,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 116,
+    "kind": "pause"
+  },
+  {
+    "at": 120,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 120.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 124,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 128,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 132,
+    "kind": "pause"
+  },
+  {
+    "at": 136,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 136.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 140,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 144,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 148,
+    "kind": "pause"
+  },
+  {
+    "at": 152,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 152.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 156,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 160,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 164,
+    "kind": "pause"
+  },
+  {
+    "at": 168,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 168.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 172,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 176,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 180,
+    "kind": "pause"
+  },
+  {
+    "at": 184,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 184.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 188,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 192,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 196,
+    "kind": "pause"
+  },
+  {
+    "at": 200,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 200.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 204,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 208,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 212,
+    "kind": "pause"
+  },
+  {
+    "at": 216,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 216.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 220,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 224,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 228,
+    "kind": "pause"
+  },
+  {
+    "at": 232,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 232.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 236,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 240,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 244,
+    "kind": "pause"
+  },
+  {
+    "at": 248,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 248.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 252,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 256,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 260,
+    "kind": "pause"
+  },
+  {
+    "at": 264,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 264.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 268,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 272,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 276,
+    "kind": "pause"
+  },
+  {
+    "at": 280,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 280.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 284,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 288,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 292,
+    "kind": "pause"
+  },
+  {
+    "at": 296,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 296.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 300,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 304,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 308,
+    "kind": "pause"
+  },
+  {
+    "at": 312,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 312.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 316,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 320,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 324,
+    "kind": "pause"
+  },
+  {
+    "at": 328,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 328.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 332,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 336,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 340,
+    "kind": "pause"
+  },
+  {
+    "at": 344,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 344.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 348,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 352,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 356,
+    "kind": "pause"
+  },
+  {
+    "at": 360,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 360.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 364,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 368,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 372,
+    "kind": "pause"
+  },
+  {
+    "at": 376,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 376.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 380,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 384,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 388,
+    "kind": "pause"
+  },
+  {
+    "at": 392,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 392.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 396,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 400,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 404,
+    "kind": "pause"
+  },
+  {
+    "at": 408,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 408.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 412,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 416,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 420,
+    "kind": "pause"
+  },
+  {
+    "at": 424,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 424.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 428,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 432,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 436,
+    "kind": "pause"
+  },
+  {
+    "at": 440,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 440.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 444,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 448,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 452,
+    "kind": "pause"
+  },
+  {
+    "at": 456,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 456.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 460,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 464,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 468,
+    "kind": "pause"
+  },
+  {
+    "at": 472,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 472.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 476,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 480,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 484,
+    "kind": "pause"
+  },
+  {
+    "at": 488,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 488.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 492,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 496,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 500,
+    "kind": "pause"
+  },
+  {
+    "at": 504,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 504.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 508,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 512,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 516,
+    "kind": "pause"
+  },
+  {
+    "at": 520,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 520.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 524,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 528,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 532,
+    "kind": "pause"
+  },
+  {
+    "at": 536,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 536.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 540,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 544,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 548,
+    "kind": "pause"
+  },
+  {
+    "at": 552,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 552.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 556,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 560,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 564,
+    "kind": "pause"
+  },
+  {
+    "at": 568,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 568.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 572,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 576,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 580,
+    "kind": "pause"
+  },
+  {
+    "at": 584,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 584.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 588,
+    "kind": "velocity",
+    "value": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "at": 592,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      -0.1
+    ]
+  },
+  {
+    "at": 596,
+    "kind": "pause"
+  }
+]

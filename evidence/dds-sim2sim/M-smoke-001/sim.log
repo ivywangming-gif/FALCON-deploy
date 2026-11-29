@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/ivy/robotics/FALCON-deploy/scripts/dds_sim2sim.py", line 269, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/ivy/robotics/FALCON-deploy/scripts/dds_sim2sim.py", line 266, in main
+    if a.sim_worker:return sim_worker(json.loads(a.sim_worker.read_text()))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ivy/robotics/FALCON-deploy/scripts/dds_sim2sim.py", line 81, in sim_worker
+    bridge_module=load_original('original_hg_bridge','sim2real/utils/sdk2py_bridge/unitree/unitree_sdk2py_bridge.py')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ivy/robotics/FALCON-deploy/scripts/dds_sim2sim.py", line 39, in load_original
+    obj = importlib.util.module_from_spec(spec); spec.loader.exec_module(obj)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/ivy/robotics/FALCON-original/sim2real/utils/sdk2py_bridge/unitree/unitree_sdk2py_bridge.py", line 1, in <module>
+    from ..base import BasicSdk2Bridge
+ImportError: attempted relative import with no known parent package

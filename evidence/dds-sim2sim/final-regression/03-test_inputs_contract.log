@@ -1,0 +1,18 @@
+........................................................................ [ 75%]
+........................                                                 [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/meshcat/servers/zmqserver.py:18
+  /home/ivy/robotics/FALCON-deploy/.venv/lib/python3.11/site-packages/meshcat/servers/zmqserver.py:18: DeprecationWarning: zmq.eventloop.ioloop is deprecated in pyzmq 17. pyzmq now works with default tornado and asyncio eventloops.
+    import zmq.eventloop.ioloop
+
+sim2real/round2/tests/test_inputs_contract.py::test_keyboard_lifecycle_is_queued_without_mutating_gains[i-initialize]
+sim2real/round2/tests/test_inputs_contract.py::test_independent_archived_a_dynamic_ik_onnx_intermediate_equivalence
+  /home/ivy/robotics/FALCON-deploy/sim2real/utils/arm_ik/robot_arm_ik_g1_23dof.py:85: UserWarning: You passed package dir(s) via argument geometry_model and provided package_dirs.
+    self.geom_model = pin.buildGeomFromUrdf(
+
+sim2real/round2/tests/test_inputs_contract.py::test_independent_archived_a_dynamic_ik_onnx_intermediate_equivalence
+  /home/ivy/robotics/FALCON-deploy/tests/reference_original/sim2real/utils/arm_ik/robot_arm_ik_g1_23dof.py:85: UserWarning: You passed package dir(s) via argument geometry_model and provided package_dirs.
+    self.geom_model = pin.buildGeomFromUrdf(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+96 passed, 4 warnings in 6.07s

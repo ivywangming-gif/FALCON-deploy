@@ -1,0 +1,36 @@
+{
+  "variant": "A",
+  "seconds": 60.0,
+  "controller": {
+    "exitcode": 0
+  },
+  "sim_exit": 1,
+  "error": null,
+  "sim": {
+    "status": "FAIL",
+    "error": null,
+    "fall": true,
+    "release_seen": true,
+    "started": true,
+    "last_elapsed_s": 30.356132783927023,
+    "physics_duration_s": 30.36,
+    "physics_steps": 6072,
+    "state_publishes": 6528,
+    "command_callbacks": 1515,
+    "torque_clip_steps": 2,
+    "final_height": 0.2469879090025788,
+    "logger_error": null,
+    "command_log_error": null,
+    "state_log_error": null,
+    "source_sha256": "a716cc508863d15afeab2f156197c434723320618c8c76728f09af99cafc664e",
+    "bridge_source": "/home/ivy/robotics/FALCON-original/sim2real/utils/sdk2py_bridge/unitree/unitree_sdk2py_bridge.py",
+    "original_pd_method": true,
+    "original_hg_publish_method": true,
+    "network_initialized": true,
+    "real_robot_authorized": false
+  },
+  "real_robot_authorized": false,
+  "experiment_status": "FAIL",
+  "controller_ok": true,
+  "physical_completed": false
+}

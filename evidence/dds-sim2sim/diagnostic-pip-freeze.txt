@@ -1,0 +1,76 @@
+absl-py==2.5.1
+asttokens==3.0.2
+casadi==3.6.7
+cffi==2.1.1
+click==8.5.1
+cmake==3.31.6
+coloredlogs==15.0.1
+contourpy==1.3.3
+cryptography==46.0.3
+cycler==0.12.1
+cyclonedds==0.10.2
+etils==1.15.0
+executing==2.3.0
+-e git+https://github.com/ivywangming-gif/FALCON-deploy.git@c30fee2eaae4a64269b2152aac934283cf84ae18#egg=falcon_g1_deployment
+flatbuffers==25.12.19
+fonttools==4.69.1
+fsspec==2026.9.0
+glfw==2.11.0
+humanfriendly==10.0
+ImageIO==2.37.2
+imageio-ffmpeg==0.6.0
+iniconfig==2.3.1
+ipython==9.19.1
+ipython_pygments_lexers==1.1.1
+jedi==0.20.1
+kiwisolver==1.5.1
+loguru==0.7.3
+loop-rate-limiters==1.2.0
+markdown-it-py==4.3.0
+matplotlib==3.10.7
+matplotlib-inline==0.2.2
+mdurl==0.1.2
+meshcat==0.3.2
+mpmath==1.3.0
+mujoco==3.2.7
+ninja==1.11.1.3
+numpy @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_numpy_1766383383/work/dist/numpy-2.3.5-cp311-cp311-linux_x86_64.whl#sha256=1d7a6f1268cd6e50190d8fb27e621e3690e0ccd2caa1a4015e98525b6f5946ac
+onnxruntime==1.23.2
+opencv-python==4.11.0.86
+packaging @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_packaging_hc364b38_1795582404/work
+parso==0.8.7
+pexpect==4.9.0
+pillow==13.0.0
+pluggy==1.7.0
+prompt_toolkit==3.0.53
+protobuf==7.36.2
+psutil==7.2.2
+ptyprocess==0.7.0
+pure_eval==0.2.4
+pybind11==2.13.6
+pycparser==3.12
+pygame==2.6.1
+Pygments==2.21.0
+pyngrok==9.1.4
+PyOpenGL==3.1.10
+pyparsing==3.3.3
+pytest==9.2.0
+python-dateutil==4.0.0
+PyYAML @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_pyyaml_h364832d_1795255203/work
+pyzmq==27.3.0
+rich==15.0.0
+rich-click==1.9.9
+scipy @ file:///home/conda/feedstock_root/build_artifacts/scipy-split_1779873994451/work/dist/scipy-1.17.1-cp311-cp311-linux_x86_64.whl#sha256=fb9bc72e4de1a7def4fdab777e350fa5c075ed66f9ad0ac80fa09bd588a1a625
+sshkeyboard==2.3.1
+stack-data==0.6.3
+sympy==1.14.0
+termcolor==2.5.0
+threadpoolctl==3.6.0
+tornado==6.6.1
+traitlets==5.16.1
+typing_extensions==4.16.0
+tzdata==2026.6
+u-msgpack-python==2.9.0
+unitree_sdk2py @ file:///home/ivy/robotics/FALCON-deploy/third_party/unitree_sdk2_python
+wcwidth==0.9.5
+zipp==4.1.2

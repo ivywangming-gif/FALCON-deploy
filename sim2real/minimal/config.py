@@ -132,6 +132,15 @@ def validate(config):
             raise ConfigError(f"{key} differs from preserved original contract")
     if c.get("ROBOT_TYPE") != "g1_29dof" or c.get("SDK_TYPE") != "unitree":
         raise ConfigError("this validated entry supports Unitree G1 29DoF FALCON only")
+    modes = c.get("UNITREE_LEGGED_CONST")
+    if (
+        not isinstance(modes, dict)
+        or type(modes.get("MODE_MACHINE")) is not int
+        or not 0 <= modes["MODE_MACHINE"] <= 255
+    ):
+        raise ConfigError("MODE_MACHINE must be an integer from 0 to 255")
+    if type(modes.get("MODE_PR")) is not int or modes["MODE_PR"] != 0:
+        raise ConfigError("FALCON requires MODE_PR = 0 (PR)")
     if any(
         type(c.get(n)) is not int or c[n] != v
         for n, v in (

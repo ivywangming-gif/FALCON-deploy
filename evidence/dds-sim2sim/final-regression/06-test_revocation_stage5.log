@@ -1,0 +1,19 @@
+........                                                                 [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/meshcat/servers/zmqserver.py:18
+  /home/ivy/robotics/FALCON-deploy/.venv/lib/python3.11/site-packages/meshcat/servers/zmqserver.py:18: DeprecationWarning: zmq.eventloop.ioloop is deprecated in pyzmq 17. pyzmq now works with default tornado and asyncio eventloops.
+    import zmq.eventloop.ioloop
+
+sim2real/round2/tests/test_revocation_stage5.py::test_cancelled_at_cycle_entry_never_calls_native_candidate
+sim2real/round2/tests/test_revocation_stage5.py::test_shared_cancel_after_actual_ik_onnx_rolls_back_all_state[ACTIVE]
+sim2real/round2/tests/test_revocation_stage5.py::test_shared_cancel_after_actual_ik_onnx_rolls_back_all_state[INITIALIZING]
+sim2real/round2/tests/test_revocation_stage5.py::test_cancellation_in_last_send_gate_still_blocks_transport[physical]
+sim2real/round2/tests/test_revocation_stage5.py::test_cancellation_in_last_send_gate_still_blocks_transport[integrity]
+sim2real/round2/tests/test_revocation_stage5.py::test_cancellation_inside_successful_write_keeps_acceptance_ledger
+sim2real/round2/tests/test_revocation_stage5.py::test_cancellation_inside_rejected_write_cannot_commit
+sim2real/round2/tests/test_revocation_stage5.py::test_cancellation_predicate_error_fails_closed_before_candidate
+  /home/ivy/robotics/FALCON-deploy/sim2real/utils/arm_ik/robot_arm_ik_g1_23dof.py:85: UserWarning: You passed package dir(s) via argument geometry_model and provided package_dirs.
+    self.geom_model = pin.buildGeomFromUrdf(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 9 warnings in 14.60s

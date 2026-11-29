@@ -1,0 +1,55 @@
+[
+  {
+    "at": 0.02,
+    "kind": "initialize"
+  },
+  {
+    "at": 11.1,
+    "kind": "policy"
+  },
+  {
+    "at": 14,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 14.2,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 18,
+    "kind": "velocity",
+    "value": [
+      -0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 22,
+    "kind": "velocity",
+    "value": [
+      0,
+      0.1,
+      0
+    ]
+  },
+  {
+    "at": 26,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      0.1
+    ]
+  },
+  {
+    "at": 30,
+    "kind": "pause"
+  }
+]

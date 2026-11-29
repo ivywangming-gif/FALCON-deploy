@@ -1,0 +1,20 @@
+{
+  "out": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-elastic-finite",
+  "seconds": 20.0,
+  "initial": "xml",
+  "support": "elastic",
+  "release_at": 11.1,
+  "start": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-elastic-finite/control-start",
+  "stop": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-elastic-finite/stop",
+  "command_delay_ms": 0,
+  "state_delay_ms": 0,
+  "delay_at": 16,
+  "command_trace": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-elastic-finite/commands-rx.jsonl",
+  "state_trace": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-elastic-finite/states-tx.jsonl",
+  "sim_ready": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-elastic-finite/sim-ready",
+  "inputs": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-elastic-finite/inputs.json",
+  "physics_trace": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-elastic-finite/physics.jsonl",
+  "timing_trace": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-elastic-finite/timing.jsonl",
+  "sim_result": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-elastic-finite/sim.json",
+  "frames": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-elastic-finite/frames.npz"
+}

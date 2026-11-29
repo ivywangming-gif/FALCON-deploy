@@ -1,0 +1,4830 @@
+{
+  "label": "M600",
+  "path": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-dds-600-001",
+  "variant": "M",
+  "controller_trace": {
+    "unpaired_cycle": 0,
+    "overwritten_unpaired_input": 0,
+    "input_cycle_time_mismatch": 0,
+    "discarded_rows_without_command": 0,
+    "actual_input_velocity_missing": 0,
+    "fault_records": [],
+    "path": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-dds-600-001/M-control.jsonl",
+    "available": true,
+    "rows": 90002,
+    "invalid_lines": 0,
+    "sha256": "a1916d4da528383864fbbed8e45ac0edbe4e5f140803e398a10a3cf5d234aba7",
+    "bytes": 506357181,
+    "stable_during_read": true,
+    "trailing_input_without_cycle": false
+  },
+  "conditions": {
+    "out": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-dds-600-001",
+    "seconds": 600.0,
+    "initial": "default",
+    "support": "fixed",
+    "release_at": 11.1,
+    "start": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-dds-600-001/control-start",
+    "stop": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-dds-600-001/stop",
+    "command_delay_ms": 0,
+    "state_delay_ms": 0,
+    "delay_at": 16,
+    "command_trace": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-dds-600-001/commands-rx.jsonl",
+    "state_trace": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-dds-600-001/states-tx.jsonl",
+    "sim_ready": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-dds-600-001/sim-ready",
+    "inputs": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-dds-600-001/inputs.json",
+    "physics_trace": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-dds-600-001/physics.jsonl",
+    "timing_trace": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-dds-600-001/timing.jsonl",
+    "sim_result": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-dds-600-001/sim.json",
+    "frames": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-dds-600-001/frames.npz"
+  },
+  "input_events": [
+    {
+      "at": 0.02,
+      "kind": "initialize"
+    },
+    {
+      "at": 11.1,
+      "kind": "policy"
+    },
+    {
+      "at": 14,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 14.2,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 18,
+      "kind": "velocity",
+      "value": [
+        -0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 22,
+      "kind": "velocity",
+      "value": [
+        0,
+        0.1,
+        0
+      ]
+    },
+    {
+      "at": 26,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        0.1
+      ]
+    },
+    {
+      "at": 30,
+      "kind": "pause"
+    },
+    {
+      "at": 33,
+      "kind": "stand",
+      "value": false
+    },
+    {
+      "at": 34,
+      "kind": "height",
+      "value": 0.7
+    },
+    {
+      "at": 38,
+      "kind": "height",
+      "value": 0.75
+    },
+    {
+      "at": 42,
+      "kind": "waist",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 45,
+      "kind": "waist",
+      "value": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 47,
+      "kind": "hand_delta",
+      "value": [
+        0.01,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 50,
+      "kind": "hand_delta",
+      "value": [
+        -0.01,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 56,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 56.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 60,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 64,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 68,
+      "kind": "pause"
+    },
+    {
+      "at": 72,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 72.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 76,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 80,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 84,
+      "kind": "pause"
+    },
+    {
+      "at": 88,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 88.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 92,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 96,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 100,
+      "kind": "pause"
+    },
+    {
+      "at": 104,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 104.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 108,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 112,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 116,
+      "kind": "pause"
+    },
+    {
+      "at": 120,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 120.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 124,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 128,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 132,
+      "kind": "pause"
+    },
+    {
+      "at": 136,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 136.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 140,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 144,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 148,
+      "kind": "pause"
+    },
+    {
+      "at": 152,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 152.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 156,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 160,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 164,
+      "kind": "pause"
+    },
+    {
+      "at": 168,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 168.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 172,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 176,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 180,
+      "kind": "pause"
+    },
+    {
+      "at": 184,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 184.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 188,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 192,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 196,
+      "kind": "pause"
+    },
+    {
+      "at": 200,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 200.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 204,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 208,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 212,
+      "kind": "pause"
+    },
+    {
+      "at": 216,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 216.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 220,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 224,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 228,
+      "kind": "pause"
+    },
+    {
+      "at": 232,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 232.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 236,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 240,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 244,
+      "kind": "pause"
+    },
+    {
+      "at": 248,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 248.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 252,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 256,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 260,
+      "kind": "pause"
+    },
+    {
+      "at": 264,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 264.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 268,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 272,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 276,
+      "kind": "pause"
+    },
+    {
+      "at": 280,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 280.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 284,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 288,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 292,
+      "kind": "pause"
+    },
+    {
+      "at": 296,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 296.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 300,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 304,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 308,
+      "kind": "pause"
+    },
+    {
+      "at": 312,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 312.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 316,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 320,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 324,
+      "kind": "pause"
+    },
+    {
+      "at": 328,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 328.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 332,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 336,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 340,
+      "kind": "pause"
+    },
+    {
+      "at": 344,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 344.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 348,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 352,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 356,
+      "kind": "pause"
+    },
+    {
+      "at": 360,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 360.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 364,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 368,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 372,
+      "kind": "pause"
+    },
+    {
+      "at": 376,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 376.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 380,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 384,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 388,
+      "kind": "pause"
+    },
+    {
+      "at": 392,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 392.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 396,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 400,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 404,
+      "kind": "pause"
+    },
+    {
+      "at": 408,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 408.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 412,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 416,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 420,
+      "kind": "pause"
+    },
+    {
+      "at": 424,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 424.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 428,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 432,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 436,
+      "kind": "pause"
+    },
+    {
+      "at": 440,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 440.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 444,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 448,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 452,
+      "kind": "pause"
+    },
+    {
+      "at": 456,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 456.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 460,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 464,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 468,
+      "kind": "pause"
+    },
+    {
+      "at": 472,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 472.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 476,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 480,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 484,
+      "kind": "pause"
+    },
+    {
+      "at": 488,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 488.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 492,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 496,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 500,
+      "kind": "pause"
+    },
+    {
+      "at": 504,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 504.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 508,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 512,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 516,
+      "kind": "pause"
+    },
+    {
+      "at": 520,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 520.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 524,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 528,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 532,
+      "kind": "pause"
+    },
+    {
+      "at": 536,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 536.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 540,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 544,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 548,
+      "kind": "pause"
+    },
+    {
+      "at": 552,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 552.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 556,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 560,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 564,
+      "kind": "pause"
+    },
+    {
+      "at": 568,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 568.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 572,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 576,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 580,
+      "kind": "pause"
+    },
+    {
+      "at": 584,
+      "kind": "stand",
+      "value": true
+    },
+    {
+      "at": 584.02,
+      "kind": "velocity",
+      "value": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 588,
+      "kind": "velocity",
+      "value": [
+        0,
+        -0.1,
+        0
+      ]
+    },
+    {
+      "at": 592,
+      "kind": "velocity",
+      "value": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "at": 596,
+      "kind": "pause"
+    }
+  ],
+  "controller_input_scope": "M exact paired Engine snapshot; A exact state_q passed to rl_inference. Physical post-step qpos is never substituted.",
+  "A_actual_input_dq_available": null,
+  "command_rows": 30000,
+  "actual_input_q_rows": 30000,
+  "actual_input_dq_rows": 30000,
+  "elapsed_origin_monotonic_s": 2191458.945903737,
+  "global_extrema": {
+    "name": "all_logged_commands",
+    "command_rows": 30000,
+    "actual_input_q_rows": 30000,
+    "maximum_target_step": {
+      "row_index_0based": 7200,
+      "source_line": 21604,
+      "source_cycle_index": 7201,
+      "elapsed_s": 144.0002056020312,
+      "absolute_time_s": 2191602.946109339,
+      "phase": "ACTIVE",
+      "joint_index_0based": 3,
+      "joint_name": "left_knee_joint",
+      "metric": "target_step",
+      "signed_value_rad": 0.45404838025569916,
+      "abs_value_rad": 0.45404838025569916,
+      "target_rad": 0.9892393827438355,
+      "previous_command_target_rad": 0.5351910024881363,
+      "actual_control_input_q_rad": 0.6246883273124695,
+      "actual_control_input_dq_rad_s": -0.4151979088783264,
+      "raw_policy_target_rad": 0.9892393827438355,
+      "raw_onnx_action_axis": 2.756957530975342,
+      "ik_reference14_rad": [
+        0.3615476721600074,
+        0.06173242251194623,
+        0.054235943880770646,
+        -0.2684562869227101,
+        0.0,
+        0.0,
+        0.0,
+        0.36155149152777855,
+        -0.06173022328984728,
+        -0.054263593446080734,
+        -0.2684585756853483,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kp": 200.0,
+      "kd": 5.0,
+      "takeover_pending": false,
+      "takeover_steps": 23,
+      "actual_pd_torque_at_control_input": null,
+      "actual_pd_torque_scope": "Unavailable at controller-input sampling time; see separately timestamped physics data. No tau_est substitution.",
+      "threshold_error_samples": {
+        "0.1": {
+          "total_exceeding_samples": 15572,
+          "event_episode": {
+            "first_row_index_0based": 7183,
+            "last_row_index_0based": 7203,
+            "first_elapsed_s": 143.66019498603418,
+            "last_elapsed_s": 144.0602176329121,
+            "observed_first_to_last_span_s": 0.40002264687791467,
+            "count": 21,
+            "nominal_50Hz_sample_support_s": 0.42,
+            "largest_gap_between_samples_s": 0.020153903868049383
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 581,
+            "last_row_index_0based": 661,
+            "first_elapsed_s": 11.620250451844186,
+            "last_elapsed_s": 13.220189253799617,
+            "observed_first_to_last_span_s": 1.5999388019554317,
+            "count": 81,
+            "nominal_50Hz_sample_support_s": 1.62,
+            "largest_gap_between_samples_s": 0.020160311367362738
+          }
+        },
+        "0.25": {
+          "total_exceeding_samples": 3566,
+          "event_episode": {
+            "first_row_index_0based": 7200,
+            "last_row_index_0based": 7202,
+            "first_elapsed_s": 144.0002056020312,
+            "last_elapsed_s": 144.04017678508535,
+            "observed_first_to_last_span_s": 0.03997118305414915,
+            "count": 3,
+            "nominal_50Hz_sample_support_s": 0.06,
+            "largest_gap_between_samples_s": 0.020015308167785406
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 712,
+            "last_row_index_0based": 715,
+            "first_elapsed_s": 14.24018188007176,
+            "last_elapsed_s": 14.30036449385807,
+            "observed_first_to_last_span_s": 0.06018261378630996,
+            "count": 4,
+            "nominal_50Hz_sample_support_s": 0.08,
+            "largest_gap_between_samples_s": 0.020121037028729916
+          }
+        },
+        "0.5": {
+          "total_exceeding_samples": 0,
+          "event_episode": null,
+          "longest_by_count": null
+        },
+        "0.9": {
+          "total_exceeding_samples": 0,
+          "event_episode": null,
+          "longest_by_count": null
+        }
+      },
+      "command_crc": 1288854949,
+      "send_call_before_s": 2191602.947855499,
+      "send_call_after_s": 2191602.947921775,
+      "nearest_physics_record": {
+        "physics_apply_at": 2191602.948348702,
+        "physics_sample_at": 2191602.948472408,
+        "elapsed_s": 144.00244496483356,
+        "sim_time_s": 146.14999999993958,
+        "command_crc": 1476685842,
+        "applied_command_rx_at": 2191602.92874462,
+        "command_age_s": 0.019604081753641367,
+        "support": false,
+        "target_rad": 0.535190999507904,
+        "actual_before_step_q_rad": 0.6229725795010241,
+        "actual_before_step_dq_rad_s": -0.3431554084755083,
+        "kp": 200.0,
+        "kd": 5.0,
+        "recorded_pd_request_Nm": -15.840538956246473,
+        "recorded_clipped_ctrl_Nm": -15.840538956246473,
+        "actuator_force_after_step_Nm": -15.840538956246473,
+        "height_after_step_m": 0.7522184925840399,
+        "contact_force_after_step_N": {
+          "left": 211.16771606712558,
+          "right": 0.0
+        },
+        "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+        "physics_minus_control_input_time_s": 0.0022393628023564816,
+        "recorded_crc_matches": false
+      },
+      "first_matching_payload_physics_record": null
+    },
+    "maximum_tracking_error": {
+      "row_index_0based": 572,
+      "source_line": 1720,
+      "source_cycle_index": 573,
+      "elapsed_s": 11.44017526274547,
+      "absolute_time_s": 2191470.386079,
+      "phase": "ACTIVE",
+      "joint_index_0based": 4,
+      "joint_name": "left_ankle_pitch_joint",
+      "metric": "tracking_error",
+      "signed_value_rad": 0.9827867137352942,
+      "abs_value_rad": 0.9827867137352942,
+      "target_rad": 0.5033391999165534,
+      "previous_command_target_rad": 0.47964129981895076,
+      "actual_control_input_q_rad": -0.47944751381874084,
+      "actual_control_input_dq_rad_s": -0.36633870005607605,
+      "raw_policy_target_rad": 0.7332785606384278,
+      "raw_onnx_action_axis": 3.733114242553711,
+      "ik_reference14_rad": [
+        0.3615476721600145,
+        0.061732422511947015,
+        0.05423594388076934,
+        -0.26845628692271595,
+        0.0,
+        0.0,
+        0.0,
+        0.36155149152778554,
+        -0.0617302232898481,
+        -0.0542635934460794,
+        -0.26845857568535414,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kp": 20.0,
+      "kd": 0.2,
+      "takeover_pending": true,
+      "takeover_steps": 18,
+      "actual_pd_torque_at_control_input": null,
+      "actual_pd_torque_scope": "Unavailable at controller-input sampling time; see separately timestamped physics data. No tau_est substitution.",
+      "threshold_error_samples": {
+        "0.1": {
+          "total_exceeding_samples": 19658,
+          "event_episode": {
+            "first_row_index_0based": 565,
+            "last_row_index_0based": 701,
+            "first_elapsed_s": 11.300162862986326,
+            "last_elapsed_s": 14.020151239819825,
+            "observed_first_to_last_span_s": 2.7199883768334985,
+            "count": 137,
+            "nominal_50Hz_sample_support_s": 2.74,
+            "largest_gap_between_samples_s": 0.020181582309305668
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 1519,
+            "last_row_index_0based": 2801,
+            "first_elapsed_s": 30.38019361300394,
+            "last_elapsed_s": 56.02038293983787,
+            "observed_first_to_last_span_s": 25.640189326833934,
+            "count": 1283,
+            "nominal_50Hz_sample_support_s": 25.66,
+            "largest_gap_between_samples_s": 0.020410379394888878
+          }
+        },
+        "0.25": {
+          "total_exceeding_samples": 5812,
+          "event_episode": {
+            "first_row_index_0based": 566,
+            "last_row_index_0based": 575,
+            "first_elapsed_s": 11.320158367976546,
+            "last_elapsed_s": 11.500177148729563,
+            "observed_first_to_last_span_s": 0.18001878075301647,
+            "count": 10,
+            "nominal_50Hz_sample_support_s": 0.2,
+            "largest_gap_between_samples_s": 0.020121675916016102
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 23463,
+            "last_row_index_0based": 23536,
+            "first_elapsed_s": 469.26018505496904,
+            "last_elapsed_s": 470.7203601729125,
+            "observed_first_to_last_span_s": 1.460175117943436,
+            "count": 74,
+            "nominal_50Hz_sample_support_s": 1.48,
+            "largest_gap_between_samples_s": 0.0201729666441679
+          }
+        },
+        "0.5": {
+          "total_exceeding_samples": 12,
+          "event_episode": {
+            "first_row_index_0based": 567,
+            "last_row_index_0based": 574,
+            "first_elapsed_s": 11.340280043892562,
+            "last_elapsed_s": 11.480179789941758,
+            "observed_first_to_last_span_s": 0.13989974604919553,
+            "count": 8,
+            "nominal_50Hz_sample_support_s": 0.16,
+            "largest_gap_between_samples_s": 0.02002906007692218
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 567,
+            "last_row_index_0based": 574,
+            "first_elapsed_s": 11.340280043892562,
+            "last_elapsed_s": 11.480179789941758,
+            "observed_first_to_last_span_s": 0.13989974604919553,
+            "count": 8,
+            "nominal_50Hz_sample_support_s": 0.16,
+            "largest_gap_between_samples_s": 0.02002906007692218
+          }
+        },
+        "0.9": {
+          "total_exceeding_samples": 3,
+          "event_episode": {
+            "first_row_index_0based": 570,
+            "last_row_index_0based": 572,
+            "first_elapsed_s": 11.400189141742885,
+            "last_elapsed_s": 11.44017526274547,
+            "observed_first_to_last_span_s": 0.039986121002584696,
+            "count": 3,
+            "nominal_50Hz_sample_support_s": 0.06,
+            "largest_gap_between_samples_s": 0.02000355115160346
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 570,
+            "last_row_index_0based": 572,
+            "first_elapsed_s": 11.400189141742885,
+            "last_elapsed_s": 11.44017526274547,
+            "observed_first_to_last_span_s": 0.039986121002584696,
+            "count": 3,
+            "nominal_50Hz_sample_support_s": 0.06,
+            "largest_gap_between_samples_s": 0.02000355115160346
+          }
+        }
+      },
+      "command_crc": 168812565,
+      "send_call_before_s": 2191470.388184854,
+      "send_call_after_s": 2191470.388257122,
+      "nearest_physics_record": {
+        "physics_apply_at": 2191470.388347775,
+        "physics_sample_at": 2191470.388597342,
+        "elapsed_s": 11.442444038111717,
+        "sim_time_s": 13.590000000000725,
+        "command_crc": 425285524,
+        "applied_command_rx_at": 2191470.36898054,
+        "command_age_s": 0.019367235247045755,
+        "support": false,
+        "target_rad": 0.47964128851890564,
+        "actual_before_step_q_rad": -0.4812168027134094,
+        "actual_before_step_dq_rad_s": -0.353857105151564,
+        "kp": 20.0,
+        "kd": 0.20000000298023224,
+        "recorded_pd_request_Nm": 19.28793324673119,
+        "recorded_clipped_ctrl_Nm": 19.28793324673119,
+        "actuator_force_after_step_Nm": 19.28793324673119,
+        "height_after_step_m": 0.7427726822570837,
+        "contact_force_after_step_N": {
+          "left": 205.970778102039,
+          "right": 0.0
+        },
+        "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+        "physics_minus_control_input_time_s": 0.0022687753662467003,
+        "recorded_crc_matches": false
+      },
+      "first_matching_payload_physics_record": {
+        "physics_apply_at": 2191470.408354552,
+        "physics_sample_at": 2191470.408603297,
+        "elapsed_s": 11.462450814899057,
+        "sim_time_s": 13.610000000000728,
+        "command_crc": 168812565,
+        "applied_command_rx_at": 2191470.388710669,
+        "command_age_s": 0.01964388322085142,
+        "support": false,
+        "target_rad": 0.5033391714096069,
+        "actual_before_step_q_rad": -0.48425285234802845,
+        "actual_before_step_dq_rad_s": -0.03819403940153644,
+        "kp": 20.0,
+        "kd": 0.20000000298023224,
+        "recorded_pd_request_Nm": 19.75947928314684,
+        "recorded_clipped_ctrl_Nm": 19.75947928314684,
+        "actuator_force_after_step_Nm": 19.75947928314684,
+        "height_after_step_m": 0.7391939039251052,
+        "contact_force_after_step_N": {
+          "left": 182.42218692819029,
+          "right": 299.8309040662327
+        },
+        "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+        "physics_minus_control_input_time_s": 0.02227555215358734,
+        "physics_minus_send_call_before_s": 0.020169698167592287,
+        "association_scope": "First sampled row after send-call start (within250ms) with equal target/PD and CRC when available. Repeated payloads cannot establish unique packet occurrence. Not a one-way transport latency."
+      }
+    }
+  },
+  "common_takeover_window": {
+    "name": "ACTIVE and 11.1 <= elapsed < 11.6",
+    "command_rows": 25,
+    "actual_input_q_rows": 25,
+    "maximum_target_step": {
+      "row_index_0based": 573,
+      "source_line": 1723,
+      "source_cycle_index": 574,
+      "elapsed_s": 11.460173383820802,
+      "absolute_time_s": 2191470.406077121,
+      "phase": "ACTIVE",
+      "joint_index_0based": 4,
+      "joint_name": "left_ankle_pitch_joint",
+      "metric": "target_step",
+      "signed_value_rad": -0.20000002850694648,
+      "abs_value_rad": 0.20000002850694648,
+      "target_rad": 0.3033391714096069,
+      "previous_command_target_rad": 0.5033391999165534,
+      "actual_control_input_q_rad": -0.4840618968009949,
+      "actual_control_input_dq_rad_s": -0.06692404299974442,
+      "raw_policy_target_rad": 0.13558493852615355,
+      "raw_onnx_action_axis": 1.3423397541046143,
+      "ik_reference14_rad": [
+        0.3615476721600145,
+        0.061732422511947015,
+        0.05423594388076934,
+        -0.26845628692271595,
+        0.0,
+        0.0,
+        0.0,
+        0.36155149152778565,
+        -0.061730223289848105,
+        -0.054263593446079395,
+        -0.26845857568535414,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kp": 20.0,
+      "kd": 0.2,
+      "takeover_pending": true,
+      "takeover_steps": 19,
+      "actual_pd_torque_at_control_input": null,
+      "actual_pd_torque_scope": "Unavailable at controller-input sampling time; see separately timestamped physics data. No tau_est substitution.",
+      "threshold_error_samples": {
+        "0.1": {
+          "total_exceeding_samples": 16,
+          "event_episode": {
+            "first_row_index_0based": 565,
+            "last_row_index_0based": 579,
+            "first_elapsed_s": 11.300162862986326,
+            "last_elapsed_s": 11.580177485011518,
+            "observed_first_to_last_span_s": 0.2800146220251918,
+            "count": 15,
+            "nominal_50Hz_sample_support_s": 0.3,
+            "largest_gap_between_samples_s": 0.020121675916016102
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 565,
+            "last_row_index_0based": 579,
+            "first_elapsed_s": 11.300162862986326,
+            "last_elapsed_s": 11.580177485011518,
+            "observed_first_to_last_span_s": 0.2800146220251918,
+            "count": 15,
+            "nominal_50Hz_sample_support_s": 0.3,
+            "largest_gap_between_samples_s": 0.020121675916016102
+          }
+        },
+        "0.25": {
+          "total_exceeding_samples": 12,
+          "event_episode": {
+            "first_row_index_0based": 566,
+            "last_row_index_0based": 575,
+            "first_elapsed_s": 11.320158367976546,
+            "last_elapsed_s": 11.500177148729563,
+            "observed_first_to_last_span_s": 0.18001878075301647,
+            "count": 10,
+            "nominal_50Hz_sample_support_s": 0.2,
+            "largest_gap_between_samples_s": 0.020121675916016102
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 566,
+            "last_row_index_0based": 575,
+            "first_elapsed_s": 11.320158367976546,
+            "last_elapsed_s": 11.500177148729563,
+            "observed_first_to_last_span_s": 0.18001878075301647,
+            "count": 10,
+            "nominal_50Hz_sample_support_s": 0.2,
+            "largest_gap_between_samples_s": 0.020121675916016102
+          }
+        },
+        "0.5": {
+          "total_exceeding_samples": 8,
+          "event_episode": {
+            "first_row_index_0based": 567,
+            "last_row_index_0based": 574,
+            "first_elapsed_s": 11.340280043892562,
+            "last_elapsed_s": 11.480179789941758,
+            "observed_first_to_last_span_s": 0.13989974604919553,
+            "count": 8,
+            "nominal_50Hz_sample_support_s": 0.16,
+            "largest_gap_between_samples_s": 0.02002906007692218
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 567,
+            "last_row_index_0based": 574,
+            "first_elapsed_s": 11.340280043892562,
+            "last_elapsed_s": 11.480179789941758,
+            "observed_first_to_last_span_s": 0.13989974604919553,
+            "count": 8,
+            "nominal_50Hz_sample_support_s": 0.16,
+            "largest_gap_between_samples_s": 0.02002906007692218
+          }
+        },
+        "0.9": {
+          "total_exceeding_samples": 3,
+          "event_episode": null,
+          "longest_by_count": {
+            "first_row_index_0based": 570,
+            "last_row_index_0based": 572,
+            "first_elapsed_s": 11.400189141742885,
+            "last_elapsed_s": 11.44017526274547,
+            "observed_first_to_last_span_s": 0.039986121002584696,
+            "count": 3,
+            "nominal_50Hz_sample_support_s": 0.06,
+            "largest_gap_between_samples_s": 0.02000355115160346
+          }
+        }
+      },
+      "command_crc": 533422477,
+      "send_call_before_s": 2191470.408168156,
+      "send_call_after_s": 2191470.408238651,
+      "nearest_physics_record": {
+        "physics_apply_at": 2191470.408354552,
+        "physics_sample_at": 2191470.408603297,
+        "elapsed_s": 11.462450814899057,
+        "sim_time_s": 13.610000000000728,
+        "command_crc": 168812565,
+        "applied_command_rx_at": 2191470.388710669,
+        "command_age_s": 0.01964388322085142,
+        "support": false,
+        "target_rad": 0.5033391714096069,
+        "actual_before_step_q_rad": -0.48425285234802845,
+        "actual_before_step_dq_rad_s": -0.03819403940153644,
+        "kp": 20.0,
+        "kd": 0.20000000298023224,
+        "recorded_pd_request_Nm": 19.75947928314684,
+        "recorded_clipped_ctrl_Nm": 19.75947928314684,
+        "actuator_force_after_step_Nm": 19.75947928314684,
+        "height_after_step_m": 0.7391939039251052,
+        "contact_force_after_step_N": {
+          "left": 182.42218692819029,
+          "right": 299.8309040662327
+        },
+        "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+        "physics_minus_control_input_time_s": 0.0022774310782551765,
+        "recorded_crc_matches": false
+      },
+      "first_matching_payload_physics_record": {
+        "physics_apply_at": 2191470.428328025,
+        "physics_sample_at": 2191470.428582772,
+        "elapsed_s": 11.48242428805679,
+        "sim_time_s": 13.63000000000073,
+        "command_crc": 533422477,
+        "applied_command_rx_at": 2191470.408718698,
+        "command_age_s": 0.0196093269623816,
+        "support": false,
+        "target_rad": 0.3033391833305359,
+        "actual_before_step_q_rad": -0.46674479841515254,
+        "actual_before_step_dq_rad_s": 1.40920948037535,
+        "kp": 20.0,
+        "kd": 0.20000000298023224,
+        "recorded_pd_request_Nm": 15.119837734638926,
+        "recorded_clipped_ctrl_Nm": 15.119837734638926,
+        "actuator_force_after_step_Nm": 15.119837734638926,
+        "height_after_step_m": 0.736000711667488,
+        "contact_force_after_step_N": {
+          "left": 146.59946058276097,
+          "right": 363.57142593467864
+        },
+        "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+        "physics_minus_control_input_time_s": 0.022250904235988855,
+        "physics_minus_send_call_before_s": 0.020159868989139795,
+        "association_scope": "First sampled row after send-call start (within250ms) with equal target/PD and CRC when available. Repeated payloads cannot establish unique packet occurrence. Not a one-way transport latency."
+      }
+    },
+    "maximum_tracking_error": {
+      "row_index_0based": 572,
+      "source_line": 1720,
+      "source_cycle_index": 573,
+      "elapsed_s": 11.44017526274547,
+      "absolute_time_s": 2191470.386079,
+      "phase": "ACTIVE",
+      "joint_index_0based": 4,
+      "joint_name": "left_ankle_pitch_joint",
+      "metric": "tracking_error",
+      "signed_value_rad": 0.9827867137352942,
+      "abs_value_rad": 0.9827867137352942,
+      "target_rad": 0.5033391999165534,
+      "previous_command_target_rad": 0.47964129981895076,
+      "actual_control_input_q_rad": -0.47944751381874084,
+      "actual_control_input_dq_rad_s": -0.36633870005607605,
+      "raw_policy_target_rad": 0.7332785606384278,
+      "raw_onnx_action_axis": 3.733114242553711,
+      "ik_reference14_rad": [
+        0.3615476721600145,
+        0.061732422511947015,
+        0.05423594388076934,
+        -0.26845628692271595,
+        0.0,
+        0.0,
+        0.0,
+        0.36155149152778554,
+        -0.0617302232898481,
+        -0.0542635934460794,
+        -0.26845857568535414,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kp": 20.0,
+      "kd": 0.2,
+      "takeover_pending": true,
+      "takeover_steps": 18,
+      "actual_pd_torque_at_control_input": null,
+      "actual_pd_torque_scope": "Unavailable at controller-input sampling time; see separately timestamped physics data. No tau_est substitution.",
+      "threshold_error_samples": {
+        "0.1": {
+          "total_exceeding_samples": 16,
+          "event_episode": {
+            "first_row_index_0based": 565,
+            "last_row_index_0based": 579,
+            "first_elapsed_s": 11.300162862986326,
+            "last_elapsed_s": 11.580177485011518,
+            "observed_first_to_last_span_s": 0.2800146220251918,
+            "count": 15,
+            "nominal_50Hz_sample_support_s": 0.3,
+            "largest_gap_between_samples_s": 0.020121675916016102
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 565,
+            "last_row_index_0based": 579,
+            "first_elapsed_s": 11.300162862986326,
+            "last_elapsed_s": 11.580177485011518,
+            "observed_first_to_last_span_s": 0.2800146220251918,
+            "count": 15,
+            "nominal_50Hz_sample_support_s": 0.3,
+            "largest_gap_between_samples_s": 0.020121675916016102
+          }
+        },
+        "0.25": {
+          "total_exceeding_samples": 12,
+          "event_episode": {
+            "first_row_index_0based": 566,
+            "last_row_index_0based": 575,
+            "first_elapsed_s": 11.320158367976546,
+            "last_elapsed_s": 11.500177148729563,
+            "observed_first_to_last_span_s": 0.18001878075301647,
+            "count": 10,
+            "nominal_50Hz_sample_support_s": 0.2,
+            "largest_gap_between_samples_s": 0.020121675916016102
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 566,
+            "last_row_index_0based": 575,
+            "first_elapsed_s": 11.320158367976546,
+            "last_elapsed_s": 11.500177148729563,
+            "observed_first_to_last_span_s": 0.18001878075301647,
+            "count": 10,
+            "nominal_50Hz_sample_support_s": 0.2,
+            "largest_gap_between_samples_s": 0.020121675916016102
+          }
+        },
+        "0.5": {
+          "total_exceeding_samples": 8,
+          "event_episode": {
+            "first_row_index_0based": 567,
+            "last_row_index_0based": 574,
+            "first_elapsed_s": 11.340280043892562,
+            "last_elapsed_s": 11.480179789941758,
+            "observed_first_to_last_span_s": 0.13989974604919553,
+            "count": 8,
+            "nominal_50Hz_sample_support_s": 0.16,
+            "largest_gap_between_samples_s": 0.02002906007692218
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 567,
+            "last_row_index_0based": 574,
+            "first_elapsed_s": 11.340280043892562,
+            "last_elapsed_s": 11.480179789941758,
+            "observed_first_to_last_span_s": 0.13989974604919553,
+            "count": 8,
+            "nominal_50Hz_sample_support_s": 0.16,
+            "largest_gap_between_samples_s": 0.02002906007692218
+          }
+        },
+        "0.9": {
+          "total_exceeding_samples": 3,
+          "event_episode": {
+            "first_row_index_0based": 570,
+            "last_row_index_0based": 572,
+            "first_elapsed_s": 11.400189141742885,
+            "last_elapsed_s": 11.44017526274547,
+            "observed_first_to_last_span_s": 0.039986121002584696,
+            "count": 3,
+            "nominal_50Hz_sample_support_s": 0.06,
+            "largest_gap_between_samples_s": 0.02000355115160346
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 570,
+            "last_row_index_0based": 572,
+            "first_elapsed_s": 11.400189141742885,
+            "last_elapsed_s": 11.44017526274547,
+            "observed_first_to_last_span_s": 0.039986121002584696,
+            "count": 3,
+            "nominal_50Hz_sample_support_s": 0.06,
+            "largest_gap_between_samples_s": 0.02000355115160346
+          }
+        }
+      },
+      "command_crc": 168812565,
+      "send_call_before_s": 2191470.388184854,
+      "send_call_after_s": 2191470.388257122,
+      "nearest_physics_record": {
+        "physics_apply_at": 2191470.388347775,
+        "physics_sample_at": 2191470.388597342,
+        "elapsed_s": 11.442444038111717,
+        "sim_time_s": 13.590000000000725,
+        "command_crc": 425285524,
+        "applied_command_rx_at": 2191470.36898054,
+        "command_age_s": 0.019367235247045755,
+        "support": false,
+        "target_rad": 0.47964128851890564,
+        "actual_before_step_q_rad": -0.4812168027134094,
+        "actual_before_step_dq_rad_s": -0.353857105151564,
+        "kp": 20.0,
+        "kd": 0.20000000298023224,
+        "recorded_pd_request_Nm": 19.28793324673119,
+        "recorded_clipped_ctrl_Nm": 19.28793324673119,
+        "actuator_force_after_step_Nm": 19.28793324673119,
+        "height_after_step_m": 0.7427726822570837,
+        "contact_force_after_step_N": {
+          "left": 205.970778102039,
+          "right": 0.0
+        },
+        "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+        "physics_minus_control_input_time_s": 0.0022687753662467003,
+        "recorded_crc_matches": false
+      },
+      "first_matching_payload_physics_record": {
+        "physics_apply_at": 2191470.408354552,
+        "physics_sample_at": 2191470.408603297,
+        "elapsed_s": 11.462450814899057,
+        "sim_time_s": 13.610000000000728,
+        "command_crc": 168812565,
+        "applied_command_rx_at": 2191470.388710669,
+        "command_age_s": 0.01964388322085142,
+        "support": false,
+        "target_rad": 0.5033391714096069,
+        "actual_before_step_q_rad": -0.48425285234802845,
+        "actual_before_step_dq_rad_s": -0.03819403940153644,
+        "kp": 20.0,
+        "kd": 0.20000000298023224,
+        "recorded_pd_request_Nm": 19.75947928314684,
+        "recorded_clipped_ctrl_Nm": 19.75947928314684,
+        "actuator_force_after_step_Nm": 19.75947928314684,
+        "height_after_step_m": 0.7391939039251052,
+        "contact_force_after_step_N": {
+          "left": 182.42218692819029,
+          "right": 299.8309040662327
+        },
+        "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+        "physics_minus_control_input_time_s": 0.02227555215358734,
+        "physics_minus_send_call_before_s": 0.020169698167592287,
+        "association_scope": "First sampled row after send-call start (within250ms) with equal target/PD and CRC when available. Repeated payloads cannot establish unique packet occurrence. Not a one-way transport latency."
+      }
+    }
+  },
+  "common_pre_pause_window": {
+    "name": "ACTIVE and 11.6 <= elapsed < 30.0",
+    "command_rows": 920,
+    "actual_input_q_rows": 920,
+    "maximum_target_step": {
+      "row_index_0based": 962,
+      "source_line": 2890,
+      "source_cycle_index": 963,
+      "elapsed_s": 19.24018976278603,
+      "absolute_time_s": 2191478.1860935,
+      "phase": "ACTIVE",
+      "joint_index_0based": 3,
+      "joint_name": "left_knee_joint",
+      "metric": "target_step",
+      "signed_value_rad": 0.4354560375213623,
+      "abs_value_rad": 0.4354560375213623,
+      "target_rad": 0.9780553460121155,
+      "previous_command_target_rad": 0.5425993084907532,
+      "actual_control_input_q_rad": 0.6116679310798645,
+      "actual_control_input_dq_rad_s": -0.3715425431728363,
+      "raw_policy_target_rad": 0.9780553460121155,
+      "raw_onnx_action_axis": 2.712221384048462,
+      "ik_reference14_rad": [
+        0.3615476721600145,
+        0.061732422511947015,
+        0.05423594388076934,
+        -0.26845628692271595,
+        0.0,
+        0.0,
+        0.0,
+        0.36155149152778554,
+        -0.0617302232898481,
+        -0.0542635934460794,
+        -0.26845857568535414,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kp": 200.0,
+      "kd": 5.0,
+      "takeover_pending": false,
+      "takeover_steps": 23,
+      "actual_pd_torque_at_control_input": null,
+      "actual_pd_torque_scope": "Unavailable at controller-input sampling time; see separately timestamped physics data. No tau_est substitution.",
+      "threshold_error_samples": {
+        "0.1": {
+          "total_exceeding_samples": 649,
+          "event_episode": {
+            "first_row_index_0based": 962,
+            "last_row_index_0based": 965,
+            "first_elapsed_s": 19.24018976278603,
+            "last_elapsed_s": 19.30018125474453,
+            "observed_first_to_last_span_s": 0.059991491958498955,
+            "count": 4,
+            "nominal_50Hz_sample_support_s": 0.08,
+            "largest_gap_between_samples_s": 0.020123831927776337
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 581,
+            "last_row_index_0based": 661,
+            "first_elapsed_s": 11.620250451844186,
+            "last_elapsed_s": 13.220189253799617,
+            "observed_first_to_last_span_s": 1.5999388019554317,
+            "count": 81,
+            "nominal_50Hz_sample_support_s": 1.62,
+            "largest_gap_between_samples_s": 0.020160311367362738
+          }
+        },
+        "0.25": {
+          "total_exceeding_samples": 136,
+          "event_episode": {
+            "first_row_index_0based": 962,
+            "last_row_index_0based": 964,
+            "first_elapsed_s": 19.24018976278603,
+            "last_elapsed_s": 19.280176338739693,
+            "observed_first_to_last_span_s": 0.039986575953662395,
+            "count": 3,
+            "nominal_50Hz_sample_support_s": 0.06,
+            "largest_gap_between_samples_s": 0.020123831927776337
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 712,
+            "last_row_index_0based": 715,
+            "first_elapsed_s": 14.24018188007176,
+            "last_elapsed_s": 14.30036449385807,
+            "observed_first_to_last_span_s": 0.06018261378630996,
+            "count": 4,
+            "nominal_50Hz_sample_support_s": 0.08,
+            "largest_gap_between_samples_s": 0.020121037028729916
+          }
+        },
+        "0.5": {
+          "total_exceeding_samples": 0,
+          "event_episode": null,
+          "longest_by_count": null
+        },
+        "0.9": {
+          "total_exceeding_samples": 0,
+          "event_episode": null,
+          "longest_by_count": null
+        }
+      },
+      "command_crc": 2473915325,
+      "send_call_before_s": 2191478.188163775,
+      "send_call_after_s": 2191478.188242456,
+      "nearest_physics_record": {
+        "physics_apply_at": 2191478.188492243,
+        "physics_sample_at": 2191478.188740006,
+        "elapsed_s": 19.24258850608021,
+        "sim_time_s": 21.39000000000003,
+        "command_crc": 2226443973,
+        "applied_command_rx_at": 2191478.168447261,
+        "command_age_s": 0.020044981967657804,
+        "support": false,
+        "target_rad": 0.5425993204116821,
+        "actual_before_step_q_rad": 0.6104339578435019,
+        "actual_before_step_dq_rad_s": -0.24679167154043768,
+        "kp": 200.0,
+        "kd": 5.0,
+        "recorded_pd_request_Nm": -12.332969128661755,
+        "recorded_clipped_ctrl_Nm": -12.332969128661755,
+        "actuator_force_after_step_Nm": -12.332969128661755,
+        "height_after_step_m": 0.7525530338757047,
+        "contact_force_after_step_N": {
+          "left": 193.69156778335943,
+          "right": 0.0
+        },
+        "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+        "physics_minus_control_input_time_s": 0.0023987432941794395,
+        "recorded_crc_matches": false
+      },
+      "first_matching_payload_physics_record": {
+        "physics_apply_at": 2191478.208542155,
+        "physics_sample_at": 2191478.20876977,
+        "elapsed_s": 19.262638418003917,
+        "sim_time_s": 21.410000000000025,
+        "command_crc": 2473915325,
+        "applied_command_rx_at": 2191478.188877379,
+        "command_age_s": 0.019664776045829058,
+        "support": false,
+        "target_rad": 0.9780553579330444,
+        "actual_before_step_q_rad": 0.7329701207896063,
+        "actual_before_step_dq_rad_s": 8.913064753108763,
+        "kp": 200.0,
+        "kd": 5.0,
+        "recorded_pd_request_Nm": 4.451723663143802,
+        "recorded_clipped_ctrl_Nm": 4.451723663143802,
+        "actuator_force_after_step_Nm": 4.451723663143802,
+        "height_after_step_m": 0.7481703485216568,
+        "contact_force_after_step_N": {
+          "left": 0.0,
+          "right": 563.7460894290738
+        },
+        "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+        "physics_minus_control_input_time_s": 0.02244865521788597,
+        "physics_minus_send_call_before_s": 0.020378380082547665,
+        "association_scope": "First sampled row after send-call start (within250ms) with equal target/PD and CRC when available. Repeated payloads cannot establish unique packet occurrence. Not a one-way transport latency."
+      }
+    },
+    "maximum_tracking_error": {
+      "row_index_0based": 723,
+      "source_line": 2173,
+      "source_cycle_index": 724,
+      "elapsed_s": 14.460148779675364,
+      "absolute_time_s": 2191473.406052517,
+      "phase": "ACTIVE",
+      "joint_index_0based": 4,
+      "joint_name": "left_ankle_pitch_joint",
+      "metric": "tracking_error",
+      "signed_value_rad": -0.542683345079422,
+      "abs_value_rad": 0.542683345079422,
+      "target_rad": -0.7777656435966491,
+      "previous_command_target_rad": -0.7486228466033935,
+      "actual_control_input_q_rad": -0.23508229851722717,
+      "actual_control_input_dq_rad_s": 0.2778379023075104,
+      "raw_policy_target_rad": -0.7777656435966491,
+      "raw_onnx_action_axis": -2.3110625743865967,
+      "ik_reference14_rad": [
+        0.3615476721600145,
+        0.061732422511947015,
+        0.05423594388076934,
+        -0.26845628692271595,
+        0.0,
+        0.0,
+        0.0,
+        0.36155149152778565,
+        -0.061730223289848105,
+        -0.054263593446079395,
+        -0.26845857568535414,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kp": 20.0,
+      "kd": 0.2,
+      "takeover_pending": false,
+      "takeover_steps": 23,
+      "actual_pd_torque_at_control_input": null,
+      "actual_pd_torque_scope": "Unavailable at controller-input sampling time; see separately timestamped physics data. No tau_est substitution.",
+      "threshold_error_samples": {
+        "0.1": {
+          "total_exceeding_samples": 551,
+          "event_episode": {
+            "first_row_index_0based": 713,
+            "last_row_index_0based": 729,
+            "first_elapsed_s": 14.26030291710049,
+            "last_elapsed_s": 14.580157194752246,
+            "observed_first_to_last_span_s": 0.319854277651757,
+            "count": 17,
+            "nominal_50Hz_sample_support_s": 0.34,
+            "largest_gap_between_samples_s": 0.02007169183343649
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 580,
+            "last_row_index_0based": 701,
+            "first_elapsed_s": 11.60017480282113,
+            "last_elapsed_s": 14.020151239819825,
+            "observed_first_to_last_span_s": 2.419976436998695,
+            "count": 122,
+            "nominal_50Hz_sample_support_s": 2.44,
+            "largest_gap_between_samples_s": 0.020181582309305668
+          }
+        },
+        "0.25": {
+          "total_exceeding_samples": 146,
+          "event_episode": {
+            "first_row_index_0based": 714,
+            "last_row_index_0based": 725,
+            "first_elapsed_s": 14.280372563749552,
+            "last_elapsed_s": 14.500148748978972,
+            "observed_first_to_last_span_s": 0.21977618522942066,
+            "count": 12,
+            "nominal_50Hz_sample_support_s": 0.24,
+            "largest_gap_between_samples_s": 0.02007169183343649
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 601,
+            "last_row_index_0based": 622,
+            "first_elapsed_s": 12.02025107992813,
+            "last_elapsed_s": 12.440184739883989,
+            "observed_first_to_last_span_s": 0.4199336599558592,
+            "count": 22,
+            "nominal_50Hz_sample_support_s": 0.44,
+            "largest_gap_between_samples_s": 0.020160311367362738
+          }
+        },
+        "0.5": {
+          "total_exceeding_samples": 3,
+          "event_episode": {
+            "first_row_index_0based": 722,
+            "last_row_index_0based": 724,
+            "first_elapsed_s": 14.44017273094505,
+            "last_elapsed_s": 14.480188270099461,
+            "observed_first_to_last_span_s": 0.04001553915441036,
+            "count": 3,
+            "nominal_50Hz_sample_support_s": 0.06,
+            "largest_gap_between_samples_s": 0.020039490424096584
+          },
+          "longest_by_count": {
+            "first_row_index_0based": 722,
+            "last_row_index_0based": 724,
+            "first_elapsed_s": 14.44017273094505,
+            "last_elapsed_s": 14.480188270099461,
+            "observed_first_to_last_span_s": 0.04001553915441036,
+            "count": 3,
+            "nominal_50Hz_sample_support_s": 0.06,
+            "largest_gap_between_samples_s": 0.020039490424096584
+          }
+        },
+        "0.9": {
+          "total_exceeding_samples": 0,
+          "event_episode": null,
+          "longest_by_count": null
+        }
+      },
+      "command_crc": 2424540649,
+      "send_call_before_s": 2191473.408030266,
+      "send_call_after_s": 2191473.40810061,
+      "nearest_physics_record": {
+        "physics_apply_at": 2191473.408345408,
+        "physics_sample_at": 2191473.408591859,
+        "elapsed_s": 14.462441670708358,
+        "sim_time_s": 16.61000000000098,
+        "command_crc": 501448583,
+        "applied_command_rx_at": 2191473.388673741,
+        "command_age_s": 0.019671666901558638,
+        "support": false,
+        "target_rad": -0.7486228346824646,
+        "actual_before_step_q_rad": -0.2336317589799586,
+        "actual_before_step_dq_rad_s": 0.2901074100425458,
+        "kp": 20.0,
+        "kd": 0.20000000298023224,
+        "recorded_pd_request_Nm": -10.357842996923216,
+        "recorded_clipped_ctrl_Nm": -10.357842996923216,
+        "actuator_force_after_step_Nm": -10.357842996923216,
+        "height_after_step_m": 0.7516760405232712,
+        "contact_force_after_step_N": {
+          "left": 310.0475671451168,
+          "right": 0.0
+        },
+        "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+        "physics_minus_control_input_time_s": 0.0022928910329937935,
+        "recorded_crc_matches": false
+      },
+      "first_matching_payload_physics_record": {
+        "physics_apply_at": 2191473.428989483,
+        "physics_sample_at": 2191473.429132086,
+        "elapsed_s": 14.483085745945573,
+        "sim_time_s": 16.630000000000976,
+        "command_crc": 2424540649,
+        "applied_command_rx_at": 2191473.408689145,
+        "command_age_s": 0.02030033804476261,
+        "support": false,
+        "target_rad": -0.7777656316757202,
+        "actual_before_step_q_rad": -0.22648740906245135,
+        "actual_before_step_dq_rad_s": 0.41425949941255724,
+        "kp": 20.0,
+        "kd": 0.20000000298023224,
+        "recorded_pd_request_Nm": -11.108416353382479,
+        "recorded_clipped_ctrl_Nm": -11.108416353382479,
+        "actuator_force_after_step_Nm": -11.108416353382479,
+        "height_after_step_m": 0.7518043667909647,
+        "contact_force_after_step_N": {
+          "left": 320.35923192018316,
+          "right": 0.0
+        },
+        "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+        "physics_minus_control_input_time_s": 0.02293696627020836,
+        "physics_minus_send_call_before_s": 0.020959217101335526,
+        "association_scope": "First sampled row after send-call start (within250ms) with equal target/PD and CRC when available. Repeated payloads cannot establish unique packet occurrence. Not a one-way transport latency."
+      }
+    },
+    "scope_note": "Time window only; special scenarios include intended height/waist/hand changes, so this is not necessarily constant-command steady state."
+  },
+  "active_episodes": [
+    {
+      "first_active_elapsed_s": 11.100206938106567,
+      "first_active_step": {
+        "row_index_0based": 555,
+        "source_line": 1669,
+        "source_cycle_index": 556,
+        "elapsed_s": 11.100206938106567,
+        "absolute_time_s": 2191470.046110675,
+        "phase": "ACTIVE",
+        "joint_index_0based": 20,
+        "joint_name": "left_wrist_pitch_joint",
+        "metric": "target_step",
+        "signed_value_rad": -0.008868245542049409,
+        "abs_value_rad": 0.008868245542049409,
+        "target_rad": -0.008868245542049409,
+        "previous_command_target_rad": 0.0,
+        "actual_control_input_q_rad": 8.609400085207719e-14,
+        "actual_control_input_dq_rad_s": -2.906543752965833e-14,
+        "raw_policy_target_rad": -1.2232062816619873,
+        "raw_onnx_action_axis": -4.892825126647949,
+        "ik_reference14_rad": [
+          0.3615476721600145,
+          0.061732422511947015,
+          0.05423594388076934,
+          -0.26845628692271595,
+          0.0,
+          0.0,
+          0.0,
+          0.36155149152778565,
+          -0.061730223289848105,
+          -0.054263593446079395,
+          -0.26845857568535414,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "kp": 4.0,
+        "kd": 0.2,
+        "takeover_pending": true,
+        "takeover_steps": 1,
+        "actual_pd_torque_at_control_input": null,
+        "actual_pd_torque_scope": "Unavailable at controller-input sampling time; see separately timestamped physics data. No tau_est substitution.",
+        "threshold_error_samples": {
+          "0.1": {
+            "total_exceeding_samples": 0,
+            "event_episode": null,
+            "longest_by_count": null
+          },
+          "0.25": {
+            "total_exceeding_samples": 0,
+            "event_episode": null,
+            "longest_by_count": null
+          },
+          "0.5": {
+            "total_exceeding_samples": 0,
+            "event_episode": null,
+            "longest_by_count": null
+          },
+          "0.9": {
+            "total_exceeding_samples": 0,
+            "event_episode": null,
+            "longest_by_count": null
+          }
+        },
+        "command_crc": 3188000965,
+        "send_call_before_s": 2191470.048114955,
+        "send_call_after_s": 2191470.048184237,
+        "nearest_physics_record": {
+          "physics_apply_at": 2191470.048352348,
+          "physics_sample_at": 2191470.048602246,
+          "elapsed_s": 11.10244861105457,
+          "sim_time_s": 13.250000000000671,
+          "command_crc": 3485030339,
+          "applied_command_rx_at": 2191470.028666044,
+          "command_age_s": 0.019686304032802582,
+          "support": false,
+          "target_rad": 0.0,
+          "actual_before_step_q_rad": 8.594911481070418e-14,
+          "actual_before_step_dq_rad_s": -2.897675662912645e-14,
+          "kp": 4.0,
+          "kd": 0.20000000298023224,
+          "recorded_pd_request_Nm": -3.3800110783063396e-13,
+          "recorded_clipped_ctrl_Nm": -3.3800110783063396e-13,
+          "actuator_force_after_step_Nm": -3.3800110783063396e-13,
+          "height_after_step_m": 0.7897547500000001,
+          "contact_force_after_step_N": {
+            "left": 0.0,
+            "right": 0.0
+          },
+          "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+          "physics_minus_control_input_time_s": 0.0022416729480028152,
+          "recorded_crc_matches": false
+        },
+        "first_matching_payload_physics_record": {
+          "physics_apply_at": 2191470.068347262,
+          "physics_sample_at": 2191470.06859709,
+          "elapsed_s": 11.122443525120616,
+          "sim_time_s": 13.270000000000675,
+          "command_crc": 3188000965,
+          "applied_command_rx_at": 2191470.048548323,
+          "command_age_s": 0.019798939116299152,
+          "support": false,
+          "target_rad": -0.008868245407938957,
+          "actual_before_step_q_rad": -3.3446921901753346e-05,
+          "actual_before_step_dq_rad_s": -0.0027217175994897775,
+          "kp": 4.0,
+          "kd": 0.20000000298023224,
+          "recorded_pd_request_Nm": -0.03479485041613951,
+          "recorded_clipped_ctrl_Nm": -0.03479485041613951,
+          "actuator_force_after_step_Nm": -0.03479485041613951,
+          "height_after_step_m": 0.7863123103802853,
+          "contact_force_after_step_N": {
+            "left": 0.0,
+            "right": 0.0
+          },
+          "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+          "physics_minus_control_input_time_s": 0.02223658701404929,
+          "physics_minus_send_call_before_s": 0.020232307258993387,
+          "association_scope": "First sampled row after send-call start (within250ms) with equal target/PD and CRC when available. Repeated payloads cannot establish unique packet occurrence. Not a one-way transport latency."
+        }
+      },
+      "first_active_tracking_error": {
+        "row_index_0based": 555,
+        "source_line": 1669,
+        "source_cycle_index": 556,
+        "elapsed_s": 11.100206938106567,
+        "absolute_time_s": 2191470.046110675,
+        "phase": "ACTIVE",
+        "joint_index_0based": 20,
+        "joint_name": "left_wrist_pitch_joint",
+        "metric": "tracking_error",
+        "signed_value_rad": -0.008868245542135503,
+        "abs_value_rad": 0.008868245542135503,
+        "target_rad": -0.008868245542049409,
+        "previous_command_target_rad": 0.0,
+        "actual_control_input_q_rad": 8.609400085207719e-14,
+        "actual_control_input_dq_rad_s": -2.906543752965833e-14,
+        "raw_policy_target_rad": -1.2232062816619873,
+        "raw_onnx_action_axis": -4.892825126647949,
+        "ik_reference14_rad": [
+          0.3615476721600145,
+          0.061732422511947015,
+          0.05423594388076934,
+          -0.26845628692271595,
+          0.0,
+          0.0,
+          0.0,
+          0.36155149152778565,
+          -0.061730223289848105,
+          -0.054263593446079395,
+          -0.26845857568535414,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "kp": 4.0,
+        "kd": 0.2,
+        "takeover_pending": true,
+        "takeover_steps": 1,
+        "actual_pd_torque_at_control_input": null,
+        "actual_pd_torque_scope": "Unavailable at controller-input sampling time; see separately timestamped physics data. No tau_est substitution.",
+        "threshold_error_samples": {
+          "0.1": {
+            "total_exceeding_samples": 0,
+            "event_episode": null,
+            "longest_by_count": null
+          },
+          "0.25": {
+            "total_exceeding_samples": 0,
+            "event_episode": null,
+            "longest_by_count": null
+          },
+          "0.5": {
+            "total_exceeding_samples": 0,
+            "event_episode": null,
+            "longest_by_count": null
+          },
+          "0.9": {
+            "total_exceeding_samples": 0,
+            "event_episode": null,
+            "longest_by_count": null
+          }
+        },
+        "command_crc": 3188000965,
+        "send_call_before_s": 2191470.048114955,
+        "send_call_after_s": 2191470.048184237,
+        "nearest_physics_record": {
+          "physics_apply_at": 2191470.048352348,
+          "physics_sample_at": 2191470.048602246,
+          "elapsed_s": 11.10244861105457,
+          "sim_time_s": 13.250000000000671,
+          "command_crc": 3485030339,
+          "applied_command_rx_at": 2191470.028666044,
+          "command_age_s": 0.019686304032802582,
+          "support": false,
+          "target_rad": 0.0,
+          "actual_before_step_q_rad": 8.594911481070418e-14,
+          "actual_before_step_dq_rad_s": -2.897675662912645e-14,
+          "kp": 4.0,
+          "kd": 0.20000000298023224,
+          "recorded_pd_request_Nm": -3.3800110783063396e-13,
+          "recorded_clipped_ctrl_Nm": -3.3800110783063396e-13,
+          "actuator_force_after_step_Nm": -3.3800110783063396e-13,
+          "height_after_step_m": 0.7897547500000001,
+          "contact_force_after_step_N": {
+            "left": 0.0,
+            "right": 0.0
+          },
+          "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+          "physics_minus_control_input_time_s": 0.0022416729480028152,
+          "recorded_crc_matches": false
+        },
+        "first_matching_payload_physics_record": {
+          "physics_apply_at": 2191470.068347262,
+          "physics_sample_at": 2191470.06859709,
+          "elapsed_s": 11.122443525120616,
+          "sim_time_s": 13.270000000000675,
+          "command_crc": 3188000965,
+          "applied_command_rx_at": 2191470.048548323,
+          "command_age_s": 0.019798939116299152,
+          "support": false,
+          "target_rad": -0.008868245407938957,
+          "actual_before_step_q_rad": -3.3446921901753346e-05,
+          "actual_before_step_dq_rad_s": -0.0027217175994897775,
+          "kp": 4.0,
+          "kd": 0.20000000298023224,
+          "recorded_pd_request_Nm": -0.03479485041613951,
+          "recorded_clipped_ctrl_Nm": -0.03479485041613951,
+          "actuator_force_after_step_Nm": -0.03479485041613951,
+          "height_after_step_m": 0.7863123103802853,
+          "contact_force_after_step_N": {
+            "left": 0.0,
+            "right": 0.0
+          },
+          "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+          "physics_minus_control_input_time_s": 0.02223658701404929,
+          "physics_minus_send_call_before_s": 0.020232307258993387,
+          "association_scope": "First sampled row after send-call start (within250ms) with equal target/PD and CRC when available. Repeated payloads cannot establish unique packet occurrence. Not a one-way transport latency."
+        }
+      },
+      "first_500ms": {
+        "name": "first ACTIVE start <= elapsed < start+0.5",
+        "command_rows": 26,
+        "actual_input_q_rows": 26,
+        "maximum_target_step": {
+          "row_index_0based": 573,
+          "source_line": 1723,
+          "source_cycle_index": 574,
+          "elapsed_s": 11.460173383820802,
+          "absolute_time_s": 2191470.406077121,
+          "phase": "ACTIVE",
+          "joint_index_0based": 4,
+          "joint_name": "left_ankle_pitch_joint",
+          "metric": "target_step",
+          "signed_value_rad": -0.20000002850694648,
+          "abs_value_rad": 0.20000002850694648,
+          "target_rad": 0.3033391714096069,
+          "previous_command_target_rad": 0.5033391999165534,
+          "actual_control_input_q_rad": -0.4840618968009949,
+          "actual_control_input_dq_rad_s": -0.06692404299974442,
+          "raw_policy_target_rad": 0.13558493852615355,
+          "raw_onnx_action_axis": 1.3423397541046143,
+          "ik_reference14_rad": [
+            0.3615476721600145,
+            0.061732422511947015,
+            0.05423594388076934,
+            -0.26845628692271595,
+            0.0,
+            0.0,
+            0.0,
+            0.36155149152778565,
+            -0.061730223289848105,
+            -0.054263593446079395,
+            -0.26845857568535414,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "kp": 20.0,
+          "kd": 0.2,
+          "takeover_pending": true,
+          "takeover_steps": 19,
+          "actual_pd_torque_at_control_input": null,
+          "actual_pd_torque_scope": "Unavailable at controller-input sampling time; see separately timestamped physics data. No tau_est substitution.",
+          "threshold_error_samples": {
+            "0.1": {
+              "total_exceeding_samples": 17,
+              "event_episode": {
+                "first_row_index_0based": 565,
+                "last_row_index_0based": 580,
+                "first_elapsed_s": 11.300162862986326,
+                "last_elapsed_s": 11.60017480282113,
+                "observed_first_to_last_span_s": 0.30001193983480334,
+                "count": 16,
+                "nominal_50Hz_sample_support_s": 0.32,
+                "largest_gap_between_samples_s": 0.020121675916016102
+              },
+              "longest_by_count": {
+                "first_row_index_0based": 565,
+                "last_row_index_0based": 580,
+                "first_elapsed_s": 11.300162862986326,
+                "last_elapsed_s": 11.60017480282113,
+                "observed_first_to_last_span_s": 0.30001193983480334,
+                "count": 16,
+                "nominal_50Hz_sample_support_s": 0.32,
+                "largest_gap_between_samples_s": 0.020121675916016102
+              }
+            },
+            "0.25": {
+              "total_exceeding_samples": 13,
+              "event_episode": {
+                "first_row_index_0based": 566,
+                "last_row_index_0based": 575,
+                "first_elapsed_s": 11.320158367976546,
+                "last_elapsed_s": 11.500177148729563,
+                "observed_first_to_last_span_s": 0.18001878075301647,
+                "count": 10,
+                "nominal_50Hz_sample_support_s": 0.2,
+                "largest_gap_between_samples_s": 0.020121675916016102
+              },
+              "longest_by_count": {
+                "first_row_index_0based": 566,
+                "last_row_index_0based": 575,
+                "first_elapsed_s": 11.320158367976546,
+                "last_elapsed_s": 11.500177148729563,
+                "observed_first_to_last_span_s": 0.18001878075301647,
+                "count": 10,
+                "nominal_50Hz_sample_support_s": 0.2,
+                "largest_gap_between_samples_s": 0.020121675916016102
+              }
+            },
+            "0.5": {
+              "total_exceeding_samples": 8,
+              "event_episode": {
+                "first_row_index_0based": 567,
+                "last_row_index_0based": 574,
+                "first_elapsed_s": 11.340280043892562,
+                "last_elapsed_s": 11.480179789941758,
+                "observed_first_to_last_span_s": 0.13989974604919553,
+                "count": 8,
+                "nominal_50Hz_sample_support_s": 0.16,
+                "largest_gap_between_samples_s": 0.02002906007692218
+              },
+              "longest_by_count": {
+                "first_row_index_0based": 567,
+                "last_row_index_0based": 574,
+                "first_elapsed_s": 11.340280043892562,
+                "last_elapsed_s": 11.480179789941758,
+                "observed_first_to_last_span_s": 0.13989974604919553,
+                "count": 8,
+                "nominal_50Hz_sample_support_s": 0.16,
+                "largest_gap_between_samples_s": 0.02002906007692218
+              }
+            },
+            "0.9": {
+              "total_exceeding_samples": 3,
+              "event_episode": null,
+              "longest_by_count": {
+                "first_row_index_0based": 570,
+                "last_row_index_0based": 572,
+                "first_elapsed_s": 11.400189141742885,
+                "last_elapsed_s": 11.44017526274547,
+                "observed_first_to_last_span_s": 0.039986121002584696,
+                "count": 3,
+                "nominal_50Hz_sample_support_s": 0.06,
+                "largest_gap_between_samples_s": 0.02000355115160346
+              }
+            }
+          },
+          "command_crc": 533422477,
+          "send_call_before_s": 2191470.408168156,
+          "send_call_after_s": 2191470.408238651,
+          "nearest_physics_record": {
+            "physics_apply_at": 2191470.408354552,
+            "physics_sample_at": 2191470.408603297,
+            "elapsed_s": 11.462450814899057,
+            "sim_time_s": 13.610000000000728,
+            "command_crc": 168812565,
+            "applied_command_rx_at": 2191470.388710669,
+            "command_age_s": 0.01964388322085142,
+            "support": false,
+            "target_rad": 0.5033391714096069,
+            "actual_before_step_q_rad": -0.48425285234802845,
+            "actual_before_step_dq_rad_s": -0.03819403940153644,
+            "kp": 20.0,
+            "kd": 0.20000000298023224,
+            "recorded_pd_request_Nm": 19.75947928314684,
+            "recorded_clipped_ctrl_Nm": 19.75947928314684,
+            "actuator_force_after_step_Nm": 19.75947928314684,
+            "height_after_step_m": 0.7391939039251052,
+            "contact_force_after_step_N": {
+              "left": 182.42218692819029,
+              "right": 299.8309040662327
+            },
+            "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+            "physics_minus_control_input_time_s": 0.0022774310782551765,
+            "recorded_crc_matches": false
+          },
+          "first_matching_payload_physics_record": {
+            "physics_apply_at": 2191470.428328025,
+            "physics_sample_at": 2191470.428582772,
+            "elapsed_s": 11.48242428805679,
+            "sim_time_s": 13.63000000000073,
+            "command_crc": 533422477,
+            "applied_command_rx_at": 2191470.408718698,
+            "command_age_s": 0.0196093269623816,
+            "support": false,
+            "target_rad": 0.3033391833305359,
+            "actual_before_step_q_rad": -0.46674479841515254,
+            "actual_before_step_dq_rad_s": 1.40920948037535,
+            "kp": 20.0,
+            "kd": 0.20000000298023224,
+            "recorded_pd_request_Nm": 15.119837734638926,
+            "recorded_clipped_ctrl_Nm": 15.119837734638926,
+            "actuator_force_after_step_Nm": 15.119837734638926,
+            "height_after_step_m": 0.736000711667488,
+            "contact_force_after_step_N": {
+              "left": 146.59946058276097,
+              "right": 363.57142593467864
+            },
+            "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+            "physics_minus_control_input_time_s": 0.022250904235988855,
+            "physics_minus_send_call_before_s": 0.020159868989139795,
+            "association_scope": "First sampled row after send-call start (within250ms) with equal target/PD and CRC when available. Repeated payloads cannot establish unique packet occurrence. Not a one-way transport latency."
+          }
+        },
+        "maximum_tracking_error": {
+          "row_index_0based": 572,
+          "source_line": 1720,
+          "source_cycle_index": 573,
+          "elapsed_s": 11.44017526274547,
+          "absolute_time_s": 2191470.386079,
+          "phase": "ACTIVE",
+          "joint_index_0based": 4,
+          "joint_name": "left_ankle_pitch_joint",
+          "metric": "tracking_error",
+          "signed_value_rad": 0.9827867137352942,
+          "abs_value_rad": 0.9827867137352942,
+          "target_rad": 0.5033391999165534,
+          "previous_command_target_rad": 0.47964129981895076,
+          "actual_control_input_q_rad": -0.47944751381874084,
+          "actual_control_input_dq_rad_s": -0.36633870005607605,
+          "raw_policy_target_rad": 0.7332785606384278,
+          "raw_onnx_action_axis": 3.733114242553711,
+          "ik_reference14_rad": [
+            0.3615476721600145,
+            0.061732422511947015,
+            0.05423594388076934,
+            -0.26845628692271595,
+            0.0,
+            0.0,
+            0.0,
+            0.36155149152778554,
+            -0.0617302232898481,
+            -0.0542635934460794,
+            -0.26845857568535414,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "kp": 20.0,
+          "kd": 0.2,
+          "takeover_pending": true,
+          "takeover_steps": 18,
+          "actual_pd_torque_at_control_input": null,
+          "actual_pd_torque_scope": "Unavailable at controller-input sampling time; see separately timestamped physics data. No tau_est substitution.",
+          "threshold_error_samples": {
+            "0.1": {
+              "total_exceeding_samples": 17,
+              "event_episode": {
+                "first_row_index_0based": 565,
+                "last_row_index_0based": 580,
+                "first_elapsed_s": 11.300162862986326,
+                "last_elapsed_s": 11.60017480282113,
+                "observed_first_to_last_span_s": 0.30001193983480334,
+                "count": 16,
+                "nominal_50Hz_sample_support_s": 0.32,
+                "largest_gap_between_samples_s": 0.020121675916016102
+              },
+              "longest_by_count": {
+                "first_row_index_0based": 565,
+                "last_row_index_0based": 580,
+                "first_elapsed_s": 11.300162862986326,
+                "last_elapsed_s": 11.60017480282113,
+                "observed_first_to_last_span_s": 0.30001193983480334,
+                "count": 16,
+                "nominal_50Hz_sample_support_s": 0.32,
+                "largest_gap_between_samples_s": 0.020121675916016102
+              }
+            },
+            "0.25": {
+              "total_exceeding_samples": 13,
+              "event_episode": {
+                "first_row_index_0based": 566,
+                "last_row_index_0based": 575,
+                "first_elapsed_s": 11.320158367976546,
+                "last_elapsed_s": 11.500177148729563,
+                "observed_first_to_last_span_s": 0.18001878075301647,
+                "count": 10,
+                "nominal_50Hz_sample_support_s": 0.2,
+                "largest_gap_between_samples_s": 0.020121675916016102
+              },
+              "longest_by_count": {
+                "first_row_index_0based": 566,
+                "last_row_index_0based": 575,
+                "first_elapsed_s": 11.320158367976546,
+                "last_elapsed_s": 11.500177148729563,
+                "observed_first_to_last_span_s": 0.18001878075301647,
+                "count": 10,
+                "nominal_50Hz_sample_support_s": 0.2,
+                "largest_gap_between_samples_s": 0.020121675916016102
+              }
+            },
+            "0.5": {
+              "total_exceeding_samples": 8,
+              "event_episode": {
+                "first_row_index_0based": 567,
+                "last_row_index_0based": 574,
+                "first_elapsed_s": 11.340280043892562,
+                "last_elapsed_s": 11.480179789941758,
+                "observed_first_to_last_span_s": 0.13989974604919553,
+                "count": 8,
+                "nominal_50Hz_sample_support_s": 0.16,
+                "largest_gap_between_samples_s": 0.02002906007692218
+              },
+              "longest_by_count": {
+                "first_row_index_0based": 567,
+                "last_row_index_0based": 574,
+                "first_elapsed_s": 11.340280043892562,
+                "last_elapsed_s": 11.480179789941758,
+                "observed_first_to_last_span_s": 0.13989974604919553,
+                "count": 8,
+                "nominal_50Hz_sample_support_s": 0.16,
+                "largest_gap_between_samples_s": 0.02002906007692218
+              }
+            },
+            "0.9": {
+              "total_exceeding_samples": 3,
+              "event_episode": {
+                "first_row_index_0based": 570,
+                "last_row_index_0based": 572,
+                "first_elapsed_s": 11.400189141742885,
+                "last_elapsed_s": 11.44017526274547,
+                "observed_first_to_last_span_s": 0.039986121002584696,
+                "count": 3,
+                "nominal_50Hz_sample_support_s": 0.06,
+                "largest_gap_between_samples_s": 0.02000355115160346
+              },
+              "longest_by_count": {
+                "first_row_index_0based": 570,
+                "last_row_index_0based": 572,
+                "first_elapsed_s": 11.400189141742885,
+                "last_elapsed_s": 11.44017526274547,
+                "observed_first_to_last_span_s": 0.039986121002584696,
+                "count": 3,
+                "nominal_50Hz_sample_support_s": 0.06,
+                "largest_gap_between_samples_s": 0.02000355115160346
+              }
+            }
+          },
+          "command_crc": 168812565,
+          "send_call_before_s": 2191470.388184854,
+          "send_call_after_s": 2191470.388257122,
+          "nearest_physics_record": {
+            "physics_apply_at": 2191470.388347775,
+            "physics_sample_at": 2191470.388597342,
+            "elapsed_s": 11.442444038111717,
+            "sim_time_s": 13.590000000000725,
+            "command_crc": 425285524,
+            "applied_command_rx_at": 2191470.36898054,
+            "command_age_s": 0.019367235247045755,
+            "support": false,
+            "target_rad": 0.47964128851890564,
+            "actual_before_step_q_rad": -0.4812168027134094,
+            "actual_before_step_dq_rad_s": -0.353857105151564,
+            "kp": 20.0,
+            "kd": 0.20000000298023224,
+            "recorded_pd_request_Nm": 19.28793324673119,
+            "recorded_clipped_ctrl_Nm": 19.28793324673119,
+            "actuator_force_after_step_Nm": 19.28793324673119,
+            "height_after_step_m": 0.7427726822570837,
+            "contact_force_after_step_N": {
+              "left": 205.970778102039,
+              "right": 0.0
+            },
+            "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+            "physics_minus_control_input_time_s": 0.0022687753662467003,
+            "recorded_crc_matches": false
+          },
+          "first_matching_payload_physics_record": {
+            "physics_apply_at": 2191470.408354552,
+            "physics_sample_at": 2191470.408603297,
+            "elapsed_s": 11.462450814899057,
+            "sim_time_s": 13.610000000000728,
+            "command_crc": 168812565,
+            "applied_command_rx_at": 2191470.388710669,
+            "command_age_s": 0.01964388322085142,
+            "support": false,
+            "target_rad": 0.5033391714096069,
+            "actual_before_step_q_rad": -0.48425285234802845,
+            "actual_before_step_dq_rad_s": -0.03819403940153644,
+            "kp": 20.0,
+            "kd": 0.20000000298023224,
+            "recorded_pd_request_Nm": 19.75947928314684,
+            "recorded_clipped_ctrl_Nm": 19.75947928314684,
+            "actuator_force_after_step_Nm": 19.75947928314684,
+            "height_after_step_m": 0.7391939039251052,
+            "contact_force_after_step_N": {
+              "left": 182.42218692819029,
+              "right": 299.8309040662327
+            },
+            "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+            "physics_minus_control_input_time_s": 0.02227555215358734,
+            "physics_minus_send_call_before_s": 0.020169698167592287,
+            "association_scope": "First sampled row after send-call start (within250ms) with equal target/PD and CRC when available. Repeated payloads cannot establish unique packet occurrence. Not a one-way transport latency."
+          }
+        }
+      },
+      "join": {
+        "status": "RECORDED_COMPLETE",
+        "elapsed_s": 11.540177115704864,
+        "elapsed_since_first_active_s": 0.4399701775982976,
+        "accepted_takeover_steps": 23,
+        "max_target_minus_joint_clipped_raw_target_rad": 5.551115123125783e-17,
+        "raw_target_match_at_1e_minus6": true,
+        "maximum_during_recorded_takeover": {
+          "name": "first ACTIVE through recorded join inclusive",
+          "command_rows": 23,
+          "actual_input_q_rows": 23,
+          "maximum_target_step": {
+            "row_index_0based": 573,
+            "source_line": 1723,
+            "source_cycle_index": 574,
+            "elapsed_s": 11.460173383820802,
+            "absolute_time_s": 2191470.406077121,
+            "phase": "ACTIVE",
+            "joint_index_0based": 4,
+            "joint_name": "left_ankle_pitch_joint",
+            "metric": "target_step",
+            "signed_value_rad": -0.20000002850694648,
+            "abs_value_rad": 0.20000002850694648,
+            "target_rad": 0.3033391714096069,
+            "previous_command_target_rad": 0.5033391999165534,
+            "actual_control_input_q_rad": -0.4840618968009949,
+            "actual_control_input_dq_rad_s": -0.06692404299974442,
+            "raw_policy_target_rad": 0.13558493852615355,
+            "raw_onnx_action_axis": 1.3423397541046143,
+            "ik_reference14_rad": [
+              0.3615476721600145,
+              0.061732422511947015,
+              0.05423594388076934,
+              -0.26845628692271595,
+              0.0,
+              0.0,
+              0.0,
+              0.36155149152778565,
+              -0.061730223289848105,
+              -0.054263593446079395,
+              -0.26845857568535414,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kp": 20.0,
+            "kd": 0.2,
+            "takeover_pending": true,
+            "takeover_steps": 19,
+            "actual_pd_torque_at_control_input": null,
+            "actual_pd_torque_scope": "Unavailable at controller-input sampling time; see separately timestamped physics data. No tau_est substitution.",
+            "threshold_error_samples": {
+              "0.1": {
+                "total_exceeding_samples": 14,
+                "event_episode": {
+                  "first_row_index_0based": 565,
+                  "last_row_index_0based": 577,
+                  "first_elapsed_s": 11.300162862986326,
+                  "last_elapsed_s": 11.540177115704864,
+                  "observed_first_to_last_span_s": 0.24001425271853805,
+                  "count": 13,
+                  "nominal_50Hz_sample_support_s": 0.26,
+                  "largest_gap_between_samples_s": 0.020121675916016102
+                },
+                "longest_by_count": {
+                  "first_row_index_0based": 565,
+                  "last_row_index_0based": 577,
+                  "first_elapsed_s": 11.300162862986326,
+                  "last_elapsed_s": 11.540177115704864,
+                  "observed_first_to_last_span_s": 0.24001425271853805,
+                  "count": 13,
+                  "nominal_50Hz_sample_support_s": 0.26,
+                  "largest_gap_between_samples_s": 0.020121675916016102
+                }
+              },
+              "0.25": {
+                "total_exceeding_samples": 10,
+                "event_episode": {
+                  "first_row_index_0based": 566,
+                  "last_row_index_0based": 575,
+                  "first_elapsed_s": 11.320158367976546,
+                  "last_elapsed_s": 11.500177148729563,
+                  "observed_first_to_last_span_s": 0.18001878075301647,
+                  "count": 10,
+                  "nominal_50Hz_sample_support_s": 0.2,
+                  "largest_gap_between_samples_s": 0.020121675916016102
+                },
+                "longest_by_count": {
+                  "first_row_index_0based": 566,
+                  "last_row_index_0based": 575,
+                  "first_elapsed_s": 11.320158367976546,
+                  "last_elapsed_s": 11.500177148729563,
+                  "observed_first_to_last_span_s": 0.18001878075301647,
+                  "count": 10,
+                  "nominal_50Hz_sample_support_s": 0.2,
+                  "largest_gap_between_samples_s": 0.020121675916016102
+                }
+              },
+              "0.5": {
+                "total_exceeding_samples": 8,
+                "event_episode": {
+                  "first_row_index_0based": 567,
+                  "last_row_index_0based": 574,
+                  "first_elapsed_s": 11.340280043892562,
+                  "last_elapsed_s": 11.480179789941758,
+                  "observed_first_to_last_span_s": 0.13989974604919553,
+                  "count": 8,
+                  "nominal_50Hz_sample_support_s": 0.16,
+                  "largest_gap_between_samples_s": 0.02002906007692218
+                },
+                "longest_by_count": {
+                  "first_row_index_0based": 567,
+                  "last_row_index_0based": 574,
+                  "first_elapsed_s": 11.340280043892562,
+                  "last_elapsed_s": 11.480179789941758,
+                  "observed_first_to_last_span_s": 0.13989974604919553,
+                  "count": 8,
+                  "nominal_50Hz_sample_support_s": 0.16,
+                  "largest_gap_between_samples_s": 0.02002906007692218
+                }
+              },
+              "0.9": {
+                "total_exceeding_samples": 3,
+                "event_episode": null,
+                "longest_by_count": {
+                  "first_row_index_0based": 570,
+                  "last_row_index_0based": 572,
+                  "first_elapsed_s": 11.400189141742885,
+                  "last_elapsed_s": 11.44017526274547,
+                  "observed_first_to_last_span_s": 0.039986121002584696,
+                  "count": 3,
+                  "nominal_50Hz_sample_support_s": 0.06,
+                  "largest_gap_between_samples_s": 0.02000355115160346
+                }
+              }
+            },
+            "command_crc": 533422477,
+            "send_call_before_s": 2191470.408168156,
+            "send_call_after_s": 2191470.408238651,
+            "nearest_physics_record": {
+              "physics_apply_at": 2191470.408354552,
+              "physics_sample_at": 2191470.408603297,
+              "elapsed_s": 11.462450814899057,
+              "sim_time_s": 13.610000000000728,
+              "command_crc": 168812565,
+              "applied_command_rx_at": 2191470.388710669,
+              "command_age_s": 0.01964388322085142,
+              "support": false,
+              "target_rad": 0.5033391714096069,
+              "actual_before_step_q_rad": -0.48425285234802845,
+              "actual_before_step_dq_rad_s": -0.03819403940153644,
+              "kp": 20.0,
+              "kd": 0.20000000298023224,
+              "recorded_pd_request_Nm": 19.75947928314684,
+              "recorded_clipped_ctrl_Nm": 19.75947928314684,
+              "actuator_force_after_step_Nm": 19.75947928314684,
+              "height_after_step_m": 0.7391939039251052,
+              "contact_force_after_step_N": {
+                "left": 182.42218692819029,
+                "right": 299.8309040662327
+              },
+              "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+              "physics_minus_control_input_time_s": 0.0022774310782551765,
+              "recorded_crc_matches": false
+            },
+            "first_matching_payload_physics_record": {
+              "physics_apply_at": 2191470.428328025,
+              "physics_sample_at": 2191470.428582772,
+              "elapsed_s": 11.48242428805679,
+              "sim_time_s": 13.63000000000073,
+              "command_crc": 533422477,
+              "applied_command_rx_at": 2191470.408718698,
+              "command_age_s": 0.0196093269623816,
+              "support": false,
+              "target_rad": 0.3033391833305359,
+              "actual_before_step_q_rad": -0.46674479841515254,
+              "actual_before_step_dq_rad_s": 1.40920948037535,
+              "kp": 20.0,
+              "kd": 0.20000000298023224,
+              "recorded_pd_request_Nm": 15.119837734638926,
+              "recorded_clipped_ctrl_Nm": 15.119837734638926,
+              "actuator_force_after_step_Nm": 15.119837734638926,
+              "height_after_step_m": 0.736000711667488,
+              "contact_force_after_step_N": {
+                "left": 146.59946058276097,
+                "right": 363.57142593467864
+              },
+              "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+              "physics_minus_control_input_time_s": 0.022250904235988855,
+              "physics_minus_send_call_before_s": 0.020159868989139795,
+              "association_scope": "First sampled row after send-call start (within250ms) with equal target/PD and CRC when available. Repeated payloads cannot establish unique packet occurrence. Not a one-way transport latency."
+            }
+          },
+          "maximum_tracking_error": {
+            "row_index_0based": 572,
+            "source_line": 1720,
+            "source_cycle_index": 573,
+            "elapsed_s": 11.44017526274547,
+            "absolute_time_s": 2191470.386079,
+            "phase": "ACTIVE",
+            "joint_index_0based": 4,
+            "joint_name": "left_ankle_pitch_joint",
+            "metric": "tracking_error",
+            "signed_value_rad": 0.9827867137352942,
+            "abs_value_rad": 0.9827867137352942,
+            "target_rad": 0.5033391999165534,
+            "previous_command_target_rad": 0.47964129981895076,
+            "actual_control_input_q_rad": -0.47944751381874084,
+            "actual_control_input_dq_rad_s": -0.36633870005607605,
+            "raw_policy_target_rad": 0.7332785606384278,
+            "raw_onnx_action_axis": 3.733114242553711,
+            "ik_reference14_rad": [
+              0.3615476721600145,
+              0.061732422511947015,
+              0.05423594388076934,
+              -0.26845628692271595,
+              0.0,
+              0.0,
+              0.0,
+              0.36155149152778554,
+              -0.0617302232898481,
+              -0.0542635934460794,
+              -0.26845857568535414,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kp": 20.0,
+            "kd": 0.2,
+            "takeover_pending": true,
+            "takeover_steps": 18,
+            "actual_pd_torque_at_control_input": null,
+            "actual_pd_torque_scope": "Unavailable at controller-input sampling time; see separately timestamped physics data. No tau_est substitution.",
+            "threshold_error_samples": {
+              "0.1": {
+                "total_exceeding_samples": 14,
+                "event_episode": {
+                  "first_row_index_0based": 565,
+                  "last_row_index_0based": 577,
+                  "first_elapsed_s": 11.300162862986326,
+                  "last_elapsed_s": 11.540177115704864,
+                  "observed_first_to_last_span_s": 0.24001425271853805,
+                  "count": 13,
+                  "nominal_50Hz_sample_support_s": 0.26,
+                  "largest_gap_between_samples_s": 0.020121675916016102
+                },
+                "longest_by_count": {
+                  "first_row_index_0based": 565,
+                  "last_row_index_0based": 577,
+                  "first_elapsed_s": 11.300162862986326,
+                  "last_elapsed_s": 11.540177115704864,
+                  "observed_first_to_last_span_s": 0.24001425271853805,
+                  "count": 13,
+                  "nominal_50Hz_sample_support_s": 0.26,
+                  "largest_gap_between_samples_s": 0.020121675916016102
+                }
+              },
+              "0.25": {
+                "total_exceeding_samples": 10,
+                "event_episode": {
+                  "first_row_index_0based": 566,
+                  "last_row_index_0based": 575,
+                  "first_elapsed_s": 11.320158367976546,
+                  "last_elapsed_s": 11.500177148729563,
+                  "observed_first_to_last_span_s": 0.18001878075301647,
+                  "count": 10,
+                  "nominal_50Hz_sample_support_s": 0.2,
+                  "largest_gap_between_samples_s": 0.020121675916016102
+                },
+                "longest_by_count": {
+                  "first_row_index_0based": 566,
+                  "last_row_index_0based": 575,
+                  "first_elapsed_s": 11.320158367976546,
+                  "last_elapsed_s": 11.500177148729563,
+                  "observed_first_to_last_span_s": 0.18001878075301647,
+                  "count": 10,
+                  "nominal_50Hz_sample_support_s": 0.2,
+                  "largest_gap_between_samples_s": 0.020121675916016102
+                }
+              },
+              "0.5": {
+                "total_exceeding_samples": 8,
+                "event_episode": {
+                  "first_row_index_0based": 567,
+                  "last_row_index_0based": 574,
+                  "first_elapsed_s": 11.340280043892562,
+                  "last_elapsed_s": 11.480179789941758,
+                  "observed_first_to_last_span_s": 0.13989974604919553,
+                  "count": 8,
+                  "nominal_50Hz_sample_support_s": 0.16,
+                  "largest_gap_between_samples_s": 0.02002906007692218
+                },
+                "longest_by_count": {
+                  "first_row_index_0based": 567,
+                  "last_row_index_0based": 574,
+                  "first_elapsed_s": 11.340280043892562,
+                  "last_elapsed_s": 11.480179789941758,
+                  "observed_first_to_last_span_s": 0.13989974604919553,
+                  "count": 8,
+                  "nominal_50Hz_sample_support_s": 0.16,
+                  "largest_gap_between_samples_s": 0.02002906007692218
+                }
+              },
+              "0.9": {
+                "total_exceeding_samples": 3,
+                "event_episode": {
+                  "first_row_index_0based": 570,
+                  "last_row_index_0based": 572,
+                  "first_elapsed_s": 11.400189141742885,
+                  "last_elapsed_s": 11.44017526274547,
+                  "observed_first_to_last_span_s": 0.039986121002584696,
+                  "count": 3,
+                  "nominal_50Hz_sample_support_s": 0.06,
+                  "largest_gap_between_samples_s": 0.02000355115160346
+                },
+                "longest_by_count": {
+                  "first_row_index_0based": 570,
+                  "last_row_index_0based": 572,
+                  "first_elapsed_s": 11.400189141742885,
+                  "last_elapsed_s": 11.44017526274547,
+                  "observed_first_to_last_span_s": 0.039986121002584696,
+                  "count": 3,
+                  "nominal_50Hz_sample_support_s": 0.06,
+                  "largest_gap_between_samples_s": 0.02000355115160346
+                }
+              }
+            },
+            "command_crc": 168812565,
+            "send_call_before_s": 2191470.388184854,
+            "send_call_after_s": 2191470.388257122,
+            "nearest_physics_record": {
+              "physics_apply_at": 2191470.388347775,
+              "physics_sample_at": 2191470.388597342,
+              "elapsed_s": 11.442444038111717,
+              "sim_time_s": 13.590000000000725,
+              "command_crc": 425285524,
+              "applied_command_rx_at": 2191470.36898054,
+              "command_age_s": 0.019367235247045755,
+              "support": false,
+              "target_rad": 0.47964128851890564,
+              "actual_before_step_q_rad": -0.4812168027134094,
+              "actual_before_step_dq_rad_s": -0.353857105151564,
+              "kp": 20.0,
+              "kd": 0.20000000298023224,
+              "recorded_pd_request_Nm": 19.28793324673119,
+              "recorded_clipped_ctrl_Nm": 19.28793324673119,
+              "actuator_force_after_step_Nm": 19.28793324673119,
+              "height_after_step_m": 0.7427726822570837,
+              "contact_force_after_step_N": {
+                "left": 205.970778102039,
+                "right": 0.0
+              },
+              "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+              "physics_minus_control_input_time_s": 0.0022687753662467003,
+              "recorded_crc_matches": false
+            },
+            "first_matching_payload_physics_record": {
+              "physics_apply_at": 2191470.408354552,
+              "physics_sample_at": 2191470.408603297,
+              "elapsed_s": 11.462450814899057,
+              "sim_time_s": 13.610000000000728,
+              "command_crc": 168812565,
+              "applied_command_rx_at": 2191470.388710669,
+              "command_age_s": 0.01964388322085142,
+              "support": false,
+              "target_rad": 0.5033391714096069,
+              "actual_before_step_q_rad": -0.48425285234802845,
+              "actual_before_step_dq_rad_s": -0.03819403940153644,
+              "kp": 20.0,
+              "kd": 0.20000000298023224,
+              "recorded_pd_request_Nm": 19.75947928314684,
+              "recorded_clipped_ctrl_Nm": 19.75947928314684,
+              "actuator_force_after_step_Nm": 19.75947928314684,
+              "height_after_step_m": 0.7391939039251052,
+              "contact_force_after_step_N": {
+                "left": 182.42218692819029,
+                "right": 299.8309040662327
+              },
+              "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+              "physics_minus_control_input_time_s": 0.02227555215358734,
+              "physics_minus_send_call_before_s": 0.020169698167592287,
+              "association_scope": "First sampled row after send-call start (within250ms) with equal target/PD and CRC when available. Repeated payloads cannot establish unique packet occurrence. Not a one-way transport latency."
+            }
+          }
+        }
+      }
+    }
+  ],
+  "last_active_command": {
+    "event": {
+      "row_index_0based": 29999,
+      "source_line": 90001,
+      "source_cycle_index": 30000,
+      "elapsed_s": 599.9802615758963,
+      "absolute_time_s": 2192058.926165313,
+      "phase": "ACTIVE",
+      "joint_index_0based": 0,
+      "joint_name": "left_hip_pitch_joint",
+      "metric": "tracking_error",
+      "signed_value_rad": 0.006415659189224265,
+      "abs_value_rad": 0.006415659189224265,
+      "target_rad": -0.4254098296165466,
+      "previous_command_target_rad": -0.4254461586475372,
+      "actual_control_input_q_rad": -0.4318254888057709,
+      "actual_control_input_dq_rad_s": -0.0031459371093660593,
+      "raw_policy_target_rad": -0.4254098296165466,
+      "raw_onnx_action_axis": -1.3016393184661865,
+      "ik_reference14_rad": [
+        0.3615476721600074,
+        0.06173242251194623,
+        0.054235943880770646,
+        -0.2684562869227101,
+        0.0,
+        0.0,
+        0.0,
+        0.36155149152777855,
+        -0.06173022328984728,
+        -0.054263593446080734,
+        -0.2684585756853483,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kp": 100.0,
+      "kd": 2.5,
+      "takeover_pending": false,
+      "takeover_steps": 23,
+      "actual_pd_torque_at_control_input": null,
+      "actual_pd_torque_scope": "Unavailable at controller-input sampling time; see separately timestamped physics data. No tau_est substitution.",
+      "threshold_error_samples": {
+        "0.1": {
+          "total_exceeding_samples": 5289,
+          "event_episode": null,
+          "longest_by_count": {
+            "first_row_index_0based": 578,
+            "last_row_index_0based": 699,
+            "first_elapsed_s": 11.560175296850502,
+            "last_elapsed_s": 13.980185506865382,
+            "observed_first_to_last_span_s": 2.4200102100148797,
+            "count": 122,
+            "nominal_50Hz_sample_support_s": 2.44,
+            "largest_gap_between_samples_s": 0.020181582309305668
+          }
+        },
+        "0.25": {
+          "total_exceeding_samples": 92,
+          "event_episode": null,
+          "longest_by_count": {
+            "first_row_index_0based": 4204,
+            "last_row_index_0based": 4205,
+            "first_elapsed_s": 84.08021611208096,
+            "last_elapsed_s": 84.10019523603842,
+            "observed_first_to_last_span_s": 0.019979123957455158,
+            "count": 2,
+            "nominal_50Hz_sample_support_s": 0.04,
+            "largest_gap_between_samples_s": 0.019979123957455158
+          }
+        },
+        "0.5": {
+          "total_exceeding_samples": 0,
+          "event_episode": null,
+          "longest_by_count": null
+        },
+        "0.9": {
+          "total_exceeding_samples": 0,
+          "event_episode": null,
+          "longest_by_count": null
+        }
+      },
+      "command_crc": 575267246,
+      "send_call_before_s": 2192058.928422277,
+      "send_call_after_s": 2192058.928497662,
+      "nearest_physics_record": {
+        "physics_apply_at": 2192058.928254326,
+        "physics_sample_at": 2192058.928398883,
+        "elapsed_s": 599.9823505887762,
+        "sim_time_s": 602.1299999995249,
+        "command_crc": 2262533327,
+        "applied_command_rx_at": 2192058.909059208,
+        "command_age_s": 0.019195117987692356,
+        "support": false,
+        "target_rad": -0.42544615268707275,
+        "actual_before_step_q_rad": -0.43184116756631613,
+        "actual_before_step_dq_rad_s": -0.0031353489672950544,
+        "kp": 100.0,
+        "kd": 2.5,
+        "recorded_pd_request_Nm": 0.6473398603425753,
+        "recorded_clipped_ctrl_Nm": 0.6473398603425753,
+        "actuator_force_after_step_Nm": 0.6473398603425753,
+        "height_after_step_m": 0.7428711169456154,
+        "contact_force_after_step_N": {
+          "left": 170.0648257348018,
+          "right": 174.39421512580964
+        },
+        "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+        "physics_minus_control_input_time_s": 0.0020890128798782825,
+        "recorded_crc_matches": false
+      },
+      "first_matching_payload_physics_record": {
+        "physics_apply_at": 2192058.948210832,
+        "physics_sample_at": 2192058.948326143,
+        "elapsed_s": 600.0023070950992,
+        "sim_time_s": 602.1499999995249,
+        "command_crc": 575267246,
+        "applied_command_rx_at": 2192058.928822274,
+        "command_age_s": 0.019388558343052864,
+        "support": false,
+        "target_rad": -0.42540982365608215,
+        "actual_before_step_q_rad": -0.43190340947692024,
+        "actual_before_step_dq_rad_s": -0.0030976026797905126,
+        "kp": 100.0,
+        "kd": 2.5,
+        "recorded_pd_request_Nm": 0.6571025887832851,
+        "recorded_clipped_ctrl_Nm": 0.6571025887832851,
+        "actuator_force_after_step_Nm": 0.6571025887832851,
+        "height_after_step_m": 0.7428701675065416,
+        "contact_force_after_step_N": {
+          "left": 170.06594794118968,
+          "right": 174.39310703218848
+        },
+        "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+        "physics_minus_control_input_time_s": 0.022045519202947617,
+        "physics_minus_send_call_before_s": 0.019788555335253477,
+        "association_scope": "First sampled row after send-call start (within250ms) with equal target/PD and CRC when available. Repeated payloads cannot establish unique packet occurrence. Not a one-way transport latency."
+      }
+    },
+    "selected_axis_reason": "largest remaining gap to joint-clipped raw policy target",
+    "target29": [
+      -0.4254098296165466,
+      -0.032459840178489685,
+      0.04621423780918121,
+      0.7097193479537964,
+      -0.14195423647761346,
+      0.004094656556844711,
+      -0.42868990302085874,
+      0.011294353753328323,
+      -0.07426796108484268,
+      0.71233628988266,
+      -0.28374737203121186,
+      0.04335520416498184,
+      0.012612475082278252,
+      -0.0015731614548712969,
+      -0.008842936716973782,
+      0.37283673882484436,
+      0.05827891454100609,
+      0.07336702197790146,
+      -0.27930670976638794,
+      0.015016439370810986,
+      -0.09368400275707245,
+      0.012204322963953018,
+      0.37853294610977173,
+      -0.0600261315703392,
+      -0.0822460949420929,
+      -0.29495570063591003,
+      0.005394510924816132,
+      -0.09218496084213257,
+      -0.02200504206120968
+    ],
+    "actual_input_q29": [
+      -0.4318254888057709,
+      0.000393886846723035,
+      0.02259473130106926,
+      0.7767646312713623,
+      -0.38212984800338745,
+      0.00514213414862752,
+      -0.44685035943984985,
+      -0.02478615753352642,
+      -0.05623849481344223,
+      0.7878204584121704,
+      -0.3791969418525696,
+      -0.01489654928445816,
+      0.012695134617388248,
+      -0.0007896766765043139,
+      -0.0012777445372194052,
+      0.3752260208129883,
+      0.04857306554913521,
+      0.06321489065885544,
+      -0.2489328682422638,
+      0.015534047968685627,
+      0.004013764671981335,
+      0.008958225138485432,
+      0.3806736469268799,
+      -0.050699543207883835,
+      -0.07214638590812683,
+      -0.26398494839668274,
+      0.005253072828054428,
+      0.009018500335514545,
+      -0.018132181838154793
+    ],
+    "actual_input_dq29": [
+      -0.0031459371093660593,
+      -0.0005583300953730941,
+      0.0023535217624157667,
+      0.00018806451407726854,
+      0.0029266623314470053,
+      0.002028803341090679,
+      0.00028200363158248365,
+      0.002459944225847721,
+      -6.27680856268853e-05,
+      1.1651704880932812e-05,
+      -0.0003630784631241113,
+      -0.0016866811783984303,
+      -0.0005024103447794914,
+      -0.0003128826501779258,
+      -0.00022711999190505594,
+      0.00010602517431834713,
+      -0.00019485938537400216,
+      -0.0005075384397059679,
+      0.0003975600702688098,
+      2.6029645596281625e-05,
+      0.00022930146951694041,
+      -0.0006371122435666621,
+      0.00018206459935754538,
+      0.00011563359294086695,
+      3.6593333788914606e-05,
+      -0.0006828246987424791,
+      -1.0202857083640993e-06,
+      -0.0006495980778709054,
+      5.844525367137976e-05
+    ],
+    "raw_policy_target29": [
+      -0.4254098296165466,
+      -0.032459840178489685,
+      0.04621423780918121,
+      0.7097193479537964,
+      -0.14195423647761346,
+      0.004094656556844711,
+      -0.42868990302085874,
+      0.011294353753328323,
+      -0.07426796108484268,
+      0.71233628988266,
+      -0.28374737203121186,
+      0.04335520416498184,
+      0.012612475082278252,
+      -0.0015731614548712969,
+      -0.008842936716973782,
+      0.37283673882484436,
+      0.05827891454100609,
+      0.07336702197790146,
+      -0.27930670976638794,
+      0.015016439370810986,
+      -0.09368400275707245,
+      0.012204322963953018,
+      0.37853294610977173,
+      -0.0600261315703392,
+      -0.0822460949420929,
+      -0.29495570063591003,
+      0.005394510924816132,
+      -0.09218496084213257,
+      -0.02200504206120968
+    ],
+    "joint_clipped_raw_policy_target29": [
+      -0.4254098296165466,
+      -0.032459840178489685,
+      0.04621423780918121,
+      0.7097193479537964,
+      -0.14195423647761346,
+      0.004094656556844711,
+      -0.42868990302085874,
+      0.011294353753328323,
+      -0.07426796108484268,
+      0.71233628988266,
+      -0.28374737203121186,
+      0.04335520416498184,
+      0.012612475082278252,
+      -0.0015731614548712969,
+      -0.008842936716973782,
+      0.37283673882484436,
+      0.05827891454100609,
+      0.07336702197790146,
+      -0.27930670976638794,
+      0.015016439370810986,
+      -0.09368400275707245,
+      0.012204322963953018,
+      0.37853294610977173,
+      -0.0600261315703392,
+      -0.0822460949420929,
+      -0.29495570063591003,
+      0.005394510924816132,
+      -0.09218496084213257,
+      -0.02200504206120968
+    ],
+    "remaining_gap_raw_clipped_minus_target29": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "previous_accepted_target29": [
+      -0.4254461586475372,
+      -0.03250855207443237,
+      0.046235278248786926,
+      0.7097091555595398,
+      -0.141787026822567,
+      0.0040750764310359955,
+      -0.42861819863319395,
+      0.011323407292366028,
+      -0.07431572675704956,
+      0.7123612344264985,
+      -0.28361390978097917,
+      0.04338508099317551,
+      0.012623155489563942,
+      -0.0015643087681382895,
+      -0.008838360197842121,
+      0.37283021211624146,
+      0.058288801461458206,
+      0.0734136626124382,
+      -0.2793221175670624,
+      0.01499981340020895,
+      -0.09376796334981918,
+      0.012276193127036095,
+      0.37855687737464905,
+      -0.06003274768590927,
+      -0.08221607655286789,
+      -0.29491308331489563,
+      0.005425063893198967,
+      -0.09185118228197098,
+      -0.02190827764570713
+    ],
+    "attempted_policy_step_from_previous_target29": [
+      3.6329030990600586e-05,
+      4.871189594268799e-05,
+      -2.104043960571289e-05,
+      1.0192394256591797e-05,
+      -0.000167209655046463,
+      1.958012580871582e-05,
+      -7.170438766479492e-05,
+      -2.9053539037704468e-05,
+      4.776567220687866e-05,
+      -2.4944543838500977e-05,
+      -0.00013346225023269653,
+      -2.987682819366455e-05,
+      -1.0680407285690308e-05,
+      -8.852686733007431e-06,
+      -4.5765191316604614e-06,
+      6.5267086029052734e-06,
+      -9.88692045211792e-06,
+      -4.6640634536743164e-05,
+      1.5407800674438477e-05,
+      1.6625970602035522e-05,
+      8.396059274673462e-05,
+      -7.187016308307648e-05,
+      -2.3931264877319336e-05,
+      6.616115570068359e-06,
+      -3.0018389225006104e-05,
+      -4.26173210144043e-05,
+      -3.055296838283539e-05,
+      -0.0003337785601615906,
+      -9.676441550254822e-05
+    ],
+    "accepted_target_step29": [
+      3.6329030990600586e-05,
+      4.871189594268799e-05,
+      -2.104043960571289e-05,
+      1.0192394256591797e-05,
+      -0.000167209655046463,
+      1.958012580871582e-05,
+      -7.170438766479492e-05,
+      -2.9053539037704468e-05,
+      4.776567220687866e-05,
+      -2.4944543838500977e-05,
+      -0.00013346225023269653,
+      -2.987682819366455e-05,
+      -1.0680407285690308e-05,
+      -8.852686733007431e-06,
+      -4.5765191316604614e-06,
+      6.5267086029052734e-06,
+      -9.88692045211792e-06,
+      -4.6640634536743164e-05,
+      1.5407800674438477e-05,
+      1.6625970602035522e-05,
+      8.396059274673462e-05,
+      -7.187016308307648e-05,
+      -2.3931264877319336e-05,
+      6.616115570068359e-06,
+      -3.0018389225006104e-05,
+      -4.26173210144043e-05,
+      -3.055296838283539e-05,
+      -0.0003337785601615906,
+      -9.676441550254822e-05
+    ],
+    "raw_onnx_action29": [
+      -1.3016393184661865,
+      -0.12983936071395874,
+      0.18485695123672485,
+      1.6388773918151855,
+      0.2321830540895462,
+      0.016378626227378845,
+      -1.314759612083435,
+      0.04517741501331329,
+      -0.2970718443393707,
+      1.6493451595306396,
+      -0.3349894881248474,
+      0.17342081665992737,
+      0.05044990032911301,
+      -0.0062926458194851875,
+      -0.035371746867895126,
+      0.045156292617321014,
+      -0.013814030215144157,
+      0.07652430236339569,
+      -0.04340171068906784,
+      0.06006575748324394,
+      -0.3747360110282898,
+      0.04881729185581207,
+      0.06792578101158142,
+      0.006816374137997627,
+      -0.1119300127029419,
+      -0.10598847270011902,
+      0.021578043699264526,
+      -0.3687398433685303,
+      -0.08802016824483871
+    ],
+    "largest_remaining_gap_joint": "left_hip_pitch_joint",
+    "largest_remaining_gap_rad": 0.0,
+    "axes_whose_final_attempted_policy_step_exceeded_0p2": [],
+    "note": "Last accepted ACTIVE command; a subsequent faulting input is separate and no new candidate is fabricated."
+  },
+  "recorded_experiment_outcome": {
+    "experiment_status": "PASS",
+    "controller_status": "PASS",
+    "controller_reason": "",
+    "controller_cycles": 30000,
+    "sent": 30000,
+    "failed_cycles": 0,
+    "sim_status": "PASS",
+    "sim_fall": false,
+    "sim_final_height_m": 0.7428608057086945,
+    "sim_all_5ms_torque_clip_steps": 0,
+    "note": "Source availability is not experiment PASS. A physical process continuing after a controller FAULT is not successful closed-loop control."
+  },
+  "selected_rows_timing_trace": {
+    "path": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-dds-600-001/timing.jsonl",
+    "available": true,
+    "rows": 60000,
+    "invalid_lines": 0,
+    "sha256": "3385ff09caf99cc3bf4ec157158272eb18e8196fef5fae8c2f2012f9a38e0ab5",
+    "bytes": 91186837,
+    "stable_during_read": true
+  },
+  "support_release_and_recovery": {
+    "planned_release_elapsed_s": 11.1,
+    "boundary_records": {
+      "before_release": {
+        "physics_apply_at": 2191470.02864291,
+        "elapsed_s": 11.082739172969013,
+        "loop_elapsed_before_step_s": 11.082027732860297,
+        "support_flag": true,
+        "support_kind": "fixed",
+        "height_after_step_m": 0.79,
+        "root_velocity_after_step_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy_after_step_rad": [
+          0.0,
+          0.0
+        ],
+        "foot_normal_force_after_step_N": {
+          "left": 0.0,
+          "right": 0.0
+        },
+        "foot_contact_counts_after_step": {
+          "left": 0,
+          "right": 0
+        },
+        "positive_foot_normal_force_detected": false,
+        "applied_support_force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "before_pd_max_abs_tracking_error_rad": 8.656564483031466e-14,
+        "torque_clipped_axes": [],
+        "recorded_pd_request29_Nm": [
+          -9.967622922695584e-14,
+          1.1137867823842427e-12,
+          8.253099005259587e-15,
+          -1.772335125597264e-13,
+          -2.2916503127580215e-14,
+          1.1025035664124036e-15,
+          -1.0102013701189058e-13,
+          -1.1081990508444019e-12,
+          -8.11807155936556e-15,
+          -1.7725571272084394e-13,
+          -2.2916503100546056e-14,
+          -1.5631448304269007e-15,
+          1.8508586743131222e-16,
+          -2.1922734129983674e-15,
+          -9.747701984345963e-14,
+          1.8606615401065398e-12,
+          -6.51671951510339e-14,
+          -2.9226984583725186e-14,
+          -6.158289365872017e-14,
+          -2.2055607289277816e-15,
+          -3.4029834233016253e-13,
+          -7.874224022690146e-15,
+          1.862953653074408e-12,
+          6.172254945011032e-14,
+          2.2538300925009208e-14,
+          -6.144845787533513e-14,
+          2.219226074759419e-15,
+          -3.4043176797540696e-13,
+          6.670351112278653e-15
+        ],
+        "recorded_ctrl29_Nm": [
+          -9.967622922695584e-14,
+          1.1137867823842427e-12,
+          8.253099005259587e-15,
+          -1.772335125597264e-13,
+          -2.2916503127580215e-14,
+          1.1025035664124036e-15,
+          -1.0102013701189058e-13,
+          -1.1081990508444019e-12,
+          -8.11807155936556e-15,
+          -1.7725571272084394e-13,
+          -2.2916503100546056e-14,
+          -1.5631448304269007e-15,
+          1.8508586743131222e-16,
+          -2.1922734129983674e-15,
+          -9.747701984345963e-14,
+          1.8606615401065398e-12,
+          -6.51671951510339e-14,
+          -2.9226984583725186e-14,
+          -6.158289365872017e-14,
+          -2.2055607289277816e-15,
+          -3.4029834233016253e-13,
+          -7.874224022690146e-15,
+          1.862953653074408e-12,
+          6.172254945011032e-14,
+          2.2538300925009208e-14,
+          -6.144845787533513e-14,
+          2.219226074759419e-15,
+          -3.4043176797540696e-13,
+          6.670351112278653e-15
+        ],
+        "pd_q_before29": [
+          -0.10000000149011508,
+          -1.1378023169196464e-14,
+          -9.368114533695533e-17,
+          0.30000001192092995,
+          -0.20000000298023107,
+          -5.603033119717198e-17,
+          -0.10000000149011506,
+          1.132074683941619e-14,
+          9.204601595626413e-17,
+          0.30000001192092995,
+          -0.20000000298023107,
+          7.900072100870702e-17,
+          -4.891051338088347e-19,
+          7.785791428593356e-18,
+          3.5951367422081805e-16,
+          -2.1424056903553702e-14,
+          1.1091943237426023e-15,
+          1.4834547931924617e-15,
+          1.0702219149954022e-15,
+          5.621080766695536e-16,
+          8.652962380719693e-14,
+          2.005033978780496e-15,
+          -2.145110812576795e-14,
+          -1.0507222986678153e-15,
+          -1.1438747751689035e-15,
+          1.0673891709561467e-15,
+          -5.659900947803117e-16,
+          8.656564483031466e-14,
+          -1.6984983693040628e-15
+        ],
+        "pd_dq_before29": [
+          -1.7628717326610356e-15,
+          9.606213814161452e-15,
+          4.460062113743788e-16,
+          -4.521326374560357e-15,
+          -1.9909019180736184e-15,
+          1.8103057261279486e-16,
+          -1.780420130999715e-15,
+          -9.550253238886865e-15,
+          -4.3461201450434115e-16,
+          -4.516886342336846e-15,
+          -1.990902053244409e-15,
+          -1.6869589495863266e-16,
+          -7.670865457732359e-18,
+          -2.8692803115927907e-17,
+          -2.075416484557156e-15,
+          3.3751790606646854e-14,
+          -1.3844642735222232e-15,
+          -1.1052781838401899e-15,
+          -2.6304212410039683e-15,
+          -2.1435788555798354e-16,
+          -2.910076405949075e-14,
+          -7.29559451287906e-16,
+          3.3823039122353636e-14,
+          1.3207884699586067e-15,
+          8.479864332861766e-16,
+          -2.5948923820336643e-15,
+          2.2367151847617456e-16,
+          -2.9154056294829e-14,
+          6.182118154759158e-16
+        ],
+        "target29": [
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.30000001192092896,
+          -0.20000000298023224,
+          0.0,
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.30000001192092896,
+          -0.20000000298023224,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "first_after_release": {
+        "physics_apply_at": 2191470.048352348,
+        "elapsed_s": 11.10244861105457,
+        "loop_elapsed_before_step_s": 11.102016815915704,
+        "support_flag": false,
+        "support_kind": "fixed",
+        "height_after_step_m": 0.7897547500000001,
+        "root_velocity_after_step_m_s": [
+          -3.957231993535057e-18,
+          7.919160550723554e-20,
+          -0.04905000000000001
+        ],
+        "rpy_after_step_rad": [
+          6.235346365244692e-19,
+          0.0
+        ],
+        "foot_normal_force_after_step_N": {
+          "left": 0.0,
+          "right": 0.0
+        },
+        "foot_contact_counts_after_step": {
+          "left": 0,
+          "right": 0
+        },
+        "positive_foot_normal_force_detected": false,
+        "applied_support_force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "before_pd_max_abs_tracking_error_rad": 8.598495815424799e-14,
+        "torque_clipped_axes": [],
+        "recorded_pd_request29_Nm": [
+          -9.42738391513394e-14,
+          1.095151188851e-12,
+          7.583405372357351e-15,
+          -1.7702852739535454e-13,
+          -2.2918884037381714e-14,
+          1.0337375900605513e-15,
+          -9.548468276997688e-14,
+          -1.0897351417908316e-12,
+          -7.554279238672874e-15,
+          -1.7742820348538633e-13,
+          -2.2917107647005913e-14,
+          -1.4993707743030554e-15,
+          1.203078219872169e-16,
+          -2.209796763728209e-15,
+          -8.568358601699753e-14,
+          1.8029133375598031e-12,
+          -6.357221803944077e-14,
+          -2.879178514325377e-14,
+          -5.866487166506857e-14,
+          -2.1853088291424323e-15,
+          -3.3800110783063396e-13,
+          -7.817333996104801e-15,
+          1.80525190410991e-12,
+          6.018523347422582e-14,
+          2.2192877869366187e-14,
+          -5.859794094090708e-14,
+          2.2053296330452235e-15,
+          -3.3814092809264453e-13,
+          6.6210829716222516e-15
+        ],
+        "recorded_ctrl29_Nm": [
+          -9.42738391513394e-14,
+          1.095151188851e-12,
+          7.583405372357351e-15,
+          -1.7702852739535454e-13,
+          -2.2918884037381714e-14,
+          1.0337375900605513e-15,
+          -9.548468276997688e-14,
+          -1.0897351417908316e-12,
+          -7.554279238672874e-15,
+          -1.7742820348538633e-13,
+          -2.2917107647005913e-14,
+          -1.4993707743030554e-15,
+          1.203078219872169e-16,
+          -2.209796763728209e-15,
+          -8.568358601699753e-14,
+          1.8029133375598031e-12,
+          -6.357221803944077e-14,
+          -2.879178514325377e-14,
+          -5.866487166506857e-14,
+          -2.1853088291424323e-15,
+          -3.3800110783063396e-13,
+          -7.817333996104801e-15,
+          1.80525190410991e-12,
+          6.018523347422582e-14,
+          2.2192877869366187e-14,
+          -5.859794094090708e-14,
+          2.2053296330452235e-15,
+          -3.3814092809264453e-13,
+          6.6210829716222516e-15
+        ],
+        "pd_q_before29": [
+          -0.10000000149011513,
+          -1.1187683622264475e-14,
+          -8.549296170468802e-17,
+          0.30000001192092995,
+          -0.20000000298023107,
+          -5.2551772221679747e-17,
+          -0.10000000149011512,
+          1.11319649751995e-14,
+          8.433671433384648e-17,
+          0.30000001192092995,
+          -0.20000000298023107,
+          7.574697388467913e-17,
+          -3.064371990477659e-19,
+          7.645815220612567e-18,
+          3.1808185771400657e-16,
+          -2.0760743358862753e-14,
+          1.0819485369723446e-15,
+          1.461273397907143e-15,
+          1.0188751635865551e-15,
+          5.57601118685148e-16,
+          8.594911481070418e-14,
+          1.990489427225444e-15,
+          -2.0786634370469316e-14,
+          -1.0247427126370674e-15,
+          -1.1267068643448708e-15,
+          1.0165753761602062e-15,
+          -5.617378648894993e-16,
+          8.598495815424799e-14,
+          -1.6861396456807951e-15
+        ],
+        "pd_dq_before29": [
+          -1.7033817136572958e-15,
+          9.446869350179015e-15,
+          3.8635631924458024e-16,
+          -4.5623234074347274e-15,
+          -1.9789973692434987e-15,
+          1.72978541152856e-16,
+          -1.7741557785148853e-15,
+          -9.38454229164735e-15,
+          -3.5175687788470956e-16,
+          -4.4823881894283695e-15,
+          -1.9878793209901577e-15,
+          -1.5568703158535457e-16,
+          -5.675332454577426e-18,
+          -1.6789560491112133e-17,
+          -1.9481942594408864e-15,
+          3.277678236892242e-14,
+          -1.3446941788999033e-15,
+          -1.0842070210667814e-15,
+          -2.4676381501247394e-15,
+          -2.254782246309097e-16,
+          -2.897675662912645e-14,
+          -7.231185532095655e-16,
+          3.277259461616432e-14,
+          1.2993292839982284e-15,
+          8.531485311151732e-16,
+          -2.3965816287052928e-15,
+          2.0810912946280177e-16,
+          -2.899452218968492e-14,
+          6.173780463049968e-16
+        ],
+        "target29": [
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.30000001192092896,
+          -0.20000000298023224,
+          0.0,
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.30000001192092896,
+          -0.20000000298023224,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "first_positive_foot_force_after_release": {
+        "physics_apply_at": 2191470.088348949,
+        "elapsed_s": 11.142445211764425,
+        "loop_elapsed_before_step_s": 11.14201769605279,
+        "support_flag": false,
+        "support_kind": "fixed",
+        "height_after_step_m": 0.7809971195138545,
+        "root_velocity_after_step_m_s": [
+          -0.038868387608047256,
+          -0.0009222024948625192,
+          -0.17245776900476517
+        ],
+        "rpy_after_step_rad": [
+          0.000368515908948901,
+          -0.00014941655532399884
+        ],
+        "foot_normal_force_after_step_N": {
+          "left": 440.2008294437818,
+          "right": 418.2462767499572
+        },
+        "foot_contact_counts_after_step": {
+          "left": 4,
+          "right": 4
+        },
+        "positive_foot_normal_force_detected": true,
+        "applied_support_force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "before_pd_max_abs_tracking_error_rad": 0.03295348567203346,
+        "torque_clipped_axes": [],
+        "recorded_pd_request29_Nm": [
+          3.3705392197149155,
+          0.016343322169294683,
+          0.06621807069947826,
+          -7.636617419143649,
+          0.6441221599723803,
+          -0.10491171482595112,
+          0.5039488221197672,
+          0.4487236865179177,
+          -0.1866276450360364,
+          -8.76165858367536,
+          0.17916430223718366,
+          0.038025408196686344,
+          -0.5408276541919883,
+          0.559720687257331,
+          -1.636646137649275,
+          0.42781311608610384,
+          0.03597773270023066,
+          0.19344877565615212,
+          -0.8215992785379025,
+          -0.018618776264747266,
+          -0.12316071102698264,
+          0.06414070427395917,
+          0.7316348409344753,
+          -0.22453083044677605,
+          -0.26092136661226684,
+          -0.8083509532374731,
+          -0.000978390703663124,
+          -0.030816800976582296,
+          -0.09170974574845542
+        ],
+        "recorded_ctrl29_Nm": [
+          3.3705392197149155,
+          0.016343322169294683,
+          0.06621807069947826,
+          -7.636617419143649,
+          0.6441221599723803,
+          -0.10491171482595112,
+          0.5039488221197672,
+          0.4487236865179177,
+          -0.1866276450360364,
+          -8.76165858367536,
+          0.17916430223718366,
+          0.038025408196686344,
+          -0.5408276541919883,
+          0.559720687257331,
+          -1.636646137649275,
+          0.42781311608610384,
+          0.03597773270023066,
+          0.19344877565615212,
+          -0.8215992785379025,
+          -0.018618776264747266,
+          -0.12316071102698264,
+          0.06414070427395917,
+          0.7316348409344753,
+          -0.22453083044677605,
+          -0.26092136661226684,
+          -0.8083509532374731,
+          -0.000978390703663124,
+          -0.030816800976582296,
+          -0.09170974574845542
+        ],
+        "pd_q_before29": [
+          -0.10517840766700984,
+          -0.0001671960723179237,
+          0.00015682167705962822,
+          0.3108181840167618,
+          -0.203484101038837,
+          -7.745901226998412e-05,
+          -0.10729201737898898,
+          -0.00012822406471481415,
+          6.933049993375354e-05,
+          0.3137024281794544,
+          -0.20486571117783905,
+          6.280523755551858e-05,
+          -0.00020375517637696128,
+          -0.0001495723377124227,
+          -0.0001970989570900469,
+          0.0019474538879980423,
+          -5.280466698360559e-06,
+          0.0003061207540437593,
+          -0.0005519589866858448,
+          -3.0192260219990377e-05,
+          -0.0003143960492247031,
+          9.41744941148498e-05,
+          0.0009557472459427154,
+          8.059935045064758e-05,
+          -5.920850467170183e-05,
+          0.000407037763295958,
+          -3.90424328649777e-06,
+          -1.652106639113961e-05,
+          -9.756919968396052e-05
+        ],
+        "pd_dq_before29": [
+          -0.7351813466329714,
+          -0.03393778279075391,
+          0.020775418217669,
+          1.5745045894973686,
+          -0.8461213863042768,
+          -0.005060660963115493,
+          -0.8211367887817314,
+          -0.03103957903422241,
+          0.0246270521521748,
+          1.6978104009430055,
+          -0.9421072609820204,
+          0.0040474965374650024,
+          -0.03173061491894,
+          -0.038381736120513835,
+          0.19559984601855224,
+          0.117167524209079,
+          -0.001815823937090085,
+          0.03790619177178659,
+          0.21420742839817558,
+          -0.0015261789677730245,
+          -0.04326615766104,
+          0.005346121316711774,
+          0.048377937725899225,
+          0.017371722323997373,
+          -0.004924188613907869,
+          0.291112120018756,
+          -0.00026268131654894956,
+          -0.002382595381188449,
+          -0.006217890325190887
+        ],
+        "target29": [
+          -0.08985254913568497,
+          -0.0008522074203938246,
+          0.0013383878394961357,
+          0.3119977116584778,
+          -0.17973920702934265,
+          -0.005348348058760166,
+          -0.1227809488773346,
+          0.003583023324608803,
+          -0.0011812696466222405,
+          0.3123393952846527,
+          -0.205328568816185,
+          0.001984313130378723,
+          -0.002535357605665922,
+          0.001076467684470117,
+          -0.002392588648945093,
+          0.009304655715823174,
+          0.0005640846793539822,
+          0.010736683383584023,
+          -0.010675156489014626,
+          -0.00476119527593255,
+          -0.03326788172125816,
+          0.0163966566324234,
+          0.010160088539123535,
+          -0.003372052451595664,
+          -0.013203760609030724,
+          -0.008213609457015991,
+          -0.00026163598522543907,
+          -0.007839851081371307,
+          -0.023335900157690048
+        ]
+      },
+      "last_physics": {
+        "physics_apply_at": 2192059.128195844,
+        "elapsed_s": 600.182292107027,
+        "loop_elapsed_before_step_s": 600.1819910197519,
+        "support_flag": false,
+        "support_kind": "fixed",
+        "height_after_step_m": 0.742861570450043,
+        "root_velocity_after_step_m_s": [
+          0.00024038209677523692,
+          0.001070307715514886,
+          -5.038322400491883e-05
+        ],
+        "rpy_after_step_rad": [
+          0.0071334111862448955,
+          0.03691542398533847
+        ],
+        "foot_normal_force_after_step_N": {
+          "left": 170.14517551769,
+          "right": 174.31383036004772
+        },
+        "foot_contact_counts_after_step": {
+          "left": 4,
+          "right": 4
+        },
+        "positive_foot_normal_force_detected": true,
+        "applied_support_force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "before_pd_max_abs_tracking_error_rad": 0.2395369586909018,
+        "torque_clipped_axes": [],
+        "recorded_pd_request29_Nm": [
+          0.709309021962478,
+          -3.2689273533128316,
+          2.3144642795530936,
+          -13.415018487542765,
+          4.79006579948392,
+          -0.029089228979589526,
+          1.804035632465941,
+          3.5562397526537555,
+          -1.7942483712148016,
+          -15.10051497706009,
+          1.9103468874597456,
+          1.172195821254271,
+          -0.002142427332246772,
+          -0.21619033799988122,
+          -2.260902253152662,
+          -0.21689540368471624,
+          0.5846908372539781,
+          0.20532032820084642,
+          -1.8269979693458855,
+          -0.002104933774393862,
+          -0.3910524197788205,
+          0.01363974544621234,
+          -0.19500881030851347,
+          -0.5611022139159682,
+          -0.20202708444693435,
+          -1.8498560201587875,
+          0.0005818352582599556,
+          -0.4040340495740368,
+          -0.015503871705854134
+        ],
+        "recorded_ctrl29_Nm": [
+          0.709309021962478,
+          -3.2689273533128316,
+          2.3144642795530936,
+          -13.415018487542765,
+          4.79006579948392,
+          -0.029089228979589526,
+          1.804035632465941,
+          3.5562397526537555,
+          -1.7942483712148016,
+          -15.10051497706009,
+          1.9103468874597456,
+          1.172195821254271,
+          -0.002142427332246772,
+          -0.21619033799988122,
+          -2.260902253152662,
+          -0.21689540368471624,
+          0.5846908372539781,
+          0.20532032820084642,
+          -1.8269979693458855,
+          -0.002104933774393862,
+          -0.3910524197788205,
+          0.01363974544621234,
+          -0.19500881030851347,
+          -0.5611022139159682,
+          -0.20202708444693435,
+          -1.8498560201587875,
+          0.0005818352582599556,
+          -0.4040340495740368,
+          -0.015503871705854134
+        ],
+        "pd_q_before29": [
+          -0.43243281312643805,
+          0.0002506625567553128,
+          0.02302384332334317,
+          0.7767926967794941,
+          -0.3814912018740378,
+          0.005539796428469199,
+          -0.44674809800030724,
+          -0.02431970146322045,
+          -0.056308914579533347,
+          0.7878353736011153,
+          -0.3792621409815288,
+          -0.015245816724119064,
+          0.01262280885994484,
+          -0.0008484919791846914,
+          -0.0013058345945864162,
+          0.37524496782764794,
+          0.048536550509158914,
+          0.06311033177734966,
+          -0.2488613186522869,
+          0.015540973028757015,
+          0.004066504949826547,
+          0.008825588144304423,
+          0.38069763705440435,
+          -0.05067618902981738,
+          -0.07214494886585116,
+          -0.2641163464055915,
+          0.005249866061068678,
+          0.008861123213281991,
+          -0.018129593750290458
+        ],
+        "pd_dq_before29": [
+          -0.0028040299707551802,
+          -0.0008491680846672903,
+          0.0018300676122843284,
+          7.02213178012658e-05,
+          0.0033668716204062078,
+          0.0018643154432172444,
+          0.0007137846101416018,
+          0.0020663076004487704,
+          -0.0006625117264527681,
+          0.0001401235109598802,
+          -0.00025784028641772614,
+          -0.0017540346963895931,
+          -0.00019154119354596364,
+          -0.0002421009412200881,
+          -4.5676712709500135e-05,
+          7.739671619725881e-05,
+          -0.0001489953431476501,
+          -0.0004663104675777006,
+          0.00027450249982256873,
+          3.3995712542137424e-05,
+          0.00025194475236827406,
+          -0.000624030828791016,
+          9.331264578888425e-05,
+          0.0001056614846588977,
+          1.0407305093761353e-05,
+          -0.0005052336603240851,
+          -1.627901610812231e-05,
+          -0.0007514332269096993,
+          1.0392310731398784e-05
+        ],
+        "target29": [
+          -0.42540982365608215,
+          -0.032459840178489685,
+          0.04621423780918121,
+          0.7097193598747253,
+          -0.141954243183136,
+          0.004094656556844711,
+          -0.4286898970603943,
+          0.011294353753328323,
+          -0.07426796108484268,
+          0.7123363018035889,
+          -0.2837473750114441,
+          0.04335520416498184,
+          0.012612475082278252,
+          -0.0015731614548712969,
+          -0.008842936716973782,
+          0.37283673882484436,
+          0.05827891454100609,
+          0.07336702197790146,
+          -0.27930670976638794,
+          0.015016439370810986,
+          -0.09368400275707245,
+          0.012204322963953018,
+          0.37853294610977173,
+          -0.0600261315703392,
+          -0.0822460949420929,
+          -0.29495570063591003,
+          0.005394510924816132,
+          -0.09218496084213257,
+          -0.02200504206120968
+        ]
+      },
+      "nearest_fault": null
+    },
+    "post_release_sampled_rows": 29455,
+    "post_release_samples_with_nonzero_applied_support_force": 0,
+    "post_release_samples_missing_support_force": 0,
+    "recorded_support_removal_status": "ZERO_IN_ALL_RECORDED_POST_RELEASE_SAMPLES",
+    "maximum_recorded_support_force_norm_N": 0.0,
+    "post_release_min_height_m": 0.6999547477390523,
+    "post_release_max_height_m": 0.7897547500000001,
+    "sampled_physics_rows_with_torque_clip": 0,
+    "sampled_torque_clip_counts_by_axis": {
+      "left_hip_pitch_joint": 0,
+      "left_hip_roll_joint": 0,
+      "left_hip_yaw_joint": 0,
+      "left_knee_joint": 0,
+      "left_ankle_pitch_joint": 0,
+      "left_ankle_roll_joint": 0,
+      "right_hip_pitch_joint": 0,
+      "right_hip_roll_joint": 0,
+      "right_hip_yaw_joint": 0,
+      "right_knee_joint": 0,
+      "right_ankle_pitch_joint": 0,
+      "right_ankle_roll_joint": 0,
+      "waist_yaw_joint": 0,
+      "waist_roll_joint": 0,
+      "waist_pitch_joint": 0,
+      "left_shoulder_pitch_joint": 0,
+      "left_shoulder_roll_joint": 0,
+      "left_shoulder_yaw_joint": 0,
+      "left_elbow_joint": 0,
+      "left_wrist_roll_joint": 0,
+      "left_wrist_pitch_joint": 0,
+      "left_wrist_yaw_joint": 0,
+      "right_shoulder_pitch_joint": 0,
+      "right_shoulder_roll_joint": 0,
+      "right_shoulder_yaw_joint": 0,
+      "right_elbow_joint": 0,
+      "right_wrist_roll_joint": 0,
+      "right_wrist_pitch_joint": 0,
+      "right_wrist_yaw_joint": 0
+    },
+    "note": "Only recorded 20ms physics rows are counted here; sim_all_5ms_torque_clip_steps is the complete bridge counter. Positive foot normal force is a recorded contact indicator; scalar logs omit contact pair identities, so they do not uniquely prove floor contact. Support flag alone does not prove force removal."
+  },
+  "physics_trace": {
+    "path": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-dds-600-001/physics.jsonl",
+    "available": true,
+    "rows": 30010,
+    "invalid_lines": 0,
+    "sha256": "90aaf8aef103aa4bc8a8adf986b5ae8e0974be0d4a06b8e6158337694a5904e6",
+    "bytes": 186226905,
+    "stable_during_read": true
+  },
+  "physics_before_pd_extremum": {
+    "physics_apply_at": 2191470.408354552,
+    "physics_sample_at": 2191470.408603297,
+    "elapsed_s": 11.462450814899057,
+    "sim_time_s": 13.610000000000728,
+    "command_crc": 168812565,
+    "applied_command_rx_at": 2191470.388710669,
+    "command_age_s": 0.01964388322085142,
+    "support": false,
+    "target_rad": 0.5033391714096069,
+    "actual_before_step_q_rad": -0.48425285234802845,
+    "actual_before_step_dq_rad_s": -0.03819403940153644,
+    "kp": 20.0,
+    "kd": 0.20000000298023224,
+    "recorded_pd_request_Nm": 19.75947928314684,
+    "recorded_clipped_ctrl_Nm": 19.75947928314684,
+    "actuator_force_after_step_Nm": 19.75947928314684,
+    "height_after_step_m": 0.7391939039251052,
+    "contact_force_after_step_N": {
+      "left": 182.42218692819029,
+      "right": 299.8309040662327
+    },
+    "measurement_scope": "One sampled physical substep: target/gains, before-step q/dq, recorded request/ctrl. Height/contact/actuator_force are after mj_step. Not controller-input dq.",
+    "sample_index_0based": 573,
+    "joint_index_0based": 4,
+    "joint_name": "left_ankle_pitch_joint",
+    "signed_tracking_error_rad": 0.9875920237576354,
+    "abs_tracking_error_rad": 0.9875920237576354,
+    "threshold_error_samples": {
+      "0.1": {
+        "total_exceeding_samples": 16945,
+        "event_episode": {
+          "first_row_index_0based": 566,
+          "last_row_index_0based": 702,
+          "first_elapsed_s": 11.322454364970326,
+          "last_elapsed_s": 14.042438464704901,
+          "observed_first_to_last_span_s": 2.7199840997345746,
+          "count": 137,
+          "nominal_50Hz_sample_support_s": 2.74,
+          "largest_gap_between_samples_s": 0.020524045452475548
+        },
+        "longest_by_count": {
+          "first_row_index_0based": 1520,
+          "last_row_index_0based": 2802,
+          "first_elapsed_s": 30.402632743120193,
+          "last_elapsed_s": 56.0423767878674,
+          "observed_first_to_last_span_s": 25.639744044747204,
+          "count": 1283,
+          "nominal_50Hz_sample_support_s": 25.66,
+          "largest_gap_between_samples_s": 0.020837186835706234
+        }
+      },
+      "0.25": {
+        "total_exceeding_samples": 5692,
+        "event_episode": {
+          "first_row_index_0based": 567,
+          "last_row_index_0based": 576,
+          "first_elapsed_s": 11.34245207393542,
+          "last_elapsed_s": 11.522454052697867,
+          "observed_first_to_last_span_s": 0.18000197876244783,
+          "count": 10,
+          "nominal_50Hz_sample_support_s": 0.2,
+          "largest_gap_between_samples_s": 0.020023209042847157
+        },
+        "longest_by_count": {
+          "first_row_index_0based": 13863,
+          "last_row_index_0based": 13935,
+          "first_elapsed_s": 277.26254166895524,
+          "last_elapsed_s": 278.7023723628372,
+          "observed_first_to_last_span_s": 1.4398306938819587,
+          "count": 73,
+          "nominal_50Hz_sample_support_s": 1.46,
+          "largest_gap_between_samples_s": 0.020407527219504118
+        }
+      },
+      "0.5": {
+        "total_exceeding_samples": 11,
+        "event_episode": {
+          "first_row_index_0based": 568,
+          "last_row_index_0based": 575,
+          "first_elapsed_s": 11.362455514725298,
+          "last_elapsed_s": 11.502447497099638,
+          "observed_first_to_last_span_s": 0.1399919823743403,
+          "count": 8,
+          "nominal_50Hz_sample_support_s": 0.16,
+          "largest_gap_between_samples_s": 0.020023209042847157
+        },
+        "longest_by_count": {
+          "first_row_index_0based": 568,
+          "last_row_index_0based": 575,
+          "first_elapsed_s": 11.362455514725298,
+          "last_elapsed_s": 11.502447497099638,
+          "observed_first_to_last_span_s": 0.1399919823743403,
+          "count": 8,
+          "nominal_50Hz_sample_support_s": 0.16,
+          "largest_gap_between_samples_s": 0.020023209042847157
+        }
+      },
+      "0.9": {
+        "total_exceeding_samples": 3,
+        "event_episode": {
+          "first_row_index_0based": 571,
+          "last_row_index_0based": 573,
+          "first_elapsed_s": 11.422426610719413,
+          "last_elapsed_s": 11.462450814899057,
+          "observed_first_to_last_span_s": 0.040024204179644585,
+          "count": 3,
+          "nominal_50Hz_sample_support_s": 0.06,
+          "largest_gap_between_samples_s": 0.020017427392303944
+        },
+        "longest_by_count": {
+          "first_row_index_0based": 571,
+          "last_row_index_0based": 573,
+          "first_elapsed_s": 11.422426610719413,
+          "last_elapsed_s": 11.462450814899057,
+          "observed_first_to_last_span_s": 0.040024204179644585,
+          "count": 3,
+          "nominal_50Hz_sample_support_s": 0.06,
+          "largest_gap_between_samples_s": 0.020017427392303944
+        }
+      }
+    }
+  },
+  "threshold_duration_scope": "Discrete sample counts and first-to-last elapsed span only; count*20ms is separately labelled nominal sample support, not measured continuous threshold duration.",
+  "source_status": "AVAILABLE",
+  "extrema_window_csv": "evidence/dds-sim2sim/extrema/M600-extrema-windows.csv"
+}

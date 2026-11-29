@@ -1,0 +1,60 @@
+[
+  {
+    "at": 0.02,
+    "kind": "initialize"
+  },
+  {
+    "at": 11.1,
+    "kind": "policy"
+  },
+  {
+    "at": 14,
+    "kind": "height",
+    "value": 0.7
+  },
+  {
+    "at": 18,
+    "kind": "height",
+    "value": 0.75
+  },
+  {
+    "at": 22,
+    "kind": "waist",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 25,
+    "kind": "waist",
+    "value": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 27,
+    "kind": "hand_delta",
+    "value": [
+      0.01,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 30,
+    "kind": "hand_delta",
+    "value": [
+      -0.01,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 34,
+    "kind": "pause"
+  }
+]

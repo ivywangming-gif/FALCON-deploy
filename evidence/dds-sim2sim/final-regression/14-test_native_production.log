@@ -1,0 +1,8 @@
+ssssssssss                                                               [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_native_production.py:91: requires explicit isolated Linux native test job (FALCON_NATIVE_TESTS=1)
+SKIPPED [1] tests/test_native_production.py:110: requires explicit isolated Linux native test job (FALCON_NATIVE_TESTS=1)
+SKIPPED [1] tests/test_native_production.py:143: requires explicit isolated Linux native test job (FALCON_NATIVE_TESTS=1)
+SKIPPED [2] tests/test_native_production.py:178: requires explicit isolated Linux native test job (FALCON_NATIVE_TESTS=1)
+SKIPPED [5] tests/test_native_production.py:189: requires explicit isolated Linux native test job (FALCON_NATIVE_TESTS=1)
+10 skipped in 0.02s

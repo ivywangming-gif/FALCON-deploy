@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import json
+from pathlib import Path
 import time
 
 import pytest
@@ -132,6 +133,57 @@ def test_readonly_is_not_release_or_motion(signed_review):
     with pytest.raises(PermissionError):
         permit.check(scope="release")
     assert permit.revoked
+
+
+@pytest.mark.parametrize("observed_mode", [5, 6])
+def test_readonly_session_requires_signed_configured_machine_mode(
+    tmp_path, monkeypatch, signed_review, observed_mode
+):
+    from sim2real import deployment
+    from sim2real.minimal.engine import MemoryRobot
+
+    _, original_config = signed_review()
+    config_path = tmp_path / "configured-machine.yaml"
+    config_path.write_text(
+        Path(original_config["config_path"]).read_text().replace(
+            "MODE_MACHINE: 5", "MODE_MACHINE: 6"
+        )
+    )
+
+    def bind_config(payload):
+        payload["scopes"] = ["connect", "readonly"]
+        payload["config_sha256"] = sha256(config_path)
+
+    path, _ = signed_review(bind_config)
+    monkeypatch.setattr(deployment, "TRUSTED_KEYS", admission.TRUSTED_KEYS)
+    made = []
+
+    class ReadonlyMemoryTransport(MemoryRobot):
+        def poll(self):
+            frame = self.update()
+            self.receiver.ingest(
+                frame.data, tick=self.tick, mode_machine=observed_mode
+            )
+
+        def query_control(self):
+            return {"conflict": False}
+
+    def factory(config, backend, **kwargs):
+        assert backend == "cpp_sdk" and kwargs["mode"] == "real-readonly"
+        made.append(ReadonlyMemoryTransport(config))
+        return made[-1]
+
+    options = dict(
+        mode="real-readonly", config=str(config_path), review_file=str(path),
+        seconds=0.04, output_dir=str(tmp_path), label="readonly-mode",
+    )
+    if observed_mode == 6:
+        result = deployment.run_session(options, transport_factory=factory)
+        assert result["status"] == "PASS" and result["cycles"] > 0
+    else:
+        with pytest.raises(RuntimeError, match="unexpected mode_machine"):
+            deployment.run_session(options, transport_factory=factory)
+    assert made[0].closed and made[0].total_sent == 0
 
 
 def test_expired_review_and_bad_signature_rejected(signed_review):

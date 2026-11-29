@@ -1,0 +1,9 @@
+# Additional headless upstream A/bridge and offline figure/video dependencies.
+# Install atop the existing conda-linux-64 + runtime locks, never in real control.
+loguru==0.7.3
+pygame==2.6.1
+loop-rate-limiters==1.2.0
+sshkeyboard==2.3.1
+matplotlib==3.10.7
+imageio==2.37.2
+imageio-ffmpeg==0.6.0

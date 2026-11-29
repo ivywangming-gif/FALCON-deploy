@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/tmp/falcon-round3-render.py", line 12, in <module>
+    result=module.video(run,out,args);rows.append(result);print(json.dumps(result),flush=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/tools/analyze.py", line 460, in video
+    renderer=mujoco.Renderer(model,height=args.height,width=args.width);camera=mujoco.MjvCamera();mujoco.mjv_defaultCamera(camera);camera.distance=2.5;camera.azimuth=135;camera.elevation=-15
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ivy/robotics/FALCON-deploy/.venv/lib/python3.11/site-packages/mujoco/renderer.py", line 54, in __init__
+    raise ValueError(f"""
+ValueError: Image width 960 > framebuffer width 640. Either reduce the image
+width or specify a larger offscreen framebuffer in the model XML using the
+clause:
+<visual>
+  <global offwidth="my_width"/>
+</visual>
+Exception ignored in: <function Renderer.__del__ at 0x7a83c5e2b920>
+Traceback (most recent call last):
+  File "/home/ivy/robotics/FALCON-deploy/.venv/lib/python3.11/site-packages/mujoco/renderer.py", line 337, in __del__
+    self.close()
+  File "/home/ivy/robotics/FALCON-deploy/.venv/lib/python3.11/site-packages/mujoco/renderer.py", line 322, in close
+    if self._gl_context:
+       ^^^^^^^^^^^^^^^^
+AttributeError: 'Renderer' object has no attribute '_gl_context'

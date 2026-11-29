@@ -1,0 +1,23 @@
+{
+  "base": "c30fee2",
+  "branch": "verify/dds-physical-sim2sim",
+  "deployment_sha256": "cfa96dec808bfe2290a31f5e345882982fd33cce7b89a75162c4eaa000577e1d",
+  "models": {
+    "sim2real/models/dec_loco/g1_29dof.onnx": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+    "sim2real/models/falcon/g1_29dof.onnx": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+    "sim2real/models/falcon/t1_29dof.onnx": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21"
+  },
+  "files": {
+    "scripts/dds_sim2sim.py": "6344f19f32b415f15f4979c631479234f8f44cc453d3b5b5414bac056722b320",
+    "scripts/original_dds_control.py": "507601f77a5ba00f9d6bb97d6f494a96261df373c427921cc3a7774b9d487aaa",
+    "sim2real/minimal/engine.py": "a69706a7f36a5452271274ddc9b1a08c963f306650ec8cf81401f3dd17f9633b",
+    "sim2real/minimal/config.py": "18328e6d5de010af41ac050713385722602d7435c6d5873ce25f643f7b7beb9c",
+    "sim2real/deployment.py": "b467d0c2bbf1597d8024836888d57bf4400b4bd785e1d1fb1f6ff7c86f1aa542"
+  },
+  "provenance": {
+    "code_sha256": "fe819270840bc3a7f7dd53d57f734435444705ef94b4433c1e29adc64efbeb43",
+    "config_sha256": "65dcd17c6478e32513e79a63968165cdbebc24f2d4fa6eb6eed8f4a5cf163a6f",
+    "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+    "config_path": "/home/ivy/robotics/FALCON-deploy/sim2real/config/g1/g1_29dof_falcon.yaml"
+  }
+}

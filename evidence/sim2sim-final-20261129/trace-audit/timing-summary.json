@@ -1,0 +1,218 @@
+{
+  "profile": "evidence/linux-x86_64/M-final-runtime-stress/M600final.profile.json",
+  "profile_sha256": "c3320edd85dfce47ca5036a1957b678dbbd5327a81ed093bfd5dfbdeb0e08eee",
+  "count": 30000,
+  "strict_interval_over20ms": 14897,
+  "strict_interval_ms": {
+    "n": 29999,
+    "min": 17.09215482696891,
+    "p50": 19.99998325482011,
+    "p95": 20.010285079479218,
+    "p99": 20.044211419299245,
+    "p999": 20.054079744033515,
+    "max": 22.90215715765953,
+    "mean": 19.999996459893225
+  },
+  "over20ms_longest_consecutive": 8,
+  "over25ms": 0,
+  "over40ms": 0,
+  "start_first": 2185241.018220714,
+  "start_last": 2185840.998114514,
+  "observed_59998_grid_elapsed_s": 599.9798938003369,
+  "expected_elapsed_s": 599.98,
+  "elapsed_drift_s": -0.00010619966315061902,
+  "reconstructed_first_start_grid_residual_ms": {
+    "n": 30000,
+    "min": -0.15462080017414337,
+    "p50": -0.10472964493146719,
+    "p95": -0.09325667470836407,
+    "p99": -0.0896218564250262,
+    "p999": -0.06619095100819535,
+    "max": 2.812049128124272,
+    "mean": -0.1029062668700636
+  },
+  "reconstruction_scope": "First actual loop start anchor only; original Pacer creation deadline and each sleep request/wake timestamp absent. Residual is not directly measured wakeup latency.",
+  "execution_with_sampler_ms": {
+    "n": 30000,
+    "min": 1.7862087115645409,
+    "p50": 2.4883064907044172,
+    "p95": 3.4778893925249577,
+    "p99": 4.140448803082108,
+    "p999": 5.164014830254018,
+    "max": 12.294318992644548,
+    "mean": 2.5755436550981057
+  },
+  "completion_vs_first_start_grid_next_release_ms": {
+    "n": 30000,
+    "min": -18.327465746551752,
+    "p50": -17.61474390514195,
+    "p95": -16.62289889063686,
+    "p99": -15.958040622062981,
+    "p999": -14.89036313490941,
+    "max": -7.577938959002495,
+    "mean": -17.527362611765664
+  },
+  "anchored_deadline_miss_count": 0,
+  "feedback_age_at_engine_input_ms": {
+    "n": 30000,
+    "min": 12.105410918593407,
+    "p50": 14.097121078521013,
+    "p95": 14.24651115667075,
+    "p99": 14.355305251665413,
+    "p999": 14.499491095077246,
+    "max": 17.228645738214254,
+    "mean": 14.1129706250038
+  },
+  "raw_write_ms": {
+    "n": 30000,
+    "min": 0.017633,
+    "p50": 0.024686,
+    "p95": 0.04974444999999999,
+    "p99": 0.07069306999999998,
+    "p999": 0.098095009,
+    "max": 3.2001239999999997,
+    "mean": 0.0282797493
+  },
+  "sampler_postprocess_ms": {
+    "n": 30000,
+    "min": 0.055052805691957474,
+    "p50": 0.06472179666161537,
+    "p95": 0.08917793165892361,
+    "p99": 0.11309187859296783,
+    "p999": 0.17795523069798994,
+    "max": 0.6815348751842976,
+    "mean": 0.06791255231946706
+  },
+  "sampler_encode_ms": {
+    "n": 30000,
+    "min": 0.04161708056926727,
+    "p50": 0.049301888793706894,
+    "p95": 0.06629389245063065,
+    "p99": 0.08004060015082352,
+    "p999": 0.11242215195670731,
+    "max": 0.6685708649456501,
+    "mean": 0.051596881821751595
+  },
+  "engine_wall_minus_threadCPU_ms": {
+    "n": 30000,
+    "min": 0.0,
+    "p50": 0.02708096855563724,
+    "p95": 0.07041937055491942,
+    "p99": 0.1032219621462715,
+    "p999": 0.3220758351603685,
+    "max": 5.843172904548055,
+    "mean": 0.030568886743719655
+  },
+  "complete_threadCPU_estimate_ms": {
+    "n": 30000,
+    "min": 1.7750950000001708,
+    "p50": 2.4570225000033474,
+    "p95": 3.439032099988992,
+    "p99": 4.073446910003042,
+    "p999": 4.963430614999029,
+    "max": 5.661197999998535,
+    "mean": 2.5432078658333
+  },
+  "complete_wall_minus_CPU_estimate_ms": {
+    "n": 30000,
+    "min": -0.006927089259534114,
+    "p50": 0.028718718684928035,
+    "p95": 0.07226975554708302,
+    "p99": 0.10777459301891641,
+    "p999": 0.32507576519753256,
+    "max": 7.011571992642018,
+    "mean": 0.03233578926480527
+  },
+  "threadCPU_with_sampler_scope": "Raw metric begins at Engine wrapper entry and excludes pre-engine poll/input/logging. Complete estimate adds separately measured pre_engine_thread_cpu_s; a few clock-call instructions remain unmeasured.",
+  "threadCPU_with_sampler_ms": {
+    "n": 30000,
+    "min": 1.6900350000002007,
+    "p50": 2.284156999998288,
+    "p95": 3.181683450004158,
+    "p99": 3.7770414300017996,
+    "p999": 4.620293960998556,
+    "max": 5.178569999998217,
+    "mean": 2.3625138845999745
+  },
+  "peer_commands_retained": 29996,
+  "peer_cpp_received_sequence": 30000,
+  "missing_peer_retained_sequences": [
+    6589,
+    15386,
+    18308,
+    18315
+  ],
+  "peer_receive_interval_only_consecutive_seq_ms": {
+    "n": 29991,
+    "min": 16.77976595237851,
+    "p50": 19.981747958809137,
+    "p95": 20.90418734587729,
+    "p99": 21.425079414620992,
+    "p999": 22.194156092591577,
+    "max": 28.213777113705873,
+    "mean": 20.000458376246808
+  },
+  "peer_receive_interval_only_consecutive_seq_over20ms": 14047,
+  "peer_poll_delay_ms": {
+    "n": 29996,
+    "min": 0.05580391734838486,
+    "p50": 3.732346696779132,
+    "p95": 4.191444022580981,
+    "p99": 4.270889284089208,
+    "p999": 4.3480837158858785,
+    "max": 17.803582828491926,
+    "mean": 3.656109078272612
+  },
+  "estimated_receive_minus_engine_send_return_ms": {
+    "n": 29996,
+    "min": -3.139209933578968,
+    "p50": 0.032111071050167084,
+    "p95": 0.06356195081025362,
+    "p99": 0.08398753125220537,
+    "p999": 0.13354364782571848,
+    "max": 3.407442942261696,
+    "mean": 0.03501818911101039
+  },
+  "estimated_receive_minus_engine_send_enter_ms": {
+    "n": 29996,
+    "min": 0.05819695070385933,
+    "p50": 0.09643053635954857,
+    "p95": 0.16306620091199875,
+    "p99": 0.2161746611818671,
+    "p999": 0.3202918008901197,
+    "max": 3.4861392341554165,
+    "mean": 0.10327399046817137
+  },
+  "estimate_scope": "Profile started_at + engine end_to_end timing approximates send return (two clock reads after send). Native receipts retain durations but no absolute write timestamp. Retained commands paired by receipt sequence minus one; four intermediate Python snapshots absent. Callback may occur before send returns, so negative return difference is possible. This is a send-call timing diagnostic, not precise one-way DDS latency.",
+  "gc_events": 52,
+  "max_interval_event": {
+    "next_cycle": 6589,
+    "interval_s": 0.02290215715765953,
+    "preceding_compute_with_sampler_s": 0.004713431000709534,
+    "following_compute_with_sampler_s": 0.006270081270486116,
+    "following_phase_error_s": 0.002812049128124272,
+    "previous_phase_error_s": -9.010802955344843e-05,
+    "previous_finish_margin_to_grid_s": 0.015376676805317402
+  },
+  "max_compute_event": {
+    "cycle": 18307,
+    "compute_s": 0.012294318992644548,
+    "phase": "ACTIVE",
+    "thread_cpu_s": 0.004794900000000268,
+    "pre_engine_cpu_s": 0.00048784700000226167,
+    "whole_cpu_estimate_s": 0.00528274700000253,
+    "whole_wall_minus_cpu_estimate_s": 0.007011571992642018,
+    "engine_wall_minus_thread_cpu_s": 0.005843172904548055,
+    "next_interval_s": 0.019776038825511932
+  },
+  "missing_exact_measurements": [
+    "Pacer epoch/deadline before each release",
+    "sleep entered/returned timestamps",
+    "exact SDK Write start/return timestamps",
+    "source physical observation creation timestamp",
+    "full network send/receive latency identity without approximation",
+    "precise user scheduler vs GIL/blocking attribution"
+  ],
+  "pacer_source": "sim2real/minimal/pacing.py: deadline += period, missed releases skipped, sleep(max(deadline-monotonic,0)); no relative-work cumulative drift",
+  "original_rate_source": "installed loop_rate_limiters/rate_limiter.py: next_tick=perf_counter()+period after each wake; original A rate implementation reanchors to actual wake and permits accumulated wake drift"
+}

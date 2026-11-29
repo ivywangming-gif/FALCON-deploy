@@ -1,0 +1,18 @@
+/home/ivy/robotics/FALCON-original/sim2real/utils/arm_ik/robot_arm_ik_g1_23dof.py:85: UserWarning: You passed package dir(s) via argument geometry_model and provided package_dirs.
+  self.geom_model = pin.buildGeomFromUrdf(
+[loop_rate_limiters] [21:31:42] [[33;1mwarning[0m] rate limiter is late by 1804.6 [ms] (rate_limiter.py:96)
+2026-11-29 21:31:42.045 | INFO     | sim2real.rl_policy.base_policy:_handle_init_state:450 - Setting to init state
+2026-11-29 21:31:53.135 | INFO     | sim2real.rl_policy.base_policy:_handle_start_policy:433 - Using policy actions
+2026-11-29 21:31:56.022 | INFO     | sim2real.rl_policy.dec_loco.dec_loco:_handle_stand_command:110 - Walk command
+2026-11-29 21:32:12.026 | INFO     | sim2real.rl_policy.base_policy:_handle_stop_policy:442 - Actions set to zero
+num collision pairs - initial: 408
+Number of geometry objects: 39
+(8, 1)
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+{"variant": "A", "cycles": 1515, "writes": 1515, "stop_reason": "simulation_stop_file", "error": null}

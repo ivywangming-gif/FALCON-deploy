@@ -1,0 +1,117 @@
+{
+  "branch": "verify/dds-physical-sim2sim",
+  "base": "c30fee2",
+  "deployment_expected": "bed97ea75f8f0c318a01be0c0eda2d12cb191f4372ccda797c5518263d86bd3f",
+  "deployment_actual": "bed97ea75f8f0c318a01be0c0eda2d12cb191f4372ccda797c5518263d86bd3f",
+  "deployment_match": true,
+  "files": {
+    "scripts/dds_sim2sim.py": {
+      "expected": "a716cc508863d15afeab2f156197c434723320618c8c76728f09af99cafc664e",
+      "actual": "a716cc508863d15afeab2f156197c434723320618c8c76728f09af99cafc664e",
+      "match": true
+    },
+    "scripts/original_dds_control.py": {
+      "expected": "507601f77a5ba00f9d6bb97d6f494a96261df373c427921cc3a7774b9d487aaa",
+      "actual": "507601f77a5ba00f9d6bb97d6f494a96261df373c427921cc3a7774b9d487aaa",
+      "match": true
+    },
+    "sim2real/minimal/engine.py": {
+      "expected": "a69706a7f36a5452271274ddc9b1a08c963f306650ec8cf81401f3dd17f9633b",
+      "actual": "a69706a7f36a5452271274ddc9b1a08c963f306650ec8cf81401f3dd17f9633b",
+      "match": true
+    },
+    "sim2real/minimal/config.py": {
+      "expected": "18328e6d5de010af41ac050713385722602d7435c6d5873ce25f643f7b7beb9c",
+      "actual": "18328e6d5de010af41ac050713385722602d7435c6d5873ce25f643f7b7beb9c",
+      "match": true
+    },
+    "sim2real/deployment.py": {
+      "expected": "b467d0c2bbf1597d8024836888d57bf4400b4bd785e1d1fb1f6ff7c86f1aa542",
+      "actual": "b467d0c2bbf1597d8024836888d57bf4400b4bd785e1d1fb1f6ff7c86f1aa542",
+      "match": true
+    },
+    "sim2real/models/dec_loco/g1_29dof.onnx": {
+      "expected": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+      "actual": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+      "match": true
+    },
+    "sim2real/models/falcon/g1_29dof.onnx": {
+      "expected": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "actual": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "match": true
+    },
+    "sim2real/models/falcon/t1_29dof.onnx": {
+      "expected": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21",
+      "actual": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21",
+      "match": true
+    },
+    "../FALCON-original/sim2real/sim_env/base_sim.py": {
+      "expected": "d5d968a7670dba81cff4a4f442829c1b664b1131567f7b75d6d3d17ef8ce5305",
+      "actual": "d5d968a7670dba81cff4a4f442829c1b664b1131567f7b75d6d3d17ef8ce5305",
+      "match": true
+    },
+    "../FALCON-original/sim2real/utils/sdk2py_bridge/unitree/unitree_sdk2py_bridge.py": {
+      "expected": "2a90963c46b937e5c04fba4c2b537c419a59ec26116d14c5daf9e6dfca130288",
+      "actual": "2a90963c46b937e5c04fba4c2b537c419a59ec26116d14c5daf9e6dfca130288",
+      "match": true
+    },
+    "../FALCON-original/sim2real/utils/sdk2py_bridge/base/basic_sdk2py_bridge.py": {
+      "expected": "bb09ec314dc14edcdeea5e2585a0e8701ed1535cdcb9ae982590d794fef1667d",
+      "actual": "bb09ec314dc14edcdeea5e2585a0e8701ed1535cdcb9ae982590d794fef1667d",
+      "match": true
+    }
+  },
+  "models": {
+    "sim2real/models/dec_loco/g1_29dof.onnx": {
+      "deploy": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+      "original": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+      "e35": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e"
+    },
+    "sim2real/models/falcon/g1_29dof.onnx": {
+      "deploy": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "original": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "e35": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0"
+    },
+    "sim2real/models/falcon/t1_29dof.onnx": {
+      "deploy": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21",
+      "original": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21",
+      "e35": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21"
+    }
+  },
+  "original_head": "a967a6d8494f57777cf8d266a644ac8e45833301",
+  "original_status": "",
+  "E_head": "e35d262794a2c0e250cf452ba48c479991a91227",
+  "E_tracked_diff": "",
+  "native_binding_diff": "",
+  "no_real_robot_authorized": true,
+  "all_frozen_files_match": true,
+  "all_models_match_original_and_E": true,
+  "sdk_source_checks": {
+    "unitree_sdk2": {
+      "repository": "https://github.com/unitreerobotics/unitree_sdk2",
+      "revision": "b7fec6020eb93d4c059a6edf19905e12a75a8d3d",
+      "marker_sha256": "053260a742a2c569ef24705aaa2d0954fa4fab650c5c72175cf0461a16865e9d",
+      "files_verified": 904,
+      "mismatches": [],
+      "source_format": "pinned source archive with per-file marker; not a separate git worktree"
+    },
+    "unitree_sdk2_python": {
+      "repository": "https://github.com/unitreerobotics/unitree_sdk2_python",
+      "revision": "814556d15970dd2ecf1c9984e845ca02ab07e206",
+      "marker_sha256": "0b35def027daa641c971106530a3144fb8057d78446b2af5703d5a00640f3a75",
+      "files_verified": 268,
+      "mismatches": [],
+      "source_format": "pinned source archive with per-file marker; not a separate git worktree"
+    }
+  },
+  "official_dds_library": {
+    ".venv/lib/python3.11/site-packages/.falcon_sdk2_libs/libddsc.so": "4038630c231412f7b34a2ea60df192bbdebd0a57f22ac7f35c1b6d28323e695c",
+    ".venv/lib/python3.11/site-packages/.falcon_sdk2_libs/libddscxx.so": "d3e7c1b03123c2745839f2465041777ded090ad66d62f1372949209254f7ebe5",
+    ".venv/lib/python3.11/site-packages/.falcon_sdk2_libs/libddscxx.so.0": "d3e7c1b03123c2745839f2465041777ded090ad66d62f1372949209254f7ebe5",
+    ".venv/lib/python3.11/site-packages/.falcon_sdk2_libs/libddsc.so.0": "4038630c231412f7b34a2ea60df192bbdebd0a57f22ac7f35c1b6d28323e695c"
+  },
+  "protected_baseline_branch": "verify/minimal-linux-x86_64",
+  "protected_baseline_head": "c30fee2eaae4a64269b2152aac934283cf84ae18",
+  "base_full": "c30fee2eaae4a64269b2152aac934283cf84ae18",
+  "native_binding_diff_vs_e35": ""
+}

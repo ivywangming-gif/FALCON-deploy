@@ -1,0 +1,4130 @@
+{
+  "path": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-special-001",
+  "variant": "M",
+  "fixture": {
+    "initial": "default",
+    "support": "fixed",
+    "release_at": 11.1,
+    "seconds": 38.0,
+    "command_delay_ms": 0,
+    "state_delay_ms": 0,
+    "delay_at": 16
+  },
+  "experiment_result": {
+    "variant": "M",
+    "seconds": 38.0,
+    "controller": {
+      "status": "COMPLETED",
+      "reason": "bounded final result received",
+      "result": {
+        "status": "PASS",
+        "reason": "",
+        "production_entry": true,
+        "mode": "sdk-test",
+        "backend": "cpp_sdk",
+        "network_initialized": true,
+        "isolated": true,
+        "real_robot_authorized": false,
+        "real_readonly_authorized": false,
+        "qualification_scope": "production lifecycle execution; target 600s and physical acceptance require independent laboratory evidence",
+        "cycles": 1900,
+        "successful_cycles": 1900,
+        "failed_cycles": 0,
+        "skipped_cycles": 0,
+        "inputs_applied": 9,
+        "skipped_periods": 0,
+        "phases": {
+          "HOLD": 1,
+          "INITIALIZING": 500,
+          "READY": 54,
+          "ACTIVE": 1345
+        },
+        "sent": 1900,
+        "history_commits": 1900,
+        "timing": {
+          "whole_control_cycle_s": {
+            "count": 1900,
+            "mean_s": 0.0024558607167809417,
+            "p50_s": 0.0023620370775461197,
+            "p95_s": 0.0031087387586012484,
+            "p99_s": 0.003832801915705204,
+            "p99_9_s": 0.004658926179166892,
+            "max_s": 0.004795349668711424,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "state_read_s": {
+            "count": 1900,
+            "mean_s": 8.482429885158413e-06,
+            "p50_s": 7.4838753789663315e-06,
+            "p95_s": 1.351633109152317e-05,
+            "p99_s": 1.9106394611299037e-05,
+            "p99_9_s": 6.574556091800557e-05,
+            "max_s": 9.804824367165565e-05,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "policy_snapshot_s": {
+            "count": 1900,
+            "mean_s": 2.6388245536700674e-05,
+            "p50_s": 2.3274915292859077e-05,
+            "p95_s": 4.3835630640387516e-05,
+            "p99_s": 7.177836261689662e-05,
+            "p99_9_s": 0.0001454553762450829,
+            "max_s": 0.0001815282739698887,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "ik_s": {
+            "count": 1900,
+            "mean_s": 0.0012857058389406455,
+            "p50_s": 0.0012331383768469095,
+            "p95_s": 0.0017026249319314958,
+            "p99_s": 0.002126346775330603,
+            "p99_9_s": 0.002434129231609413,
+            "max_s": 0.0026704780757427216,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "collision_s": {
+            "count": 1900,
+            "mean_s": 0.00026214893147545425,
+            "p50_s": 0.00025408691726624966,
+            "p95_s": 0.0003206796944141388,
+            "p99_s": 0.0003816238278523087,
+            "p99_9_s": 0.0004609779962338508,
+            "max_s": 0.0004642689600586891,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "reachability_s": {
+            "count": 1900,
+            "mean_s": 2.6921142186773452e-05,
+            "p50_s": 2.513360232114792e-05,
+            "p95_s": 3.8024596869945525e-05,
+            "p99_s": 5.3264065645635124e-05,
+            "p99_9_s": 7.093172241002339e-05,
+            "max_s": 7.246900349855423e-05,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "observation_and_onnx_s": {
+            "count": 1900,
+            "mean_s": 0.0002936437993163341,
+            "p50_s": 0.0002803474199026823,
+            "p95_s": 0.00039920269045978785,
+            "p99_s": 0.0005004179384559392,
+            "p99_9_s": 0.00103783760499211,
+            "max_s": 0.0012813759967684746,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "onnx_s": {
+            "count": 1900,
+            "mean_s": 0.00015973874759909353,
+            "p50_s": 0.00015136506408452988,
+            "p95_s": 0.00022828297223895786,
+            "p99_s": 0.00028035730589181184,
+            "p99_9_s": 0.00035833892365917723,
+            "max_s": 0.0004668240435421467,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "observation_and_action_postprocess_s": {
+            "count": 1900,
+            "mean_s": 0.00013390505171724057,
+            "p50_s": 0.00012208381667733192,
+            "p95_s": 0.00019418480806052683,
+            "p99_s": 0.00024398845154792066,
+            "p99_9_s": 0.0009054917492903919,
+            "max_s": 0.0011089849285781384,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "before_send_s": {
+            "count": 1900,
+            "mean_s": 0.0021342424310645774,
+            "p50_s": 0.0020534303039312363,
+            "p95_s": 0.002748166467063129,
+            "p99_s": 0.003314470257610081,
+            "p99_9_s": 0.004089741783682265,
+            "max_s": 0.0042321207001805305,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "final_gate_s": {
+            "count": 1900,
+            "mean_s": 3.690817515904966e-05,
+            "p50_s": 3.478187136352062e-05,
+            "p95_s": 4.7864113003015515e-05,
+            "p99_s": 7.005638908594846e-05,
+            "p99_9_s": 0.0001807106048800081,
+            "max_s": 0.0005101673305034637,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "send_s": {
+            "count": 1900,
+            "mean_s": 7.481026879854893e-05,
+            "p50_s": 7.082521915435791e-05,
+            "p95_s": 9.825830347836018e-05,
+            "p99_s": 0.00013396670576184988,
+            "p99_9_s": 0.00019364121230319403,
+            "max_s": 0.00023573171347379684,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "end_to_end_s": {
+            "count": 1900,
+            "mean_s": 0.002248944778387484,
+            "p50_s": 0.0021625645458698273,
+            "p95_s": 0.002887700335122645,
+            "p99_s": 0.0035558203235268584,
+            "p99_9_s": 0.004319877143017965,
+            "max_s": 0.004478162620216608,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "record_s": {
+            "count": 1900,
+            "mean_s": 0.00011232891291575997,
+            "p50_s": 0.00010622828267514706,
+            "p95_s": 0.0001503095030784607,
+            "p99_s": 0.00016582997981458902,
+            "p99_9_s": 0.00022020607534796143,
+            "max_s": 0.00024473899975419044,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "whole_loop_s": {
+            "count": 1900,
+            "mean_s": 0.0024158885776016273,
+            "p50_s": 0.002323607914149761,
+            "p95_s": 0.0030640163458883762,
+            "p99_s": 0.0037428122619166965,
+            "p99_9_s": 0.004584131268784415,
+            "max_s": 0.004733902867883444,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "actual_period_s": {
+            "count": 1899,
+            "mean_s": 0.019999943653503143,
+            "p50_s": 0.01999999862164259,
+            "p95_s": 0.020020145224407315,
+            "p99_s": 0.02004422682337463,
+            "p99_9_s": 0.020057551222853364,
+            "max_s": 0.020064514130353928,
+            "over_20ms_count": 949,
+            "over_20ms_ratio": 0.49973670352817273
+          }
+        },
+        "trace": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-special-001/M-control.jsonl",
+        "code_sha256": "fe819270840bc3a7f7dd53d57f734435444705ef94b4433c1e29adc64efbeb43",
+        "config_sha256": "65dcd17c6478e32513e79a63968165cdbebc24f2d4fa6eb6eed8f4a5cf163a6f",
+        "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+        "config_path": "/home/ivy/robotics/FALCON-deploy/sim2real/config/g1/g1_29dof_falcon.yaml"
+      },
+      "progress_cycles": 1900,
+      "startup_s": 2.202069777995348,
+      "elapsed_s": 40.379788933787495,
+      "cleanup_s": 0.07812101393938065,
+      "child_exitcode": 0,
+      "child_alive": false,
+      "isolated_process_group": 355477,
+      "subprocess_cleanup": {
+        "signal_errors": [],
+        "owned_group_remaining": []
+      },
+      "forwarded_signals": [],
+      "startup_timeout_s": 30,
+      "stall_timeout_s": 0.1,
+      "cleanup_timeout_s": 3.0,
+      "quiescent_seen": true,
+      "threshold_review": "TEST ONLY liveness bounds",
+      "scope": "Whole-loop liveness only; child must enforce its own 20ms complete cycle gate. In-flight SDK writes cannot be recalled; no hardware stop guarantee."
+    },
+    "sim_exit": 0,
+    "error": null,
+    "sim": {
+      "status": "PASS",
+      "error": null,
+      "fall": false,
+      "release_seen": true,
+      "started": true,
+      "last_elapsed_s": 38.17913907812908,
+      "physics_duration_s": 38.18,
+      "physics_steps": 7636,
+      "state_publishes": 8078,
+      "command_callbacks": 1900,
+      "torque_clip_steps": 0,
+      "final_height": 0.7415711085140928,
+      "logger_error": null,
+      "command_log_error": null,
+      "state_log_error": null,
+      "source_sha256": "a716cc508863d15afeab2f156197c434723320618c8c76728f09af99cafc664e",
+      "bridge_source": "/home/ivy/robotics/FALCON-original/sim2real/utils/sdk2py_bridge/unitree/unitree_sdk2py_bridge.py",
+      "original_pd_method": true,
+      "original_hg_publish_method": true,
+      "network_initialized": true,
+      "real_robot_authorized": false
+    },
+    "real_robot_authorized": false,
+    "experiment_status": "PASS",
+    "controller_ok": true,
+    "physical_completed": true
+  },
+  "sim_result": {
+    "status": "PASS",
+    "error": null,
+    "fall": false,
+    "release_seen": true,
+    "started": true,
+    "last_elapsed_s": 38.17913907812908,
+    "physics_duration_s": 38.18,
+    "physics_steps": 7636,
+    "state_publishes": 8078,
+    "command_callbacks": 1900,
+    "torque_clip_steps": 0,
+    "final_height": 0.7415711085140928,
+    "logger_error": null,
+    "command_log_error": null,
+    "state_log_error": null,
+    "source_sha256": "a716cc508863d15afeab2f156197c434723320618c8c76728f09af99cafc664e",
+    "bridge_source": "/home/ivy/robotics/FALCON-original/sim2real/utils/sdk2py_bridge/unitree/unitree_sdk2py_bridge.py",
+    "original_pd_method": true,
+    "original_hg_publish_method": true,
+    "network_initialized": true,
+    "real_robot_authorized": false
+  },
+  "trace_availability": {
+    "physics": {
+      "path": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-special-001/physics.jsonl",
+      "available": true,
+      "records": 1909,
+      "invalid_lines": 0,
+      "kinds": {
+        "physics": 1909
+      }
+    },
+    "M_timing": {
+      "path": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-special-001/timing.jsonl",
+      "available": true,
+      "records": 3800,
+      "invalid_lines": 0,
+      "kinds": {
+        "timing": 1900,
+        "pacer": 1900
+      }
+    },
+    "A_control": {
+      "path": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-special-001/A-control.jsonl",
+      "available": false,
+      "records": 0,
+      "invalid_lines": 0,
+      "kinds": {}
+    },
+    "M_control": {
+      "path": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-special-001/M-control.jsonl",
+      "available": true,
+      "records": 5702,
+      "invalid_lines": 0,
+      "kinds": {
+        "metadata": 1,
+        "raw_input": 1900,
+        "input": 1900,
+        "cycle": 1900,
+        "shutdown": 1
+      }
+    },
+    "all_command_callbacks": {
+      "path": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-special-001/commands-rx.jsonl",
+      "available": true,
+      "records": 1900,
+      "invalid_lines": 0,
+      "kinds": {
+        "command_received": 1900
+      }
+    },
+    "all_state_publications": {
+      "path": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-special-001/states-tx.jsonl",
+      "available": true,
+      "records": 8078,
+      "invalid_lines": 0,
+      "kinds": {
+        "state_published": 8078
+      }
+    }
+  },
+  "limits": [
+    "Missing trace is unavailable evidence, not packet loss.",
+    "M timing observes sampled state snapshots, not every DDS callback.",
+    "CRC is a payload checksum, not a unique command identifier.",
+    "Foot contact counts include every contact involving a foot geom; they do not independently prove foot-ground contact or gait success.",
+    "Measured timing retains the strict 20ms criterion; no tolerance or replacement PASS is introduced.",
+    "Simulation target/actual knee and arm peaks, and their relation to input events, cannot establish a unique cause of real-robot squat or arm swing."
+  ],
+  "physics": {
+    "sampled_rows": 1909,
+    "observed_elapsed_span_s": [
+      0.004149972926825285,
+      38.16414700401947
+    ],
+    "height_m": {
+      "n": 1909,
+      "min": 0.6995604790464549,
+      "mean": 0.7514196951804596,
+      "rms": 0.7519278191465744,
+      "p50": 0.7417904271823997,
+      "p95": 0.79,
+      "p99": 0.79,
+      "max": 0.79
+    },
+    "roll_rad": {
+      "n": 1909,
+      "min": -0.0345989182864945,
+      "mean": 0.005477416246656184,
+      "rms": 0.007498492179225062,
+      "p50": 0.005790062085234769,
+      "p95": 0.015219300420929258,
+      "p99": 0.016387368126901947,
+      "max": 0.03232079399932399
+    },
+    "pitch_rad": {
+      "n": 1909,
+      "min": -0.007448341137716857,
+      "mean": 0.02262116108123517,
+      "rms": 0.027268341904082085,
+      "p50": 0.03311212535331437,
+      "p95": 0.034718016859103015,
+      "p99": 0.038107120822091556,
+      "max": 0.04212051168297738
+    },
+    "horizontal_displacement_m": 0.03041757375933852,
+    "joint_tracking_error_rad": {
+      "n": 55361,
+      "min": -0.4716130828135483,
+      "mean": -0.00044624941623938846,
+      "rms": 0.05248777796100217,
+      "p50": -2.195466031196247e-14,
+      "p95": 0.09386515679412455,
+      "p99": 0.21730764906571218,
+      "max": 0.9914310148366167
+    },
+    "joint_tracking_rms_per_axis_rad": [
+      0.0513149970080874,
+      0.011608096185210507,
+      0.011201284448921106,
+      0.06780869084980612,
+      0.18694524213757582,
+      0.010164690543822295,
+      0.05888269339798725,
+      0.018400596484528232,
+      0.013660452320946117,
+      0.06605601453011209,
+      0.09912926891011137,
+      0.04807508127246161,
+      0.002503689062919888,
+      0.0019080334469775903,
+      0.00635563861609603,
+      0.004623967247934242,
+      0.008647601531496778,
+      0.012410095635880592,
+      0.026367699610404662,
+      0.005473355777003939,
+      0.08636358651989962,
+      0.011651677793550827,
+      0.003458054538017928,
+      0.00804530572692095,
+      0.009853819486230266,
+      0.026250895734499888,
+      0.0036142636822400266,
+      0.08477203973408148,
+      0.01322013710252675
+    ],
+    "joint_tracking_absmax_per_axis_rad": [
+      0.2883495404439969,
+      0.15461402790123335,
+      0.15670530529666854,
+      0.20160788375411842,
+      0.9914310148366167,
+      0.20891293341881698,
+      0.4716130828135483,
+      0.2864710278217661,
+      0.17901332842565554,
+      0.15363028482563534,
+      0.8462595536505712,
+      0.1338736291022966,
+      0.03797972459039084,
+      0.04378889197717098,
+      0.028505600345977926,
+      0.07389717338962176,
+      0.03917863414966152,
+      0.14303978780933113,
+      0.0905767326762959,
+      0.06000888668304003,
+      0.42007363228233013,
+      0.15550113631923507,
+      0.046322629415972816,
+      0.053548390286180234,
+      0.07615565798258289,
+      0.074038192963697,
+      0.05137455903917576,
+      0.2689319512259066,
+      0.17077796620788246
+    ],
+    "sampled_target_step_absmax_rad": {
+      "n": 1908,
+      "min": 0.0,
+      "mean": 0.0031447732938408197,
+      "rms": 0.01962477155928876,
+      "p50": 0.00012994185090065002,
+      "p95": 0.007995522022247311,
+      "p99": 0.0968575391173377,
+      "max": 0.22999568283557892
+    },
+    "sampled_physical_joint_step_absmax_rad": {
+      "n": 1908,
+      "min": 1.2910169156266687e-15,
+      "mean": 0.0012731318731561425,
+      "rms": 0.007210722395918436,
+      "p50": 5.262608571464031e-05,
+      "p95": 0.003956153081681567,
+      "p99": 0.035058109548450254,
+      "max": 0.1017448973568219
+    },
+    "pd_clip_sampled_rows": 0,
+    "pd_clip_fraction": 0.0,
+    "pd_request_absmax_Nm": {
+      "n": 1909,
+      "min": 1.921844017381612e-12,
+      "mean": 12.283000879672958,
+      "rms": 14.835409011280644,
+      "p50": 15.656187627182048,
+      "p95": 22.425962136891446,
+      "p99": 27.94795002930535,
+      "max": 44.42273552515465
+    },
+    "actual_actuator_absmax_Nm": {
+      "n": 1909,
+      "min": 1.921844017381612e-12,
+      "mean": 12.283000879672958,
+      "rms": 14.835409011280644,
+      "p50": 15.656187627182048,
+      "p95": 22.425962136891446,
+      "p99": 27.94795002930535,
+      "max": 44.42273552515465
+    },
+    "foot_geom_contact_force_N": {
+      "left": {
+        "n": 1909,
+        "min": 0.0,
+        "mean": 120.38327725934921,
+        "rms": 143.81434717497294,
+        "p50": 170.71531284038218,
+        "p95": 172.2218600004421,
+        "p99": 191.9572438960015,
+        "max": 426.2732173357367
+      },
+      "right": {
+        "n": 1909,
+        "min": 0.0,
+        "mean": 123.71327858416085,
+        "rms": 147.67186799385308,
+        "p50": 172.917234728606,
+        "p95": 182.01522879873423,
+        "p99": 188.27671708475572,
+        "max": 404.08606203452496
+      }
+    },
+    "foot_geom_contact_force_above_1N_fraction": {
+      "left": 0.7071765322158198,
+      "right": 0.7066526977475118
+    },
+    "both_foot_geoms_force_above_1N_fraction": 0.7056050288108957,
+    "recorded_command_age_ms": {
+      "n": 1909,
+      "min": 0.40498608723282814,
+      "mean": 2.628115115559432,
+      "rms": 8.257377587299993,
+      "p50": 2.1453420631587505,
+      "p95": 2.4698689579963675,
+      "p99": 2.8502749651670496,
+      "max": 182.19385808333755
+    },
+    "sampled_apply_age_ms": {
+      "n": 1909,
+      "min": 0.40498608723282814,
+      "mean": 2.628115115559432,
+      "rms": 8.257377587299993,
+      "p50": 2.1453420631587505,
+      "p95": 2.4698689579963675,
+      "p99": 2.8502749651670496,
+      "max": 182.19385808333755
+    },
+    "command_age_schema": "New trace uses exact same-command physics_apply_at - applied_command_rx_at; older trace command_age_s used latest callback and is a different quantity.",
+    "physics_apply_to_sample_ms": {
+      "n": 1909,
+      "min": 0.09344890713691711,
+      "mean": 0.13388830689335757,
+      "rms": 0.13833789948392003,
+      "p50": 0.12517999857664108,
+      "p95": 0.20086858421564083,
+      "p99": 0.26962323114275943,
+      "max": 0.5231830291450024
+    },
+    "command_counter_max_observed_in_physics": 1900,
+    "same_command_pd_validation": {
+      "zero_feedforward_reconstruction_error_Nm": {
+        "n": 55361,
+        "min": 0.0,
+        "mean": 0.0,
+        "rms": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "effort_clipping_reconstruction_error_Nm": {
+        "n": 55361,
+        "min": 0.0,
+        "mean": 0.0,
+        "rms": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "note": "Uses recorded pre-step q/dq and the atomic applied command. Feedforward tau is zero in the original and M policy chain; trace does not independently serialize tau. qpos is post-step and is not reused for this reconstruction."
+    },
+    "by_control_phase": {
+      "ACTIVE": {
+        "sampled_rows": 1354,
+        "height_m": {
+          "n": 1354,
+          "min": 0.6995604790464549,
+          "mean": 0.7356057593053896,
+          "rms": 0.7357531159540412,
+          "p50": 0.7416429923218871,
+          "p95": 0.7419165895155516,
+          "p99": 0.7471490155398912,
+          "max": 0.7897527358805786
+        },
+        "tracking_error_rad": {
+          "n": 39266,
+          "min": -0.4716130828135483,
+          "mean": -0.0006291655360680303,
+          "rms": 0.062323497827896285,
+          "p50": -0.0013996739038470672,
+          "p95": 0.10570908922794534,
+          "p99": 0.21907756206788462,
+          "max": 0.9914310148366167
+        },
+        "pd_clip_fraction": 0.0,
+        "roll_rad": {
+          "n": 1354,
+          "min": -0.0345989182864945,
+          "mean": 0.007722590557508607,
+          "rms": 0.008903639650961278,
+          "p50": 0.0060169472369082915,
+          "p95": 0.015669889531517586,
+          "p99": 0.016573264565281003,
+          "max": 0.03232079399932399
+        },
+        "pitch_rad": {
+          "n": 1354,
+          "min": -0.007448341137716857,
+          "mean": 0.03189349815663069,
+          "rms": 0.03237817475702766,
+          "p50": 0.03389351645041597,
+          "p95": 0.03480246613455907,
+          "p99": 0.03993200310998807,
+          "max": 0.04212051168297738
+        }
+      },
+      "HOLD": {
+        "sampled_rows": 1,
+        "height_m": {
+          "n": 1,
+          "min": 0.79,
+          "mean": 0.79,
+          "rms": 0.79,
+          "p50": 0.79,
+          "p95": 0.79,
+          "p99": 0.79,
+          "max": 0.79
+        },
+        "tracking_error_rad": {
+          "n": 29,
+          "min": -2.9637929888082226e-09,
+          "mean": 5.061831923270937e-10,
+          "rms": 3.214055331535692e-09,
+          "p50": -4.957797490640925e-16,
+          "p95": 7.069991225229024e-09,
+          "p99": 1.1782617772571057e-08,
+          "max": 1.1782617881372914e-08
+        },
+        "pd_clip_fraction": 0.0,
+        "roll_rad": {
+          "n": 1,
+          "min": 0.0,
+          "mean": 0.0,
+          "rms": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "pitch_rad": {
+          "n": 1,
+          "min": 0.0,
+          "mean": 0.0,
+          "rms": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "INITIALIZING": {
+        "sampled_rows": 500,
+        "height_m": {
+          "n": 500,
+          "min": 0.79,
+          "mean": 0.7899999999999999,
+          "rms": 0.79,
+          "p50": 0.79,
+          "p95": 0.79,
+          "p99": 0.79,
+          "max": 0.79
+        },
+        "tracking_error_rad": {
+          "n": 14500,
+          "min": -2.8649562999749634e-09,
+          "mean": -5.403177516444347e-13,
+          "rms": 3.4076422908725034e-10,
+          "p50": -2.1208281606596693e-16,
+          "p95": 2.0604112798278473e-13,
+          "p99": 1.6399100854340125e-11,
+          "max": 1.0854284082650878e-08
+        },
+        "pd_clip_fraction": 0.0,
+        "roll_rad": {
+          "n": 500,
+          "min": 0.0,
+          "mean": 0.0,
+          "rms": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "pitch_rad": {
+          "n": 500,
+          "min": 0.0,
+          "mean": 0.0,
+          "rms": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "READY": {
+        "sampled_rows": 54,
+        "height_m": {
+          "n": 54,
+          "min": 0.79,
+          "mean": 0.7899999999999999,
+          "rms": 0.79,
+          "p50": 0.79,
+          "p95": 0.79,
+          "p99": 0.79,
+          "max": 0.79
+        },
+        "tracking_error_rad": {
+          "n": 1566,
+          "min": -6.096360420425277e-13,
+          "mean": -1.6736259023412923e-14,
+          "rms": 7.093968996920032e-14,
+          "p50": -1.1657341758564144e-15,
+          "p95": 3.515583254384489e-14,
+          "p99": 8.955151553133743e-14,
+          "max": 1.116733202880809e-13
+        },
+        "pd_clip_fraction": 0.0,
+        "roll_rad": {
+          "n": 54,
+          "min": 0.0,
+          "mean": 0.0,
+          "rms": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "pitch_rad": {
+          "n": 54,
+          "min": 0.0,
+          "mean": 0.0,
+          "rms": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "by_support": {
+      "True": {
+        "sampled_rows": 555,
+        "span_s": [
+          0.004149972926825285,
+          11.08414664492011
+        ],
+        "height_m": {
+          "n": 555,
+          "min": 0.79,
+          "mean": 0.7899999999999999,
+          "rms": 0.7900000000000001,
+          "p50": 0.79,
+          "p95": 0.79,
+          "p99": 0.79,
+          "max": 0.79
+        },
+        "roll_rad": {
+          "n": 555,
+          "min": 0.0,
+          "mean": 0.0,
+          "rms": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "pitch_rad": {
+          "n": 555,
+          "min": 0.0,
+          "mean": 0.0,
+          "rms": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "tracking_error_rad": {
+          "n": 16095,
+          "min": -2.9637929888082226e-09,
+          "mean": 4.236406459776793e-13,
+          "rms": 3.5103523053766043e-10,
+          "p50": -3.571026715956295e-16,
+          "p95": 1.5838764258943892e-13,
+          "p99": 1.2473128220485276e-11,
+          "max": 1.1782617881372914e-08
+        },
+        "support_force_absmax_N": {
+          "n": 1665,
+          "min": 0.0,
+          "mean": 0.0,
+          "rms": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "False": {
+        "sampled_rows": 1354,
+        "span_s": [
+          11.10414455132559,
+          38.16414700401947
+        ],
+        "height_m": {
+          "n": 1354,
+          "min": 0.6995604790464549,
+          "mean": 0.7356057593053896,
+          "rms": 0.7357531159540412,
+          "p50": 0.7416429923218871,
+          "p95": 0.7419165895155516,
+          "p99": 0.7471490155398912,
+          "max": 0.7897527358805786
+        },
+        "roll_rad": {
+          "n": 1354,
+          "min": -0.0345989182864945,
+          "mean": 0.007722590557508607,
+          "rms": 0.008903639650961278,
+          "p50": 0.0060169472369082915,
+          "p95": 0.015669889531517586,
+          "p99": 0.016573264565281003,
+          "max": 0.03232079399932399
+        },
+        "pitch_rad": {
+          "n": 1354,
+          "min": -0.007448341137716857,
+          "mean": 0.03189349815663069,
+          "rms": 0.03237817475702766,
+          "p50": 0.03389351645041597,
+          "p95": 0.03480246613455907,
+          "p99": 0.03993200310998807,
+          "max": 0.04212051168297738
+        },
+        "tracking_error_rad": {
+          "n": 39266,
+          "min": -0.4716130828135483,
+          "mean": -0.0006291655360680303,
+          "rms": 0.062323497827896285,
+          "p50": -0.0013996739038470672,
+          "p95": 0.10570908922794534,
+          "p99": 0.21907756206788462,
+          "max": 0.9914310148366167
+        },
+        "support_force_absmax_N": {
+          "n": 4062,
+          "min": 0.0,
+          "mean": 0.0,
+          "rms": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      }
+    }
+  },
+  "phase_transitions": [
+    {
+      "elapsed": 0.00022401893511414528,
+      "from": null,
+      "to": "HOLD"
+    },
+    {
+      "elapsed": 0.020193038042634726,
+      "from": "HOLD",
+      "to": "INITIALIZING"
+    },
+    {
+      "elapsed": 10.020143867004663,
+      "from": "INITIALIZING",
+      "to": "READY"
+    },
+    {
+      "elapsed": 11.100172127131373,
+      "from": "READY",
+      "to": "ACTIVE"
+    }
+  ],
+  "control": {
+    "cycles_recorded": 1900,
+    "phase_counts": {
+      "HOLD": 1,
+      "INITIALIZING": 500,
+      "READY": 54,
+      "ACTIVE": 1345
+    },
+    "transmitted_target_step_rad": {
+      "n": 1899,
+      "min": 0.0,
+      "mean": 0.0031597503438701106,
+      "rms": 0.019666955523275728,
+      "p50": 0.0001373291015625,
+      "p95": 0.008181172609329218,
+      "p99": 0.09843358223326504,
+      "max": 0.22999566793441772
+    },
+    "preblend_target_to_transmitted_rad": {
+      "n": 55100,
+      "min": -1.2143376810848714,
+      "mean": 2.1547782783491048e-05,
+      "rms": 0.033634446617211856,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 1.8488237319457472
+    },
+    "events": [
+      {
+        "at": 0.02,
+        "kind": "initialize"
+      },
+      {
+        "at": 11.1,
+        "kind": "policy"
+      },
+      {
+        "at": 14,
+        "kind": "height",
+        "value": 0.7
+      },
+      {
+        "at": 18,
+        "kind": "height",
+        "value": 0.75
+      },
+      {
+        "at": 22,
+        "kind": "waist",
+        "value": [
+          0.1,
+          0,
+          0
+        ]
+      },
+      {
+        "at": 25,
+        "kind": "waist",
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "at": 27,
+        "kind": "hand_delta",
+        "value": [
+          0.01,
+          0,
+          0
+        ]
+      },
+      {
+        "at": 30,
+        "kind": "hand_delta",
+        "value": [
+          -0.01,
+          0,
+          0
+        ]
+      },
+      {
+        "at": 34,
+        "kind": "pause"
+      }
+    ],
+    "transition_windows": [
+      {
+        "kind": "initialize",
+        "requested_at": 0.02,
+        "control_rows_first_second": 50,
+        "target_step_first_second_rad": {
+          "n": 50,
+          "min": 2.3841817409220312e-11,
+          "mean": 2.4124125475033508e-11,
+          "rms": 2.420490644569185e-11,
+          "p50": 2.3841872920371543e-11,
+          "p95": 2.3841872920371543e-11,
+          "p99": 3.1039681103184306e-11,
+          "max": 3.795522229843584e-11
+        },
+        "height_first_second_m": {
+          "n": 50,
+          "min": 0.79,
+          "mean": 0.79,
+          "rms": 0.79,
+          "p50": 0.79,
+          "p95": 0.79,
+          "p99": 0.79,
+          "max": 0.79
+        },
+        "tracking_error_first_second_rad": {
+          "n": 1450,
+          "min": -2.8649562999749634e-09,
+          "mean": 2.324004248563968e-11,
+          "rms": 1.0745039293797457e-09,
+          "p50": 6.50997477744942e-16,
+          "p95": 3.691128791505349e-10,
+          "p99": 5.629164568921041e-09,
+          "max": 1.0854284082650878e-08
+        }
+      },
+      {
+        "kind": "policy",
+        "requested_at": 11.1,
+        "control_rows_first_second": 50,
+        "target_step_first_second_rad": {
+          "n": 51,
+          "min": 0.0,
+          "mean": 0.08767727041094583,
+          "rms": 0.11919305959813987,
+          "p50": 0.05943135336041455,
+          "p95": 0.20000001564621925,
+          "p99": 0.2149978482206821,
+          "max": 0.22999566793441772
+        },
+        "height_first_second_m": {
+          "n": 50,
+          "min": 0.7336918047347695,
+          "mean": 0.7461760418686653,
+          "rms": 0.7463564740069645,
+          "p50": 0.737520137452166,
+          "p95": 0.7801541139055044,
+          "p99": 0.7880605212918739,
+          "max": 0.7897527358805786
+        },
+        "tracking_error_first_second_rad": {
+          "n": 1450,
+          "min": -0.4716130828135483,
+          "mean": 0.0031839836836482687,
+          "rms": 0.1197155701382068,
+          "p50": -0.002403809547193445,
+          "p95": 0.18968036777310876,
+          "p99": 0.49904175356737684,
+          "max": 0.9914310148366167
+        }
+      },
+      {
+        "kind": "pause",
+        "requested_at": 34,
+        "control_rows_first_second": 50,
+        "target_step_first_second_rad": {
+          "n": 51,
+          "min": 3.053247928619385e-05,
+          "mean": 3.880784645968792e-05,
+          "rms": 3.907717813699984e-05,
+          "p50": 3.974512219429016e-05,
+          "p95": 4.403013736009598e-05,
+          "p99": 4.4094398617744446e-05,
+          "max": 4.4113025069236755e-05
+        },
+        "height_first_second_m": {
+          "n": 50,
+          "min": 0.7416291050358305,
+          "mean": 0.7416457046320337,
+          "rms": 0.7416457047052648,
+          "p50": 0.7416451283260965,
+          "p95": 0.7416623861352133,
+          "p99": 0.7416640562698533,
+          "max": 0.7416644762117852
+        },
+        "tracking_error_first_second_rad": {
+          "n": 1450,
+          "min": -0.0988807144733874,
+          "mean": -0.0018072133471434377,
+          "rms": 0.05416659183290038,
+          "p50": -0.0018761105362028463,
+          "p95": 0.09523200244519753,
+          "p99": 0.19766146098743934,
+          "max": 0.19831485902248547
+        }
+      }
+    ]
+  },
+  "input_stage_physics": [
+    {
+      "kind": "initialize",
+      "value": null,
+      "requested_interval_s": [
+        0.02,
+        11.1
+      ],
+      "physical_samples": 554,
+      "observed_sample_interval_s": [
+        0.024143840186297894,
+        11.08414664492011
+      ],
+      "world_xy_start_m": [
+        0.0,
+        0.0
+      ],
+      "world_xy_end_m": [
+        0.0,
+        0.0
+      ],
+      "world_xy_displacement_m": [
+        0.0,
+        0.0
+      ],
+      "world_xy_path_length_sampled_m": 0.0,
+      "yaw_start_rad": 0.0,
+      "yaw_end_rad": 0.0,
+      "yaw_change_rad": 0.0,
+      "world_vx_mps": {
+        "n": 554,
+        "min": 0.0,
+        "mean": 0.0,
+        "rms": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "world_vy_mps": {
+        "n": 554,
+        "min": 0.0,
+        "mean": 0.0,
+        "rms": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "horizontal_speed_mps": {
+        "n": 554,
+        "min": 0.0,
+        "mean": 0.0,
+        "rms": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "heading_forward_velocity_mps": {
+        "n": 554,
+        "min": 0.0,
+        "mean": 0.0,
+        "rms": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "heading_lateral_velocity_mps": {
+        "n": 554,
+        "min": 0.0,
+        "mean": 0.0,
+        "rms": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "height_m": {
+        "n": 554,
+        "min": 0.79,
+        "mean": 0.7899999999999999,
+        "rms": 0.7900000000000001,
+        "p50": 0.79,
+        "p95": 0.79,
+        "p99": 0.79,
+        "max": 0.79
+      },
+      "all_recorded_support_flags_false": false,
+      "recorded_support_force_absmax_N": 0.0,
+      "recorded_support_force_exactly_zero": true,
+      "knee_target_actual_peaks": {
+        "left_knee_joint": {
+          "axis": 3,
+          "actual_min_rad": 0.3000000010666449,
+          "actual_max_rad": 0.30000001192093034,
+          "actual_peak_to_peak_rad": 1.0854285470429659e-08,
+          "actual_absmax_rad": 0.30000001192093034,
+          "actual_max_at_elapsed": 10.164153597317636,
+          "received_target_min_rad": 0.30000001192092896,
+          "received_target_max_rad": 0.30000001192092896,
+          "received_target_peak_to_peak_rad": 0.0,
+          "received_target_absmax_rad": 0.30000001192092896,
+          "received_target_max_at_elapsed": 0.024143840186297894
+        },
+        "right_knee_joint": {
+          "axis": 9,
+          "actual_min_rad": 0.30000000106664754,
+          "actual_max_rad": 0.30000001192093034,
+          "actual_peak_to_peak_rad": 1.08542828058944e-08,
+          "actual_absmax_rad": 0.30000001192093034,
+          "actual_max_at_elapsed": 10.164153597317636,
+          "received_target_min_rad": 0.30000001192092896,
+          "received_target_max_rad": 0.30000001192092896,
+          "received_target_peak_to_peak_rad": 0.0,
+          "received_target_absmax_rad": 0.30000001192092896,
+          "received_target_max_at_elapsed": 0.024143840186297894
+        }
+      },
+      "arm_target_actual_peaks": {
+        "left_shoulder_pitch_joint": {
+          "axis": 15,
+          "actual_min_rad": -1.4015226409311785e-12,
+          "actual_max_rad": 1.5299748792523697e-12,
+          "actual_peak_to_peak_rad": 2.931497520183548e-12,
+          "actual_absmax_rad": 1.5299748792523697e-12,
+          "actual_max_at_elapsed": 0.06414713338017464,
+          "received_target_min_rad": -1.7194605114734252e-12,
+          "received_target_max_rad": 0.0,
+          "received_target_peak_to_peak_rad": 1.7194605114734252e-12,
+          "received_target_absmax_rad": 1.7194605114734252e-12,
+          "received_target_max_at_elapsed": 10.024141408037394
+        },
+        "left_shoulder_roll_joint": {
+          "axis": 16,
+          "actual_min_rad": -8.307032796872829e-14,
+          "actual_max_rad": 3.453451620037911e-14,
+          "actual_peak_to_peak_rad": 1.176048441691074e-13,
+          "actual_absmax_rad": 8.307032796872829e-14,
+          "actual_max_at_elapsed": 0.6641519390977919,
+          "received_target_min_rad": 0.0,
+          "received_target_max_rad": 3.5654293374046825e-14,
+          "received_target_peak_to_peak_rad": 3.5654293374046825e-14,
+          "received_target_absmax_rad": 3.5654293374046825e-14,
+          "received_target_max_at_elapsed": 0.024143840186297894
+        },
+        "left_shoulder_yaw_joint": {
+          "axis": 17,
+          "actual_min_rad": -4.177505586624905e-14,
+          "actual_max_rad": 4.795687207968246e-15,
+          "actual_peak_to_peak_rad": 4.65707430742173e-14,
+          "actual_absmax_rad": 4.177505586624905e-14,
+          "actual_max_at_elapsed": 2.4641507281921804,
+          "received_target_min_rad": 0.0,
+          "received_target_max_rad": 6.539982043331921e-15,
+          "received_target_peak_to_peak_rad": 6.539982043331921e-15,
+          "received_target_absmax_rad": 6.539982043331921e-15,
+          "received_target_max_at_elapsed": 0.024143840186297894
+        },
+        "left_elbow_joint": {
+          "axis": 18,
+          "actual_min_rad": -3.5400261890529453e-13,
+          "actual_max_rad": 5.773367105315894e-12,
+          "actual_peak_to_peak_rad": 6.127369724221189e-12,
+          "actual_absmax_rad": 5.773367105315894e-12,
+          "actual_max_at_elapsed": 0.06414713338017464,
+          "received_target_min_rad": 0.0,
+          "received_target_max_rad": 1.285176175550018e-12,
+          "received_target_peak_to_peak_rad": 1.285176175550018e-12,
+          "received_target_absmax_rad": 1.285176175550018e-12,
+          "received_target_max_at_elapsed": 0.024143840186297894
+        },
+        "left_wrist_roll_joint": {
+          "axis": 19,
+          "actual_min_rad": -1.9701458396688656e-15,
+          "actual_max_rad": 4.115594196852985e-14,
+          "actual_peak_to_peak_rad": 4.312608780819871e-14,
+          "actual_absmax_rad": 4.115594196852985e-14,
+          "actual_max_at_elapsed": 0.06414713338017464,
+          "received_target_min_rad": 0.0,
+          "received_target_max_rad": 9.795896224447462e-15,
+          "received_target_peak_to_peak_rad": 9.795896224447462e-15,
+          "received_target_absmax_rad": 9.795896224447462e-15,
+          "received_target_max_at_elapsed": 0.024143840186297894
+        },
+        "left_wrist_pitch_joint": {
+          "axis": 20,
+          "actual_min_rad": -1.6191560475807207e-13,
+          "actual_max_rad": 4.19410122975556e-12,
+          "actual_peak_to_peak_rad": 4.3560168345136325e-12,
+          "actual_absmax_rad": 4.19410122975556e-12,
+          "actual_max_at_elapsed": 0.06414713338017464,
+          "received_target_min_rad": 0.0,
+          "received_target_max_rad": 1.1132258309620724e-12,
+          "received_target_peak_to_peak_rad": 1.1132258309620724e-12,
+          "received_target_absmax_rad": 1.1132258309620724e-12,
+          "received_target_max_at_elapsed": 0.024143840186297894
+        },
+        "left_wrist_yaw_joint": {
+          "axis": 21,
+          "actual_min_rad": -1.0199239444098708e-14,
+          "actual_max_rad": 4.180573816376319e-15,
+          "actual_peak_to_peak_rad": 1.4379813260475027e-14,
+          "actual_absmax_rad": 1.0199239444098708e-14,
+          "actual_max_at_elapsed": 4.264146764297038,
+          "received_target_min_rad": 0.0,
+          "received_target_max_rad": 7.252606955482962e-15,
+          "received_target_peak_to_peak_rad": 7.252606955482962e-15,
+          "received_target_absmax_rad": 7.252606955482962e-15,
+          "received_target_max_at_elapsed": 0.024143840186297894
+        },
+        "right_shoulder_pitch_joint": {
+          "axis": 22,
+          "actual_min_rad": -1.4082252087604015e-12,
+          "actual_max_rad": 1.5225178088360875e-12,
+          "actual_peak_to_peak_rad": 2.930743017596489e-12,
+          "actual_absmax_rad": 1.5225178088360875e-12,
+          "actual_max_at_elapsed": 0.06414713338017464,
+          "received_target_min_rad": -1.729996679765422e-12,
+          "received_target_max_rad": 0.0,
+          "received_target_peak_to_peak_rad": 1.729996679765422e-12,
+          "received_target_absmax_rad": 1.729996679765422e-12,
+          "received_target_max_at_elapsed": 10.024141408037394
+        },
+        "right_shoulder_roll_joint": {
+          "axis": 23,
+          "actual_min_rad": -3.300006926560936e-14,
+          "actual_max_rad": 8.79072698398314e-14,
+          "actual_peak_to_peak_rad": 1.2090733910544076e-13,
+          "actual_absmax_rad": 8.79072698398314e-14,
+          "actual_max_at_elapsed": 0.06414713338017464,
+          "received_target_min_rad": -3.1536093723395775e-14,
+          "received_target_max_rad": 0.0,
+          "received_target_peak_to_peak_rad": 3.1536093723395775e-14,
+          "received_target_absmax_rad": 3.1536093723395775e-14,
+          "received_target_max_at_elapsed": 10.024141408037394
+        },
+        "right_shoulder_yaw_joint": {
+          "axis": 24,
+          "actual_min_rad": -1.2664930303303663e-15,
+          "actual_max_rad": 5.234696831980856e-14,
+          "actual_peak_to_peak_rad": 5.361346135013893e-14,
+          "actual_absmax_rad": 5.234696831980856e-14,
+          "actual_max_at_elapsed": 0.04415194410830736,
+          "received_target_min_rad": 0.0,
+          "received_target_max_rad": 1.5630510733920418e-15,
+          "received_target_peak_to_peak_rad": 1.5630510733920418e-15,
+          "received_target_absmax_rad": 1.5630510733920418e-15,
+          "received_target_max_at_elapsed": 0.024143840186297894
+        },
+        "right_elbow_joint": {
+          "axis": 25,
+          "actual_min_rad": -3.5425578570433335e-13,
+          "actual_max_rad": 5.774116501012597e-12,
+          "actual_peak_to_peak_rad": 6.128372286716931e-12,
+          "actual_absmax_rad": 5.774116501012597e-12,
+          "actual_max_at_elapsed": 0.06414713338017464,
+          "received_target_min_rad": 0.0,
+          "received_target_max_rad": 1.2850909572592606e-12,
+          "received_target_peak_to_peak_rad": 1.2850909572592606e-12,
+          "received_target_absmax_rad": 1.2850909572592606e-12,
+          "received_target_max_at_elapsed": 0.024143840186297894
+        },
+        "right_wrist_roll_joint": {
+          "axis": 26,
+          "actual_min_rad": -4.1155507781611866e-14,
+          "actual_max_rad": 1.9640904716485827e-15,
+          "actual_peak_to_peak_rad": 4.311959825326045e-14,
+          "actual_absmax_rad": 4.1155507781611866e-14,
+          "actual_max_at_elapsed": 0.7041743001900613,
+          "received_target_min_rad": -9.82185693724786e-15,
+          "received_target_max_rad": 0.0,
+          "received_target_peak_to_peak_rad": 9.82185693724786e-15,
+          "received_target_absmax_rad": 9.82185693724786e-15,
+          "received_target_max_at_elapsed": 10.024141408037394
+        },
+        "right_wrist_pitch_joint": {
+          "axis": 27,
+          "actual_min_rad": -1.6189123733980316e-13,
+          "actual_max_rad": 4.193896316152456e-12,
+          "actual_peak_to_peak_rad": 4.355787553492259e-12,
+          "actual_absmax_rad": 4.193896316152456e-12,
+          "actual_max_at_elapsed": 0.06414713338017464,
+          "received_target_min_rad": 0.0,
+          "received_target_max_rad": 1.11335517628125e-12,
+          "received_target_peak_to_peak_rad": 1.11335517628125e-12,
+          "received_target_absmax_rad": 1.11335517628125e-12,
+          "received_target_max_at_elapsed": 0.024143840186297894
+        },
+        "right_wrist_yaw_joint": {
+          "axis": 28,
+          "actual_min_rad": -2.7060764504819883e-15,
+          "actual_max_rad": 1.3717467744262962e-14,
+          "actual_peak_to_peak_rad": 1.642354419474495e-14,
+          "actual_absmax_rad": 1.3717467744262962e-14,
+          "actual_max_at_elapsed": 0.04415194410830736,
+          "received_target_min_rad": -4.609073031276809e-15,
+          "received_target_max_rad": 0.0,
+          "received_target_peak_to_peak_rad": 4.609073031276809e-15,
+          "received_target_absmax_rad": 4.609073031276809e-15,
+          "received_target_max_at_elapsed": 10.024141408037394
+        }
+      },
+      "interpretation": "Recorded motion during this input interval. Target/actual peaks and event timing do not establish a unique cause of any real-robot squat or arm swing."
+    },
+    {
+      "kind": "policy",
+      "value": null,
+      "requested_interval_s": [
+        11.1,
+        14.0
+      ],
+      "physical_samples": 145,
+      "observed_sample_interval_s": [
+        11.10414455132559,
+        13.984145465306938
+      ],
+      "world_xy_start_m": [
+        -3.0959990247471923e-06,
+        6.652709056369766e-07
+      ],
+      "world_xy_end_m": [
+        0.032136937686977805,
+        0.005901251094506583
+      ],
+      "world_xy_displacement_m": [
+        0.03214003368600255,
+        0.005900585823600946
+      ],
+      "world_xy_path_length_sampled_m": 0.06785822737197923,
+      "yaw_start_rad": -3.5756130558200164e-05,
+      "yaw_end_rad": 0.15762073870148283,
+      "yaw_change_rad": 0.15765649483204103,
+      "world_vx_mps": {
+        "n": 145,
+        "min": -0.10686930285379705,
+        "mean": 0.011716711170266611,
+        "rms": 0.042834065119815294,
+        "p50": -0.00047025863744910845,
+        "p95": 0.0976444655813522,
+        "p99": 0.1563187033261215,
+        "max": 0.21108595147074333
+      },
+      "world_vy_mps": {
+        "n": 145,
+        "min": -0.06463648569175195,
+        "mean": 0.002064989568633399,
+        "rms": 0.021890928799196952,
+        "p50": -0.0008942742017537874,
+        "p95": 0.0587160231111114,
+        "p99": 0.08754461379253559,
+        "max": 0.10283522002335137
+      },
+      "horizontal_speed_mps": {
+        "n": 145,
+        "min": 0.0006333338879018747,
+        "mean": 0.02437708090907262,
+        "rms": 0.048103741001923,
+        "p50": 0.005727398669262299,
+        "p95": 0.10735105652913446,
+        "p99": 0.1721189328752776,
+        "max": 0.2348028138365469
+      },
+      "heading_forward_velocity_mps": {
+        "n": 145,
+        "min": -0.10693436184605759,
+        "mean": 0.011423872340952395,
+        "rms": 0.04258254020235831,
+        "p50": -0.0005877955829386898,
+        "p95": 0.09735757347096556,
+        "p99": 0.1549671612615736,
+        "max": 0.20867069697039925
+      },
+      "heading_lateral_velocity_mps": {
+        "n": 145,
+        "min": -0.06194334460379105,
+        "mean": 0.0023297708726943006,
+        "rms": 0.022376263501635518,
+        "p50": -0.0007740031545380769,
+        "p95": 0.05966467423555684,
+        "p99": 0.0898707809981447,
+        "max": 0.10765176083765611
+      },
+      "height_m": {
+        "n": 145,
+        "min": 0.7336918047347695,
+        "mean": 0.7418015526032498,
+        "rms": 0.7418711083831028,
+        "p50": 0.7393368562011913,
+        "p95": 0.770562150434338,
+        "p99": 0.7839349976224054,
+        "max": 0.7897527358805786
+      },
+      "all_recorded_support_flags_false": true,
+      "recorded_support_force_absmax_N": 0.0,
+      "recorded_support_force_exactly_zero": true,
+      "knee_target_actual_peaks": {
+        "left_knee_joint": {
+          "axis": 3,
+          "actual_min_rad": 0.30015341612025315,
+          "actual_max_rad": 0.9783745742233101,
+          "actual_peak_to_peak_rad": 0.6782211581030569,
+          "actual_absmax_rad": 0.9783745742233101,
+          "actual_max_at_elapsed": 11.504143686965108,
+          "received_target_min_rad": 0.30320054292678833,
+          "received_target_max_rad": 0.9368706941604614,
+          "received_target_peak_to_peak_rad": 0.6336701512336731,
+          "received_target_absmax_rad": 0.9368706941604614,
+          "received_target_max_at_elapsed": 11.464141705073416
+        },
+        "right_knee_joint": {
+          "axis": 9,
+          "actual_min_rad": 0.3003993969526267,
+          "actual_max_rad": 0.9491201351036835,
+          "actual_peak_to_peak_rad": 0.6487207381510569,
+          "actual_absmax_rad": 0.9491201351036835,
+          "actual_max_at_elapsed": 11.404144522268325,
+          "received_target_min_rad": 0.3038412034511566,
+          "received_target_max_rad": 0.9258608818054199,
+          "received_target_peak_to_peak_rad": 0.6220196783542633,
+          "received_target_absmax_rad": 0.9258608818054199,
+          "received_target_max_at_elapsed": 11.384156364947557
+        }
+      },
+      "arm_target_actual_peaks": {
+        "left_shoulder_pitch_joint": {
+          "axis": 15,
+          "actual_min_rad": 1.7987032398051722e-05,
+          "actual_max_rad": 0.3922748011834992,
+          "actual_peak_to_peak_rad": 0.3922568141511012,
+          "actual_absmax_rad": 0.3922748011834992,
+          "actual_max_at_elapsed": 11.704148241318762,
+          "received_target_min_rad": 0.0024157932493835688,
+          "received_target_max_rad": 0.38910311460494995,
+          "received_target_peak_to_peak_rad": 0.3866873213555664,
+          "received_target_absmax_rad": 0.38910311460494995,
+          "received_target_max_at_elapsed": 11.584143355023116
+        },
+        "left_shoulder_roll_joint": {
+          "axis": 16,
+          "actual_min_rad": -0.012701696093811398,
+          "actual_max_rad": 0.08037823342446741,
+          "actual_peak_to_peak_rad": 0.09307992951827881,
+          "actual_absmax_rad": 0.08037823342446741,
+          "actual_max_at_elapsed": 11.44414361892268,
+          "received_target_min_rad": 2.8290166937949834e-06,
+          "received_target_max_rad": 0.08737446367740631,
+          "received_target_peak_to_peak_rad": 0.08737163466071252,
+          "received_target_absmax_rad": 0.08737446367740631,
+          "received_target_max_at_elapsed": 11.48414443898946
+        },
+        "left_shoulder_yaw_joint": {
+          "axis": 17,
+          "actual_min_rad": 7.658814738114173e-06,
+          "actual_max_rad": 0.1673797002685854,
+          "actual_peak_to_peak_rad": 0.1673720414538473,
+          "actual_absmax_rad": 0.1673797002685854,
+          "actual_max_at_elapsed": 11.364153740927577,
+          "received_target_min_rad": 0.0027168309316039085,
+          "received_target_max_rad": 0.17107179760932922,
+          "received_target_peak_to_peak_rad": 0.16835496667772532,
+          "received_target_absmax_rad": 0.17107179760932922,
+          "received_target_max_at_elapsed": 11.464141705073416
+        },
+        "left_elbow_joint": {
+          "axis": 18,
+          "actual_min_rad": -0.38399026628182337,
+          "actual_max_rad": 0.006369391163583376,
+          "actual_peak_to_peak_rad": 0.39035965744540674,
+          "actual_absmax_rad": 0.38399026628182337,
+          "actual_max_at_elapsed": 11.16414463892579,
+          "received_target_min_rad": -0.3721712827682495,
+          "received_target_max_rad": -0.002805734286084771,
+          "received_target_peak_to_peak_rad": 0.36936554848216474,
+          "received_target_absmax_rad": 0.3721712827682495,
+          "received_target_max_at_elapsed": 11.10414455132559
+        },
+        "left_wrist_roll_joint": {
+          "axis": 19,
+          "actual_min_rad": -0.007890582655303261,
+          "actual_max_rad": 0.012533808477849831,
+          "actual_peak_to_peak_rad": 0.020424391133153093,
+          "actual_absmax_rad": 0.012533808477849831,
+          "actual_max_at_elapsed": 13.984145465306938,
+          "received_target_min_rad": -0.04590311646461487,
+          "received_target_max_rad": 0.05263463035225868,
+          "received_target_peak_to_peak_rad": 0.09853774681687355,
+          "received_target_absmax_rad": 0.05263463035225868,
+          "received_target_max_at_elapsed": 11.504143686965108
+        },
+        "left_wrist_pitch_joint": {
+          "axis": 20,
+          "actual_min_rad": -0.2943382484798404,
+          "actual_max_rad": 0.013115333408684185,
+          "actual_peak_to_peak_rad": 0.3074535818885246,
+          "actual_absmax_rad": 0.2943382484798404,
+          "actual_max_at_elapsed": 11.704148241318762,
+          "received_target_min_rad": -0.5049872994422913,
+          "received_target_max_rad": -0.008868242613971233,
+          "received_target_peak_to_peak_rad": 0.49611905682832,
+          "received_target_absmax_rad": 0.5049872994422913,
+          "received_target_max_at_elapsed": 11.10414455132559
+        },
+        "left_wrist_yaw_joint": {
+          "axis": 21,
+          "actual_min_rad": -0.01694187588625254,
+          "actual_max_rad": 0.1211117634899548,
+          "actual_peak_to_peak_rad": 0.13805363937620735,
+          "actual_absmax_rad": 0.1211117634899548,
+          "actual_max_at_elapsed": 11.344147870317101,
+          "received_target_min_rad": -0.032886579632759094,
+          "received_target_max_rad": 0.1912820041179657,
+          "received_target_peak_to_peak_rad": 0.2241685837507248,
+          "received_target_absmax_rad": 0.1912820041179657,
+          "received_target_max_at_elapsed": 11.244147943332791
+        },
+        "right_shoulder_pitch_joint": {
+          "axis": 22,
+          "actual_min_rad": 3.783454063772945e-06,
+          "actual_max_rad": 0.38194193995875947,
+          "actual_peak_to_peak_rad": 0.3819381565046957,
+          "actual_absmax_rad": 0.38194193995875947,
+          "actual_max_at_elapsed": 11.604144386015832,
+          "received_target_min_rad": 0.0026631716173142195,
+          "received_target_max_rad": 0.38281282782554626,
+          "received_target_peak_to_peak_rad": 0.38014965620823205,
+          "received_target_absmax_rad": 0.38281282782554626,
+          "received_target_max_at_elapsed": 11.624146420042962
+        },
+        "right_shoulder_roll_joint": {
+          "axis": 23,
+          "actual_min_rad": -0.11122277088096728,
+          "actual_max_rad": 0.0011565063602272233,
+          "actual_peak_to_peak_rad": 0.11237927724119451,
+          "actual_absmax_rad": 0.11122277088096728,
+          "actual_max_at_elapsed": 11.16414463892579,
+          "received_target_min_rad": -0.11169030517339706,
+          "received_target_max_rad": -0.001019890420138836,
+          "received_target_peak_to_peak_rad": 0.11067041475325823,
+          "received_target_absmax_rad": 0.11169030517339706,
+          "received_target_max_at_elapsed": 11.10414455132559
+        },
+        "right_shoulder_yaw_joint": {
+          "axis": 24,
+          "actual_min_rad": -0.16170892257741046,
+          "actual_max_rad": -2.0818309806555788e-06,
+          "actual_peak_to_peak_rad": 0.1617068407464298,
+          "actual_absmax_rad": 0.16170892257741046,
+          "actual_max_at_elapsed": 11.10414455132559,
+          "received_target_min_rad": -0.16825668513774872,
+          "received_target_max_rad": -0.003771950490772724,
+          "received_target_peak_to_peak_rad": 0.164484734646976,
+          "received_target_absmax_rad": 0.16825668513774872,
+          "received_target_max_at_elapsed": 11.10414455132559
+        },
+        "right_elbow_joint": {
+          "axis": 25,
+          "actual_min_rad": -0.3237293664114311,
+          "actual_max_rad": 0.009350641296767728,
+          "actual_peak_to_peak_rad": 0.3330800077081988,
+          "actual_absmax_rad": 0.3237293664114311,
+          "actual_max_at_elapsed": 11.16414463892579,
+          "received_target_min_rad": -0.33879175782203674,
+          "received_target_max_rad": -0.0020625244360417128,
+          "received_target_peak_to_peak_rad": 0.33672923338599503,
+          "received_target_absmax_rad": 0.33879175782203674,
+          "received_target_max_at_elapsed": 11.10414455132559
+        },
+        "right_wrist_roll_joint": {
+          "axis": 26,
+          "actual_min_rad": -0.002998055826625805,
+          "actual_max_rad": 0.002107705987706067,
+          "actual_peak_to_peak_rad": 0.005105761814331872,
+          "actual_absmax_rad": 0.002998055826625805,
+          "actual_max_at_elapsed": 13.984145465306938,
+          "received_target_min_rad": -0.052410222589969635,
+          "received_target_max_rad": 0.010862939059734344,
+          "received_target_peak_to_peak_rad": 0.06327316164970398,
+          "received_target_absmax_rad": 0.052410222589969635,
+          "received_target_max_at_elapsed": 11.964143916033208
+        },
+        "right_wrist_pitch_joint": {
+          "axis": 27,
+          "actual_min_rad": -0.08741438848809743,
+          "actual_max_rad": 0.030421936948202076,
+          "actual_peak_to_peak_rad": 0.11783632543629952,
+          "actual_absmax_rad": 0.08741438848809743,
+          "actual_max_at_elapsed": 11.604144386015832,
+          "received_target_min_rad": -0.2764589786529541,
+          "received_target_max_rad": 0.011350258253514767,
+          "received_target_peak_to_peak_rad": 0.28780923690646887,
+          "received_target_absmax_rad": 0.2764589786529541,
+          "received_target_max_at_elapsed": 11.464141705073416
+        },
+        "right_wrist_yaw_joint": {
+          "axis": 28,
+          "actual_min_rad": -0.18276556413292,
+          "actual_max_rad": 0.031488105810326614,
+          "actual_peak_to_peak_rad": 0.21425366994324663,
+          "actual_absmax_rad": 0.18276556413292,
+          "actual_max_at_elapsed": 11.564159476198256,
+          "received_target_min_rad": -0.2265395224094391,
+          "received_target_max_rad": 0.07466412335634232,
+          "received_target_peak_to_peak_rad": 0.3012036457657814,
+          "received_target_absmax_rad": 0.2265395224094391,
+          "received_target_max_at_elapsed": 11.464141705073416
+        }
+      },
+      "interpretation": "Recorded motion during this input interval. Target/actual peaks and event timing do not establish a unique cause of any real-robot squat or arm swing."
+    },
+    {
+      "kind": "height",
+      "value": 0.7,
+      "requested_interval_s": [
+        14.0,
+        18.0
+      ],
+      "physical_samples": 200,
+      "observed_sample_interval_s": [
+        14.004140145145357,
+        17.98415386211127
+      ],
+      "world_xy_start_m": [
+        0.03211648641417285,
+        0.005904428343132113
+      ],
+      "world_xy_end_m": [
+        0.02434737793567729,
+        0.0016802094595309664
+      ],
+      "world_xy_displacement_m": [
+        -0.007769108478495559,
+        -0.004224218883601146
+      ],
+      "world_xy_path_length_sampled_m": 0.013782919566148768,
+      "yaw_start_rad": 0.15820559437736523,
+      "yaw_end_rad": 0.2354098791341174,
+      "yaw_change_rad": 0.07720428475675217,
+      "world_vx_mps": {
+        "n": 200,
+        "min": -0.022951591277789916,
+        "mean": -0.001928051970528625,
+        "rms": 0.005631310690925735,
+        "p50": 0.0003995561754956106,
+        "p95": 0.0011909502109654845,
+        "p99": 0.0016833896971450487,
+        "max": 0.0017167497477852435
+      },
+      "world_vy_mps": {
+        "n": 200,
+        "min": -0.01145819440301675,
+        "mean": -0.0010545793534400495,
+        "rms": 0.0031632366310561564,
+        "p50": -0.0003727979975941769,
+        "p95": 0.0009330790606392852,
+        "p99": 0.000983636314527459,
+        "max": 0.0009874788718268691
+      },
+      "horizontal_speed_mps": {
+        "n": 200,
+        "min": 0.0004349596811208852,
+        "mean": 0.003431845622123808,
+        "rms": 0.006458926078055854,
+        "p50": 0.0009659913779433789,
+        "p95": 0.01618100460332293,
+        "p99": 0.020539681381559177,
+        "max": 0.023698598865835266
+      },
+      "heading_forward_velocity_mps": {
+        "n": 200,
+        "min": -0.023600275577563543,
+        "mean": -0.0020799918292788854,
+        "rms": 0.006011495110112222,
+        "p50": 0.00039230380946851884,
+        "p95": 0.00132638100548688,
+        "p99": 0.0018198304658393171,
+        "max": 0.0018543793803629334
+      },
+      "heading_lateral_velocity_mps": {
+        "n": 200,
+        "min": -0.009470502133135465,
+        "mean": -0.0007366819526520709,
+        "rms": 0.0023621288328300044,
+        "p50": -0.00043445261769546313,
+        "p95": 0.0008586767718360557,
+        "p99": 0.0008972266731073044,
+        "max": 0.000899880738217985
+      },
+      "height_m": {
+        "n": 200,
+        "min": 0.6995604790464549,
+        "mean": 0.7029043060572637,
+        "rms": 0.7029538287434642,
+        "p50": 0.6998517749692654,
+        "p95": 0.7235623286695309,
+        "p99": 0.7393922598630912,
+        "max": 0.7404502225853538
+      },
+      "all_recorded_support_flags_false": true,
+      "recorded_support_force_absmax_N": 0.0,
+      "recorded_support_force_exactly_zero": true,
+      "knee_target_actual_peaks": {
+        "left_knee_joint": {
+          "axis": 3,
+          "actual_min_rad": 0.7927974962902603,
+          "actual_max_rad": 1.07734900428499,
+          "actual_peak_to_peak_rad": 0.2845515079947297,
+          "actual_absmax_rad": 1.07734900428499,
+          "actual_max_at_elapsed": 16.08415449410677,
+          "received_target_min_rad": 0.7088762521743774,
+          "received_target_max_rad": 0.9726189970970154,
+          "received_target_peak_to_peak_rad": 0.26374274492263794,
+          "received_target_absmax_rad": 0.9726189970970154,
+          "received_target_max_at_elapsed": 17.98415386211127
+        },
+        "right_knee_joint": {
+          "axis": 9,
+          "actual_min_rad": 0.8036221618251307,
+          "actual_max_rad": 1.0870682516057633,
+          "actual_peak_to_peak_rad": 0.28344608978063257,
+          "actual_absmax_rad": 1.0870682516057633,
+          "actual_max_at_elapsed": 15.884150648955256,
+          "received_target_min_rad": 0.7630341649055481,
+          "received_target_max_rad": 0.9967858195304871,
+          "received_target_peak_to_peak_rad": 0.23375165462493896,
+          "received_target_absmax_rad": 0.9967858195304871,
+          "received_target_max_at_elapsed": 15.204142241273075
+        }
+      },
+      "arm_target_actual_peaks": {
+        "left_shoulder_pitch_joint": {
+          "axis": 15,
+          "actual_min_rad": 0.3771838921335599,
+          "actual_max_rad": 0.3790920227616039,
+          "actual_peak_to_peak_rad": 0.0019081306280440136,
+          "actual_absmax_rad": 0.3790920227616039,
+          "actual_max_at_elapsed": 16.66416820511222,
+          "received_target_min_rad": 0.37289541959762573,
+          "received_target_max_rad": 0.3770420253276825,
+          "received_target_peak_to_peak_rad": 0.004146605730056763,
+          "received_target_absmax_rad": 0.3770420253276825,
+          "received_target_max_at_elapsed": 15.144152611028403
+        },
+        "left_shoulder_roll_joint": {
+          "axis": 16,
+          "actual_min_rad": 0.046328653296561766,
+          "actual_max_rad": 0.04875559560709541,
+          "actual_peak_to_peak_rad": 0.002426942310533642,
+          "actual_absmax_rad": 0.04875559560709541,
+          "actual_max_at_elapsed": 17.98415386211127,
+          "received_target_min_rad": 0.057738903909921646,
+          "received_target_max_rad": 0.061132363975048065,
+          "received_target_peak_to_peak_rad": 0.003393460065126419,
+          "received_target_absmax_rad": 0.061132363975048065,
+          "received_target_max_at_elapsed": 14.16416064137593
+        },
+        "left_shoulder_yaw_joint": {
+          "axis": 17,
+          "actual_min_rad": 0.06213180381804646,
+          "actual_max_rad": 0.06351141977848708,
+          "actual_peak_to_peak_rad": 0.0013796159604406166,
+          "actual_absmax_rad": 0.06351141977848708,
+          "actual_max_at_elapsed": 17.744145256001502,
+          "received_target_min_rad": 0.07304932922124863,
+          "received_target_max_rad": 0.07905467599630356,
+          "received_target_peak_to_peak_rad": 0.006005346775054932,
+          "received_target_absmax_rad": 0.07905467599630356,
+          "received_target_max_at_elapsed": 14.864141614176333
+        },
+        "left_elbow_joint": {
+          "axis": 18,
+          "actual_min_rad": -0.250970333269147,
+          "actual_max_rad": -0.24620378797440945,
+          "actual_peak_to_peak_rad": 0.004766545294737523,
+          "actual_absmax_rad": 0.250970333269147,
+          "actual_max_at_elapsed": 15.304144944995642,
+          "received_target_min_rad": -0.28231242299079895,
+          "received_target_max_rad": -0.27551573514938354,
+          "received_target_peak_to_peak_rad": 0.006796687841415405,
+          "received_target_absmax_rad": 0.28231242299079895,
+          "received_target_max_at_elapsed": 14.904140612110496
+        },
+        "left_wrist_roll_joint": {
+          "axis": 19,
+          "actual_min_rad": 0.01257098151528732,
+          "actual_max_rad": 0.015378728022922316,
+          "actual_peak_to_peak_rad": 0.0028077465076349964,
+          "actual_absmax_rad": 0.015378728022922316,
+          "actual_max_at_elapsed": 17.98415386211127,
+          "received_target_min_rad": 0.014855602756142616,
+          "received_target_max_rad": 0.017656192183494568,
+          "received_target_peak_to_peak_rad": 0.0028005894273519516,
+          "received_target_absmax_rad": 0.017656192183494568,
+          "received_target_max_at_elapsed": 14.864141614176333
+        },
+        "left_wrist_pitch_joint": {
+          "axis": 20,
+          "actual_min_rad": 0.002286009134909079,
+          "actual_max_rad": 0.007753274614125594,
+          "actual_peak_to_peak_rad": 0.005467265479216515,
+          "actual_absmax_rad": 0.007753274614125594,
+          "actual_max_at_elapsed": 15.364160363096744,
+          "received_target_min_rad": -0.11713238060474396,
+          "received_target_max_rad": -0.0678599625825882,
+          "received_target_peak_to_peak_rad": 0.04927241802215576,
+          "received_target_absmax_rad": 0.11713238060474396,
+          "received_target_max_at_elapsed": 14.784140433184803
+        },
+        "left_wrist_yaw_joint": {
+          "axis": 21,
+          "actual_min_rad": 0.010736165846843641,
+          "actual_max_rad": 0.012787004594585708,
+          "actual_peak_to_peak_rad": 0.002050838747742067,
+          "actual_absmax_rad": 0.012787004594585708,
+          "actual_max_at_elapsed": 15.464144772384316,
+          "received_target_min_rad": 0.01130516454577446,
+          "received_target_max_rad": 0.02756567671895027,
+          "received_target_peak_to_peak_rad": 0.016260512173175812,
+          "received_target_absmax_rad": 0.02756567671895027,
+          "received_target_max_at_elapsed": 14.924142565112561
+        },
+        "right_shoulder_pitch_joint": {
+          "axis": 22,
+          "actual_min_rad": 0.36875205947100537,
+          "actual_max_rad": 0.37386695176705864,
+          "actual_peak_to_peak_rad": 0.005114892296053275,
+          "actual_absmax_rad": 0.37386695176705864,
+          "actual_max_at_elapsed": 14.044158620294183,
+          "received_target_min_rad": 0.36469054222106934,
+          "received_target_max_rad": 0.3728065490722656,
+          "received_target_peak_to_peak_rad": 0.008116006851196289,
+          "received_target_absmax_rad": 0.3728065490722656,
+          "received_target_max_at_elapsed": 14.004140145145357
+        },
+        "right_shoulder_roll_joint": {
+          "axis": 23,
+          "actual_min_rad": -0.05423362210861388,
+          "actual_max_rad": -0.05306407838464838,
+          "actual_peak_to_peak_rad": 0.0011695437239654938,
+          "actual_absmax_rad": 0.05423362210861388,
+          "actual_max_at_elapsed": 17.98415386211127,
+          "received_target_min_rad": -0.06483675539493561,
+          "received_target_max_rad": -0.06193707138299942,
+          "received_target_peak_to_peak_rad": 0.0028996840119361877,
+          "received_target_absmax_rad": 0.06483675539493561,
+          "received_target_max_at_elapsed": 14.02413993421942
+        },
+        "right_shoulder_yaw_joint": {
+          "axis": 24,
+          "actual_min_rad": -0.07340945615259402,
+          "actual_max_rad": -0.0712057039789401,
+          "actual_peak_to_peak_rad": 0.002203752173653914,
+          "actual_absmax_rad": 0.07340945615259402,
+          "actual_max_at_elapsed": 14.584142109379172,
+          "received_target_min_rad": -0.087237149477005,
+          "received_target_max_rad": -0.07635806500911713,
+          "received_target_peak_to_peak_rad": 0.010879084467887878,
+          "received_target_absmax_rad": 0.087237149477005,
+          "received_target_max_at_elapsed": 14.384141330141574
+        },
+        "right_elbow_joint": {
+          "axis": 25,
+          "actual_min_rad": -0.2677887527752234,
+          "actual_max_rad": -0.2647913247769736,
+          "actual_peak_to_peak_rad": 0.002997427998249813,
+          "actual_absmax_rad": 0.2677887527752234,
+          "actual_max_at_elapsed": 14.004140145145357,
+          "received_target_min_rad": -0.29910483956336975,
+          "received_target_max_rad": -0.29520365595817566,
+          "received_target_peak_to_peak_rad": 0.003901183605194092,
+          "received_target_absmax_rad": 0.29910483956336975,
+          "received_target_max_at_elapsed": 14.004140145145357
+        },
+        "right_wrist_roll_joint": {
+          "axis": 26,
+          "actual_min_rad": 0.0021330715015923864,
+          "actual_max_rad": 0.005980246006105678,
+          "actual_peak_to_peak_rad": 0.003847174504513292,
+          "actual_absmax_rad": 0.005980246006105678,
+          "actual_max_at_elapsed": 17.98415386211127,
+          "received_target_min_rad": 0.0046785976737737656,
+          "received_target_max_rad": 0.008287299424409866,
+          "received_target_peak_to_peak_rad": 0.0036087017506361008,
+          "received_target_absmax_rad": 0.008287299424409866,
+          "received_target_max_at_elapsed": 15.644144349265844
+        },
+        "right_wrist_pitch_joint": {
+          "axis": 27,
+          "actual_min_rad": 0.008843830885318453,
+          "actual_max_rad": 0.011032138653024439,
+          "actual_peak_to_peak_rad": 0.002188307767705986,
+          "actual_absmax_rad": 0.011032138653024439,
+          "actual_max_at_elapsed": 14.004140145145357,
+          "received_target_min_rad": -0.10534114390611649,
+          "received_target_max_rad": -0.07933070510625839,
+          "received_target_peak_to_peak_rad": 0.026010438799858093,
+          "received_target_absmax_rad": 0.10534114390611649,
+          "received_target_max_at_elapsed": 15.544147967360914
+        },
+        "right_wrist_yaw_joint": {
+          "axis": 28,
+          "actual_min_rad": -0.01757852988995923,
+          "actual_max_rad": -0.016016702800544607,
+          "actual_peak_to_peak_rad": 0.0015618270894146233,
+          "actual_absmax_rad": 0.01757852988995923,
+          "actual_max_at_elapsed": 14.66415587393567,
+          "received_target_min_rad": -0.02685757540166378,
+          "received_target_max_rad": -0.008970365859568119,
+          "received_target_peak_to_peak_rad": 0.01788720954209566,
+          "received_target_absmax_rad": 0.02685757540166378,
+          "received_target_max_at_elapsed": 14.344157833140343
+        }
+      },
+      "interpretation": "Recorded motion during this input interval. Target/actual peaks and event timing do not establish a unique cause of any real-robot squat or arm swing."
+    },
+    {
+      "kind": "height",
+      "value": 0.75,
+      "requested_interval_s": [
+        18.0,
+        22.0
+      ],
+      "physical_samples": 200,
+      "observed_sample_interval_s": [
+        18.00415362138301,
+        21.984143163077533
+      ],
+      "world_xy_start_m": [
+        0.0243466930385258,
+        0.001670547893749337
+      ],
+      "world_xy_end_m": [
+        0.03101150702512727,
+        0.0032443730184777597
+      ],
+      "world_xy_displacement_m": [
+        0.006664813986601469,
+        0.0015738251247284227
+      ],
+      "world_xy_path_length_sampled_m": 0.011745706287338842,
+      "yaw_start_rad": 0.2355777288522894,
+      "yaw_end_rad": 0.2554271583634652,
+      "yaw_change_rad": 0.019849429511175798,
+      "world_vx_mps": {
+        "n": 200,
+        "min": -0.0017064198389660182,
+        "mean": 0.001611617301283614,
+        "rms": 0.004928246710462433,
+        "p50": -0.00025413395556827265,
+        "p95": 0.011535680539118806,
+        "p99": 0.019517028797703145,
+        "max": 0.024743618590210677
+      },
+      "world_vy_mps": {
+        "n": 200,
+        "min": -0.002105519221652146,
+        "mean": 0.0003768783637573215,
+        "rms": 0.00267120527287544,
+        "p50": -0.0002130715348958503,
+        "p95": 0.007508591503221687,
+        "p99": 0.009136052964179098,
+        "max": 0.009213970343402886
+      },
+      "horizontal_speed_mps": {
+        "n": 200,
+        "min": 0.00011128775930884192,
+        "mean": 0.0028849513312420583,
+        "rms": 0.005605618007768755,
+        "p50": 0.001008503485506592,
+        "p95": 0.014388124614124101,
+        "p99": 0.01987799711136807,
+        "max": 0.02528640981975399
+      },
+      "heading_forward_velocity_mps": {
+        "n": 200,
+        "min": -0.0020632095425130066,
+        "mean": 0.0016523055320752421,
+        "rms": 0.0053352849911476995,
+        "p50": -0.00032375743189827326,
+        "p95": 0.013076153540965654,
+        "p99": 0.019857341329376974,
+        "max": 0.025275954222036125
+      },
+      "heading_lateral_velocity_mps": {
+        "n": 200,
+        "min": -0.0019457690125993835,
+        "mean": -1.1444260944920658e-05,
+        "rms": 0.0017197928108511908,
+        "p50": -0.00011500159361273277,
+        "p95": 0.0048521497836390435,
+        "p99": 0.006170543367143679,
+        "max": 0.006256560455712692
+      },
+      "height_m": {
+        "n": 200,
+        "min": 0.7000065607584293,
+        "mean": 0.7390889822454532,
+        "rms": 0.739131501778517,
+        "p50": 0.7418745256183595,
+        "p95": 0.7419251079782225,
+        "p99": 0.7419256439197847,
+        "max": 0.741925665553832
+      },
+      "all_recorded_support_flags_false": true,
+      "recorded_support_force_absmax_N": 0.0,
+      "recorded_support_force_exactly_zero": true,
+      "knee_target_actual_peaks": {
+        "left_knee_joint": {
+          "axis": 3,
+          "actual_min_rad": 0.783695915785405,
+          "actual_max_rad": 1.075318009393597,
+          "actual_peak_to_peak_rad": 0.291622093608192,
+          "actual_absmax_rad": 1.075318009393597,
+          "actual_max_at_elapsed": 18.00415362138301,
+          "received_target_min_rad": 0.7132672667503357,
+          "received_target_max_rad": 0.9553977847099304,
+          "received_target_peak_to_peak_rad": 0.24213051795959473,
+          "received_target_absmax_rad": 0.9553977847099304,
+          "received_target_max_at_elapsed": 18.00415362138301
+        },
+        "right_knee_joint": {
+          "axis": 9,
+          "actual_min_rad": 0.7935421553844273,
+          "actual_max_rad": 1.085318082943278,
+          "actual_peak_to_peak_rad": 0.29177592755885073,
+          "actual_absmax_rad": 1.085318082943278,
+          "actual_max_at_elapsed": 18.00415362138301,
+          "received_target_min_rad": 0.7164796590805054,
+          "received_target_max_rad": 0.9658238291740417,
+          "received_target_peak_to_peak_rad": 0.24934417009353638,
+          "received_target_absmax_rad": 0.9658238291740417,
+          "received_target_max_at_elapsed": 18.00415362138301
+        }
+      },
+      "arm_target_actual_peaks": {
+        "left_shoulder_pitch_joint": {
+          "axis": 15,
+          "actual_min_rad": 0.3764359394119186,
+          "actual_max_rad": 0.3796333259195996,
+          "actual_peak_to_peak_rad": 0.003197386507680977,
+          "actual_absmax_rad": 0.3796333259195996,
+          "actual_max_at_elapsed": 18.184146838262677,
+          "received_target_min_rad": 0.3735440969467163,
+          "received_target_max_rad": 0.3782510757446289,
+          "received_target_peak_to_peak_rad": 0.004706978797912598,
+          "received_target_absmax_rad": 0.3782510757446289,
+          "received_target_max_at_elapsed": 18.144147138111293
+        },
+        "left_shoulder_roll_joint": {
+          "axis": 16,
+          "actual_min_rad": 0.04791180907057071,
+          "actual_max_rad": 0.048755307106808796,
+          "actual_peak_to_peak_rad": 0.000843498036238087,
+          "actual_absmax_rad": 0.048755307106808796,
+          "actual_max_at_elapsed": 18.00415362138301,
+          "received_target_min_rad": 0.05552060529589653,
+          "received_target_max_rad": 0.05924084782600403,
+          "received_target_peak_to_peak_rad": 0.003720242530107498,
+          "received_target_absmax_rad": 0.05924084782600403,
+          "received_target_max_at_elapsed": 18.024145265109837
+        },
+        "left_shoulder_yaw_joint": {
+          "axis": 17,
+          "actual_min_rad": 0.06278444041094203,
+          "actual_max_rad": 0.0638016818705197,
+          "actual_peak_to_peak_rad": 0.0010172414595776696,
+          "actual_absmax_rad": 0.0638016818705197,
+          "actual_max_at_elapsed": 20.74415097432211,
+          "received_target_min_rad": 0.07182813435792923,
+          "received_target_max_rad": 0.07641222327947617,
+          "received_target_peak_to_peak_rad": 0.004584088921546936,
+          "received_target_absmax_rad": 0.07641222327947617,
+          "received_target_max_at_elapsed": 18.024145265109837
+        },
+        "left_elbow_joint": {
+          "axis": 18,
+          "actual_min_rad": -0.2491984968847582,
+          "actual_max_rad": -0.24348457732150633,
+          "actual_peak_to_peak_rad": 0.0057139195632518736,
+          "actual_absmax_rad": 0.2491984968847582,
+          "actual_max_at_elapsed": 18.104161837138236,
+          "received_target_min_rad": -0.2810679078102112,
+          "received_target_max_rad": -0.27415040135383606,
+          "received_target_peak_to_peak_rad": 0.006917506456375122,
+          "received_target_absmax_rad": 0.2810679078102112,
+          "received_target_max_at_elapsed": 18.144147138111293
+        },
+        "left_wrist_roll_joint": {
+          "axis": 19,
+          "actual_min_rad": 0.015204406542312478,
+          "actual_max_rad": 0.01563172161394007,
+          "actual_peak_to_peak_rad": 0.00042731507162759204,
+          "actual_absmax_rad": 0.01563172161394007,
+          "actual_max_at_elapsed": 18.504160413052887,
+          "received_target_min_rad": 0.01330509316176176,
+          "received_target_max_rad": 0.017499972134828568,
+          "received_target_peak_to_peak_rad": 0.004194878973066807,
+          "received_target_absmax_rad": 0.017499972134828568,
+          "received_target_max_at_elapsed": 18.104161837138236
+        },
+        "left_wrist_pitch_joint": {
+          "axis": 20,
+          "actual_min_rad": 0.0028513644284809654,
+          "actual_max_rad": 0.008117841285536916,
+          "actual_peak_to_peak_rad": 0.0052664768570559505,
+          "actual_absmax_rad": 0.008117841285536916,
+          "actual_max_at_elapsed": 18.404146797023714,
+          "received_target_min_rad": -0.11860654503107071,
+          "received_target_max_rad": -0.0699392557144165,
+          "received_target_peak_to_peak_rad": 0.048667289316654205,
+          "received_target_absmax_rad": 0.11860654503107071,
+          "received_target_max_at_elapsed": 18.144147138111293
+        },
+        "left_wrist_yaw_joint": {
+          "axis": 21,
+          "actual_min_rad": 0.008832133682640119,
+          "actual_max_rad": 0.011350844978109202,
+          "actual_peak_to_peak_rad": 0.002518711295469083,
+          "actual_absmax_rad": 0.011350844978109202,
+          "actual_max_at_elapsed": 18.00415362138301,
+          "received_target_min_rad": 0.00582579430192709,
+          "received_target_max_rad": 0.015811871737241745,
+          "received_target_peak_to_peak_rad": 0.009986077435314655,
+          "received_target_absmax_rad": 0.015811871737241745,
+          "received_target_max_at_elapsed": 20.224133166950196
+        },
+        "right_shoulder_pitch_joint": {
+          "axis": 22,
+          "actual_min_rad": 0.37139221885130874,
+          "actual_max_rad": 0.3801339538574305,
+          "actual_peak_to_peak_rad": 0.008741735006121742,
+          "actual_absmax_rad": 0.3801339538574305,
+          "actual_max_at_elapsed": 21.984143163077533,
+          "received_target_min_rad": 0.36836037039756775,
+          "received_target_max_rad": 0.3779587745666504,
+          "received_target_peak_to_peak_rad": 0.009598404169082642,
+          "received_target_absmax_rad": 0.3779587745666504,
+          "received_target_max_at_elapsed": 18.984150124248117
+        },
+        "right_shoulder_roll_joint": {
+          "axis": 23,
+          "actual_min_rad": -0.053052916584407334,
+          "actual_max_rad": -0.05059460645372117,
+          "actual_peak_to_peak_rad": 0.0024583101306861616,
+          "actual_absmax_rad": 0.053052916584407334,
+          "actual_max_at_elapsed": 21.984143163077533,
+          "received_target_min_rad": -0.06163221597671509,
+          "received_target_max_rad": -0.05860953405499458,
+          "received_target_peak_to_peak_rad": 0.0030226819217205048,
+          "received_target_absmax_rad": 0.06163221597671509,
+          "received_target_max_at_elapsed": 18.144147138111293
+        },
+        "right_shoulder_yaw_joint": {
+          "axis": 24,
+          "actual_min_rad": -0.07381203694809775,
+          "actual_max_rad": -0.071635284393408,
+          "actual_peak_to_peak_rad": 0.0021767525546897565,
+          "actual_absmax_rad": 0.07381203694809775,
+          "actual_max_at_elapsed": 19.50415085721761,
+          "received_target_min_rad": -0.08778051286935806,
+          "received_target_max_rad": -0.07733079791069031,
+          "received_target_peak_to_peak_rad": 0.010449714958667755,
+          "received_target_absmax_rad": 0.08778051286935806,
+          "received_target_max_at_elapsed": 18.96415700716898
+        },
+        "right_elbow_joint": {
+          "axis": 25,
+          "actual_min_rad": -0.2666322571942075,
+          "actual_max_rad": -0.26319977888158036,
+          "actual_peak_to_peak_rad": 0.003432478312627163,
+          "actual_absmax_rad": 0.2666322571942075,
+          "actual_max_at_elapsed": 18.104161837138236,
+          "received_target_min_rad": -0.2975431978702545,
+          "received_target_max_rad": -0.2941069006919861,
+          "received_target_peak_to_peak_rad": 0.0034362971782684326,
+          "received_target_absmax_rad": 0.2975431978702545,
+          "received_target_max_at_elapsed": 18.96415700716898
+        },
+        "right_wrist_roll_joint": {
+          "axis": 26,
+          "actual_min_rad": 0.005154292824427843,
+          "actual_max_rad": 0.006068448112983931,
+          "actual_peak_to_peak_rad": 0.0009141552885560877,
+          "actual_absmax_rad": 0.006068448112983931,
+          "actual_max_at_elapsed": 18.26414637733251,
+          "received_target_min_rad": 0.003988897427916527,
+          "received_target_max_rad": 0.007629379630088806,
+          "received_target_peak_to_peak_rad": 0.0036404822021722794,
+          "received_target_absmax_rad": 0.007629379630088806,
+          "received_target_max_at_elapsed": 18.08414917299524
+        },
+        "right_wrist_pitch_joint": {
+          "axis": 27,
+          "actual_min_rad": 0.008071039658274057,
+          "actual_max_rad": 0.00998970706239564,
+          "actual_peak_to_peak_rad": 0.0019186674041215823,
+          "actual_absmax_rad": 0.00998970706239564,
+          "actual_max_at_elapsed": 18.124145726207644,
+          "received_target_min_rad": -0.09915696829557419,
+          "received_target_max_rad": -0.07969985157251358,
+          "received_target_peak_to_peak_rad": 0.019457116723060608,
+          "received_target_absmax_rad": 0.09915696829557419,
+          "received_target_max_at_elapsed": 18.144147138111293
+        },
+        "right_wrist_yaw_joint": {
+          "axis": 28,
+          "actual_min_rad": -0.01882826025667199,
+          "actual_max_rad": -0.01677381146807477,
+          "actual_peak_to_peak_rad": 0.002054448788597219,
+          "actual_absmax_rad": 0.01882826025667199,
+          "actual_max_at_elapsed": 18.00415362138301,
+          "received_target_min_rad": -0.03453874588012695,
+          "received_target_max_rad": -0.01509169116616249,
+          "received_target_peak_to_peak_rad": 0.019447054713964462,
+          "received_target_absmax_rad": 0.03453874588012695,
+          "received_target_max_at_elapsed": 19.08415038511157
+        }
+      },
+      "interpretation": "Recorded motion during this input interval. Target/actual peaks and event timing do not establish a unique cause of any real-robot squat or arm swing."
+    },
+    {
+      "kind": "waist",
+      "value": [
+        0.1,
+        0,
+        0
+      ],
+      "requested_interval_s": [
+        22.0,
+        25.0
+      ],
+      "physical_samples": 150,
+      "observed_sample_interval_s": [
+        22.004148493055254,
+        24.984143209178
+      ],
+      "world_xy_start_m": [
+        0.031010024617157576,
+        0.003244919371324999
+      ],
+      "world_xy_end_m": [
+        0.03140485523566279,
+        0.0024628897103437185
+      ],
+      "world_xy_displacement_m": [
+        0.0003948306185052146,
+        -0.0007820296609812806
+      ],
+      "world_xy_path_length_sampled_m": 0.0020520541836756725,
+      "yaw_start_rad": 0.25515581176905083,
+      "yaw_end_rad": 0.2621594283065136,
+      "yaw_change_rad": 0.007003616537462787,
+      "world_vx_mps": {
+        "n": 150,
+        "min": -0.0013249454509371927,
+        "mean": 0.00013020210206420293,
+        "rms": 0.0005583944109414093,
+        "p50": 6.391640248986811e-05,
+        "p95": 0.0011684902396479123,
+        "p99": 0.0012161706133188893,
+        "max": 0.001219476748101159
+      },
+      "world_vy_mps": {
+        "n": 150,
+        "min": -0.0017509454253635463,
+        "mean": -0.00025948240291103907,
+        "rms": 0.0005753522972203797,
+        "p50": -0.0003049784536146943,
+        "p95": 0.00036680821558852695,
+        "p99": 0.0010420809990414263,
+        "max": 0.001150170481322913
+      },
+      "horizontal_speed_mps": {
+        "n": 150,
+        "min": 4.067008666146345e-05,
+        "mean": 0.0006847503519323198,
+        "rms": 0.0008017696577492639,
+        "p50": 0.0006397064982216769,
+        "p95": 0.0013858072616835032,
+        "p99": 0.0016915992269753563,
+        "max": 0.0018471769793390103
+      },
+      "heading_forward_velocity_mps": {
+        "n": 150,
+        "min": -0.0010424656441094871,
+        "mean": 6.047510708650998e-05,
+        "rms": 0.00048469950514412304,
+        "p50": 5.972780035522822e-05,
+        "p95": 0.000967483841747797,
+        "p99": 0.0010135034761639362,
+        "max": 0.0010166019821727138
+      },
+      "heading_lateral_velocity_mps": {
+        "n": 150,
+        "min": -0.0018418452214733446,
+        "mean": -0.00028418980306355875,
+        "rms": 0.0006386712564382509,
+        "p50": -0.0002940910712000681,
+        "p95": 0.00032679365133677794,
+        "p99": 0.0013033821668256554,
+        "max": 0.0014326421297309196
+      },
+      "height_m": {
+        "n": 150,
+        "min": 0.7415528321788581,
+        "mean": 0.7416366222144789,
+        "rms": 0.7416366248926342,
+        "p50": 0.7416159534338947,
+        "p95": 0.7417620189714257,
+        "p99": 0.7419058688229387,
+        "max": 0.7419108416275451
+      },
+      "all_recorded_support_flags_false": true,
+      "recorded_support_force_absmax_N": 0.0,
+      "recorded_support_force_exactly_zero": true,
+      "knee_target_actual_peaks": {
+        "left_knee_joint": {
+          "axis": 3,
+          "actual_min_rad": 0.7835329764118594,
+          "actual_max_rad": 0.7876464150125483,
+          "actual_peak_to_peak_rad": 0.004113438600688912,
+          "actual_absmax_rad": 0.7876464150125483,
+          "actual_max_at_elapsed": 22.384147316217422,
+          "received_target_min_rad": 0.7117310762405396,
+          "received_target_max_rad": 0.7199441194534302,
+          "received_target_peak_to_peak_rad": 0.008213043212890625,
+          "received_target_absmax_rad": 0.7199441194534302,
+          "received_target_max_at_elapsed": 22.1641496270895
+        },
+        "right_knee_joint": {
+          "axis": 9,
+          "actual_min_rad": 0.7936072626735297,
+          "actual_max_rad": 0.7960527024996951,
+          "actual_peak_to_peak_rad": 0.0024454398261654076,
+          "actual_absmax_rad": 0.7960527024996951,
+          "actual_max_at_elapsed": 24.984143209178,
+          "received_target_min_rad": 0.717413604259491,
+          "received_target_max_rad": 0.7205968499183655,
+          "received_target_peak_to_peak_rad": 0.0031832456588745117,
+          "received_target_absmax_rad": 0.7205968499183655,
+          "received_target_max_at_elapsed": 22.064148063305765
+        }
+      },
+      "arm_target_actual_peaks": {
+        "left_shoulder_pitch_joint": {
+          "axis": 15,
+          "actual_min_rad": 0.3719460860867529,
+          "actual_max_rad": 0.3761339092345344,
+          "actual_peak_to_peak_rad": 0.004187823147781489,
+          "actual_absmax_rad": 0.3761339092345344,
+          "actual_max_at_elapsed": 22.004148493055254,
+          "received_target_min_rad": 0.3655068874359131,
+          "received_target_max_rad": 0.37810805439949036,
+          "received_target_peak_to_peak_rad": 0.01260116696357727,
+          "received_target_absmax_rad": 0.37810805439949036,
+          "received_target_max_at_elapsed": 22.024152912199497
+        },
+        "left_shoulder_roll_joint": {
+          "axis": 16,
+          "actual_min_rad": 0.04803073390618566,
+          "actual_max_rad": 0.049066990132694395,
+          "actual_peak_to_peak_rad": 0.0010362562265087347,
+          "actual_absmax_rad": 0.049066990132694395,
+          "actual_max_at_elapsed": 23.244149394333363,
+          "received_target_min_rad": 0.05561058223247528,
+          "received_target_max_rad": 0.05958897992968559,
+          "received_target_peak_to_peak_rad": 0.003978397697210312,
+          "received_target_absmax_rad": 0.05958897992968559,
+          "received_target_max_at_elapsed": 22.584151346236467
+        },
+        "left_shoulder_yaw_joint": {
+          "axis": 17,
+          "actual_min_rad": 0.06059970435144402,
+          "actual_max_rad": 0.0637604236157541,
+          "actual_peak_to_peak_rad": 0.00316071926431008,
+          "actual_absmax_rad": 0.0637604236157541,
+          "actual_max_at_elapsed": 23.384149376302958,
+          "received_target_min_rad": 0.05748992785811424,
+          "received_target_max_rad": 0.0802076980471611,
+          "received_target_peak_to_peak_rad": 0.02271777018904686,
+          "received_target_absmax_rad": 0.0802076980471611,
+          "received_target_max_at_elapsed": 22.024152912199497
+        },
+        "left_elbow_joint": {
+          "axis": 18,
+          "actual_min_rad": -0.24925788834329676,
+          "actual_max_rad": -0.2480741199553107,
+          "actual_peak_to_peak_rad": 0.0011837683879860617,
+          "actual_absmax_rad": 0.24925788834329676,
+          "actual_max_at_elapsed": 22.064148063305765,
+          "received_target_min_rad": -0.28024670481681824,
+          "received_target_max_rad": -0.276462584733963,
+          "received_target_peak_to_peak_rad": 0.0037841200828552246,
+          "received_target_absmax_rad": 0.28024670481681824,
+          "received_target_max_at_elapsed": 22.024152912199497
+        },
+        "left_wrist_roll_joint": {
+          "axis": 19,
+          "actual_min_rad": 0.015190140070553328,
+          "actual_max_rad": 0.015717366813987225,
+          "actual_peak_to_peak_rad": 0.0005272267434338965,
+          "actual_absmax_rad": 0.015717366813987225,
+          "actual_max_at_elapsed": 24.5441519850865,
+          "received_target_min_rad": 0.013165801763534546,
+          "received_target_max_rad": 0.017726849764585495,
+          "received_target_peak_to_peak_rad": 0.004561048001050949,
+          "received_target_absmax_rad": 0.017726849764585495,
+          "received_target_max_at_elapsed": 22.124151320196688
+        },
+        "left_wrist_pitch_joint": {
+          "axis": 20,
+          "actual_min_rad": 0.0037624416364012204,
+          "actual_max_rad": 0.004954657264184073,
+          "actual_peak_to_peak_rad": 0.001192215627782853,
+          "actual_absmax_rad": 0.004954657264184073,
+          "actual_max_at_elapsed": 22.704150898382068,
+          "received_target_min_rad": -0.10064268112182617,
+          "received_target_max_rad": -0.08686194568872452,
+          "received_target_peak_to_peak_rad": 0.013780735433101654,
+          "received_target_absmax_rad": 0.10064268112182617,
+          "received_target_max_at_elapsed": 22.284148317296058
+        },
+        "left_wrist_yaw_joint": {
+          "axis": 21,
+          "actual_min_rad": 0.007332046657316254,
+          "actual_max_rad": 0.00907357679575304,
+          "actual_peak_to_peak_rad": 0.0017415301384367853,
+          "actual_absmax_rad": 0.00907357679575304,
+          "actual_max_at_elapsed": 23.384149376302958,
+          "received_target_min_rad": -0.009696803987026215,
+          "received_target_max_rad": 0.021836042404174805,
+          "received_target_peak_to_peak_rad": 0.03153284639120102,
+          "received_target_absmax_rad": 0.021836042404174805,
+          "received_target_max_at_elapsed": 22.924141824245453
+        },
+        "right_shoulder_pitch_joint": {
+          "axis": 22,
+          "actual_min_rad": 0.3791787772137039,
+          "actual_max_rad": 0.3839327761375915,
+          "actual_peak_to_peak_rad": 0.004753998923887615,
+          "actual_absmax_rad": 0.3839327761375915,
+          "actual_max_at_elapsed": 22.104150609113276,
+          "received_target_min_rad": 0.37182292342185974,
+          "received_target_max_rad": 0.3862825930118561,
+          "received_target_peak_to_peak_rad": 0.014459669589996338,
+          "received_target_absmax_rad": 0.3862825930118561,
+          "received_target_max_at_elapsed": 22.124151320196688
+        },
+        "right_shoulder_roll_joint": {
+          "axis": 23,
+          "actual_min_rad": -0.05062118693870389,
+          "actual_max_rad": -0.04995434271862403,
+          "actual_peak_to_peak_rad": 0.0006668442200798638,
+          "actual_absmax_rad": 0.05062118693870389,
+          "actual_max_at_elapsed": 22.824138155207038,
+          "received_target_min_rad": -0.06028858199715614,
+          "received_target_max_rad": -0.05832226946949959,
+          "received_target_peak_to_peak_rad": 0.001966312527656555,
+          "received_target_absmax_rad": 0.06028858199715614,
+          "received_target_max_at_elapsed": 22.064148063305765
+        },
+        "right_shoulder_yaw_joint": {
+          "axis": 24,
+          "actual_min_rad": -0.07541338334387884,
+          "actual_max_rad": -0.07222621149387518,
+          "actual_peak_to_peak_rad": 0.003187171850003667,
+          "actual_absmax_rad": 0.07541338334387884,
+          "actual_max_at_elapsed": 22.004148493055254,
+          "received_target_min_rad": -0.09771066159009933,
+          "received_target_max_rad": -0.07840199768543243,
+          "received_target_peak_to_peak_rad": 0.0193086639046669,
+          "received_target_absmax_rad": 0.09771066159009933,
+          "received_target_max_at_elapsed": 22.704150898382068
+        },
+        "right_elbow_joint": {
+          "axis": 25,
+          "actual_min_rad": -0.2660368947190079,
+          "actual_max_rad": -0.26403717591472214,
+          "actual_peak_to_peak_rad": 0.001999718804285733,
+          "actual_absmax_rad": 0.2660368947190079,
+          "actual_max_at_elapsed": 23.444148125126958,
+          "received_target_min_rad": -0.29795247316360474,
+          "received_target_max_rad": -0.29389724135398865,
+          "received_target_peak_to_peak_rad": 0.004055231809616089,
+          "received_target_absmax_rad": 0.29795247316360474,
+          "received_target_max_at_elapsed": 23.144151306245476
+        },
+        "right_wrist_roll_joint": {
+          "axis": 26,
+          "actual_min_rad": 0.0051858833407291225,
+          "actual_max_rad": 0.005685072745886929,
+          "actual_peak_to_peak_rad": 0.0004991894051578063,
+          "actual_absmax_rad": 0.005685072745886929,
+          "actual_max_at_elapsed": 24.984143209178,
+          "received_target_min_rad": 0.0040161581709980965,
+          "received_target_max_rad": 0.007415877655148506,
+          "received_target_peak_to_peak_rad": 0.0033997194841504097,
+          "received_target_absmax_rad": 0.007415877655148506,
+          "received_target_max_at_elapsed": 23.10415000328794
+        },
+        "right_wrist_pitch_joint": {
+          "axis": 27,
+          "actual_min_rad": 0.005903947210434947,
+          "actual_max_rad": 0.008484431247346573,
+          "actual_peak_to_peak_rad": 0.0025804840369116257,
+          "actual_absmax_rad": 0.008484431247346573,
+          "actual_max_at_elapsed": 23.52415356738493,
+          "received_target_min_rad": -0.10811776667833328,
+          "received_target_max_rad": -0.0773201510310173,
+          "received_target_peak_to_peak_rad": 0.03079761564731598,
+          "received_target_absmax_rad": 0.10811776667833328,
+          "received_target_max_at_elapsed": 23.064147046301514
+        },
+        "right_wrist_yaw_joint": {
+          "axis": 28,
+          "actual_min_rad": -0.019370428550551336,
+          "actual_max_rad": -0.017807147048184348,
+          "actual_peak_to_peak_rad": 0.001563281502366988,
+          "actual_absmax_rad": 0.019370428550551336,
+          "actual_max_at_elapsed": 22.004148493055254,
+          "received_target_min_rad": -0.04208166152238846,
+          "received_target_max_rad": -0.016903772950172424,
+          "received_target_peak_to_peak_rad": 0.025177888572216034,
+          "received_target_absmax_rad": 0.04208166152238846,
+          "received_target_max_at_elapsed": 22.924141824245453
+        }
+      },
+      "interpretation": "Recorded motion during this input interval. Target/actual peaks and event timing do not establish a unique cause of any real-robot squat or arm swing."
+    },
+    {
+      "kind": "waist",
+      "value": [
+        0,
+        0,
+        0
+      ],
+      "requested_interval_s": [
+        25.0,
+        27.0
+      ],
+      "physical_samples": 100,
+      "observed_sample_interval_s": [
+        25.004146465100348,
+        26.984139528125525
+      ],
+      "world_xy_start_m": [
+        0.031405754810501535,
+        0.0024639459104812728
+      ],
+      "world_xy_end_m": [
+        0.03059825204807442,
+        0.002999252821038521
+      ],
+      "world_xy_displacement_m": [
+        -0.0008075027624271161,
+        0.0005353069105572482
+      ],
+      "world_xy_path_length_sampled_m": 0.0021282042945481266,
+      "yaw_start_rad": 0.26253430015182105,
+      "yaw_end_rad": 0.26412221090114996,
+      "yaw_change_rad": 0.0015879107493289024,
+      "world_vx_mps": {
+        "n": 100,
+        "min": -0.001494250263351741,
+        "mean": -0.00039567358835765847,
+        "rms": 0.0008437829584889543,
+        "p50": -0.0004174725302289055,
+        "p95": 0.0008598091124648793,
+        "p99": 0.0013116657401152927,
+        "max": 0.001377364812482816
+      },
+      "world_vy_mps": {
+        "n": 100,
+        "min": -0.0021362575246584065,
+        "mean": 0.00026986606011982146,
+        "rms": 0.0007989789451428752,
+        "p50": 0.0005415097177871953,
+        "p95": 0.0009738229462235432,
+        "p99": 0.0009824903098099324,
+        "max": 0.0014030177446506223
+      },
+      "horizontal_speed_mps": {
+        "n": 100,
+        "min": 0.00028812524711739124,
+        "mean": 0.0010690360573466747,
+        "rms": 0.0011620400319343539,
+        "p50": 0.0009831354872058464,
+        "p95": 0.001640687983874377,
+        "p99": 0.0024002924998449138,
+        "max": 0.002541796616239286
+      },
+      "heading_forward_velocity_mps": {
+        "n": 100,
+        "min": -0.0012868610682093377,
+        "mean": -0.0003119109749568761,
+        "rms": 0.0007304313595517006,
+        "p50": -0.0003345318391350516,
+        "p95": 0.0005132658163777608,
+        "p99": 0.0007291645043303148,
+        "max": 0.0007588763059456141
+      },
+      "heading_lateral_velocity_mps": {
+        "n": 100,
+        "min": -0.002425868254996512,
+        "mean": 0.0003641863272977774,
+        "rms": 0.0009037737907250068,
+        "p50": 0.0006151487807780554,
+        "p95": 0.001136520972690601,
+        "p99": 0.0011448019844982136,
+        "max": 0.0014498804298360075
+      },
+      "height_m": {
+        "n": 100,
+        "min": 0.7416004901759521,
+        "mean": 0.7417706852531241,
+        "rms": 0.741770686924343,
+        "p50": 0.741776831564726,
+        "p95": 0.7418381436480173,
+        "p99": 0.7418429632485755,
+        "max": 0.741843282796773
+      },
+      "all_recorded_support_flags_false": true,
+      "recorded_support_force_absmax_N": 0.0,
+      "recorded_support_force_exactly_zero": true,
+      "knee_target_actual_peaks": {
+        "left_knee_joint": {
+          "axis": 3,
+          "actual_min_rad": 0.7833490983371973,
+          "actual_max_rad": 0.7864298990133971,
+          "actual_peak_to_peak_rad": 0.0030808006761997575,
+          "actual_absmax_rad": 0.7864298990133971,
+          "actual_max_at_elapsed": 25.04415209731087,
+          "received_target_min_rad": 0.7130014896392822,
+          "received_target_max_rad": 0.7206383943557739,
+          "received_target_peak_to_peak_rad": 0.007636904716491699,
+          "received_target_absmax_rad": 0.7206383943557739,
+          "received_target_max_at_elapsed": 25.02414349000901
+        },
+        "right_knee_joint": {
+          "axis": 9,
+          "actual_min_rad": 0.7942033363569316,
+          "actual_max_rad": 0.7960045382298515,
+          "actual_peak_to_peak_rad": 0.0018012018729198775,
+          "actual_absmax_rad": 0.7960045382298515,
+          "actual_max_at_elapsed": 25.004146465100348,
+          "received_target_min_rad": 0.7141610383987427,
+          "received_target_max_rad": 0.7178159952163696,
+          "received_target_peak_to_peak_rad": 0.003654956817626953,
+          "received_target_absmax_rad": 0.7178159952163696,
+          "received_target_max_at_elapsed": 25.164147121366113
+        }
+      },
+      "arm_target_actual_peaks": {
+        "left_shoulder_pitch_joint": {
+          "axis": 15,
+          "actual_min_rad": 0.37577255468216175,
+          "actual_max_rad": 0.3797665684473187,
+          "actual_peak_to_peak_rad": 0.003994013765156956,
+          "actual_absmax_rad": 0.3797665684473187,
+          "actual_max_at_elapsed": 25.104151107370853,
+          "received_target_min_rad": 0.3685161769390106,
+          "received_target_max_rad": 0.38085541129112244,
+          "received_target_peak_to_peak_rad": 0.012339234352111816,
+          "received_target_absmax_rad": 0.38085541129112244,
+          "received_target_max_at_elapsed": 25.12415071716532
+        },
+        "left_shoulder_roll_joint": {
+          "axis": 16,
+          "actual_min_rad": 0.04786863979102087,
+          "actual_max_rad": 0.0489314511700019,
+          "actual_peak_to_peak_rad": 0.001062811378981031,
+          "actual_absmax_rad": 0.0489314511700019,
+          "actual_max_at_elapsed": 25.22415070934221,
+          "received_target_min_rad": 0.05690733343362808,
+          "received_target_max_rad": 0.06056752800941467,
+          "received_target_peak_to_peak_rad": 0.0036601945757865906,
+          "received_target_absmax_rad": 0.06056752800941467,
+          "received_target_max_at_elapsed": 25.14414732111618
+        },
+        "left_shoulder_yaw_joint": {
+          "axis": 17,
+          "actual_min_rad": 0.06318500855944517,
+          "actual_max_rad": 0.06652606330583749,
+          "actual_peak_to_peak_rad": 0.003341054746392319,
+          "actual_absmax_rad": 0.06652606330583749,
+          "actual_max_at_elapsed": 25.264148025307804,
+          "received_target_min_rad": 0.0686488151550293,
+          "received_target_max_rad": 0.08950876444578171,
+          "received_target_peak_to_peak_rad": 0.02085994929075241,
+          "received_target_absmax_rad": 0.08950876444578171,
+          "received_target_max_at_elapsed": 25.12415071716532
+        },
+        "left_elbow_joint": {
+          "axis": 18,
+          "actual_min_rad": -0.24913315553157964,
+          "actual_max_rad": -0.24784090604922934,
+          "actual_peak_to_peak_rad": 0.001292249482350294,
+          "actual_absmax_rad": 0.24913315553157964,
+          "actual_max_at_elapsed": 26.484155643265694,
+          "received_target_min_rad": -0.28199121356010437,
+          "received_target_max_rad": -0.2780211865901947,
+          "received_target_peak_to_peak_rad": 0.003970026969909668,
+          "received_target_absmax_rad": 0.28199121356010437,
+          "received_target_max_at_elapsed": 26.144156334921718
+        },
+        "left_wrist_roll_joint": {
+          "axis": 19,
+          "actual_min_rad": 0.015285139912522703,
+          "actual_max_rad": 0.015709178548567643,
+          "actual_peak_to_peak_rad": 0.0004240386360449405,
+          "actual_absmax_rad": 0.015709178548567643,
+          "actual_max_at_elapsed": 25.064147449098527,
+          "received_target_min_rad": 0.012169275432825089,
+          "received_target_max_rad": 0.01632228121161461,
+          "received_target_peak_to_peak_rad": 0.00415300577878952,
+          "received_target_absmax_rad": 0.01632228121161461,
+          "received_target_max_at_elapsed": 25.004146465100348
+        },
+        "left_wrist_pitch_joint": {
+          "axis": 20,
+          "actual_min_rad": 0.0032299638294843907,
+          "actual_max_rad": 0.004446618134807159,
+          "actual_peak_to_peak_rad": 0.0012166543053227681,
+          "actual_absmax_rad": 0.004446618134807159,
+          "actual_max_at_elapsed": 26.564146077260375,
+          "received_target_min_rad": -0.1022614985704422,
+          "received_target_max_rad": -0.08822151273488998,
+          "received_target_peak_to_peak_rad": 0.014039985835552216,
+          "received_target_absmax_rad": 0.1022614985704422,
+          "received_target_max_at_elapsed": 26.064150491263717
+        },
+        "left_wrist_yaw_joint": {
+          "axis": 21,
+          "actual_min_rad": 0.008507364439678736,
+          "actual_max_rad": 0.010202883127954821,
+          "actual_peak_to_peak_rad": 0.0016955186882760855,
+          "actual_absmax_rad": 0.010202883127954821,
+          "actual_max_at_elapsed": 25.484149693045765,
+          "received_target_min_rad": 0.006039731204509735,
+          "received_target_max_rad": 0.03602714464068413,
+          "received_target_peak_to_peak_rad": 0.029987413436174393,
+          "received_target_absmax_rad": 0.03602714464068413,
+          "received_target_max_at_elapsed": 25.14414732111618
+        },
+        "right_shoulder_pitch_joint": {
+          "axis": 22,
+          "actual_min_rad": 0.3766218115312332,
+          "actual_max_rad": 0.38105835154328116,
+          "actual_peak_to_peak_rad": 0.0044365400120479626,
+          "actual_absmax_rad": 0.38105835154328116,
+          "actual_max_at_elapsed": 25.764149882365018,
+          "received_target_min_rad": 0.36945903301239014,
+          "received_target_max_rad": 0.38359692692756653,
+          "received_target_peak_to_peak_rad": 0.014137893915176392,
+          "received_target_absmax_rad": 0.38359692692756653,
+          "received_target_max_at_elapsed": 25.02414349000901
+        },
+        "right_shoulder_roll_joint": {
+          "axis": 23,
+          "actual_min_rad": -0.05111792267043371,
+          "actual_max_rad": -0.050495458327975945,
+          "actual_peak_to_peak_rad": 0.0006224643424577667,
+          "actual_absmax_rad": 0.05111792267043371,
+          "actual_max_at_elapsed": 25.04415209731087,
+          "received_target_min_rad": -0.0616733692586422,
+          "received_target_max_rad": -0.05972926318645477,
+          "received_target_peak_to_peak_rad": 0.0019441060721874237,
+          "received_target_absmax_rad": 0.0616733692586422,
+          "received_target_max_at_elapsed": 25.164147121366113
+        },
+        "right_shoulder_yaw_joint": {
+          "axis": 24,
+          "actual_min_rad": -0.07221683714908872,
+          "actual_max_rad": -0.06890074845634676,
+          "actual_peak_to_peak_rad": 0.003316088692741956,
+          "actual_absmax_rad": 0.07221683714908872,
+          "actual_max_at_elapsed": 25.24414699198678,
+          "received_target_min_rad": -0.08630291372537613,
+          "received_target_max_rad": -0.06639718264341354,
+          "received_target_peak_to_peak_rad": 0.019905731081962585,
+          "received_target_absmax_rad": 0.08630291372537613,
+          "received_target_max_at_elapsed": 25.12415071716532
+        },
+        "right_elbow_joint": {
+          "axis": 25,
+          "actual_min_rad": -0.26509523405824525,
+          "actual_max_rad": -0.26302240920460024,
+          "actual_peak_to_peak_rad": 0.0020728248536450167,
+          "actual_absmax_rad": 0.26509523405824525,
+          "actual_max_at_elapsed": 25.584142222069204,
+          "received_target_min_rad": -0.2966079115867615,
+          "received_target_max_rad": -0.29200097918510437,
+          "received_target_peak_to_peak_rad": 0.0046069324016571045,
+          "received_target_absmax_rad": 0.2966079115867615,
+          "received_target_max_at_elapsed": 25.02414349000901
+        },
+        "right_wrist_roll_joint": {
+          "axis": 26,
+          "actual_min_rad": 0.005388650386162579,
+          "actual_max_rad": 0.005743773009726433,
+          "actual_peak_to_peak_rad": 0.0003551226235638536,
+          "actual_absmax_rad": 0.005743773009726433,
+          "actual_max_at_elapsed": 25.624156740959734,
+          "received_target_min_rad": 0.0041549233719706535,
+          "received_target_max_rad": 0.007923152297735214,
+          "received_target_peak_to_peak_rad": 0.0037682289257645607,
+          "received_target_absmax_rad": 0.007923152297735214,
+          "received_target_max_at_elapsed": 25.02414349000901
+        },
+        "right_wrist_pitch_joint": {
+          "axis": 27,
+          "actual_min_rad": 0.006937868001104,
+          "actual_max_rad": 0.00972417795512731,
+          "actual_peak_to_peak_rad": 0.002786309954023309,
+          "actual_absmax_rad": 0.00972417795512731,
+          "actual_max_at_elapsed": 25.644154597073793,
+          "received_target_min_rad": -0.10594470053911209,
+          "received_target_max_rad": -0.07496928423643112,
+          "received_target_peak_to_peak_rad": 0.03097541630268097,
+          "received_target_absmax_rad": 0.10594470053911209,
+          "received_target_max_at_elapsed": 25.22415070934221
+        },
+        "right_wrist_yaw_joint": {
+          "axis": 28,
+          "actual_min_rad": -0.018495878712826163,
+          "actual_max_rad": -0.016891045356812944,
+          "actual_peak_to_peak_rad": 0.0016048333560132189,
+          "actual_absmax_rad": 0.018495878712826163,
+          "actual_max_at_elapsed": 25.504150975961238,
+          "received_target_min_rad": -0.027880853042006493,
+          "received_target_max_rad": -0.0016662352718412876,
+          "received_target_peak_to_peak_rad": 0.026214617770165205,
+          "received_target_absmax_rad": 0.027880853042006493,
+          "received_target_max_at_elapsed": 25.104151107370853
+        }
+      },
+      "interpretation": "Recorded motion during this input interval. Target/actual peaks and event timing do not establish a unique cause of any real-robot squat or arm swing."
+    },
+    {
+      "kind": "hand_delta",
+      "value": [
+        0.01,
+        0,
+        0
+      ],
+      "requested_interval_s": [
+        27.0,
+        30.0
+      ],
+      "physical_samples": 150,
+      "observed_sample_interval_s": [
+        27.004138577263802,
+        29.984141984954476
+      ],
+      "world_xy_start_m": [
+        0.03060349523619795,
+        0.0030062574609279738
+      ],
+      "world_xy_end_m": [
+        0.03097735483606733,
+        0.0031268487706111324
+      ],
+      "world_xy_displacement_m": [
+        0.0003738595998693771,
+        0.00012059130968315864
+      ],
+      "world_xy_path_length_sampled_m": 0.0009192566331446851,
+      "yaw_start_rad": 0.26411538075077645,
+      "yaw_end_rad": 0.26571312345323683,
+      "yaw_change_rad": 0.0015977427024603807,
+      "world_vx_mps": {
+        "n": 150,
+        "min": -0.0008609960212607048,
+        "mean": 0.000120302726127514,
+        "rms": 0.0005110551523835275,
+        "p50": -7.195671932615052e-06,
+        "p95": 0.0014433083640234665,
+        "p99": 0.0016311695267777115,
+        "max": 0.0016447792104732036
+      },
+      "world_vy_mps": {
+        "n": 150,
+        "min": -0.0001693554498136111,
+        "mean": 3.99114377251277e-05,
+        "rms": 0.00010549689710233873,
+        "p50": 2.8687918285180587e-05,
+        "p95": 0.0001732977221906205,
+        "p99": 0.0002750613248318213,
+        "max": 0.00033448970658265717
+      },
+      "horizontal_speed_mps": {
+        "n": 150,
+        "min": 7.671898244253627e-06,
+        "mean": 0.00030745209489973536,
+        "rms": 0.0005218303978075366,
+        "p50": 0.00014088221601735163,
+        "p95": 0.0014490844393940385,
+        "p99": 0.0016351003369059966,
+        "max": 0.0016486106462236983
+      },
+      "heading_forward_velocity_mps": {
+        "n": 150,
+        "min": -0.0008753518836327646,
+        "mean": 0.00012656896687157147,
+        "rms": 0.0005013662914735892,
+        "p50": -1.8105598831900395e-05,
+        "p95": 0.0014222795530989592,
+        "p99": 0.0016038845998317688,
+        "max": 0.001617072279768151
+      },
+      "heading_lateral_velocity_mps": {
+        "n": 150,
+        "min": -0.0003402907424830695,
+        "mean": 7.151942394120472e-06,
+        "rms": 0.0001447024735448289,
+        "p50": -2.125241571148316e-05,
+        "p95": 0.00020955098619306647,
+        "p99": 0.00021819179266311056,
+        "max": 0.0002572350930921214
+      },
+      "height_m": {
+        "n": 150,
+        "min": 0.7417718943347964,
+        "mean": 0.7418329874010298,
+        "rms": 0.7418329882671388,
+        "p50": 0.7418390891701465,
+        "p95": 0.7418812309588666,
+        "p99": 0.7418842530063614,
+        "max": 0.7418849884170317
+      },
+      "all_recorded_support_flags_false": true,
+      "recorded_support_force_absmax_N": 0.0,
+      "recorded_support_force_exactly_zero": true,
+      "knee_target_actual_peaks": {
+        "left_knee_joint": {
+          "axis": 3,
+          "actual_min_rad": 0.7840319907292862,
+          "actual_max_rad": 0.7846069057463272,
+          "actual_peak_to_peak_rad": 0.0005749150170409889,
+          "actual_absmax_rad": 0.7846069057463272,
+          "actual_max_at_elapsed": 27.66414952930063,
+          "received_target_min_rad": 0.7167590856552124,
+          "received_target_max_rad": 0.7183555960655212,
+          "received_target_peak_to_peak_rad": 0.0015965104103088379,
+          "received_target_absmax_rad": 0.7183555960655212,
+          "received_target_max_at_elapsed": 27.624139469116926
+        },
+        "right_knee_joint": {
+          "axis": 9,
+          "actual_min_rad": 0.7931627836480792,
+          "actual_max_rad": 0.7943554655188294,
+          "actual_peak_to_peak_rad": 0.0011926818707501674,
+          "actual_absmax_rad": 0.7943554655188294,
+          "actual_max_at_elapsed": 27.364148817956448,
+          "received_target_min_rad": 0.7147992253303528,
+          "received_target_max_rad": 0.7154008150100708,
+          "received_target_peak_to_peak_rad": 0.0006015896797180176,
+          "received_target_absmax_rad": 0.7154008150100708,
+          "received_target_max_at_elapsed": 27.424148669932038
+        }
+      },
+      "arm_target_actual_peaks": {
+        "left_shoulder_pitch_joint": {
+          "axis": 15,
+          "actual_min_rad": 0.3320971816584033,
+          "actual_max_rad": 0.37630372207081825,
+          "actual_peak_to_peak_rad": 0.04420654041241495,
+          "actual_absmax_rad": 0.37630372207081825,
+          "actual_max_at_elapsed": 27.004138577263802,
+          "received_target_min_rad": 0.32511526346206665,
+          "received_target_max_rad": 0.3730839490890503,
+          "received_target_peak_to_peak_rad": 0.04796868562698364,
+          "received_target_absmax_rad": 0.3730839490890503,
+          "received_target_max_at_elapsed": 27.004138577263802
+        },
+        "left_shoulder_roll_joint": {
+          "axis": 16,
+          "actual_min_rad": 0.04559036284008973,
+          "actual_max_rad": 0.04830551445805965,
+          "actual_peak_to_peak_rad": 0.0027151516179699173,
+          "actual_absmax_rad": 0.04830551445805965,
+          "actual_max_at_elapsed": 27.344158506020904,
+          "received_target_min_rad": 0.054585278034210205,
+          "received_target_max_rad": 0.058221470564603806,
+          "received_target_peak_to_peak_rad": 0.0036361925303936005,
+          "received_target_absmax_rad": 0.058221470564603806,
+          "received_target_max_at_elapsed": 27.004138577263802
+        },
+        "left_shoulder_yaw_joint": {
+          "axis": 17,
+          "actual_min_rad": 0.06408818510614221,
+          "actual_max_rad": 0.0719459634080793,
+          "actual_peak_to_peak_rad": 0.007857778301937082,
+          "actual_absmax_rad": 0.0719459634080793,
+          "actual_max_at_elapsed": 29.984141984954476,
+          "received_target_min_rad": 0.07587885856628418,
+          "received_target_max_rad": 0.08391380310058594,
+          "received_target_peak_to_peak_rad": 0.008034944534301758,
+          "received_target_absmax_rad": 0.08391380310058594,
+          "received_target_max_at_elapsed": 28.644145117141306
+        },
+        "left_elbow_joint": {
+          "axis": 18,
+          "actual_min_rad": -0.24817532730658298,
+          "actual_max_rad": -0.20745117499972415,
+          "actual_peak_to_peak_rad": 0.04072415230685883,
+          "actual_absmax_rad": 0.24817532730658298,
+          "actual_max_at_elapsed": 29.984141984954476,
+          "received_target_min_rad": -0.2787610590457916,
+          "received_target_max_rad": -0.23659133911132812,
+          "received_target_peak_to_peak_rad": 0.0421697199344635,
+          "received_target_absmax_rad": 0.2787610590457916,
+          "received_target_max_at_elapsed": 29.984141984954476
+        },
+        "left_wrist_roll_joint": {
+          "axis": 19,
+          "actual_min_rad": 0.01523357123237288,
+          "actual_max_rad": 0.015295182886338686,
+          "actual_peak_to_peak_rad": 6.161165396580646e-05,
+          "actual_absmax_rad": 0.015295182886338686,
+          "actual_max_at_elapsed": 29.984141984954476,
+          "received_target_min_rad": 0.014060989953577518,
+          "received_target_max_rad": 0.014926315285265446,
+          "received_target_peak_to_peak_rad": 0.0008653253316879272,
+          "received_target_absmax_rad": 0.014926315285265446,
+          "received_target_max_at_elapsed": 27.68414579331875
+        },
+        "left_wrist_pitch_joint": {
+          "axis": 20,
+          "actual_min_rad": 0.004068420838681071,
+          "actual_max_rad": 0.007101672991876347,
+          "actual_peak_to_peak_rad": 0.003033252153195276,
+          "actual_absmax_rad": 0.007101672991876347,
+          "actual_max_at_elapsed": 28.544218864291906,
+          "received_target_min_rad": -0.0975513607263565,
+          "received_target_max_rad": -0.08231252431869507,
+          "received_target_peak_to_peak_rad": 0.015238836407661438,
+          "received_target_absmax_rad": 0.0975513607263565,
+          "received_target_max_at_elapsed": 27.644141734112054
+        },
+        "left_wrist_yaw_joint": {
+          "axis": 21,
+          "actual_min_rad": 0.008452841000470149,
+          "actual_max_rad": 0.009386816977929872,
+          "actual_peak_to_peak_rad": 0.0009339759774597226,
+          "actual_absmax_rad": 0.009386816977929872,
+          "actual_max_at_elapsed": 27.344158506020904,
+          "received_target_min_rad": 0.010063286870718002,
+          "received_target_max_rad": 0.01606755144894123,
+          "received_target_peak_to_peak_rad": 0.0060042645782232285,
+          "received_target_absmax_rad": 0.01606755144894123,
+          "received_target_max_at_elapsed": 27.004138577263802
+        },
+        "right_shoulder_pitch_joint": {
+          "axis": 22,
+          "actual_min_rad": 0.3352712653092407,
+          "actual_max_rad": 0.38070388313637565,
+          "actual_peak_to_peak_rad": 0.04543261782713498,
+          "actual_absmax_rad": 0.38070388313637565,
+          "actual_max_at_elapsed": 27.024150701239705,
+          "received_target_min_rad": 0.32847586274147034,
+          "received_target_max_rad": 0.37835556268692017,
+          "received_target_peak_to_peak_rad": 0.04987969994544983,
+          "received_target_absmax_rad": 0.37835556268692017,
+          "received_target_max_at_elapsed": 27.004138577263802
+        },
+        "right_shoulder_roll_joint": {
+          "axis": 23,
+          "actual_min_rad": -0.05063000597287426,
+          "actual_max_rad": -0.04624100585478187,
+          "actual_peak_to_peak_rad": 0.004389000118092387,
+          "actual_absmax_rad": 0.05063000597287426,
+          "actual_max_at_elapsed": 29.984141984954476,
+          "received_target_min_rad": -0.06012211740016937,
+          "received_target_max_rad": -0.05503823608160019,
+          "received_target_peak_to_peak_rad": 0.005083881318569183,
+          "received_target_absmax_rad": 0.06012211740016937,
+          "received_target_max_at_elapsed": 29.984141984954476
+        },
+        "right_shoulder_yaw_joint": {
+          "axis": 24,
+          "actual_min_rad": -0.07940906626332885,
+          "actual_max_rad": -0.07194503459605314,
+          "actual_peak_to_peak_rad": 0.007464031667275703,
+          "actual_absmax_rad": 0.07940906626332885,
+          "actual_max_at_elapsed": 27.044138197321445,
+          "received_target_min_rad": -0.09049195051193237,
+          "received_target_max_rad": -0.08167731016874313,
+          "received_target_peak_to_peak_rad": 0.00881464034318924,
+          "received_target_absmax_rad": 0.09049195051193237,
+          "received_target_max_at_elapsed": 27.004138577263802
+        },
+        "right_elbow_joint": {
+          "axis": 25,
+          "actual_min_rad": -0.2639908248353276,
+          "actual_max_rad": -0.22317552984861222,
+          "actual_peak_to_peak_rad": 0.04081529498671538,
+          "actual_absmax_rad": 0.2639908248353276,
+          "actual_max_at_elapsed": 29.984141984954476,
+          "received_target_min_rad": -0.29370763897895813,
+          "received_target_max_rad": -0.2523813843727112,
+          "received_target_peak_to_peak_rad": 0.04132625460624695,
+          "received_target_absmax_rad": 0.29370763897895813,
+          "received_target_max_at_elapsed": 29.984141984954476
+        },
+        "right_wrist_roll_joint": {
+          "axis": 26,
+          "actual_min_rad": 0.005314660450603909,
+          "actual_max_rad": 0.005730331869401197,
+          "actual_peak_to_peak_rad": 0.0004156714187972879,
+          "actual_absmax_rad": 0.005730331869401197,
+          "actual_max_at_elapsed": 28.044140285346657,
+          "received_target_min_rad": 0.004964669235050678,
+          "received_target_max_rad": 0.006810575723648071,
+          "received_target_peak_to_peak_rad": 0.001845906488597393,
+          "received_target_absmax_rad": 0.006810575723648071,
+          "received_target_max_at_elapsed": 27.244152300991118
+        },
+        "right_wrist_pitch_joint": {
+          "axis": 27,
+          "actual_min_rad": 0.00810071321927811,
+          "actual_max_rad": 0.009994536530980707,
+          "actual_peak_to_peak_rad": 0.001893823311702597,
+          "actual_absmax_rad": 0.009994536530980707,
+          "actual_max_at_elapsed": 29.00414452003315,
+          "received_target_min_rad": -0.09059444069862366,
+          "received_target_max_rad": -0.08307182043790817,
+          "received_target_peak_to_peak_rad": 0.007522620260715485,
+          "received_target_absmax_rad": 0.09059444069862366,
+          "received_target_max_at_elapsed": 27.14415002334863
+        },
+        "right_wrist_yaw_joint": {
+          "axis": 28,
+          "actual_min_rad": -0.017736804609950595,
+          "actual_max_rad": -0.015717306857069544,
+          "actual_peak_to_peak_rad": 0.002019497752881051,
+          "actual_absmax_rad": 0.017736804609950595,
+          "actual_max_at_elapsed": 29.984141984954476,
+          "received_target_min_rad": -0.021970711648464203,
+          "received_target_max_rad": -0.016013674437999725,
+          "received_target_peak_to_peak_rad": 0.0059570372104644775,
+          "received_target_absmax_rad": 0.021970711648464203,
+          "received_target_max_at_elapsed": 28.204144980292767
+        }
+      },
+      "interpretation": "Recorded motion during this input interval. Target/actual peaks and event timing do not establish a unique cause of any real-robot squat or arm swing."
+    },
+    {
+      "kind": "hand_delta",
+      "value": [
+        -0.01,
+        0,
+        0
+      ],
+      "requested_interval_s": [
+        30.0,
+        34.0
+      ],
+      "physical_samples": 200,
+      "observed_sample_interval_s": [
+        30.00414184620604,
+        33.98413909226656
+      ],
+      "world_xy_start_m": [
+        0.030977065897189536,
+        0.003125988560804483
+      ],
+      "world_xy_end_m": [
+        0.02961687919419199,
+        0.0024601733325508293
+      ],
+      "world_xy_displacement_m": [
+        -0.001360186702997545,
+        -0.0006658152282536535
+      ],
+      "world_xy_path_length_sampled_m": 0.0021681320278301728,
+      "yaw_start_rad": 0.2657211398516424,
+      "yaw_end_rad": 0.2653954532925285,
+      "yaw_change_rad": -0.00032568655911391353,
+      "world_vx_mps": {
+        "n": 200,
+        "min": -0.0035222209773120225,
+        "mean": -0.000335670604205758,
+        "rms": 0.000977550521686682,
+        "p50": -5.855576795053837e-05,
+        "p95": 0.00029461304724075866,
+        "p99": 0.0003060572450270914,
+        "max": 0.0003182745226376931
+      },
+      "world_vy_mps": {
+        "n": 200,
+        "min": -0.0007603521111123662,
+        "mean": -0.00016524587765227476,
+        "rms": 0.0002886342107917042,
+        "p50": -7.178206997189346e-05,
+        "p95": 9.395970004693481e-05,
+        "p99": 0.00010030272125619836,
+        "max": 0.00010128330167828852
+      },
+      "horizontal_speed_mps": {
+        "n": 200,
+        "min": 1.3174417476850075e-05,
+        "mean": 0.0005411810582311888,
+        "rms": 0.0010192716664801657,
+        "p50": 0.00021440871534370669,
+        "p95": 0.0030111332310243963,
+        "p99": 0.0035735787247522456,
+        "max": 0.0035980123347805117
+      },
+      "heading_forward_velocity_mps": {
+        "n": 200,
+        "min": -0.003591451255521871,
+        "mean": -0.00036727298177326596,
+        "rms": 0.0010068758221689245,
+        "p50": -8.829086462033117e-05,
+        "p95": 0.0003092100808296234,
+        "p99": 0.00032178760453265226,
+        "max": 0.0003257017427542084
+      },
+      "heading_lateral_velocity_mps": {
+        "n": 200,
+        "min": -0.00037013990855960327,
+        "mean": -7.120174109114842e-05,
+        "rms": 0.00015847967952045623,
+        "p50": -1.4395841617192337e-05,
+        "p95": 0.0001304231204139547,
+        "p99": 0.00022118364260719265,
+        "max": 0.00022782696145029718
+      },
+      "height_m": {
+        "n": 200,
+        "min": 0.7416653395535456,
+        "mean": 0.7417840720389628,
+        "rms": 0.7417840756771112,
+        "p50": 0.7417875111320719,
+        "p95": 0.7418979281401713,
+        "p99": 0.7419034776648575,
+        "max": 0.7419039223104303
+      },
+      "all_recorded_support_flags_false": true,
+      "recorded_support_force_absmax_N": 0.0,
+      "recorded_support_force_exactly_zero": true,
+      "knee_target_actual_peaks": {
+        "left_knee_joint": {
+          "axis": 3,
+          "actual_min_rad": 0.783667456532532,
+          "actual_max_rad": 0.784878087066804,
+          "actual_peak_to_peak_rad": 0.0012106305342719503,
+          "actual_absmax_rad": 0.784878087066804,
+          "actual_max_at_elapsed": 33.98413909226656,
+          "received_target_min_rad": 0.7157108187675476,
+          "received_target_max_rad": 0.7184135913848877,
+          "received_target_peak_to_peak_rad": 0.002702772617340088,
+          "received_target_absmax_rad": 0.7184135913848877,
+          "received_target_max_at_elapsed": 30.20415419805795
+        },
+        "right_knee_joint": {
+          "axis": 9,
+          "actual_min_rad": 0.7928371670071286,
+          "actual_max_rad": 0.7946209113687301,
+          "actual_peak_to_peak_rad": 0.001783744361601558,
+          "actual_absmax_rad": 0.7946209113687301,
+          "actual_max_at_elapsed": 33.98413909226656,
+          "received_target_min_rad": 0.7136853337287903,
+          "received_target_max_rad": 0.7151532769203186,
+          "received_target_peak_to_peak_rad": 0.0014679431915283203,
+          "received_target_absmax_rad": 0.7151532769203186,
+          "received_target_max_at_elapsed": 30.184146873187274
+        }
+      },
+      "arm_target_actual_peaks": {
+        "left_shoulder_pitch_joint": {
+          "axis": 15,
+          "actual_min_rad": 0.3319551063729888,
+          "actual_max_rad": 0.3746990457393021,
+          "actual_peak_to_peak_rad": 0.042743939366313266,
+          "actual_absmax_rad": 0.3746990457393021,
+          "actual_max_at_elapsed": 33.98413909226656,
+          "received_target_min_rad": 0.32551541924476624,
+          "received_target_max_rad": 0.3729488253593445,
+          "received_target_peak_to_peak_rad": 0.04743340611457825,
+          "received_target_absmax_rad": 0.3729488253593445,
+          "received_target_max_at_elapsed": 33.98413909226656
+        },
+        "left_shoulder_roll_joint": {
+          "axis": 16,
+          "actual_min_rad": 0.04500509540910993,
+          "actual_max_rad": 0.04775172493918326,
+          "actual_peak_to_peak_rad": 0.002746629530073333,
+          "actual_absmax_rad": 0.04775172493918326,
+          "actual_max_at_elapsed": 33.98413909226656,
+          "received_target_min_rad": 0.05393034964799881,
+          "received_target_max_rad": 0.05772152543067932,
+          "received_target_peak_to_peak_rad": 0.0037911757826805115,
+          "received_target_absmax_rad": 0.05772152543067932,
+          "received_target_max_at_elapsed": 33.98413909226656
+        },
+        "left_shoulder_yaw_joint": {
+          "axis": 17,
+          "actual_min_rad": 0.0645995829716368,
+          "actual_max_rad": 0.07198942732290169,
+          "actual_peak_to_peak_rad": 0.007389844351264885,
+          "actual_absmax_rad": 0.07198942732290169,
+          "actual_max_at_elapsed": 30.06414948310703,
+          "received_target_min_rad": 0.07357107847929001,
+          "received_target_max_rad": 0.0825737714767456,
+          "received_target_peak_to_peak_rad": 0.009002692997455597,
+          "received_target_absmax_rad": 0.0825737714767456,
+          "received_target_max_at_elapsed": 30.00414184620604
+        },
+        "left_elbow_joint": {
+          "axis": 18,
+          "actual_min_rad": -0.24671064907718104,
+          "actual_max_rad": -0.2072970012913279,
+          "actual_peak_to_peak_rad": 0.039413647785853156,
+          "actual_absmax_rad": 0.24671064907718104,
+          "actual_max_at_elapsed": 30.06414948310703,
+          "received_target_min_rad": -0.2778695225715637,
+          "received_target_max_rad": -0.2368246614933014,
+          "received_target_peak_to_peak_rad": 0.04104486107826233,
+          "received_target_absmax_rad": 0.2778695225715637,
+          "received_target_max_at_elapsed": 30.00414184620604
+        },
+        "left_wrist_roll_joint": {
+          "axis": 19,
+          "actual_min_rad": 0.015168511628201917,
+          "actual_max_rad": 0.015297018158877214,
+          "actual_peak_to_peak_rad": 0.00012850653067529756,
+          "actual_absmax_rad": 0.015297018158877214,
+          "actual_max_at_elapsed": 30.06414948310703,
+          "received_target_min_rad": 0.014338350854814053,
+          "received_target_max_rad": 0.014771484769880772,
+          "received_target_peak_to_peak_rad": 0.00043313391506671906,
+          "received_target_absmax_rad": 0.014771484769880772,
+          "received_target_max_at_elapsed": 30.00414184620604
+        },
+        "left_wrist_pitch_joint": {
+          "axis": 20,
+          "actual_min_rad": 0.003647505447600903,
+          "actual_max_rad": 0.006665114215050139,
+          "actual_peak_to_peak_rad": 0.003017608767449236,
+          "actual_absmax_rad": 0.006665114215050139,
+          "actual_max_at_elapsed": 30.00414184620604,
+          "received_target_min_rad": -0.10425981879234314,
+          "received_target_max_rad": -0.09187992662191391,
+          "received_target_peak_to_peak_rad": 0.01237989217042923,
+          "received_target_absmax_rad": 0.10425981879234314,
+          "received_target_max_at_elapsed": 30.08414900302887
+        },
+        "left_wrist_yaw_joint": {
+          "axis": 21,
+          "actual_min_rad": 0.00811818174054419,
+          "actual_max_rad": 0.009081931624062277,
+          "actual_peak_to_peak_rad": 0.0009637498835180867,
+          "actual_absmax_rad": 0.009081931624062277,
+          "actual_max_at_elapsed": 33.68415116798133,
+          "received_target_min_rad": 0.010042933747172356,
+          "received_target_max_rad": 0.016719581559300423,
+          "received_target_peak_to_peak_rad": 0.006676647812128067,
+          "received_target_absmax_rad": 0.016719581559300423,
+          "received_target_max_at_elapsed": 30.96414748998359
+        },
+        "right_shoulder_pitch_joint": {
+          "axis": 22,
+          "actual_min_rad": 0.3351373931300804,
+          "actual_max_rad": 0.37908516504256573,
+          "actual_peak_to_peak_rad": 0.043947771912485334,
+          "actual_absmax_rad": 0.37908516504256573,
+          "actual_max_at_elapsed": 33.98413909226656,
+          "received_target_min_rad": 0.328889936208725,
+          "received_target_max_rad": 0.37743082642555237,
+          "received_target_peak_to_peak_rad": 0.04854089021682739,
+          "received_target_absmax_rad": 0.37743082642555237,
+          "received_target_max_at_elapsed": 33.98413909226656
+        },
+        "right_shoulder_roll_joint": {
+          "axis": 23,
+          "actual_min_rad": -0.04969394577260679,
+          "actual_max_rad": -0.045667014356454594,
+          "actual_peak_to_peak_rad": 0.0040269314161521935,
+          "actual_absmax_rad": 0.04969394577260679,
+          "actual_max_at_elapsed": 30.60415368527174,
+          "received_target_min_rad": -0.059684619307518005,
+          "received_target_max_rad": -0.054431408643722534,
+          "received_target_peak_to_peak_rad": 0.005253210663795471,
+          "received_target_absmax_rad": 0.059684619307518005,
+          "received_target_max_at_elapsed": 30.304144113324583
+        },
+        "right_shoulder_yaw_joint": {
+          "axis": 24,
+          "actual_min_rad": -0.07943822317435847,
+          "actual_max_rad": -0.07241650664623762,
+          "actual_peak_to_peak_rad": 0.00702171652812085,
+          "actual_absmax_rad": 0.07943822317435847,
+          "actual_max_at_elapsed": 33.98413909226656,
+          "received_target_min_rad": -0.08969384431838989,
+          "received_target_max_rad": -0.08074193447828293,
+          "received_target_peak_to_peak_rad": 0.008951909840106964,
+          "received_target_absmax_rad": 0.08969384431838989,
+          "received_target_max_at_elapsed": 30.464146415237337
+        },
+        "right_elbow_joint": {
+          "axis": 25,
+          "actual_min_rad": -0.26304917114812687,
+          "actual_max_rad": -0.2230161323955798,
+          "actual_peak_to_peak_rad": 0.04003303875254707,
+          "actual_absmax_rad": 0.26304917114812687,
+          "actual_max_at_elapsed": 30.06414948310703,
+          "received_target_min_rad": -0.29426273703575134,
+          "received_target_max_rad": -0.25260505080223083,
+          "received_target_peak_to_peak_rad": 0.04165768623352051,
+          "received_target_absmax_rad": 0.29426273703575134,
+          "received_target_max_at_elapsed": 30.00414184620604
+        },
+        "right_wrist_roll_joint": {
+          "axis": 26,
+          "actual_min_rad": 0.004848965853364749,
+          "actual_max_rad": 0.005349881501071179,
+          "actual_peak_to_peak_rad": 0.0005009156477064304,
+          "actual_absmax_rad": 0.005349881501071179,
+          "actual_max_at_elapsed": 33.98413909226656,
+          "received_target_min_rad": 0.004068336449563503,
+          "received_target_max_rad": 0.005940712988376617,
+          "received_target_peak_to_peak_rad": 0.0018723765388131142,
+          "received_target_absmax_rad": 0.005940712988376617,
+          "received_target_max_at_elapsed": 32.60414572805166
+        },
+        "right_wrist_pitch_joint": {
+          "axis": 27,
+          "actual_min_rad": 0.007425961246201322,
+          "actual_max_rad": 0.00966873149023407,
+          "actual_peak_to_peak_rad": 0.002242770244032748,
+          "actual_absmax_rad": 0.00966873149023407,
+          "actual_max_at_elapsed": 30.10414369404316,
+          "received_target_min_rad": -0.09811469167470932,
+          "received_target_max_rad": -0.08826295286417007,
+          "received_target_peak_to_peak_rad": 0.009851738810539246,
+          "received_target_absmax_rad": 0.09811469167470932,
+          "received_target_max_at_elapsed": 30.08414900302887
+        },
+        "right_wrist_yaw_joint": {
+          "axis": 28,
+          "actual_min_rad": -0.017680839352664245,
+          "actual_max_rad": -0.015393919152469387,
+          "actual_peak_to_peak_rad": 0.0022869202001948585,
+          "actual_absmax_rad": 0.017680839352664245,
+          "actual_max_at_elapsed": 30.504153269343078,
+          "received_target_min_rad": -0.0256455447524786,
+          "received_target_max_rad": -0.0165251512080431,
+          "received_target_peak_to_peak_rad": 0.009120393544435501,
+          "received_target_absmax_rad": 0.0256455447524786,
+          "received_target_max_at_elapsed": 30.264155393000692
+        }
+      },
+      "interpretation": "Recorded motion during this input interval. Target/actual peaks and event timing do not establish a unique cause of any real-robot squat or arm swing."
+    },
+    {
+      "kind": "pause",
+      "value": null,
+      "requested_interval_s": [
+        34.0,
+        38.164147005019466
+      ],
+      "physical_samples": 209,
+      "observed_sample_interval_s": [
+        34.004144723992795,
+        38.16414700401947
+      ],
+      "world_xy_start_m": [
+        0.02962302491352009,
+        0.002462203999312374
+      ],
+      "world_xy_end_m": [
+        0.030300238272275105,
+        0.002669148562398539
+      ],
+      "world_xy_displacement_m": [
+        0.0006772133587550147,
+        0.00020694456308616507
+      ],
+      "world_xy_path_length_sampled_m": 0.000708394393076581,
+      "yaw_start_rad": 0.26539413754640595,
+      "yaw_end_rad": 0.26537157119585286,
+      "yaw_change_rad": -2.25663505530882e-05,
+      "world_vx_mps": {
+        "n": 209,
+        "min": 5.114108235188921e-05,
+        "mean": 0.00016303553329556766,
+        "rms": 0.00018362160341412945,
+        "p50": 0.00014574623608680964,
+        "p95": 0.00030686376574375735,
+        "p99": 0.0003087542670547897,
+        "max": 0.0003088775787576032
+      },
+      "world_vy_mps": {
+        "n": 209,
+        "min": 1.0554549743635811e-05,
+        "mean": 4.9829634216987996e-05,
+        "rms": 5.835925607663639e-05,
+        "p50": 4.1966997522193764e-05,
+        "p95": 0.00010206393156104617,
+        "p99": 0.00010279621679296137,
+        "max": 0.00010284557042603725
+      },
+      "horizontal_speed_mps": {
+        "n": 209,
+        "min": 5.241246670590721e-05,
+        "mean": 0.00017054519623932836,
+        "rms": 0.00019267250974177468,
+        "p50": 0.0001516680395287678,
+        "p95": 0.0003235156132880268,
+        "p99": 0.0003254247105731425,
+        "max": 0.00032553468639200285
+      },
+      "heading_forward_velocity_mps": {
+        "n": 209,
+        "min": 5.236020185931839e-05,
+        "mean": 0.00017039717729921145,
+        "rms": 0.00019246342621438925,
+        "p50": 0.00015165094032796588,
+        "p95": 0.00032299282630886863,
+        "p99": 0.00032491313502131154,
+        "max": 0.00032502632159424534
+      },
+      "heading_lateral_velocity_mps": {
+        "n": 209,
+        "min": -3.5356927357067214e-06,
+        "mean": 5.3282315338901275e-06,
+        "rms": 8.97360462760672e-06,
+        "p50": 2.2773915218076964e-06,
+        "p95": 1.8117153211206085e-05,
+        "p99": 1.8372773470645798e-05,
+        "max": 1.8388254625543334e-05
+      },
+      "height_m": {
+        "n": 209,
+        "min": 0.7415712159225712,
+        "mean": 0.7416076121342186,
+        "rms": 0.7416076125973164,
+        "p50": 0.7416028006389163,
+        "p95": 0.7416558443475436,
+        "p99": 0.7416626992869825,
+        "max": 0.7416644762117852
+      },
+      "all_recorded_support_flags_false": true,
+      "recorded_support_force_absmax_N": 0.0,
+      "recorded_support_force_exactly_zero": true,
+      "knee_target_actual_peaks": {
+        "left_knee_joint": {
+          "axis": 3,
+          "actual_min_rad": 0.784886982474079,
+          "actual_max_rad": 0.7859073901262579,
+          "actual_peak_to_peak_rad": 0.001020407652178923,
+          "actual_absmax_rad": 0.7859073901262579,
+          "actual_max_at_elapsed": 38.16414700401947,
+          "received_target_min_rad": 0.7175676822662354,
+          "received_target_max_rad": 0.7186028957366943,
+          "received_target_peak_to_peak_rad": 0.0010352134704589844,
+          "received_target_absmax_rad": 0.7186028957366943,
+          "received_target_max_at_elapsed": 37.9841498862952
+        },
+        "right_knee_joint": {
+          "axis": 9,
+          "actual_min_rad": 0.7946285301434394,
+          "actual_max_rad": 0.7954008145029164,
+          "actual_peak_to_peak_rad": 0.0007722843594770712,
+          "actual_absmax_rad": 0.7954008145029164,
+          "actual_max_at_elapsed": 38.16414700401947,
+          "received_target_min_rad": 0.7145675420761108,
+          "received_target_max_rad": 0.7153711318969727,
+          "received_target_peak_to_peak_rad": 0.0008035898208618164,
+          "received_target_absmax_rad": 0.7153711318969727,
+          "received_target_max_at_elapsed": 37.9841498862952
+        }
+      },
+      "arm_target_actual_peaks": {
+        "left_shoulder_pitch_joint": {
+          "axis": 15,
+          "actual_min_rad": 0.3747301931921588,
+          "actual_max_rad": 0.3764376166918309,
+          "actual_peak_to_peak_rad": 0.0017074234996721227,
+          "actual_absmax_rad": 0.3764376166918309,
+          "actual_max_at_elapsed": 38.16414700401947,
+          "received_target_min_rad": 0.37296542525291443,
+          "received_target_max_rad": 0.3737817704677582,
+          "received_target_peak_to_peak_rad": 0.00081634521484375,
+          "received_target_absmax_rad": 0.3737817704677582,
+          "received_target_max_at_elapsed": 37.9841498862952
+        },
+        "left_shoulder_roll_joint": {
+          "axis": 16,
+          "actual_min_rad": 0.047759802833369135,
+          "actual_max_rad": 0.048280639610526074,
+          "actual_peak_to_peak_rad": 0.0005208367771569397,
+          "actual_absmax_rad": 0.048280639610526074,
+          "actual_max_at_elapsed": 38.16414700401947,
+          "received_target_min_rad": 0.05772583559155464,
+          "received_target_max_rad": 0.05793730169534683,
+          "received_target_peak_to_peak_rad": 0.00021146610379219055,
+          "received_target_absmax_rad": 0.05793730169534683,
+          "received_target_max_at_elapsed": 37.9841498862952
+        },
+        "left_shoulder_yaw_joint": {
+          "axis": 17,
+          "actual_min_rad": 0.06401501980586105,
+          "actual_max_rad": 0.06459035365796764,
+          "actual_peak_to_peak_rad": 0.0005753338521065909,
+          "actual_absmax_rad": 0.06459035365796764,
+          "actual_max_at_elapsed": 34.004144723992795,
+          "received_target_min_rad": 0.07440260797739029,
+          "received_target_max_rad": 0.07443681359291077,
+          "received_target_peak_to_peak_rad": 3.4205615520477295e-05,
+          "received_target_absmax_rad": 0.07443681359291077,
+          "received_target_max_at_elapsed": 37.124145426321775
+        },
+        "left_elbow_joint": {
+          "axis": 18,
+          "actual_min_rad": -0.24806603974150898,
+          "actual_max_rad": -0.24673751333503727,
+          "actual_peak_to_peak_rad": 0.001328526406471714,
+          "actual_absmax_rad": 0.24806603974150898,
+          "actual_max_at_elapsed": 34.004144723992795,
+          "received_target_min_rad": -0.27866023778915405,
+          "received_target_max_rad": -0.2778853476047516,
+          "received_target_peak_to_peak_rad": 0.0007748901844024658,
+          "received_target_absmax_rad": 0.27866023778915405,
+          "received_target_max_at_elapsed": 34.004144723992795
+        },
+        "left_wrist_roll_joint": {
+          "axis": 19,
+          "actual_min_rad": 0.01514436287869937,
+          "actual_max_rad": 0.015167923931970738,
+          "actual_peak_to_peak_rad": 2.3561053271368287e-05,
+          "actual_absmax_rad": 0.015167923931970738,
+          "actual_max_at_elapsed": 34.004144723992795,
+          "received_target_min_rad": 0.01449245773255825,
+          "received_target_max_rad": 0.014540180563926697,
+          "received_target_peak_to_peak_rad": 4.772283136844635e-05,
+          "received_target_absmax_rad": 0.014540180563926697,
+          "received_target_max_at_elapsed": 36.624198945239186
+        },
+        "left_wrist_pitch_joint": {
+          "axis": 20,
+          "actual_min_rad": 0.004076943451213598,
+          "actual_max_rad": 0.004117365693247361,
+          "actual_peak_to_peak_rad": 4.042224203376285e-05,
+          "actual_absmax_rad": 0.004117365693247361,
+          "actual_max_at_elapsed": 34.004144723992795,
+          "received_target_min_rad": -0.09453050047159195,
+          "received_target_max_rad": -0.0945051982998848,
+          "received_target_peak_to_peak_rad": 2.530217170715332e-05,
+          "received_target_absmax_rad": 0.09453050047159195,
+          "received_target_max_at_elapsed": 36.124167600180954
+        },
+        "left_wrist_yaw_joint": {
+          "axis": 21,
+          "actual_min_rad": 0.009039785064805413,
+          "actual_max_rad": 0.009074472409304127,
+          "actual_peak_to_peak_rad": 3.468734449871454e-05,
+          "actual_absmax_rad": 0.009074472409304127,
+          "actual_max_at_elapsed": 34.004144723992795,
+          "received_target_min_rad": 0.013845451176166534,
+          "received_target_max_rad": 0.013924149796366692,
+          "received_target_peak_to_peak_rad": 7.869862020015717e-05,
+          "received_target_absmax_rad": 0.013924149796366692,
+          "received_target_max_at_elapsed": 35.24415518902242
+        },
+        "right_shoulder_pitch_joint": {
+          "axis": 22,
+          "actual_min_rad": 0.37911363306036805,
+          "actual_max_rad": 0.38052849265040006,
+          "actual_peak_to_peak_rad": 0.0014148595900320138,
+          "actual_absmax_rad": 0.38052849265040006,
+          "actual_max_at_elapsed": 38.16414700401947,
+          "received_target_min_rad": 0.3774450123310089,
+          "received_target_max_rad": 0.3780307471752167,
+          "received_target_peak_to_peak_rad": 0.0005857348442077637,
+          "received_target_absmax_rad": 0.3780307471752167,
+          "received_target_max_at_elapsed": 37.92415217636153
+        },
+        "right_shoulder_roll_joint": {
+          "axis": 23,
+          "actual_min_rad": -0.050326488328808996,
+          "actual_max_rad": -0.049704262945834646,
+          "actual_peak_to_peak_rad": 0.0006222253829743507,
+          "actual_absmax_rad": 0.050326488328808996,
+          "actual_max_at_elapsed": 34.004144723992795,
+          "received_target_min_rad": -0.05994756892323494,
+          "received_target_max_rad": -0.059689711779356,
+          "received_target_peak_to_peak_rad": 0.00025785714387893677,
+          "received_target_absmax_rad": 0.05994756892323494,
+          "received_target_max_at_elapsed": 34.004144723992795
+        },
+        "right_shoulder_yaw_joint": {
+          "axis": 24,
+          "actual_min_rad": -0.07241029430200828,
+          "actual_max_rad": -0.07204681022023472,
+          "actual_peak_to_peak_rad": 0.0003634840817735574,
+          "actual_absmax_rad": 0.07241029430200828,
+          "actual_max_at_elapsed": 38.16414700401947,
+          "received_target_min_rad": -0.08238208293914795,
+          "received_target_max_rad": -0.08227178454399109,
+          "received_target_peak_to_peak_rad": 0.00011029839515686035,
+          "received_target_absmax_rad": 0.08238208293914795,
+          "received_target_max_at_elapsed": 34.004144723992795
+        },
+        "right_elbow_joint": {
+          "axis": 25,
+          "actual_min_rad": -0.2643125316634998,
+          "actual_max_rad": -0.26307495411472215,
+          "actual_peak_to_peak_rad": 0.0012375775487776242,
+          "actual_absmax_rad": 0.2643125316634998,
+          "actual_max_at_elapsed": 34.004144723992795,
+          "received_target_min_rad": -0.2949821352958679,
+          "received_target_max_rad": -0.2942771017551422,
+          "received_target_peak_to_peak_rad": 0.000705033540725708,
+          "received_target_absmax_rad": 0.2949821352958679,
+          "received_target_max_at_elapsed": 34.004144723992795
+        },
+        "right_wrist_roll_joint": {
+          "axis": 26,
+          "actual_min_rad": 0.005352239576342013,
+          "actual_max_rad": 0.005497174787771008,
+          "actual_peak_to_peak_rad": 0.00014493521142899465,
+          "actual_absmax_rad": 0.005497174787771008,
+          "actual_max_at_elapsed": 38.16414700401947,
+          "received_target_min_rad": 0.00571940653026104,
+          "received_target_max_rad": 0.0058592502027750015,
+          "received_target_peak_to_peak_rad": 0.0001398436725139618,
+          "received_target_absmax_rad": 0.0058592502027750015,
+          "received_target_max_at_elapsed": 34.004144723992795
+        },
+        "right_wrist_pitch_joint": {
+          "axis": 27,
+          "actual_min_rad": 0.007767603962715452,
+          "actual_max_rad": 0.007871217356853961,
+          "actual_peak_to_peak_rad": 0.00010361339413850895,
+          "actual_absmax_rad": 0.007871217356853961,
+          "actual_max_at_elapsed": 38.16414700401947,
+          "received_target_min_rad": -0.09107427299022675,
+          "received_target_max_rad": -0.09091052412986755,
+          "received_target_peak_to_peak_rad": 0.0001637488603591919,
+          "received_target_absmax_rad": 0.09107427299022675,
+          "received_target_max_at_elapsed": 34.14414108498022
+        },
+        "right_wrist_yaw_joint": {
+          "axis": 28,
+          "actual_min_rad": -0.017708452000000922,
+          "actual_max_rad": -0.017681945624770663,
+          "actual_peak_to_peak_rad": 2.6506375230259116e-05,
+          "actual_absmax_rad": 0.017708452000000922,
+          "actual_max_at_elapsed": 34.004144723992795,
+          "received_target_min_rad": -0.021779263392090797,
+          "received_target_max_rad": -0.021676430478692055,
+          "received_target_peak_to_peak_rad": 0.00010283291339874268,
+          "received_target_absmax_rad": 0.021779263392090797,
+          "received_target_max_at_elapsed": 37.66414896119386
+        }
+      },
+      "interpretation": "Recorded motion during this input interval. Target/actual peaks and event timing do not establish a unique cause of any real-robot squat or arm swing."
+    }
+  ],
+  "motion_input_validation": {
+    "status": "UNAVAILABLE",
+    "reason": "Compares shared semantic velocity against values actually encoded into latest ONNX observation; matching inputs alone does not establish gait success.",
+    "velocity_windows": []
+  },
+  "timing": {
+    "cycles_recorded": 1900,
+    "control_start_to_last_complete_s": 37.98230262612924,
+    "actual_execution_duration_ms": {
+      "n": 1900,
+      "min": 1.8074740655720234,
+      "mean": 2.417048699418573,
+      "rms": 2.4406435465843406,
+      "p50": 2.324614906683564,
+      "p95": 3.06517134886235,
+      "p99": 3.7443875661119814,
+      "max": 4.735996946692467
+    },
+    "sampling_interval_ms": {
+      "n": 1899,
+      "min": 19.896841142326593,
+      "mean": 19.999943653503145,
+      "rms": 19.999947946147458,
+      "p50": 19.99999862164259,
+      "p95": 20.020145224407315,
+      "p99": 20.04422682337463,
+      "max": 20.064514130353928
+    },
+    "execution_durations_gt20ms": 0,
+    "observed_intervals_gt20ms": 949,
+    "strict_observed_interval_criterion_pass": false,
+    "planned_release_records": 1899,
+    "wakeup_delay_ms": {
+      "n": 1899,
+      "min": 0.019249506294727325,
+      "mean": 0.06942737483669106,
+      "rms": 0.07019168044012584,
+      "p50": 0.06879866123199463,
+      "p95": 0.08346228860318661,
+      "p99": 0.09885858744382854,
+      "max": 0.13106223195791245
+    },
+    "planned_completion_deadline_error_ms": {
+      "n": 1899,
+      "min": -18.127928469330072,
+      "mean": -17.514222633817468,
+      "rms": 17.517563813049374,
+      "p50": -17.606758028268814,
+      "p95": -16.85073741711676,
+      "p99": -16.16351082921028,
+      "max": -15.144050568342209
+    },
+    "planned_completion_deadlines_missed": 0,
+    "recorded_feedback_age_ms": {
+      "n": 1900,
+      "min": 0.1674201339483261,
+      "mean": 0.706425355992427,
+      "rms": 0.7211451960569469,
+      "p50": 0.7322782184928656,
+      "p95": 0.805882434360683,
+      "p99": 0.846432764083147,
+      "max": 5.537622608244419
+    },
+    "feedback_age_reference": "Actual Engine input-frame sample time minus its received_at in new schema; older wrapper snapshot-start age remains tagged by absence of state_sample_at.",
+    "age_rows_with_exact_engine_input_time": 1900,
+    "execution_boundary": "actual_start to complete recorded before analysis timing row construction/enqueue; sampler post-complete work is reflected in subsequent sampling intervals",
+    "note": "First cycle may have no planned release; only recorded releases count."
+  },
+  "pacer": {
+    "records": 1900,
+    "sleep_call_elapsed_ms": {
+      "n": 1900,
+      "min": 15.124606899917126,
+      "mean": 17.51577403837521,
+      "rms": 17.519235057339383,
+      "p50": 17.60982908308506,
+      "p95": 17.858701152727008,
+      "p99": 17.94126226566732,
+      "max": 18.13727803528309
+    },
+    "woke_minus_planned_release_ms": {
+      "n": 1900,
+      "min": 0.0063944607973098755,
+      "mean": 0.05410257236737954,
+      "rms": 0.05469223026995357,
+      "p50": 0.055039068683981895,
+      "p95": 0.05952150095254183,
+      "p99": 0.06573147140443325,
+      "max": 0.07896916940808296
+    },
+    "skipped_periods_total": 0,
+    "waits_with_skipped_periods": 0,
+    "planned_release_intervals_ms": {
+      "n": 1899,
+      "min": 20.00000001862645,
+      "mean": 20.00000001862645,
+      "rms": 20.00000001862645,
+      "p50": 20.00000001862645,
+      "p95": 20.00000001862645,
+      "p99": 20.00000001862645,
+      "max": 20.00000001862645
+    },
+    "note": "Actual Pacer.wait entry/return and selected absolute release; no inferred sleep instant."
+  },
+  "command_communication": {
+    "definition": "FIFO per CRC over observed causal send-call windows; repeated CRC can be ambiguous; unmatched observations are not a packet-loss estimate",
+    "tx_observed": 1900,
+    "rx_callback_records": 1900,
+    "matched": 1900,
+    "tx_without_observed_match": 0,
+    "rx_without_observed_match": 0,
+    "repeated_crc_values_tx": 1,
+    "repeated_crc_values_rx": 1,
+    "ambiguous_matches": 0,
+    "fifo_latency_lower_ms": {
+      "n": 1900,
+      "min": 0.07784878835082054,
+      "mean": 0.16201130114495754,
+      "rms": 0.17149571609430325,
+      "p50": 0.144636956974864,
+      "p95": 0.24293330498039722,
+      "p99": 0.29637946281582106,
+      "max": 1.0165488347411156
+    },
+    "fifo_latency_upper_ms": {
+      "n": 1900,
+      "min": 0.16656890511512756,
+      "mean": 0.23471399945648094,
+      "rms": 0.24325092418584968,
+      "p50": 0.21731690503656864,
+      "p95": 0.3211224218830466,
+      "p99": 0.4145322088152169,
+      "max": 1.1676875874400139
+    },
+    "ambiguity_safe_latency_lower_ms": {
+      "n": 1900,
+      "min": 0.07784878835082054,
+      "mean": 0.16201130114495754,
+      "rms": 0.17149571609430325,
+      "p50": 0.144636956974864,
+      "p95": 0.24293330498039722,
+      "p99": 0.29637946281582106,
+      "max": 1.0165488347411156
+    },
+    "ambiguity_safe_latency_upper_ms": {
+      "n": 1900,
+      "min": 0.16656890511512756,
+      "mean": 0.23471399945648094,
+      "rms": 0.24325092418584968,
+      "p50": 0.21731690503656864,
+      "p95": 0.3211224218830466,
+      "p99": 0.4145322088152169,
+      "max": 1.1676875874400139
+    },
+    "call_window_ms": {
+      "n": 1900,
+      "min": 0.05420297384262085,
+      "mean": 0.07270269831152339,
+      "rms": 0.07394111292401727,
+      "p50": 0.06888690404593945,
+      "p95": 0.09563490748405457,
+      "p99": 0.13058781158179045,
+      "max": 0.2317638136446476
+    },
+    "unmatched_send_examples": [],
+    "unmatched_callback_examples": [],
+    "locally_rejected_native_attempts": 0,
+    "coarse_or_ambiguous_records": 0,
+    "callback_counter": {
+      "records": 1900,
+      "first": 1,
+      "last": 1900,
+      "nonunit_log_counter_steps": 0,
+      "note": "A gap indicates incomplete callback measurement or logger failure; it is not itself network packet loss."
+    },
+    "callback_log_vs_final_sim_counter": {
+      "logged_records": 1900,
+      "final_sim_callback_count": 1900,
+      "equal": true,
+      "logger_error": null
+    },
+    "sampled_physics_application": {
+      "observed_distinct_applied_commands": 1893,
+      "callback_to_first_observed_apply_ms": {
+        "n": 1893,
+        "min": 0.40498608723282814,
+        "mean": 2.0836958003895063,
+        "rms": 2.145780270285386,
+        "p50": 2.143578138202429,
+        "p95": 2.448660787194967,
+        "p99": 2.6472207345068455,
+        "max": 19.69479536637664
+      },
+      "send_to_first_observed_apply_upper_ms": {
+        "n": 1893,
+        "min": 0.6996411830186844,
+        "mean": 2.316182011387144,
+        "rms": 2.373088785857851,
+        "p50": 2.368178218603134,
+        "p95": 2.659745328128338,
+        "p99": 2.847597897052765,
+        "max": 20.862482953816652
+      },
+      "note": "Physics is logged every four5ms steps. The first observed application can follow an earlier unlogged step; these are observed hold/application ages and an upper bound, not exact first-actuation latency."
+    }
+  },
+  "state_communication": {
+    "definition": "Only distinct snapshots observed by 50Hz control are matched by tick and causal publish time; this is not an all-callback trace and cannot measure DDS packet loss",
+    "published_records": 8078,
+    "distinct_observed_snapshots": 1900,
+    "matched_observed_snapshots": 1900,
+    "ambiguous_tick_matches": 0,
+    "publish_to_observed_callback_ms": {
+      "n": 1900,
+      "min": 0.15179114416241646,
+      "mean": 0.19926449259448992,
+      "rms": 0.20630146860196294,
+      "p50": 0.1785573549568653,
+      "p95": 0.31959705520421267,
+      "p99": 0.3654562961310148,
+      "max": 0.507913064211607
+    },
+    "generation_to_observed_callback_ms": {
+      "n": 1900,
+      "min": 0.15179114416241646,
+      "mean": 0.19926449259448992,
+      "rms": 0.20630146860196294,
+      "p50": 0.1785573549568653,
+      "p95": 0.31959705520421267,
+      "p99": 0.3654562961310148,
+      "max": 0.507913064211607
+    },
+    "injected_generation_to_publication_ms": {
+      "n": 8078,
+      "min": 0.0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+    },
+    "observed_callback_counter_max": 0,
+    "native_callback_counters_observed_by_control": {
+      "first": 375,
+      "last": 7971,
+      "max": 7971,
+      "distinct_sequences_observed": 1900,
+      "note": "Native sequence counts callbacks; gaps between50Hz control observations normally include unsampled200Hz callbacks and are not DDS packet loss."
+    }
+  },
+  "artifacts": {
+    "plots": []
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "path": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/videos-001/M-dds-600-001.mp4",
+    "frames": 563,
+    "fps": 25,
+    "speed": 1,
+    "recorded_interval_s": [
+      9.5,
+      32
+    ],
+    "source_frames": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-dds-600-001/frames.npz",
+    "scene": "/home/ivy/robotics/FALCON-deploy/humanoidverse/data/robots/g1/scene_g1_29dof_freebase.xml",
+    "scene_sha256": "8182b089b4105124c061333dcb51bf0c3b714dd7233631e1dd317c97a2abc7dd",
+    "method": "qpos replay + mj_forward only; no SDK, DDS or mj_step"
+  },
+  {
+    "path": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/videos-001/A-motion-001.mp4",
+    "frames": 522,
+    "fps": 25,
+    "speed": 1,
+    "recorded_interval_s": [
+      9.5,
+      30.34
+    ],
+    "source_frames": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/A-motion-001/frames.npz",
+    "scene": "/home/ivy/robotics/FALCON-deploy/humanoidverse/data/robots/g1/scene_g1_29dof_freebase.xml",
+    "scene_sha256": "8182b089b4105124c061333dcb51bf0c3b714dd7233631e1dd317c97a2abc7dd",
+    "method": "qpos replay + mj_forward only; no SDK, DDS or mj_step"
+  },
+  {
+    "path": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/videos-001/M-special-001.mp4",
+    "frames": 601,
+    "fps": 25,
+    "speed": 1,
+    "recorded_interval_s": [
+      12,
+      36
+    ],
+    "source_frames": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-special-001/frames.npz",
+    "scene": "/home/ivy/robotics/FALCON-deploy/humanoidverse/data/robots/g1/scene_g1_29dof_freebase.xml",
+    "scene_sha256": "8182b089b4105124c061333dcb51bf0c3b714dd7233631e1dd317c97a2abc7dd",
+    "method": "qpos replay + mj_forward only; no SDK, DDS or mj_step"
+  }
+]

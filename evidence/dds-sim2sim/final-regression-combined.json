@@ -1,0 +1,18 @@
+{
+  "unique_tests": 409,
+  "passed_in_main": 399,
+  "main": {
+    "tests": 409,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 10
+  },
+  "native_explicit_job": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "all_unique_passed": true,
+  "note": "Main job ran without FALCON_NATIVE_TESTS; its 10 skipped tests executed in a subsequent explicit isolated native job. All 409 unique tests passed across the two jobs."
+}

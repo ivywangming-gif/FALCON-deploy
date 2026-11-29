@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "error": null,
+  "fall": false,
+  "release_seen": true,
+  "physics_steps": 2599,
+  "state_publishes": 3067,
+  "command_callbacks": 640,
+  "torque_clip_steps": 0,
+  "final_height": 0.7391296529612121,
+  "logger_error": null,
+  "source_sha256": "509f9557d73d4f5d7ad0caee226f6ed75780e7e4b9d51404f18eb684acc82dd6",
+  "bridge_source": "/home/ivy/robotics/FALCON-original/sim2real/utils/sdk2py_bridge/unitree/unitree_sdk2py_bridge.py",
+  "original_pd_method": true,
+  "original_hg_publish_method": true,
+  "network_initialized": true,
+  "real_robot_authorized": false
+}

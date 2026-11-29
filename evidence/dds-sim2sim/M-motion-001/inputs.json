@@ -1,0 +1,120 @@
+[
+  {
+    "at": 0.02,
+    "kind": "initialize"
+  },
+  {
+    "at": 11.1,
+    "kind": "policy"
+  },
+  {
+    "at": 14,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 14.2,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 18,
+    "kind": "velocity",
+    "value": [
+      -0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 22,
+    "kind": "velocity",
+    "value": [
+      0,
+      0.1,
+      0
+    ]
+  },
+  {
+    "at": 26,
+    "kind": "velocity",
+    "value": [
+      0,
+      0,
+      0.1
+    ]
+  },
+  {
+    "at": 30,
+    "kind": "pause"
+  },
+  {
+    "at": 33,
+    "kind": "stand",
+    "value": false
+  },
+  {
+    "at": 34,
+    "kind": "height",
+    "value": 0.7
+  },
+  {
+    "at": 38,
+    "kind": "height",
+    "value": 0.75
+  },
+  {
+    "at": 42,
+    "kind": "waist",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 45,
+    "kind": "waist",
+    "value": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 47,
+    "kind": "hand_delta",
+    "value": [
+      0.01,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 50,
+    "kind": "hand_delta",
+    "value": [
+      -0.01,
+      0,
+      0
+    ]
+  },
+  {
+    "at": 56,
+    "kind": "stand",
+    "value": true
+  },
+  {
+    "at": 56.02,
+    "kind": "velocity",
+    "value": [
+      0.1,
+      0,
+      0
+    ]
+  }
+]

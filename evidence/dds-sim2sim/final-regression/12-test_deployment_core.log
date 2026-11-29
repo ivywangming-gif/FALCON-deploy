@@ -1,0 +1,13 @@
+................................                                         [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/meshcat/servers/zmqserver.py:18
+  /home/ivy/robotics/FALCON-deploy/.venv/lib/python3.11/site-packages/meshcat/servers/zmqserver.py:18: DeprecationWarning: zmq.eventloop.ioloop is deprecated in pyzmq 17. pyzmq now works with default tornado and asyncio eventloops.
+    import zmq.eventloop.ioloop
+
+tests/test_deployment_core.py::test_formal_core_uses_real_model_and_ik_and_cleans_up
+tests/test_deployment_core.py::test_formal_core_uses_real_model_and_ik_and_cleans_up
+  /home/ivy/robotics/FALCON-deploy/sim2real/utils/arm_ik/robot_arm_ik_g1_23dof.py:85: UserWarning: You passed package dir(s) via argument geometry_model and provided package_dirs.
+    self.geom_model = pin.buildGeomFromUrdf(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+32 passed, 3 warnings in 7.37s

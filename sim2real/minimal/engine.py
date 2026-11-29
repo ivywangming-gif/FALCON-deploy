@@ -446,7 +446,7 @@ class Engine:
             started_at=clock(),
             first_timeout=0.5,
             max_age=0.06,
-            expected_mode=5,
+            expected_mode=self.config["UNITREE_LEGGED_CONST"]["MODE_MACHINE"],
             max_source_gap=0.06,
         )
         self.ring = deque(maxlen=128)

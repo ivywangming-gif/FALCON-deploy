@@ -1,0 +1,2667 @@
+{
+  "scope": "Raw direct case files, console logs, regression direct outputs and representative videos. Pytest temporary fixture trees retained locally but excluded from this manifest. Derived analyses excluded; frozen runtime sources separately hashed.",
+  "case_directories": 27,
+  "total_bytes": 1705416343,
+  "file_count": 443,
+  "real_robot_authorized": false,
+  "artifacts": [
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-finite/A-control-summary.json",
+      "bytes": 5250,
+      "sha256": "5d4666628fb8df3c979054c038caf59da66925f142b45f0c36aee99e89b87ad6",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-finite/A-control.jsonl",
+      "bytes": 14306542,
+      "sha256": "35dc0f393168561a4b7784d2901bf9d66cd68c5d73cc6ba2556c0918aefc0592",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-finite/A-control.log",
+      "bytes": 1113,
+      "sha256": "d1ac1f942c4163b1a1a631ef413841f65594faa1a4bdbbd9f9e225b0c3970364",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-finite/commands-rx.jsonl",
+      "bytes": 100733,
+      "sha256": "0ddb20c2c93176f9c3faf1b625eb1b2764a9a08d2542f33754586482953d0fca",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-finite/control-start",
+      "bytes": 17,
+      "sha256": "ec79e408d44af31ab9d59ec748d2242e7c96e167a44d3c4695f23ad996adb899",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-finite/frames.npz",
+      "bytes": 278236,
+      "sha256": "37ea46177630b7fb2abf2579b2417392ae1029cf4f420da1f871d89cdaa9d246",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-finite/inputs.json",
+      "bytes": 98,
+      "sha256": "5a6c5045e33fb07c3cbf34dbdf35dfc81f3bd909962a994b5d562d40607fcbfa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-finite/physics.jsonl",
+      "bytes": 6402775,
+      "sha256": "4c322589c8c93428bdf18035bb802a59c2d315dbd01820695a754f866ef037c1",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-finite/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-finite/sim.json",
+      "bytes": 734,
+      "sha256": "83982361d0cd493caa221d13f35b4782d22202404d38ef99e536ca34faa4662d",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-finite/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-finite/spec.json",
+      "bytes": 1247,
+      "sha256": "b88eae2112b08ee52cf6bc2d24501f2e53896376fb0350d167c61bf576b373a0",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-finite/states-tx.jsonl",
+      "bytes": 524220,
+      "sha256": "9f34d154fb398dcb6a645bab8adf99916dfa4272141d5036e219c9d4f8fff506",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-finite/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-finite/summary.json",
+      "bytes": 1023,
+      "sha256": "3e02c0c6b4dac7bee4b017f2e6817ce96707a8fe912744fdec92207b0bd5f487",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-finite.log",
+      "bytes": 942,
+      "sha256": "78c11c93e160d06ac0ad0a224f94c3c7d5dae6b9a1dc233d7e38c20d9a8ee346",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-original/A-control-summary.json",
+      "bytes": 5251,
+      "sha256": "75212b59b50b07486df9cf6e14ea66c6f7429c23ebfcc867f3c361a8c5505f51",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-original/A-control.jsonl",
+      "bytes": 14120380,
+      "sha256": "984a8f792a989fcfd215789b0d58bffd6ac3a44f1c86b4f8cd45c0debfda877d",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-original/A-control.log",
+      "bytes": 1113,
+      "sha256": "8a05aede4c7721f06ec093b5971d4c1e5d96c4a11ddcbaf18e441e44d17bb030",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-original/commands-rx.jsonl",
+      "bytes": 100787,
+      "sha256": "fa023ee6bf14f5bf8c03ad8ebde04a0c132d88d5d9489df67c58d0b12f0ba49f",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-original/control-start",
+      "bytes": 17,
+      "sha256": "04f1b5811cdf0c21c8ed98f420274e64f3070789614f31073b521121cd1cd059",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-original/frames.npz",
+      "bytes": 282052,
+      "sha256": "a29f73b4a9610b54947605f88ed7a336348e67464ab8821be3b79d6106b3c094",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-original/inputs.json",
+      "bytes": 98,
+      "sha256": "5a6c5045e33fb07c3cbf34dbdf35dfc81f3bd909962a994b5d562d40607fcbfa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-original/physics.jsonl",
+      "bytes": 6324524,
+      "sha256": "a897eb4241b3f269d975ce3127cd31b713fecde38c66df25632e658ee3e1ab6d",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-original/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-original/sim.json",
+      "bytes": 736,
+      "sha256": "9e3c41ce6c9b8c93ad593b54c3918652af174be40380da424666f33d8fbb4054",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-original/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-original/spec.json",
+      "bytes": 1278,
+      "sha256": "4d15d4c6b4286a6822441e1959d7c8e284d228a9012fbad696b6a429db3d429d",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-original/states-tx.jsonl",
+      "bytes": 525464,
+      "sha256": "3ec5ac6bcc68b7692b713c9e14e03ea295d42ca16c012f8a23585f49e70dd801",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-original/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-original/summary.json",
+      "bytes": 1025,
+      "sha256": "919a99202b4614af5cd516644d54b33579f68693bf2a84cdf1231c0620eee7ac",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-elastic-original.log",
+      "bytes": 944,
+      "sha256": "cf3e60526b02ed6343eb322b7d331407bd283b47158dc52b4263ddb15416af4e",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-entry-xml/A-control-summary.json",
+      "bytes": 5250,
+      "sha256": "d8027687c69ec93788e29f16580cc9175528beabc98008a8530eec031e234dbe",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-entry-xml/A-control.jsonl",
+      "bytes": 12678653,
+      "sha256": "5a7b8a77ca84173d685c530d076db04d0e30e0dc7538f6756c5ef55d0ec34121",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-entry-xml/A-control.log",
+      "bytes": 1113,
+      "sha256": "94bfa10f31a7f407f480caca967f49a6e3371b32a67f8bd790c747c7863c57aa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-entry-xml/commands-rx.jsonl",
+      "bytes": 90551,
+      "sha256": "c3888387c1ec47e534c344a1c86fd4f1261e248c041c40f03599e95c4d053647",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-entry-xml/control-start",
+      "bytes": 17,
+      "sha256": "be0bb052074b9e33942a64d46c48fadf2ad00180448038f27a65d19cc0057270",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-entry-xml/frames.npz",
+      "bytes": 221467,
+      "sha256": "552a66a47994960d801c623508e30699b4187f89d4cc6502b5be3438b9b2a7de",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-entry-xml/inputs.json",
+      "bytes": 98,
+      "sha256": "5a6c5045e33fb07c3cbf34dbdf35dfc81f3bd909962a994b5d562d40607fcbfa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-entry-xml/physics.jsonl",
+      "bytes": 5739205,
+      "sha256": "91f5e7c6105da7e82ef3cd5183d5d71021681b3d11446359b41b932287dbdfe8",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-entry-xml/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-entry-xml/sim.json",
+      "bytes": 745,
+      "sha256": "1d6b2bcc8860ce010c2a1ca7af61f66d67dfa822d9584890287c6752124ea076",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-entry-xml/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-entry-xml/spec.json",
+      "bytes": 1190,
+      "sha256": "f570936ce5c5fd538c2804cb509b0908e9de29d23d7b41b35ac9b29038b52ae8",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-entry-xml/states-tx.jsonl",
+      "bytes": 478314,
+      "sha256": "c99420cca2281e387848a444f6aae0726a063511ae861b13409ac17f0f8848a0",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-entry-xml/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-entry-xml/summary.json",
+      "bytes": 1034,
+      "sha256": "86c38c07a162bdd4f671729def924877ee3e8a8ce8e25e97883ef88c221322be",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-entry-xml.log",
+      "bytes": 953,
+      "sha256": "c8f9073a159177b5ce82e7dbacd5159dcf2d1edd7fdf15bab66a7929a91827bb",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-001/A-control-summary.json",
+      "bytes": 6707,
+      "sha256": "8c53ab26d0089963e2e7ee9ae59e44f4871ade9fbe04dbb4beb84e40b915932f",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-001/A-control.jsonl",
+      "bytes": 21491082,
+      "sha256": "69dc13eadb99f9902a21e1acbb1c83089027d9587aa9961f0961edc819ebb17f",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-001/A-control.log",
+      "bytes": 1356,
+      "sha256": "b2758b2a2e1b13d1c7d8e52fa678be0067b8ea1484eba6c8301ed3fb91fb653e",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-001/commands-rx.jsonl",
+      "bytes": 154280,
+      "sha256": "8ce55b94024ae3a03b4632450947d9f1c1247f062afaf2bf2d0f359bdd90b8f7",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-001/control-start",
+      "bytes": 17,
+      "sha256": "d3671ab38a7ee0115ef3741f29462339310a825218064d049ed1bce395aca706",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-001/frames.npz",
+      "bytes": 380148,
+      "sha256": "0bcedb443156e2c70f13381f714dcca234cfa5e158e20b7ab618212401880879",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-001/inputs.json",
+      "bytes": 1322,
+      "sha256": "c5040ae980b37704bd50abd45f37db544f5d24920c789f41402ec7760ac18263",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-001/physics.jsonl",
+      "bytes": 9468185,
+      "sha256": "b71bbaf447e6f53132fb99dd3f63ce8b10eb3e3faeb96e2f66f76513c31187ca",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-001/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-001/sim.json",
+      "bytes": 733,
+      "sha256": "45f87b3d694402e481d34fae5ded4ca72c4f0895c1f81074523372006d3026a4",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-001/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-001/spec.json",
+      "bytes": 1205,
+      "sha256": "98f14d1cc08bd7231bde826200274cbd2f0726cd216e4cae7eddaffdec5925cd",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-001/states-tx.jsonl",
+      "bytes": 766662,
+      "sha256": "2fea81e7b50abeff58db5490e09f321d2d386dd050d83bba46ef2e7ee4c03a5e",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-001/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-001/summary.json",
+      "bytes": 1023,
+      "sha256": "3ec3b44f7edae12ac19dc4f5d468c8696edc4e2f851c1165d6b2b3d7171d7109",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-001.log",
+      "bytes": 941,
+      "sha256": "aa86397974e5cfdd895d55b8834d37edd428077ed7f102961c948c797206d199",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-perturbed/A-control-summary.json",
+      "bytes": 6709,
+      "sha256": "b6cbf84376123a9fed68e74c888554973e92d2f45eaab725319d87b3cfb4774e",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-perturbed/A-control.jsonl",
+      "bytes": 21402458,
+      "sha256": "eb9bb75a7bf950076a732f24cc3429007b594a672e9cd9e9a2a2c4e46bf27ca8",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-perturbed/A-control.log",
+      "bytes": 1356,
+      "sha256": "066aa497e3faed383445d7e6cc83aa97a18ae91401b0fd43c8dec49b88963684",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-perturbed/commands-rx.jsonl",
+      "bytes": 154297,
+      "sha256": "adb9d194320e72401a9bd6d91d08c63143b73ae4f307ff08bcff2e6d414b78e6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-perturbed/control-start",
+      "bytes": 17,
+      "sha256": "183f2e29a2e4e7aaef9361dd254e0838aeeea7fc1eac0c339383fe2f8ab3ecc2",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-perturbed/frames.npz",
+      "bytes": 394842,
+      "sha256": "363f036bcc618b000e8b908d2bb97994ebd49617e4c9fba446b8359e4f238182",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-perturbed/inputs.json",
+      "bytes": 1322,
+      "sha256": "c5040ae980b37704bd50abd45f37db544f5d24920c789f41402ec7760ac18263",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-perturbed/physics.jsonl",
+      "bytes": 9368554,
+      "sha256": "a48ee8d42f57c5f1a6c9b47a2a48e02dd93d858d74555432782f6efa9e7347be",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-perturbed/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-perturbed/sim.json",
+      "bytes": 733,
+      "sha256": "ddeef12a0256d83c8d3dd8a2eebabf97a5610318dc41d7e97d39e7b6e1e9d01b",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-perturbed/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-perturbed/spec.json",
+      "bytes": 1273,
+      "sha256": "9996d3396493a09d5c886dbfd0effa8bbf27c16909baa75b25816e1fe282467b",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-perturbed/states-tx.jsonl",
+      "bytes": 766894,
+      "sha256": "350d56d7d7a3cc0133b73480f910039827e60ddf6ae7efc841d99ad1212e89ce",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-perturbed/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-perturbed/summary.json",
+      "bytes": 1023,
+      "sha256": "f1e2e78d7ea0f328ef55a3abf533c102866234c26fc56ecfd4356fdf4df304c2",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-motion-perturbed.log",
+      "bytes": 941,
+      "sha256": "65823e202938fc8f0dc7c6eba88e511beba5688862aee14c02545c55c0ea7f71",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-smoke-001/A-control-summary.json",
+      "bytes": 5250,
+      "sha256": "4a482a3a3104f3140ad1044672a64c722419c6fe02f228d74f254a7c4696f1d0",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-smoke-001/A-control.jsonl",
+      "bytes": 12718074,
+      "sha256": "7540a4364760aa5b8a8746bbc0af1c51935158da193208e6f293dcc3f54e627f",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-smoke-001/A-control.log",
+      "bytes": 1113,
+      "sha256": "bb33de60d2b719c79a6c724f92a68ae029ccb00b56818dcbe5bb39fcda06c3f2",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-smoke-001/commands-rx.jsonl",
+      "bytes": 90592,
+      "sha256": "ff350b3164446cb99bb869879410f5772507d1b2e0a2c58fb524fc6d3288809e",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-smoke-001/control-start",
+      "bytes": 17,
+      "sha256": "d6dbd79398231e0f797dbca34bc1694bb6ea69b3987f0a6bd6429f7b5862db57",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-smoke-001/frames.npz",
+      "bytes": 204814,
+      "sha256": "d97966dd9a7241261d5171ae4f0a4cc0bded9f763a0640b624bdaa19931ddd04",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-smoke-001/inputs.json",
+      "bytes": 98,
+      "sha256": "5a6c5045e33fb07c3cbf34dbdf35dfc81f3bd909962a994b5d562d40607fcbfa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-smoke-001/physics.jsonl",
+      "bytes": 4504521,
+      "sha256": "6bbb88123574ecf506ddb369bd88482ff434662daf11ab3be54c25dca1f57b5a",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-smoke-001/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-smoke-001/sim.json",
+      "bytes": 643,
+      "sha256": "91884ae727ac329f9d3e3c51fe0487911387acdde2e6c728d0fac9900d7dc43e",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-smoke-001/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-smoke-001/spec.json",
+      "bytes": 1194,
+      "sha256": "063aedf454fbf547bb7755654eac75938c3de471f81a79abacdcb6e98c6ae6fa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-smoke-001/states-tx.jsonl",
+      "bytes": 478354,
+      "sha256": "fdea05b1fbe68229b54f1343964c55ce559200683b60e246927aae0256dbffcf",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-smoke-001/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-smoke-001/summary.json",
+      "bytes": 840,
+      "sha256": "0265f5411c8c4e0e61c9095846b2ee6796cd48a9c4d7c3b3137085e7b88afda7",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-special-001/A-control-summary.json",
+      "bytes": 5916,
+      "sha256": "d6dd3979273b6e005db93236a4d693d544e965b4666aa297dfc9f1e688269729",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-special-001/A-control.jsonl",
+      "bytes": 24494065,
+      "sha256": "ece8e2b01ca1ae555ae310b8dbd66ba9611ce29a56a95d16b0d5c6f02a28b1a4",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-special-001/A-control.log",
+      "bytes": 1241,
+      "sha256": "6db98ddd2ac1bb770886a951c56fc83c79c2e3045a333954e1e51182a350d21c",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-special-001/commands-rx.jsonl",
+      "bytes": 174913,
+      "sha256": "ff99497385dbb2b102d130014509ccb99587b889fbd70ca001bde455e7a9890e",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-special-001/control-start",
+      "bytes": 17,
+      "sha256": "ac678c3f9dd7fe07d19abec17102ea7c4e6c2001c7b86a5fe39368304e9e3ce1",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-special-001/frames.npz",
+      "bytes": 427117,
+      "sha256": "e3c7767e7bb4ec7d173526a31878734b5045cef648fbc1e6a6724964cc79cda3",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-special-001/inputs.json",
+      "bytes": 649,
+      "sha256": "e4fa74696716ad49c9384b60bcb79eef4d847bc801355badaefa0af9dd7ea4df",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-special-001/physics.jsonl",
+      "bytes": 10868955,
+      "sha256": "89a710926669a1a6a42531e10d43326cfa59861b11960aba5457592bc390da98",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-special-001/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-special-001/sim.json",
+      "bytes": 733,
+      "sha256": "6edc2c9c72cac5345ef00172a174ab7c63d5cc8c50ad8be5ac192f190596e94e",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-special-001/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-special-001/spec.json",
+      "bytes": 1216,
+      "sha256": "9b8e87b9c4fcebd1dc48a8a597f42126ff2f77b9298a4f9dbe6b2bc2d473c63a",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-special-001/states-tx.jsonl",
+      "bytes": 860676,
+      "sha256": "e22b5148e0c97beaf98a8f5274e7c203f54b95062c6839fd929ac07203c03959",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-special-001/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-special-001/summary.json",
+      "bytes": 1023,
+      "sha256": "419e010e882d87bb5be2674c3abd59fde10e55697d4bb93335143afdcca2e6d4",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/A-special-001.log",
+      "bytes": 941,
+      "sha256": "dde9b6d3088650b3ad73356dd4695cd6c3a5d583f03bd471669c0a7700bc9e54",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay20/M-control.jsonl",
+      "bytes": 21090986,
+      "sha256": "759a172d391fbc9eaab7927eb52c4dacd9336f4adf3b233a680769de9457cd4d",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay20/commands-rx.jsonl",
+      "bytes": 127285,
+      "sha256": "1deac0466690195c4e9d4bd0eec64c169dbaec8fb46f31f8dda2165afabe8046",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay20/control-start",
+      "bytes": 17,
+      "sha256": "d26b855b3c869eebd977779005b082354db2f8b7734c25496373218229ce4db5",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay20/frames.npz",
+      "bytes": 301528,
+      "sha256": "3fbe44a7fea62f4836b78eec117f0d0c4b0b52e7e5b4511ef287be238ff8c960",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay20/inputs.json",
+      "bytes": 98,
+      "sha256": "5a6c5045e33fb07c3cbf34dbdf35dfc81f3bd909962a994b5d562d40607fcbfa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay20/physics.jsonl",
+      "bytes": 8002593,
+      "sha256": "7165372b6d34432d20289c59e05d62716c2d7ebbe8344b8b1c1ae34655114c7c",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay20/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay20/sim.json",
+      "bytes": 734,
+      "sha256": "80826aa299b792b5fb677c23ef4039e5fa3ac1fe4698e8ef33293919323fe44d",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay20/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay20/spec.json",
+      "bytes": 1263,
+      "sha256": "39ac485849f21caa144e803fb7a634910adb123ec290bc8e7f205fcfc727aee7",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay20/states-tx.jsonl",
+      "bytes": 642606,
+      "sha256": "7104bc616d1fe7239d440b3c47c1e099763dd17ea2db8575f41142023f3cf6f5",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay20/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay20/summary.json",
+      "bytes": 9185,
+      "sha256": "40676a62084dd595d1c2af90b48b36052bc1711d7b9bf4879a701aeb6365cf60",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay20/timing.jsonl",
+      "bytes": 3875337,
+      "sha256": "0390b556443a200c72ae05f2d12ed171a47593be40a92f26c57a9c085d0f1430",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay20.log",
+      "bytes": 1630,
+      "sha256": "3d3e412ba4a4a8dd10abb51119cc6d38ed6f005a87dd82c38e642d1ca29df2fe",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay80/M-control.jsonl",
+      "bytes": 21096850,
+      "sha256": "5a6575f13907277001c1faf40c04c96f7431368b708318255bf81df5fa0136f4",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay80/commands-rx.jsonl",
+      "bytes": 127324,
+      "sha256": "4c2719bc9f7f250bd2db67adc4c4b9248e84b59a810d41b342203ea20cabcdec",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay80/control-start",
+      "bytes": 17,
+      "sha256": "273a98b80b671dc044df29d06bb07b3ecbc5654b612bf6861d212053cf937eab",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay80/frames.npz",
+      "bytes": 301910,
+      "sha256": "604db8f3a8adf9345ce2ea38dd5bcb4e4a3c77c88a2fa312e55bcfd1cff53828",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay80/inputs.json",
+      "bytes": 98,
+      "sha256": "5a6c5045e33fb07c3cbf34dbdf35dfc81f3bd909962a994b5d562d40607fcbfa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay80/physics.jsonl",
+      "bytes": 8007784,
+      "sha256": "5b410c2f2f69c78b4519c39da52e454cc3ba9e20f896b9333223a5578d1d25b8",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay80/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay80/sim.json",
+      "bytes": 733,
+      "sha256": "18fde09dc380112ba72014f801659e5dd9b0299c5df483a35a461cbfb3a06c1a",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay80/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay80/spec.json",
+      "bytes": 1263,
+      "sha256": "c7ace2e0295de5167cab5b0f87fd794cb6aa340c2dfb5acc4837f7107ce728e8",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay80/states-tx.jsonl",
+      "bytes": 643136,
+      "sha256": "2ac317221c9200dff2149d6d71bed308bf84142debbbb6b28bc04db359e5399e",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay80/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay80/summary.json",
+      "bytes": 9182,
+      "sha256": "4cf624717d4941e98d721c8f0cd148af40d04d06a3a0fb76430a591d850709c3",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay80/timing.jsonl",
+      "bytes": 3876840,
+      "sha256": "feb8a907ea8e2fba31007310340d22aa31712948c3eeba57609446cf87ea017d",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-command-delay80.log",
+      "bytes": 1629,
+      "sha256": "3209604b69b30241eb38222efc3b86da6206737e6914f8e3a9f680b4a5d16030",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-dds-600-001/M-control.jsonl",
+      "bytes": 506357181,
+      "sha256": "a1916d4da528383864fbbed8e45ac0edbe4e5f140803e398a10a3cf5d234aba7",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-dds-600-001/commands-rx.jsonl",
+      "bytes": 3126149,
+      "sha256": "94aab120d621eb1ceb312c4c0e771f1440c237e56eeb9cc6db7db365a815e7ac",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-dds-600-001/control-start",
+      "bytes": 17,
+      "sha256": "a2dda50a1580f7a723f2bf2ac16a2847cf6bde8c600cbd0df1b8f133e112fe16",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-dds-600-001/frames.npz",
+      "bytes": 8309302,
+      "sha256": "498c1454ff8f67512c143629c5118115676751314f9e68b9e1dcb3709d30d036",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-dds-600-001/inputs.json",
+      "bytes": 14849,
+      "sha256": "56e7e0af57f392e7394120a6caccbe19747b092fabf455230449c7303c67499e",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-dds-600-001/physics.jsonl",
+      "bytes": 186226905,
+      "sha256": "90aaf8aef103aa4bc8a8adf986b5ae8e0974be0d4a06b8e6158337694a5904e6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-dds-600-001/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-dds-600-001/sim.json",
+      "bytes": 738,
+      "sha256": "eed8d86d3e74bdeb834b0813959fdff3e663fbd86cc94819b00752e395fa35a8",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-dds-600-001/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-dds-600-001/spec.json",
+      "bytes": 1217,
+      "sha256": "d0c2769b96c2901863e6b0f5dd75f1c69f5c82ce7c792d82d1294d398d56eb53",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-dds-600-001/states-tx.jsonl",
+      "bytes": 14287364,
+      "sha256": "01ce2270d2c3fb18b2dde0bc781a4c6596e9bea8932a78db513b92d1eab6dea6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-dds-600-001/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-dds-600-001/summary.json",
+      "bytes": 9200,
+      "sha256": "02934f9dce63d5162e3010a13bb90428546c53f8f089bbc4fcee6b7f6c3d680d",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-dds-600-001/timing.jsonl",
+      "bytes": 91186837,
+      "sha256": "3385ff09caf99cc3bf4ec157158272eb18e8196fef5fae8c2f2012f9a38e0ab5",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-dds-600-001-console.log",
+      "bytes": 1635,
+      "sha256": "c1be486e1fc7c8ab5afb20b03b440b8c93f42cee40c7b3809547d5afbd6584ed",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-elastic-finite/M-control.jsonl",
+      "bytes": 10277142,
+      "sha256": "2679108bf23e549ead4f45851b58b92cb33352ad3dbe1971bc022642f13714a3",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-elastic-finite/commands-rx.jsonl",
+      "bytes": 60787,
+      "sha256": "8e3bbc4e2aec7fe033688168888ba1c11cf27c391df69ce13791d5331788e55c",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-elastic-finite/control-start",
+      "bytes": 17,
+      "sha256": "43f59c31950a47c0218786b34e59f8b4b6dc8d32d6558773c944b8948fab5811",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-elastic-finite/frames.npz",
+      "bytes": 171645,
+      "sha256": "a746c52f38d41630d02de81ab5f812f501aa55939b920930285dc45e54dde90e",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-elastic-finite/inputs.json",
+      "bytes": 98,
+      "sha256": "5a6c5045e33fb07c3cbf34dbdf35dfc81f3bd909962a994b5d562d40607fcbfa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-elastic-finite/physics.jsonl",
+      "bytes": 3954094,
+      "sha256": "afa3efd1b3883b070197102ac230819c54888913506a0988c44ba9bc1990f3f3",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-elastic-finite/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-elastic-finite/sim.json",
+      "bytes": 746,
+      "sha256": "d65e1d0a781d5f127e3f600db879931e1c02d19a23f24dc9eaae381c42c1a976",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-elastic-finite/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-elastic-finite/spec.json",
+      "bytes": 1247,
+      "sha256": "fd29f6aa6a0881e403781399a6fbc32cdae9bff5895689a425da682f3b799a5e",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-elastic-finite/states-tx.jsonl",
+      "bytes": 338564,
+      "sha256": "b693d9e76de7021a0b856e136e542e0e9e7b24b659f841338e1dbc5601c618f9",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-elastic-finite/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-elastic-finite/summary.json",
+      "bytes": 9653,
+      "sha256": "259769f20bfff85a4dff1ab46944d6bf0f54d83224a2722caec2c260b1ed254e",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-elastic-finite/timing.jsonl",
+      "bytes": 1897110,
+      "sha256": "00cb803d56b19981bc0e3ca7f73dd45aadde0120b2de92b242b17867cf646bf6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-elastic-finite.log",
+      "bytes": 1714,
+      "sha256": "512f30b8812302165eb3bd8e60dce60d74eb69354be97be496de95029d75496f",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-repeat/M-control.jsonl",
+      "bytes": 15134381,
+      "sha256": "cbac8e1b64f55103ee32bddc7e4ebd30c474acfd130306cdc326331ac83b7c1f",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-repeat/commands-rx.jsonl",
+      "bytes": 90671,
+      "sha256": "b421c3dc736479f1a871e73b27e9db9f18b70d992d756646e4cc95b69abbb2d0",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-repeat/control-start",
+      "bytes": 17,
+      "sha256": "910da527f03550268f244f7aa9adec74d5c55b86b0a2af300a2381a47b2feece",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-repeat/frames.npz",
+      "bytes": 209006,
+      "sha256": "176f3d756447bcb628c633470b5ddec3b12194e25f21fc5bab9702228dec70fc",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-repeat/inputs.json",
+      "bytes": 98,
+      "sha256": "5a6c5045e33fb07c3cbf34dbdf35dfc81f3bd909962a994b5d562d40607fcbfa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-repeat/physics.jsonl",
+      "bytes": 5785113,
+      "sha256": "3684197758cc7c5d5d0e32f2d71bab5539303b8f254539c6da53a183c68a8167",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-repeat/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-repeat/sim.json",
+      "bytes": 732,
+      "sha256": "9ba83047b6778c373e5f4addf793d080c0c8d2976a6ce0a4eb8682828d948f5e",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-repeat/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-repeat/spec.json",
+      "bytes": 1227,
+      "sha256": "59e91ea93e69edebe252602084698bdebdaf2207874db43a74c76fccda330731",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-repeat/states-tx.jsonl",
+      "bytes": 477940,
+      "sha256": "070bdf1c13bf5ba922182ab7510bc5cfa96d69d4b84c23457dc3747d18628320",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-repeat/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-repeat/summary.json",
+      "bytes": 9148,
+      "sha256": "a8e54b5e8026370bff8135d8ff598c5bdb4a554c75cbdfd7fa5b315c97bf35ed",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-repeat/timing.jsonl",
+      "bytes": 2791268,
+      "sha256": "df69b6503f76c56091769a63ba01c65050d9bc3e49e9748ff35ade6845a0487c",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-repeat.log",
+      "bytes": 1628,
+      "sha256": "52188647988428d337f9c0aca93183eb929279015ee02cd2725560cd329a8935",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-xml/M-control.jsonl",
+      "bytes": 15003430,
+      "sha256": "2538278a6e0d8fcdc9cefeb3bf3fcfa8720dde944fe03017fe159f3407d915ec",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-xml/commands-rx.jsonl",
+      "bytes": 90684,
+      "sha256": "3df02401f12ee6910b9f6055172b4bb26a738b0ff7644d72bbdf43d3bc8e7a1b",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-xml/control-start",
+      "bytes": 17,
+      "sha256": "bc2225741dd1d911509431ab88d11980481013388d8896392ccaa530fe9ceaad",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-xml/frames.npz",
+      "bytes": 223024,
+      "sha256": "ab2f08a3cbeabd127a4c807949b5cc24101cf983abe634a39e1fce848e4da0eb",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-xml/inputs.json",
+      "bytes": 98,
+      "sha256": "5a6c5045e33fb07c3cbf34dbdf35dfc81f3bd909962a994b5d562d40607fcbfa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-xml/physics.jsonl",
+      "bytes": 5748974,
+      "sha256": "6cfdb91a7a6ea28c4e3f443acfb738a48e8244e8cca2453e0dfbfcd0e3a205a4",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-xml/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-xml/sim.json",
+      "bytes": 732,
+      "sha256": "8a4968c479cee20cea89e32ba7a4f3c9e8b0620ae726e9be54529ce8dbb16dda",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-xml/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-xml/spec.json",
+      "bytes": 1190,
+      "sha256": "3005bec75bd00318bfe3f9f38d0e5d8df406adead22378f364ac35e0c33e54f2",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-xml/states-tx.jsonl",
+      "bytes": 477906,
+      "sha256": "abab8f17fd3fff00f3d5127e736cbe0b3c5a76604f0e2ee028e5dc123d4adcd5",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-xml/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-xml/summary.json",
+      "bytes": 9154,
+      "sha256": "19b4197af45a2e42434a1a44d42ee115b2745324e506bb35067a7a220b951c88",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-xml/timing.jsonl",
+      "bytes": 2774385,
+      "sha256": "bcda0321b7d2c1e8824c9705c3cc260ad565a36de357d46f03f2188d498aa700",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-entry-xml.log",
+      "bytes": 1628,
+      "sha256": "73ff791dc098705ae9d6f458a57603326d430217641f940b8d52d8b64e5a1314",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-001/M-control.jsonl",
+      "bytes": 50822708,
+      "sha256": "c955f5c2997322230c8989346a53f9e16c981dde7aa6e1c836be4c41fc76683f",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-001/commands-rx.jsonl",
+      "bytes": 308171,
+      "sha256": "2a7ee730143309bef4b4d744bd1602fb6e13ae6d6e01389e7715a0700492eba8",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-001/control-start",
+      "bytes": 17,
+      "sha256": "f9ce51cc074b0426e39b5504a29b2f742de3ca27210bf8560f82e22801b6ef5f",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-001/frames.npz",
+      "bytes": 785057,
+      "sha256": "acb90b05dab0ac044b5f33df27abe3a6c101f17587a5eb181b4c8f052cfacacb",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-001/inputs.json",
+      "bytes": 1322,
+      "sha256": "c5040ae980b37704bd50abd45f37db544f5d24920c789f41402ec7760ac18263",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-001/physics.jsonl",
+      "bytes": 14836485,
+      "sha256": "e5a8cc82b146f86417dbb35d5698bac7a0a6fa5dacd88977daef4c45f654929f",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-001/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-001/sim.json",
+      "bytes": 646,
+      "sha256": "c0799a21fcfff87b152bccd3c36c5f4307f25d640eb54ec6bd046a3d2f0b55c8",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-001/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-001/spec.json",
+      "bytes": 1205,
+      "sha256": "7b9971e7290c1628e80a941ccace584b91bb774317ff9be9138ce80340acb43c",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-001/states-tx.jsonl",
+      "bytes": 1467306,
+      "sha256": "da2c5e30499986023ada7a9fe6d3e65563454ab290d035239afc725e2a4f306d",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-001/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-001/summary.json",
+      "bytes": 8992,
+      "sha256": "08b85d4bc17c1c8680d5b0de0605fad5f1aaefdc766c1135d37fbc2303d430a0",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-001/timing.jsonl",
+      "bytes": 8704656,
+      "sha256": "e50334436cea91ea52548cad4c5ba3746601460f51e0d484263678069e246795",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-002/M-control.jsonl",
+      "bytes": 50720836,
+      "sha256": "6042234beea93916151154a0d6daae5a7fe09969bffca522d738a0be37c6f93e",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-002/commands-rx.jsonl",
+      "bytes": 308157,
+      "sha256": "0e4d91d0e07629bb9df3e3cbc14c62e5ffc154132b367e4ff33a24899c0d6296",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-002/control-start",
+      "bytes": 17,
+      "sha256": "9f84b6d6b4fb1c26d036fdbeabe6887a82628f0333a236eb337cced3f9b0efa0",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-002/frames.npz",
+      "bytes": 784395,
+      "sha256": "3b38b7df1b39947d55dbaa9493a867b2c572b6d2c819fd394b38678dc928c7c8",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-002/inputs.json",
+      "bytes": 1322,
+      "sha256": "c5040ae980b37704bd50abd45f37db544f5d24920c789f41402ec7760ac18263",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-002/physics.jsonl",
+      "bytes": 18904603,
+      "sha256": "240a7c9d66f5c38e43ad51a77dd26c16f13e06b8f4d5857315543229d85eea37",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-002/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-002/sim.json",
+      "bytes": 735,
+      "sha256": "fccbaec8980df077292e17a9836079d8a28f0f7833046acb45cbca30aa08deae",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-002/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-002/spec.json",
+      "bytes": 1205,
+      "sha256": "637c5d491d491ed4a2229dcd211d7a19a0a9403ce875b675004731831e04fae3",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-002/states-tx.jsonl",
+      "bytes": 1466886,
+      "sha256": "b08303fe46168db559990cf9983bfa0935d28d0a995099a464bee6c660f41042",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-002/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-002/summary.json",
+      "bytes": 9181,
+      "sha256": "3e7f8c335e58966194b737bd53027ba19585eb9c07f095a34872c6e8064d6965",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-002/timing.jsonl",
+      "bytes": 9212211,
+      "sha256": "62c6957bbafa2347c5d4592075410b45f1c36b517e278d9354bb1473934e4913",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-perturbed/M-control.jsonl",
+      "bytes": 50541948,
+      "sha256": "77bce436f4454a92e62f3f8ae6efde026611b1f933074ba5c252de1a9ae97268",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-perturbed/commands-rx.jsonl",
+      "bytes": 308210,
+      "sha256": "96fe5765f1fa858d353788c9ebe982400de2e94e2cf89fe084f6e31106afa5c7",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-perturbed/control-start",
+      "bytes": 17,
+      "sha256": "72b7f93b7a9160c908256984c669f4cb27f1b58b670be201a7cf01af76a0e55f",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-perturbed/frames.npz",
+      "bytes": 798475,
+      "sha256": "451e86d2c6efc514377bf235a7a33a005c06c2fae51b50ebd599d98f8f963155",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-perturbed/inputs.json",
+      "bytes": 1322,
+      "sha256": "c5040ae980b37704bd50abd45f37db544f5d24920c789f41402ec7760ac18263",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-perturbed/physics.jsonl",
+      "bytes": 18778159,
+      "sha256": "81f989e6cbe4cdb70211fa8cde06ad115d7882045b98b30f4bade03edbbf0d7b",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-perturbed/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-perturbed/sim.json",
+      "bytes": 735,
+      "sha256": "c3f5ce21c1af3ffc15ee7d4c84e8d221e53f1f45de0918bc0d546d440d1969a3",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-perturbed/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-perturbed/spec.json",
+      "bytes": 1273,
+      "sha256": "46915136ccd8fee41b17a079debab270fec0149557f33535f61b5d2d2394a4cd",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-perturbed/states-tx.jsonl",
+      "bytes": 1467360,
+      "sha256": "1cd656a9fc2175667abdab18be9fc67a365f0cc10bb1a73a57a1010d57d6a592",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-perturbed/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-perturbed/summary.json",
+      "bytes": 9183,
+      "sha256": "93b2d4d35980c11017c7bd764c485c0f3d83d0a993a46f5a50b6ff164db9a4a2",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-perturbed/timing.jsonl",
+      "bytes": 9165677,
+      "sha256": "196cff5645449a178a7ca01f000bee7be221929e7dd6dd8fc01338376b6108d2",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-motion-perturbed.log",
+      "bytes": 1631,
+      "sha256": "0d978c7cc781f647f9f9479db797a5c2ce32890c8bea6600862df71b0bce32e4",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-001/inputs.json",
+      "bytes": 98,
+      "sha256": "5a6c5045e33fb07c3cbf34dbdf35dfc81f3bd909962a994b5d562d40607fcbfa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-001/sim.log",
+      "bytes": 1389,
+      "sha256": "142d3cb21aa89c8ebca09581b687845904649fc038cf9bf168db4c5ca58ea600",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-001/spec.json",
+      "bytes": 920,
+      "sha256": "34edb7ece542871d44f6d5c857a94dc980c116bc1decdbfc4ff2802243ed9d6d",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-001/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-001/summary.json",
+      "bytes": 463,
+      "sha256": "871a1bc0258781342519cc4e39b047588d909d94207fdefac2910099f6e295d0",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-002/M-control.jsonl",
+      "bytes": 10746869,
+      "sha256": "400ccd7b09feae2d88ba48b4d9bdd9fb6dfb565adf1ba53bdf44c4a878f619fd",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-002/control-start",
+      "bytes": 17,
+      "sha256": "a375023505856e2d72e8d680a79e5acab845483a06fb419537930fa6bf71357b",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-002/frames.npz",
+      "bytes": 138312,
+      "sha256": "fdd8c5ac25e882d40915541aa7ed3b5a0023780c5be46bbe368ece8da6e14dfb",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-002/inputs.json",
+      "bytes": 98,
+      "sha256": "5a6c5045e33fb07c3cbf34dbdf35dfc81f3bd909962a994b5d562d40607fcbfa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-002/physics.jsonl",
+      "bytes": 3191698,
+      "sha256": "70b13c248019f83942c2ef5c37c9afb4e506940d77db03726f3e0be1f485041b",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-002/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-002/sim.json",
+      "bytes": 587,
+      "sha256": "29729afa5621cdc509ef4e42686072e4fd208d54d71adb0cc801ce6c1b2a6679",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-002/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-002/spec.json",
+      "bytes": 920,
+      "sha256": "cc92e6ffd547da77ff7be823d38e008fe2010bd41e61ade7f1df66704f3b9725",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-002/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-002/summary.json",
+      "bytes": 9414,
+      "sha256": "28d2e6f9b133ae79ed01697dea797357f1eaf175150562deb8722808be49fd23",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-002/timing.jsonl",
+      "bytes": 1814905,
+      "sha256": "cefcf4bc07b37cc07fe3aecb393bc9f6f92f91a9a4b602e478f62dd689ed399b",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-003/M-control.jsonl",
+      "bytes": 15178508,
+      "sha256": "fe2c19e68717c7c3150733ce87a82050159a3489c9d274dac3055b2b0e87dbfb",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-003/commands-rx.jsonl",
+      "bytes": 90670,
+      "sha256": "1a4d9e11e550d6554e18783ebe3e36d8675f069d0fe69b8e2b55c50a89c9cd94",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-003/control-start",
+      "bytes": 17,
+      "sha256": "ca3d7257dce12cc10c94fb1fefa16ca0779bce23590f155168925e9443ee36ff",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-003/frames.npz",
+      "bytes": 208393,
+      "sha256": "cedcd645be3757d377651a022cf1c182d9379868f925b1cdaae19667b770c701",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-003/inputs.json",
+      "bytes": 98,
+      "sha256": "5a6c5045e33fb07c3cbf34dbdf35dfc81f3bd909962a994b5d562d40607fcbfa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-003/physics.jsonl",
+      "bytes": 4507783,
+      "sha256": "6558ff19ab78a787bad54860752be36bfa8fb0c1f5a8f4bc991cacd6340e2011",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-003/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-003/sim.json",
+      "bytes": 643,
+      "sha256": "52681bf9617be43447d1c7c1c594031e71e391b3e298f08e0b689b37e228a549",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-003/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-003/spec.json",
+      "bytes": 1194,
+      "sha256": "31c2541b51482703956a93b4732b7a7a5dd55aea78bd26adafc902b906a43fd3",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-003/states-tx.jsonl",
+      "bytes": 477474,
+      "sha256": "779f1aa7d7c3ac148fdfc964fb5f8b88460be03e664ac778c1f6dea6e99428f1",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-003/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-003/summary.json",
+      "bytes": 8966,
+      "sha256": "567449bfb9207bd99e482880090e1b775fc969fdfd16ee8b5c160c8975dce414",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-smoke-003/timing.jsonl",
+      "bytes": 2637847,
+      "sha256": "1c58d8440a0d75c843160dca1d02e58daa5274cab12977292ab82be781bd958d",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-special-001/M-control.jsonl",
+      "bytes": 32186379,
+      "sha256": "0d1a72f0910838daa8fb7ca2d0acef945c18ed979c4eb0d680a95fb900d7d689",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-special-001/commands-rx.jsonl",
+      "bytes": 194229,
+      "sha256": "aeeade56073432e2a0e37ae3e60e88cdde26581d5db61fc7fad2cb29ae97c255",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-special-001/control-start",
+      "bytes": 17,
+      "sha256": "ed94968532da7ced56abe7e6c07dc2aaf06c27a79e65eb146da32ea8bd400dd3",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-special-001/frames.npz",
+      "bytes": 476926,
+      "sha256": "cf586671d26af445712b0379ba6723cf07f07afa633569ad935f6e4bcab01271",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-special-001/inputs.json",
+      "bytes": 649,
+      "sha256": "e4fa74696716ad49c9384b60bcb79eef4d847bc801355badaefa0af9dd7ea4df",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-special-001/physics.jsonl",
+      "bytes": 12106418,
+      "sha256": "ad06acff7637f9a479a6aa0e3ccc82e96f7d7ab9f9aa62139f0f4f41a529b25e",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-special-001/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-special-001/sim.json",
+      "bytes": 733,
+      "sha256": "d4883804afafa1ebdf4cf5ed9b692991451a2f93bff447e8fa61a381370f37f3",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-special-001/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-special-001/spec.json",
+      "bytes": 1216,
+      "sha256": "64eb03998ab48de5ac92dce4b974a987d4ef6ae93112e31e320c90880e12dc6d",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-special-001/states-tx.jsonl",
+      "bytes": 949150,
+      "sha256": "0d969c678aa5eea93b74073e418982741366579b5964da94078b64f1d0a038d0",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-special-001/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-special-001/summary.json",
+      "bytes": 9184,
+      "sha256": "dd0570ad235794615673f1ef157a37daf8da65245893394699f9293fab9c70a0",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-special-001/timing.jsonl",
+      "bytes": 5884518,
+      "sha256": "0c3e270d42058a1147541cb7b5d6754fcc77d2d80fe6d3499001d659fae5d00c",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-special-001.log",
+      "bytes": 1629,
+      "sha256": "445b32a23f89b7f5e3b52e572d2c44d0e64c1245286b230a33e14c07357d3873",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay20/M-control.jsonl",
+      "bytes": 21099231,
+      "sha256": "6b3c77ac37ffb1faf0243f350a8899e18c50d038fb623def4afb3fcc464f8179",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay20/commands-rx.jsonl",
+      "bytes": 126838,
+      "sha256": "c34fb85767a214ede06f7e9f6066714877480b16c5c1b15527a67c613dcbd723",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay20/control-start",
+      "bytes": 17,
+      "sha256": "ba3f25d5a9f42424df63ff373c2140850337fc127a0641d936fe20c341a0ff14",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay20/frames.npz",
+      "bytes": 301676,
+      "sha256": "9bca6bb629dd32615e02e1c0d9fe1e630968f584bf1ced870fe001ad0704442a",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay20/inputs.json",
+      "bytes": 98,
+      "sha256": "5a6c5045e33fb07c3cbf34dbdf35dfc81f3bd909962a994b5d562d40607fcbfa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay20/physics.jsonl",
+      "bytes": 8007641,
+      "sha256": "24870be6c7b5a356cfc566f67d747a05a1316b5b5aaab8f0850689e445746ae8",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay20/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay20/sim.json",
+      "bytes": 733,
+      "sha256": "e87b93916f0d1cc54ef7c2d019530987887550aba52ff7678b9867b925e40edf",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay20/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay20/spec.json",
+      "bytes": 1241,
+      "sha256": "8027c99ec47d7cf58301d51fd3139a6f7cf8e307b12fa656dd2cc7098bc459d3",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay20/states-tx.jsonl",
+      "bytes": 676551,
+      "sha256": "a2ac06121747bd351c892eb6aece2976c084e9a605553577f8f713db8ff553eb",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay20/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay20/summary.json",
+      "bytes": 9185,
+      "sha256": "bd5c2188d79c8d9243ceaa82f59cf7388036ce0275d7d99cc4599099e84930fe",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay20/timing.jsonl",
+      "bytes": 3877357,
+      "sha256": "10e15132d056abc502d16b3651225f9b85040c0725d3082e36877d69de148519",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay20.log",
+      "bytes": 1629,
+      "sha256": "d9b66839cb7a54df6ba951a69ee0b5291b4705b649fc8e2a8fb5e99c093037d2",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay5/M-control.jsonl",
+      "bytes": 21102531,
+      "sha256": "4b8ef48ebe34e362b677d9ff983743be8623cd9a4bde9663d59c0e01ef9b9868",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay5/commands-rx.jsonl",
+      "bytes": 126819,
+      "sha256": "0d394bbb74a477897dc463b39775c1eee897868967843ced12aff0949132984c",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay5/control-start",
+      "bytes": 17,
+      "sha256": "4bc2cf55bd33d5db378ccc06cc0674a79e66d23e65bfaee0e489fdd7832ad115",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay5/frames.npz",
+      "bytes": 301514,
+      "sha256": "fa133935053f803b1ffcf3c2455ecfd29343aa1923acd1f61b17728d32aba2ba",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay5/inputs.json",
+      "bytes": 98,
+      "sha256": "5a6c5045e33fb07c3cbf34dbdf35dfc81f3bd909962a994b5d562d40607fcbfa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay5/physics.jsonl",
+      "bytes": 8005109,
+      "sha256": "85df63dc0598f23cb254ee0dc70c8a894c6c2e6cbfdcce94beb9730c3a2c2dca",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay5/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay5/sim.json",
+      "bytes": 747,
+      "sha256": "93ad5235e4c8795935f01973ef1641929b5ed1e640b8a520828e5b2f01ec39ca",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay5/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay5/spec.json",
+      "bytes": 1229,
+      "sha256": "e42eafab5b8f9c426d7a62e90c1f74a966241ad92f129e03c59b5d4d7259d25d",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay5/states-tx.jsonl",
+      "bytes": 677295,
+      "sha256": "3806459a6863399b504077e1c88369c27abd1bafd591ad422a5f81b2d9986d25",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay5/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay5/summary.json",
+      "bytes": 9200,
+      "sha256": "b632700dfdb8e6a847db111d20c22b423a9fe2ec3d965d37f50e7d8c52077730",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay5/timing.jsonl",
+      "bytes": 3876747,
+      "sha256": "34dbe9c0ffaf4aa6abcb3e655e43987ec58953984201d52a94649cf8bbaf30e3",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay5.log",
+      "bytes": 1643,
+      "sha256": "b85e3dcbfed7578cb26ee7bc598033c4c91d8aa771d053249634bbbf7a3a02bb",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay80/M-control.jsonl",
+      "bytes": 13472822,
+      "sha256": "4769329d556bfe562df22d0acc6e4ddcb34402c142000d3f549efa157945aac1",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay80/commands-rx.jsonl",
+      "bytes": 80720,
+      "sha256": "c547e2f6800cc6e35da42149d9ae115960b2f092218d270224062858d8c6167d",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay80/control-start",
+      "bytes": 17,
+      "sha256": "ee7ee273780d7bfa002bc755a59cc5ba9b12d292baf1da393aa65c1627b16f73",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay80/frames.npz",
+      "bytes": 182483,
+      "sha256": "d578306162988566f0e67f87162abeec9d3bceb1bea9edc2ff5cb487b5191d29",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay80/inputs.json",
+      "bytes": 98,
+      "sha256": "5a6c5045e33fb07c3cbf34dbdf35dfc81f3bd909962a994b5d562d40607fcbfa",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay80/physics.jsonl",
+      "bytes": 5169786,
+      "sha256": "a249389df988d34171c153b0123e866785d29a817c8ca6ab599095108e5c8b95",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay80/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay80/sim.json",
+      "bytes": 734,
+      "sha256": "14924bb5178a77b54f59cdd6c4a4ad593c5a5346569fc4fd19b16612588cd4d4",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay80/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay80/spec.json",
+      "bytes": 1241,
+      "sha256": "4375c26ea459acb016c74df9766a036035b81a953fc93159d55c6ca774356227",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay80/states-tx.jsonl",
+      "bytes": 430544,
+      "sha256": "c68e02f32f08179bb8a113c788c0b7158f6798e8b0d5d4d08e0689a41082b5c0",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay80/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay80/summary.json",
+      "bytes": 9599,
+      "sha256": "e38a16bb762d48b5874343c120152522148c603a54839079c2fbd87403903859",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay80/timing.jsonl",
+      "bytes": 2490601,
+      "sha256": "6492cb725895da9be17b382a17a08490828a553a100f81f1eca354d726353196",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-state-delay80.log",
+      "bytes": 1663,
+      "sha256": "f91d4e22da5d838854b59f870ac26726e79be0db3997e72539a975b23076b534",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command20/M-control.jsonl",
+      "bytes": 26862902,
+      "sha256": "9c601bceffa7d6a3c086c30ea399fd0e649d7b724855aea7792c982ae6c38138",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command20/commands-rx.jsonl",
+      "bytes": 163923,
+      "sha256": "27fd79ffee4a7782914484edee9116632898317f3dbc818cda5fcf8bab05cb94",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command20/control-start",
+      "bytes": 16,
+      "sha256": "616c1474a9da846b6a79d1129fc7d5424335df13fa2f4c4a67e501cddeb0063d",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command20/frames.npz",
+      "bytes": 406156,
+      "sha256": "e5ed855aef720ff5f8e12866d90f4a227c5a4e0e008a1b5813f1a66213d41992",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command20/inputs.json",
+      "bytes": 590,
+      "sha256": "c346ca8031799a0a728bc68880f6eacb968e0c9926612270160295237de1e57c",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command20/physics.jsonl",
+      "bytes": 10067959,
+      "sha256": "8df4449c4bf60c06145129aacfc892f4efabc50437f37300f7053d637a6a4f2d",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command20/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command20/sim.json",
+      "bytes": 733,
+      "sha256": "dbf3fc33d5a54121113a371fa3688aebff94012864e727cb94dd3629992f415d",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command20/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command20/spec.json",
+      "bytes": 1252,
+      "sha256": "82fd9c55f436a0a3e1d1a32e8d0f35d6e325bd20ddb0688154a7996341ee9048",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command20/states-tx.jsonl",
+      "bytes": 807482,
+      "sha256": "3dc1cd31c95e017c2d623d07a2b23061685a89345ec40dd2d83ecf9cd139d79e",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command20/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command20/summary.json",
+      "bytes": 9179,
+      "sha256": "9803ff49763fee6248e29e749676fe345ef9aa5a5c37ff12852eceb799a22432",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command20/timing.jsonl",
+      "bytes": 4889777,
+      "sha256": "14abbc6a148a44b2c2cb7161eec7d280535b64ed69c3c9d4b446cfe75a47b739",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command20.log",
+      "bytes": 1629,
+      "sha256": "1f6c96d1e29a55818a4c2eb888afacd139a6b018bee3fe4cef5d3db3ff6848bb",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command80/M-control.jsonl",
+      "bytes": 14623522,
+      "sha256": "823a1c07cb3492058df61c0a5a643c8f13c1dba79b82a2bce3b237b9e61e0c1c",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command80/commands-rx.jsonl",
+      "bytes": 87978,
+      "sha256": "b00b79f18904b83a7d7e77deec634d6ba14ab4079085fffb487bbb2329e1b0b8",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command80/control-start",
+      "bytes": 17,
+      "sha256": "c3717bf46f9a1ec5cdf2fd13722855f949a16430058aaff4accf325eb11d45a8",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command80/frames.npz",
+      "bytes": 202898,
+      "sha256": "4ef127646f9f5f89f81145d48a4bef9435880202beccd0d682881f46939e74bd",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command80/inputs.json",
+      "bytes": 590,
+      "sha256": "c346ca8031799a0a728bc68880f6eacb968e0c9926612270160295237de1e57c",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command80/physics.jsonl",
+      "bytes": 5580195,
+      "sha256": "e38281b5e46eb9ad9b3f7840bd05bba9a6ce4dd1afe2a82d4f23663fad7b6185",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command80/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command80/sim.json",
+      "bytes": 735,
+      "sha256": "228067eda47446b5571349cf8dfa96ee33d1b62cde3cd6a86d02529df48ce2d0",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command80/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command80/spec.json",
+      "bytes": 1252,
+      "sha256": "6e52475a35c69cb8246390ab576c037a66576fa6ebb6c0d8318fefc2eb89c51c",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command80/states-tx.jsonl",
+      "bytes": 464744,
+      "sha256": "e55fea12de896237658f82fba6bbd368a1e0d60115a028f97f57edddf2c1020b",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command80/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command80/summary.json",
+      "bytes": 9596,
+      "sha256": "bcf056d77c980aaba4945c2de354d4f9257da55b7b616e323269cf79e0a329fb",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command80/timing.jsonl",
+      "bytes": 2695672,
+      "sha256": "f0961ebde618a8d1b2a3e2f3da7ae354de63511a97fb00cf021f0c4364fc6d37",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-command80.log",
+      "bytes": 1664,
+      "sha256": "f8304752b73270006d7eaaae54eb3873c8ce8eef8118c5b0af97cd4c9479cac3",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state20/M-control.jsonl",
+      "bytes": 26853467,
+      "sha256": "a7408a2e82cf5a6383850bf0e88ee3fd16e4161927db973d227e2bcf6d677993",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state20/commands-rx.jsonl",
+      "bytes": 163141,
+      "sha256": "7545c1a7851c0e8c3456d800d8a51f1f2937c52cb4ac82940e7bc9f0d381b252",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state20/control-start",
+      "bytes": 17,
+      "sha256": "9a4658843fed96714e982c855d4814354cfaee32cc84d9b44586975308e0e664",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state20/frames.npz",
+      "bytes": 406542,
+      "sha256": "86cf5ea887ce9b5947df82c532a154201026f41254ca5320da04c085eb424c14",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state20/inputs.json",
+      "bytes": 590,
+      "sha256": "c346ca8031799a0a728bc68880f6eacb968e0c9926612270160295237de1e57c",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state20/physics.jsonl",
+      "bytes": 10065744,
+      "sha256": "0e4ffff2060ba33f654a5bb9b3fc3427b4a885ba656d567e4e9f0a74a3db146f",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state20/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state20/sim.json",
+      "bytes": 734,
+      "sha256": "2e0d77f869fd739e054355e38f86b5e1b054d5cd3789b1ab1e3b75e8d3579136",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state20/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state20/spec.json",
+      "bytes": 1230,
+      "sha256": "09045f74e813deee9c61fb8ccdb23d09c6cb8e2fad8bc4a175046cbaa812ef45",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state20/states-tx.jsonl",
+      "bytes": 867343,
+      "sha256": "9317e13d24543aa9e767a2bdbb63c2f04ec57991aeed0fbe9e06b5dc8dc26f44",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state20/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state20/summary.json",
+      "bytes": 9182,
+      "sha256": "fc359b059db1a6818210e14c7e6206c2e9ac3c2d5cf10ac3936eee83e0f46d82",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state20/timing.jsonl",
+      "bytes": 4887501,
+      "sha256": "fb92a94104e68e8ef4db1d1daf4d6fa6ddd5db79e69763116d425d247a41b512",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state20.log",
+      "bytes": 1630,
+      "sha256": "c43ef13c0475cae0d8dd3676ac9e08afa84b46d8bcc2be44bcb16bb77ab9acf9",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state5/M-control.jsonl",
+      "bytes": 26890843,
+      "sha256": "f4d72a13339cbdecc03809fc064917a53518db5811716c79b6818e7d0a672c09",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state5/commands-rx.jsonl",
+      "bytes": 163100,
+      "sha256": "1d844973c1eccfa49276cf2d4e0527db0672659dce7b5774018be6be4d295af4",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state5/control-start",
+      "bytes": 17,
+      "sha256": "e931c4ab764cb7de0f41a4767c6212e603fca53486189a72901551ed033378a1",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state5/frames.npz",
+      "bytes": 406031,
+      "sha256": "20d5841142b103f8dccc799c736030a61e55197d8a15026d332a3d9eb531b99b",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state5/inputs.json",
+      "bytes": 590,
+      "sha256": "c346ca8031799a0a728bc68880f6eacb968e0c9926612270160295237de1e57c",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state5/physics.jsonl",
+      "bytes": 10075157,
+      "sha256": "908cced1e22283ff274dce6a87d171cedd83cc0b12ecf28b3eeb86a5e8641420",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state5/sim-ready",
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state5/sim.json",
+      "bytes": 733,
+      "sha256": "8d4ca74c3507709bd84c2c14915db4a59bc70b79dce4757761f1e0deee689e05",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state5/sim.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state5/spec.json",
+      "bytes": 1218,
+      "sha256": "c09ca0fb9e5d8e3d55298fea1ac20acf21cba0c872d680cfbdee9e7b6d4cd4bd",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state5/states-tx.jsonl",
+      "bytes": 868074,
+      "sha256": "10308b885539ad15dc5fadbdc4b2cfb5d464371fa642c2f18db7ecdfb29b432a",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state5/stop",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state5/summary.json",
+      "bytes": 9178,
+      "sha256": "f4a1378f7e28e7b5d402fd21ae8be765852ce3dadbb60bc048aeba8c857054bf",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state5/timing.jsonl",
+      "bytes": 4893200,
+      "sha256": "ad8632cee2b06b901e00d0ea0593cf1d7a97a2990467fd63eff0ab49d6b95610",
+      "included_in_git": false
+    },
+    {
+      "path": "evidence/dds-sim2sim/M-walk-state5.log",
+      "bytes": 1629,
+      "sha256": "785e301790e97ec7b0dc626102bc054f246e9d2c8b4c5ba71ecf2d5bb802dac6",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/diagnostic-install.log",
+      "bytes": 4030,
+      "sha256": "2c9b38f0721b7ebff06d43fb376a81aa49de9d7cbd9f9329358142af1852375e",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/diagnostic-pip-freeze.txt",
+      "bytes": 2072,
+      "sha256": "0979091388b94bcee57f793c60da6cf01b38835f1f118bfe78bef6ea8b55f93b",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-native-production.log",
+      "bytes": 100,
+      "sha256": "b43aa2ba936d27188464025f14f6423d19f5daa312b660de36037ad09d0c5e94",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/00-test_backend_independent.log",
+      "bytes": 636,
+      "sha256": "0cc2ae4cbc909e9b6a494674838bf8861df0b83f39c6117a53f1c89fda687bd1",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/00-test_backend_independent.xml",
+      "bytes": 3754,
+      "sha256": "e0a5b6aaa56ca047e81c91fb1e86b170d6e3b1fec5020b1ce88fd8b559520619",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/01-test_engine_faults.log",
+      "bytes": 595,
+      "sha256": "e7140011de95fb2731166d3a6593f9dfa2cd02f12efb13e45aff2f24c3b60b1c",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/01-test_engine_faults.xml",
+      "bytes": 9236,
+      "sha256": "63ccec88857bb4cbaeb2e2242d36e1b8e10f53fe178a9b8841519ef7b51ebefc",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/02-test_foot_contact_stage5.log",
+      "bytes": 594,
+      "sha256": "4ea5014ba3745bc9e33dd7b54ff0f2e08fb79d29bc14ad2ba52635cdcc5b51af",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/02-test_foot_contact_stage5.xml",
+      "bytes": 708,
+      "sha256": "f4fe3a584fc71f668d92256d8ce5d03bee254d377f67761a1dea53c572edf78a",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/03-test_inputs_contract.log",
+      "bytes": 1503,
+      "sha256": "8dce08b96a018d9ee3e9d1c9429c8f66e1bec46ae15c1f3182ab27ad9051fa92",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/03-test_inputs_contract.xml",
+      "bytes": 14743,
+      "sha256": "d317865c82aaa0501a29b9602128b552873b154629f50749adf9e9e5a6fa951f",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/04-test_integrity.log",
+      "bytes": 99,
+      "sha256": "afd29dde277673ae5fdf4065212d4ff9dfcfb69674649964c2810313752808d3",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/04-test_integrity.xml",
+      "bytes": 2292,
+      "sha256": "242d3550e052f47b8a79663ca59a2940aecac3faeadd9fc18961f912c399a971",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/05-test_protocol.log",
+      "bytes": 99,
+      "sha256": "70ccbed9ddca9d9322394d18795e28d7105ad1dda69c10c8214d789c3c05b365",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/05-test_protocol.xml",
+      "bytes": 7616,
+      "sha256": "79704a5d582f5d7cfd453d03da20f0f05e58a0ac35122659b500e2f661cbd102",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/06-test_revocation_stage5.log",
+      "bytes": 1740,
+      "sha256": "de6b8002d943431f9f5f4fbfc9377bb82975b4c25535ba1515fc64848fd112fd",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/06-test_revocation_stage5.xml",
+      "bytes": 1478,
+      "sha256": "4a395401103fee1d9c6dde4abc3de35ffe84dc7dc5acf32d280305c47e27a8d1",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/07-test_runner_release.log",
+      "bytes": 595,
+      "sha256": "60d35715a0d3026b34c528d710e166612d70ca937286c2658a3207a1395d7b3c",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/07-test_runner_release.xml",
+      "bytes": 3023,
+      "sha256": "4472c4772fed261122e0c0cd377aee91a5f092e76ba340be861b103022fb217c",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/08-test_sdk_unmatched.log",
+      "bytes": 98,
+      "sha256": "2826a5e72c9f873a0370a41fe46a67989c4a682af951a8514eeb48dfd0b0e61b",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/08-test_sdk_unmatched.xml",
+      "bytes": 392,
+      "sha256": "a2e5080c490898eb9b5ce6d3f8bcf7dfbde685b8be29c3bd0fb46dbd267e2c3e",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/09-test_supervisor.log",
+      "bytes": 99,
+      "sha256": "d4190dcd7767a3c7ae8dc447e1cb9ecbb37580eccc3b6d79880decda36e30617",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/09-test_supervisor.xml",
+      "bytes": 2617,
+      "sha256": "4098c578f1055f1ad85660d9a74b5bbb24f28939354fa5739f7b8edd84f44567",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/10-test_transaction_review.log",
+      "bytes": 1768,
+      "sha256": "5c8a35636284cb2d7f7f5bbaa5ae4ddacd2d35e821deea7d6d8cbaf412857e64",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/10-test_transaction_review.xml",
+      "bytes": 1506,
+      "sha256": "6c96a7116042b26540d16b15ab82fcad51cdd83c2fdb2b3c5b6915036fe80b32",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/11-test_deployment_admission.log",
+      "bytes": 952,
+      "sha256": "b9acfbbf39876fdb318d0a412f9632bc896976d6c49e92d9cdbb05d70132107d",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/11-test_deployment_admission.xml",
+      "bytes": 2711,
+      "sha256": "8bdd7e672dabfe152e2a5c058c5e1818753c4a85fecb39bdca23a637f73ba420",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/12-test_deployment_core.log",
+      "bytes": 992,
+      "sha256": "19416a273fe4ce5898f38df4ddbffda983919f97d7712ca3767524e1d3293c17",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/12-test_deployment_core.xml",
+      "bytes": 4487,
+      "sha256": "13329eb1cc3dfc6bad57d9d12c0bf5a2921e6e3adeb0ecb67ade116ce81411f6",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/13-test_minimal_acceptance.log",
+      "bytes": 909,
+      "sha256": "b58286f6b5c0c76533c1a386952313e1608b8db7bbaf140d5f1836a71b9db6fd",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/13-test_minimal_acceptance.xml",
+      "bytes": 1176,
+      "sha256": "87d9a8701a8eeb5d502901e1612578e489151a8dada7383d176c902fc4fd4733",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/14-test_native_production.log",
+      "bytes": 790,
+      "sha256": "82f695a4720d264a6589ce69627b2e96928933b3426c364e04863999c90c4e3d",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/14-test_native_production.xml",
+      "bytes": 4397,
+      "sha256": "024c0a1dc34634f140c0fc11b80d2f04cdd86da3095c7f3d435968449ddb20e0",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/15-test_profiler_storage.log",
+      "bytes": 98,
+      "sha256": "1698cf53738fece3fc128f68a2005bf90098cb09ffc528d80a18fe683159d622",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/15-test_profiler_storage.xml",
+      "bytes": 1354,
+      "sha256": "d30dd6914df46ddad9d4d32c1c60c9cacd32176df747685221d70b63646e4fcc",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/16-test_sdk_cycle_deadlines.log",
+      "bytes": 595,
+      "sha256": "4727d010103bb3d6d0eec8e90cdf6d17c60432e2ff9ba4b47073d43c43b5c2d7",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/16-test_sdk_cycle_deadlines.xml",
+      "bytes": 3274,
+      "sha256": "a167e4eee5a43ee9208845523e81aa0d5ea9a972d63bf7e8be28ce7a86437fef",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/17-test_sdk_final_gates.log",
+      "bytes": 631,
+      "sha256": "9145caf5f0ac2ff28cbfec66f148bcc30ccb1da9e011adff430d7d47967ad5e2",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/17-test_sdk_final_gates.xml",
+      "bytes": 2314,
+      "sha256": "4a22104883b12771592958aa04c6f135f6556bf5e4d7b7e177fa34bb83c899e2",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression/summary.json",
+      "bytes": 6140,
+      "sha256": "a5e2a06555479947050cc4aec70c750c57c47a4639c58047928c074ca3315328",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/final-regression-console.log",
+      "bytes": 4529,
+      "sha256": "6ce98e9049b4444ffd240c6d7e8cac23d42b0078fbe3e38ce3618f598eb5609c",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/render-final.log",
+      "bytes": 1557,
+      "sha256": "f86c6ed03b50346cc823660119d39a253fcb56d84cb6330e5da57b84b4f76e23",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/render-first-attempt.log",
+      "bytes": 1414,
+      "sha256": "6930a2a787d844212905e2719f301ce8cb771581d0259734632622a672884d8d",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/videos-001/A-motion-001.mp4",
+      "bytes": 2574739,
+      "sha256": "f1163409dcef81abc39e5d36d496ea4e7932f55ac46526eceed5c6bc8f30f9e1",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/videos-001/M-dds-600-001.mp4",
+      "bytes": 2695744,
+      "sha256": "a6d4977133c17202053919c87b04dd45936f7f356abfd7d341765bb017999f2b",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/videos-001/M-special-001.mp4",
+      "bytes": 1004508,
+      "sha256": "c2bc9ee4ce0ad5fb0289900e766332cb98ed74506688398e93bd966cc9b541a9",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/videos-001/manifest.json",
+      "bytes": 1742,
+      "sha256": "72f7c6f07f513dca785d07d2a698c2d1a4f7d8b260e3a868d4cf08e739b4dc8f",
+      "included_in_git": true
+    },
+    {
+      "path": "evidence/dds-sim2sim/videos-001/preview.png",
+      "bytes": 689596,
+      "sha256": "d8fa897c8ee1d320d52a9409f9b2c0c22dd90db7a16388276c5ee58d12028ba7",
+      "included_in_git": true
+    }
+  ]
+}

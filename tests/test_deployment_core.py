@@ -13,7 +13,7 @@ import pytest
 
 from sim2real import deployment
 from sim2real.commands import Command, CommandChannel, apply_command
-from sim2real.minimal.config import load_config
+from sim2real.minimal.config import ConfigError, load_config, validate
 from sim2real.minimal.engine import Engine, MemoryRobot
 
 
@@ -73,6 +73,41 @@ class FixtureTransport(MemoryRobot):
 @pytest.fixture
 def config():
     return load_config()
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [("MODE_MACHINE", value) for value in (-1, 256, True, 5.0, "5", None)]
+    + [("MODE_PR", value) for value in (1, False, 0.0, "0", None)],
+)
+def test_invalid_hg_mode_configuration_is_rejected(config, field, value):
+    config["UNITREE_LEGGED_CONST"][field] = value
+    with pytest.raises(ConfigError, match=field):
+        validate(config)
+
+
+@pytest.mark.parametrize("observed_mode", [5, 6])
+def test_engine_requires_configured_machine_mode(config, observed_mode):
+    # A non-default, explicitly configured mode must work; receiving the old
+    # default must not silently override it. This never initializes SDK/DDS.
+    config["UNITREE_LEGGED_CONST"]["MODE_MACHINE"] = 6
+    config = validate(config)
+    robot = MemoryRobot(config)
+    engine = Engine(config, robot, original_ik=False)
+    try:
+        frame = robot.update()
+        robot.receiver.ingest(frame.data, tick=robot.tick, mode_machine=observed_mode)
+        engine.authorize_offline()
+        result = engine.cycle(budget=False)
+        if observed_mode == 6:
+            assert result is not None and engine.phase == "HOLD"
+            assert robot.total_sent == engine.history_commits == 1
+        else:
+            assert result is None and engine.phase == "FAULT"
+            assert "unexpected mode_machine" in engine.reason
+            assert robot.total_sent == engine.history_commits == 0
+    finally:
+        engine.close()
 
 
 @pytest.fixture(autouse=True)

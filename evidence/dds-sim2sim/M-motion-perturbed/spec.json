@@ -1,0 +1,20 @@
+{
+  "out": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-motion-perturbed",
+  "seconds": 60.0,
+  "initial": "perturbed",
+  "support": "fixed",
+  "release_at": 11.1,
+  "start": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-motion-perturbed/control-start",
+  "stop": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-motion-perturbed/stop",
+  "command_delay_ms": 0,
+  "state_delay_ms": 0,
+  "delay_at": 16,
+  "command_trace": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-motion-perturbed/commands-rx.jsonl",
+  "state_trace": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-motion-perturbed/states-tx.jsonl",
+  "sim_ready": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-motion-perturbed/sim-ready",
+  "inputs": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-motion-perturbed/inputs.json",
+  "physics_trace": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-motion-perturbed/physics.jsonl",
+  "timing_trace": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-motion-perturbed/timing.jsonl",
+  "sim_result": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-motion-perturbed/sim.json",
+  "frames": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-motion-perturbed/frames.npz"
+}

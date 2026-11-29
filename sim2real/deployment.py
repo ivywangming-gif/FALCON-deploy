@@ -242,7 +242,7 @@ def run_session(
             started_at=started,
             first_timeout=0.5,
             max_age=0.06,
-            expected_mode=5,
+            expected_mode=config["UNITREE_LEGGED_CONST"]["MODE_MACHINE"],
             max_source_gap=0.06,
         )
         while time.monotonic() - started < seconds:

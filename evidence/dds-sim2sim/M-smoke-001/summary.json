@@ -1,0 +1,9 @@
+{
+  "variant": "M",
+  "seconds": 18.0,
+  "controller": {},
+  "sim_exit": 1,
+  "error": "Traceback (most recent call last):\n  File \"/home/ivy/robotics/FALCON-deploy/scripts/dds_sim2sim.py\", line 241, in run\n    if p.poll() is not None:raise RuntimeError('sim failed startup; sim.log')\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: sim failed startup; sim.log\n",
+  "sim": null,
+  "real_robot_authorized": false
+}

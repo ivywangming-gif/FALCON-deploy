@@ -1,0 +1,607 @@
+{
+  "offline_only": true,
+  "strict_600s_boundary_retained": true,
+  "special_comparison": {
+    "plot": "evidence/dds-sim2sim/special-plots/A-M-special-comparison.png",
+    "runs": {
+      "A original": {
+        "physical_samples_0_to_38": 1718,
+        "last_physical_elapsed_s": 34.34431759500876,
+        "height_m": {
+          "n": 1718,
+          "min": 0.2573710955413365,
+          "mean": 0.7510739012041753,
+          "p50": 0.7422501117078086,
+          "p95": 0.79,
+          "p99": 0.79,
+          "max": 0.79
+        },
+        "fixture": {
+          "initial": "default",
+          "support": "fixed",
+          "release_at": 11.1
+        },
+        "joint_peaks": {
+          "L knee": {
+            "axis": 3,
+            "received_applied_target_rad": {
+              "n": 1718,
+              "min": 0.0,
+              "mean": 0.6094299541294089,
+              "p50": 0.7152099311351776,
+              "p95": 0.9837905079126358,
+              "p99": 0.9839931619167328,
+              "max": 1.0466701984405518
+            },
+            "actual_rad": {
+              "n": 1718,
+              "min": 0.3,
+              "mean": 0.669044892066606,
+              "p50": 0.7809215075069331,
+              "p95": 1.0765691494510958,
+              "p99": 1.0767208400137966,
+              "max": 2.9638589448204833
+            }
+          },
+          "R knee": {
+            "axis": 9,
+            "received_applied_target_rad": {
+              "n": 1718,
+              "min": 0.0,
+              "mean": 0.6054920576018421,
+              "p50": 0.710890144109726,
+              "p95": 0.9755022257566452,
+              "p99": 0.9757367271184921,
+              "max": 0.9757858514785767
+            },
+            "actual_rad": {
+              "n": 1718,
+              "min": 0.3,
+              "mean": 0.6761398892805027,
+              "p50": 0.7909586543928951,
+              "p95": 1.0866071436979532,
+              "p99": 1.0867015609476345,
+              "max": 2.9438415943603484
+            }
+          },
+          "L ankle pitch": {
+            "axis": 4,
+            "received_applied_target_rad": {
+              "n": 1718,
+              "min": -0.672181248664856,
+              "mean": -0.18837092437226285,
+              "p50": -0.17690183967351913,
+              "p95": -0.12508508265018464,
+              "p99": -0.036780948340893224,
+              "max": 0.5235999822616577
+            },
+            "actual_rad": {
+              "n": 1718,
+              "min": -0.9061427369442276,
+              "mean": -0.33953881280031856,
+              "p50": -0.37530013718011,
+              "p95": -0.20000000281941718,
+              "p99": -0.20000000125950815,
+              "max": -0.19295550099938102
+            }
+          },
+          "R ankle pitch": {
+            "axis": 10,
+            "received_applied_target_rad": {
+              "n": 1718,
+              "min": -0.7206254005432129,
+              "mean": -0.2740230606489395,
+              "p50": -0.28447583317756653,
+              "p95": -0.20000000298023224,
+              "p99": -0.20000000298023224,
+              "max": 0.5235999822616577
+            },
+            "actual_rad": {
+              "n": 1718,
+              "min": -0.90247863567433,
+              "mean": -0.3449932851253752,
+              "p50": -0.3845457793736009,
+              "p95": -0.20000000282488234,
+              "p99": -0.20000000131752232,
+              "max": -0.2
+            }
+          },
+          "L shoulder pitch": {
+            "axis": 15,
+            "received_applied_target_rad": {
+              "n": 1718,
+              "min": -1.7194606198936424e-12,
+              "mean": 0.24340792334225367,
+              "p50": 0.3681359887123108,
+              "p95": 0.3746624290943146,
+              "p99": 0.3748140040040016,
+              "max": 0.38022875785827637
+            },
+            "actual_rad": {
+              "n": 1718,
+              "min": -1.352811695836722e-12,
+              "mean": 0.2486661526654591,
+              "p50": 0.3705713765157568,
+              "p95": 0.37707128187655536,
+              "p99": 0.37794585608845704,
+              "max": 0.39669043829644984
+            }
+          },
+          "L elbow": {
+            "axis": 18,
+            "received_applied_target_rad": {
+              "n": 1718,
+              "min": -0.45357224345207214,
+              "mean": -0.18274162931753216,
+              "p50": -0.27563057839870453,
+              "p95": 1.1309676534792197e-14,
+              "p99": 8.061371681950918e-13,
+              "max": 5.79823472221519e-12
+            },
+            "actual_rad": {
+              "n": 1718,
+              "min": -0.4667437182483315,
+              "mean": -0.16462086799909792,
+              "p50": -0.24463437252977704,
+              "p95": 1.7179713213300246e-14,
+              "p99": 7.974802007997734e-13,
+              "max": 5.837855101169961e-12
+            }
+          },
+          "R shoulder pitch": {
+            "axis": 22,
+            "received_applied_target_rad": {
+              "n": 1718,
+              "min": -1.7299972218665083e-12,
+              "mean": 0.24597673694905536,
+              "p50": 0.36970722675323486,
+              "p95": 0.3799165442585945,
+              "p99": 0.38224873632192613,
+              "max": 0.38738709688186646
+            },
+            "actual_rad": {
+              "n": 1718,
+              "min": -1.3643028187442194e-12,
+              "mean": 0.2511470435685409,
+              "p50": 0.37285638374761665,
+              "p95": 0.381938635873924,
+              "p99": 0.38271668198176273,
+              "max": 0.3849023386414121
+            }
+          },
+          "R elbow": {
+            "axis": 25,
+            "received_applied_target_rad": {
+              "n": 1718,
+              "min": -0.42909184098243713,
+              "mean": -0.1934879880844932,
+              "p50": -0.29213735461235046,
+              "p95": 1.13214885362966e-14,
+              "p99": 8.062022403831812e-13,
+              "max": 5.7989221063925456e-12
+            },
+            "actual_rad": {
+              "n": 1718,
+              "min": -0.3562129464542495,
+              "mean": -0.17552556712447873,
+              "p50": -0.26128103731127705,
+              "p95": 1.718976784341242e-14,
+              "p99": 7.975417133523166e-13,
+              "max": 5.8385922520462705e-12
+            }
+          },
+          "L wrist pitch": {
+            "axis": 20,
+            "received_applied_target_rad": {
+              "n": 1718,
+              "min": -1.223205804824829,
+              "mean": -0.0640051951610021,
+              "p50": -0.09115106239914894,
+              "p95": 2.0610762602409113e-15,
+              "p99": 1.0145139703364692e-12,
+              "max": 0.1746797263622284
+            },
+            "actual_rad": {
+              "n": 1718,
+              "min": -0.4600890381058403,
+              "mean": 0.0019901424048454743,
+              "p50": 0.004079017495823096,
+              "p95": 0.007170636919182476,
+              "p99": 0.00995918138318571,
+              "max": 0.10437412441626016
+            }
+          },
+          "R wrist pitch": {
+            "axis": 27,
+            "received_applied_target_rad": {
+              "n": 1718,
+              "min": -0.38276100158691406,
+              "mean": -0.06114991393471719,
+              "p50": -0.08755724504590034,
+              "p95": 2.033723427615878e-15,
+              "p99": 8.75998461594652e-13,
+              "max": 0.16822916269302368
+            },
+            "actual_rad": {
+              "n": 1718,
+              "min": -0.17593489581188268,
+              "mean": 0.005139989893018344,
+              "p50": 0.007673864445214151,
+              "p95": 0.009825727282225223,
+              "p99": 0.010862357784594063,
+              "max": 0.04120343702287916
+            }
+          }
+        }
+      },
+      "M candidate": {
+        "physical_samples_0_to_38": 1900,
+        "last_physical_elapsed_s": 37.9841498862952,
+        "height_m": {
+          "n": 1900,
+          "min": 0.6995604790464549,
+          "mean": 0.7514663424177683,
+          "p50": 0.7417916780167733,
+          "p95": 0.79,
+          "p99": 0.79,
+          "max": 0.79
+        },
+        "fixture": {
+          "initial": "default",
+          "support": "fixed",
+          "release_at": 11.1
+        },
+        "joint_peaks": {
+          "L knee": {
+            "axis": 3,
+            "received_applied_target_rad": {
+              "n": 1900,
+              "min": 0.30000001192092896,
+              "mean": 0.6185370432232555,
+              "p50": 0.7165416479110718,
+              "p95": 0.9664166331291199,
+              "p99": 0.9717077344655991,
+              "max": 0.9726189970970154
+            },
+            "actual_rad": {
+              "n": 1900,
+              "min": 0.3000000001383111,
+              "mean": 0.6734684496716653,
+              "p50": 0.7843052275477023,
+              "p95": 1.0761664702169444,
+              "p99": 1.0772882976819436,
+              "max": 1.07734900428499
+            }
+          },
+          "R knee": {
+            "axis": 9,
+            "received_applied_target_rad": {
+              "n": 1900,
+              "min": 0.30000001192092896,
+              "mean": 0.6260793279032958,
+              "p50": 0.7150425314903259,
+              "p95": 0.9894200414419174,
+              "p99": 0.9958216166496277,
+              "max": 0.9967858195304871
+            },
+            "actual_rad": {
+              "n": 1900,
+              "min": 0.30000000013831146,
+              "mean": 0.6798480357399646,
+              "p50": 0.7941374990450991,
+              "p95": 1.0859669364462978,
+              "p99": 1.0869878984026757,
+              "max": 1.0870682516057633
+            }
+          },
+          "L ankle pitch": {
+            "axis": 4,
+            "received_applied_target_rad": {
+              "n": 1900,
+              "min": -0.4610963761806488,
+              "mean": -0.19698337746048836,
+              "p50": -0.18174804747104645,
+              "p95": -0.1600308172404766,
+              "p99": -0.13627850040793418,
+              "max": 0.5033391714096069
+            },
+            "actual_rad": {
+              "n": 1900,
+              "min": -0.5449972654428825,
+              "mean": -0.34887558009783604,
+              "p50": -0.3784781511999171,
+              "p95": -0.20000000285975383,
+              "p99": -0.20000000132161533,
+              "max": -0.19970883934404826
+            }
+          },
+          "R ankle pitch": {
+            "axis": 10,
+            "received_applied_target_rad": {
+              "n": 1900,
+              "min": -0.5241609811782837,
+              "mean": -0.2658464917228067,
+              "p50": -0.27917657792568207,
+              "p95": -0.20000000298023224,
+              "p99": -0.18128795221447955,
+              "max": 0.5235999822616577
+            },
+            "actual_rad": {
+              "n": 1900,
+              "min": -0.5179513581843999,
+              "mean": -0.34033209100646433,
+              "p50": -0.3845803940930762,
+              "p95": -0.20000000286780395,
+              "p99": -0.20000000143165128,
+              "max": -0.2000000000164393
+            }
+          },
+          "L shoulder pitch": {
+            "axis": 15,
+            "received_applied_target_rad": {
+              "n": 1900,
+              "min": -1.7194605114734252e-12,
+              "mean": 0.25841180687759835,
+              "p50": 0.3725590258836746,
+              "p95": 0.3765224665403366,
+              "p99": 0.37886607855558396,
+              "max": 0.38910311460494995
+            },
+            "actual_rad": {
+              "n": 1900,
+              "min": -1.4015226409311785e-12,
+              "mean": 0.2603453130880652,
+              "p50": 0.3749330613219438,
+              "p95": 0.37933306002017525,
+              "p99": 0.38040805283321116,
+              "max": 0.3922748011834992
+            }
+          },
+          "L elbow": {
+            "axis": 18,
+            "received_applied_target_rad": {
+              "n": 1900,
+              "min": -0.3721712827682495,
+              "mean": -0.19318718218877143,
+              "p50": -0.27714163064956665,
+              "p95": 1.0411212202684344e-12,
+              "p99": 1.2363651844937013e-12,
+              "max": 1.285176175550018e-12
+            },
+            "actual_rad": {
+              "n": 1900,
+              "min": -0.38399026628182337,
+              "mean": -0.17131230720487403,
+              "p50": -0.24629147911279115,
+              "p95": 9.751476294528528e-13,
+              "p99": 1.1075467108994528e-12,
+              "max": 0.006369391163583376
+            }
+          },
+          "R shoulder pitch": {
+            "axis": 22,
+            "received_applied_target_rad": {
+              "n": 1900,
+              "min": -1.729996679765422e-12,
+              "mean": 0.2594165864176483,
+              "p50": 0.36785365641117096,
+              "p95": 0.3780302137136459,
+              "p99": 0.37976679861545565,
+              "max": 0.3862825930118561
+            },
+            "actual_rad": {
+              "n": 1900,
+              "min": -1.4082252087604015e-12,
+              "mean": 0.2611323537745659,
+              "p50": 0.37038425633023025,
+              "p95": 0.3805106250547822,
+              "p99": 0.3810488074362896,
+              "max": 0.3839327761375915
+            }
+          },
+          "R elbow": {
+            "axis": 25,
+            "received_applied_target_rad": {
+              "n": 1900,
+              "min": -0.33879175782203674,
+              "mean": -0.2046296356997817,
+              "p50": -0.29395852982997894,
+              "p95": 1.0410521511690361e-12,
+              "p99": 1.2362832177252592e-12,
+              "max": 1.2850909572592606e-12
+            },
+            "actual_rad": {
+              "n": 1900,
+              "min": -0.3237293664114311,
+              "mean": -0.18274140609597828,
+              "p50": -0.2633334600514776,
+              "p95": 9.780177340436125e-13,
+              "p99": 1.1075398001553771e-12,
+              "max": 0.009350641296767728
+            }
+          },
+          "L wrist pitch": {
+            "axis": 20,
+            "received_applied_target_rad": {
+              "n": 1900,
+              "min": -0.5049872994422913,
+              "mean": -0.06817236727333999,
+              "p50": -0.09276341646909714,
+              "p95": 9.018242695581906e-13,
+              "p99": 1.070945562049383e-12,
+              "max": 1.1132258309620724e-12
+            },
+            "actual_rad": {
+              "n": 1900,
+              "min": -0.2943382484798404,
+              "mean": 0.0019607036311586673,
+              "p50": 0.004077573853043665,
+              "p95": 0.007084855402153155,
+              "p99": 0.008085148699964207,
+              "max": 0.013115333408684185
+            }
+          },
+          "R wrist pitch": {
+            "axis": 27,
+            "received_applied_target_rad": {
+              "n": 1900,
+              "min": -0.2764589786529541,
+              "mean": -0.06456534189592436,
+              "p50": -0.08825521916151047,
+              "p95": 9.063824343846782e-13,
+              "p99": 1.075523392134875e-12,
+              "max": 0.011350258253514767
+            },
+            "actual_rad": {
+              "n": 1900,
+              "min": -0.08741438848809743,
+              "mean": 0.00578011137629202,
+              "p50": 0.007813103374232813,
+              "p95": 0.01060712053873086,
+              "p99": 0.014067847911677124,
+              "max": 0.030421936948202076
+            }
+          }
+        }
+      }
+    },
+    "interpretation": "Knee/arm target and actual extrema with input timing only; no unique causal diagnosis of real-robot squat or arm swing."
+  },
+  "M600": {
+    "path": "evidence/dds-sim2sim/M-dds-600-001",
+    "requested_seconds": 600.0,
+    "normal_partition_rule": "0 <= elapsed <=600 seconds exactly",
+    "closure_partition_rule": "elapsed >600 seconds; simulator bridge can retain the last received PD command after the controller stops",
+    "normal_0_to_600": {
+      "sampled_physics_rows": 30000,
+      "elapsed_span_s": [
+        0.0020114630460739136,
+        599.9820025716908
+      ],
+      "recorded_applied_command_age_ms": {
+        "n": 29999,
+        "min": 0.19550370052456856,
+        "mean": 18.45150260557617,
+        "p50": 19.61048087105155,
+        "p95": 20.095243444666266,
+        "p99": 20.374579979106784,
+        "max": 21.57393703237176
+      },
+      "sampled_pd_clip_rows": 0,
+      "sampled_pd_clip_fraction": 0.0,
+      "physics_sampled_target_step_rad": {
+        "n": 29999,
+        "min": 0.0,
+        "mean": 0.07452451259676852,
+        "p50": 0.05079770088195801,
+        "p95": 0.2895929336547851,
+        "p99": 0.41051249265670775,
+        "max": 0.6297749280929565
+      },
+      "largest_physics_sampled_target_step": {
+        "sampled_step_rad": 0.6297749280929565,
+        "from_elapsed": 128.00201389193535,
+        "to_elapsed": 128.0221496769227,
+        "callback_count_change_between_samples": 2
+      },
+      "sample_intervals_spanning_multiple_command_callbacks": 4713,
+      "note": "Physics is sampled every four5ms steps. A target difference can aggregate multiple received commands; it is not a per-SDK-send step. Clip counts here cover only sampled rows."
+    },
+    "extra_simulator_closure_tail": {
+      "sampled_physics_rows": 10,
+      "elapsed_span_s": [
+        600.0019952179864,
+        600.1819910197519
+      ],
+      "recorded_applied_command_age_ms": {
+        "n": 10,
+        "min": 19.388558343052864,
+        "mean": 109.38842808827758,
+        "p50": 109.37477671541274,
+        "p95": 190.37225346546617,
+        "p99": 197.57330690976232,
+        "max": 199.37357027083635
+      },
+      "sampled_pd_clip_rows": 0,
+      "sampled_pd_clip_fraction": 0.0,
+      "physics_sampled_target_step_rad": {
+        "n": 9,
+        "min": 0.0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "largest_physics_sampled_target_step": {
+        "sampled_step_rad": 0.0,
+        "from_elapsed": 600.0019952179864,
+        "to_elapsed": 600.0219994657673,
+        "callback_count_change_between_samples": 0
+      },
+      "sample_intervals_spanning_multiple_command_callbacks": 0,
+      "note": "Physics is sampled every four5ms steps. A target difference can aggregate multiple received commands; it is not a per-SDK-send step. Clip counts here cover only sampled rows."
+    },
+    "global_peak_age": {
+      "elapsed": 600.1819910197519,
+      "age_ms": 199.37357027083635,
+      "belongs_to_closure_tail": true,
+      "applied_command_rx_at": 2192058.928822274,
+      "physics_apply_at": 2192059.128195844
+    },
+    "last_recorded_accepted_sdk_send_elapsed_s": 599.9825939247385,
+    "normal_control_cycle_target_step_rad": {
+      "n": 29999,
+      "min": 0.0,
+      "mean": 0.07488302817921631,
+      "p50": 0.05228620767593384,
+      "p95": 0.28187359459698186,
+      "p99": 0.4039886832237244,
+      "max": 0.45404838025569916
+    },
+    "normal_control_largest_target_step": {
+      "step_rad": 0.45404838025569916,
+      "from_elapsed": 143.98028069688007,
+      "to_elapsed": 144.0002056020312,
+      "phase": "ACTIVE"
+    },
+    "control_step_definition": "Consecutive successful control-cycle target records, representing each accepted local send in this chain. Kept separate from downsampled physics target differences; no receiver ACK is inferred.",
+    "full_sim_clip_step_count_including_closure": 0,
+    "full_sim_physics_steps_including_closure": 120040,
+    "trace_availability": {
+      "physics": {
+        "available": true,
+        "path": "evidence/dds-sim2sim/M-dds-600-001/physics.jsonl",
+        "invalid_lines": 0,
+        "kinds": {
+          "physics": 30010
+        },
+        "selected_records": 30010
+      },
+      "control_cycles": {
+        "available": true,
+        "path": "evidence/dds-sim2sim/M-dds-600-001/M-control.jsonl",
+        "invalid_lines": 0,
+        "kinds": {
+          "metadata": 1,
+          "raw_input": 30000,
+          "input": 30000,
+          "cycle": 30000,
+          "shutdown": 1
+        },
+        "selected_records": 30000
+      },
+      "timing": {
+        "available": true,
+        "path": "evidence/dds-sim2sim/M-dds-600-001/timing.jsonl",
+        "invalid_lines": 0,
+        "kinds": {
+          "timing": 30000,
+          "pacer": 30000
+        },
+        "selected_records": 30000
+      }
+    },
+    "interpretation": "A global age near199ms in the extra closure tail is residual bridge-held PD after control stopped. It must not be reported as normal running command latency. Retained PD during closure is a simulator shutdown behavior requiring its own explanation, not a relaxation of the20ms run standard."
+  }
+}

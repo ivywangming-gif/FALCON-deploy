@@ -1,0 +1,44 @@
+/home/ivy/robotics/FALCON-deploy/sim2real/utils/arm_ik/robot_arm_ik_g1_23dof.py:85: UserWarning: You passed package dir(s) via argument geometry_model and provided package_dirs.
+  self.geom_model = pin.buildGeomFromUrdf(
+num collision pairs - initial: 408
+Number of geometry objects: 39
+(8, 1)
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+{
+  "variant": "M",
+  "seconds": 32.0,
+  "experiment_status": "PASS",
+  "controller_status": "COMPLETED",
+  "status": "PASS",
+  "reason": "",
+  "sim": {
+    "status": "PASS",
+    "error": null,
+    "fall": false,
+    "release_seen": true,
+    "started": true,
+    "last_elapsed_s": 32.18448589136824,
+    "physics_duration_s": 32.185,
+    "physics_steps": 6437,
+    "state_publishes": 6877,
+    "command_callbacks": 1600,
+    "torque_clip_steps": 0,
+    "final_height": 0.7409458511096297,
+    "logger_error": null,
+    "command_log_error": null,
+    "state_log_error": null,
+    "source_sha256": "a716cc508863d15afeab2f156197c434723320618c8c76728f09af99cafc664e",
+    "bridge_source": "/home/ivy/robotics/FALCON-original/sim2real/utils/sdk2py_bridge/unitree/unitree_sdk2py_bridge.py",
+    "original_pd_method": true,
+    "original_hg_publish_method": true,
+    "network_initialized": true,
+    "real_robot_authorized": false
+  },
+  "error": null
+}

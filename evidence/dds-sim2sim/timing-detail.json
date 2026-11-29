@@ -1,0 +1,22 @@
+{
+  "qualifying_source": "Formal run_session whole_control_cycle summary remains authoritative; wrapper completion excludes final measurement row enqueue.",
+  "intervals_gt20ms": 15080,
+  "longest_consecutive_intervals_gt20ms": 7,
+  "wrapper_completion_misses": 0,
+  "longest_consecutive_wrapper_completion_misses": 0,
+  "pacer_skipped_periods": 0,
+  "longest_consecutive_pacer_waits_skipping": 0,
+  "actual_start_span_s": 599.9799662511796,
+  "ideal_span_s": 599.98,
+  "span_minus_nominal_ms": -0.03374882044226979,
+  "largest_interval": {
+    "one_based_cycle": 17553,
+    "elapsed_s": 351.04418274993077,
+    "interval_ms": 24.226320907473564,
+    "previous_wrapper_compute_ms": 2.8025759384036064,
+    "previous_complete_to_current_planned_release_ms": 17.12933788076043,
+    "current_start_lateness_ms": 4.294407088309526,
+    "current_wrapper_compute_ms": 7.007224950939417,
+    "next_interval_ms": 15.774269122630358
+  }
+}

@@ -1,0 +1,19 @@
+........                                                                 [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/meshcat/servers/zmqserver.py:18
+  /home/ivy/robotics/FALCON-deploy/.venv/lib/python3.11/site-packages/meshcat/servers/zmqserver.py:18: DeprecationWarning: zmq.eventloop.ioloop is deprecated in pyzmq 17. pyzmq now works with default tornado and asyncio eventloops.
+    import zmq.eventloop.ioloop
+
+sim2real/round2/tests/test_transaction_review.py::test_actual_ik_all_numerical_state_restored_on_reject[send_reject]
+sim2real/round2/tests/test_transaction_review.py::test_actual_ik_all_numerical_state_restored_on_reject[late_candidate]
+sim2real/round2/tests/test_transaction_review.py::test_actual_ik_all_numerical_state_restored_on_reject[invalidated_feedback]
+sim2real/round2/tests/test_transaction_review.py::test_actual_ik_all_numerical_state_restored_on_reject[control_revoked]
+sim2real/round2/tests/test_transaction_review.py::test_actual_ik_all_numerical_state_restored_on_reject[solver_failure_after_mutation]
+sim2real/round2/tests/test_transaction_review.py::test_late_write_is_recorded_but_policy_state_not_committed
+sim2real/round2/tests/test_transaction_review.py::test_successful_full_actual_ik_cycle_commits_policy_raw_action
+sim2real/round2/tests/test_transaction_review.py::test_initialization_failure_keeps_progress_uncommitted
+  /home/ivy/robotics/FALCON-deploy/sim2real/utils/arm_ik/robot_arm_ik_g1_23dof.py:85: UserWarning: You passed package dir(s) via argument geometry_model and provided package_dirs.
+    self.geom_model = pin.buildGeomFromUrdf(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 9 warnings in 14.65s

@@ -1,0 +1,90 @@
+{
+  "variant": "A",
+  "interfaces": [
+    "lo"
+  ],
+  "net_namespace": "net:[4026533643]",
+  "domain": 177,
+  "topic_prefix": "rt/falcon_round2",
+  "source": "/home/ivy/robotics/FALCON-original",
+  "cycles": 998,
+  "writes": 998,
+  "error": null,
+  "source_commit": "a967a6d8494f57777cf8d266a644ac8e45833301",
+  "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+  "resources": {
+    "model_path": "/home/ivy/robotics/FALCON-deploy/sim2real/models/falcon/g1_29dof.onnx",
+    "ROBOT_SCENE": "/home/ivy/robotics/FALCON-deploy/humanoidverse/data/robots/g1/scene_g1_29dof_freebase.xml",
+    "ASSET_FILE": "/home/ivy/robotics/FALCON-deploy/humanoidverse/data/robots/g1/g1_29dof.urdf",
+    "ASSET_ROOT": "/home/ivy/robotics/FALCON-deploy/humanoidverse/data/robots/g1"
+  },
+  "dds_config_sha256": "834de60b7ef7c26df1042006a49fba5c766f54ff5691c1390437a2e9075c2288",
+  "construction_seconds": 2.013160529,
+  "implementation_files": {
+    "sim2real.utils.robot": "/home/ivy/robotics/FALCON-original/sim2real/utils/robot.py",
+    "sim2real.utils.math": "/home/ivy/robotics/FALCON-original/sim2real/utils/math.py",
+    "sim2real.utils.comm.state_processor.base.basic_state_processor": "/home/ivy/robotics/FALCON-original/sim2real/utils/comm/state_processor/base/basic_state_processor.py",
+    "sim2real.utils.comm.state_processor.base": "/home/ivy/robotics/FALCON-original/sim2real/utils/comm/state_processor/base/__init__.py",
+    "sim2real.utils.comm.state_processor.unitree.unitree_state_processor": "/home/ivy/robotics/FALCON-original/sim2real/utils/comm/state_processor/unitree/unitree_state_processor.py",
+    "sim2real.utils.comm.state_processor.unitree": "/home/ivy/robotics/FALCON-original/sim2real/utils/comm/state_processor/unitree/__init__.py",
+    "sim2real.utils.comm.state_processor.booster.booster_state_processor": "/home/ivy/robotics/FALCON-original/sim2real/utils/comm/state_processor/booster/booster_state_processor.py",
+    "sim2real.utils.comm.state_processor.booster": "/home/ivy/robotics/FALCON-original/sim2real/utils/comm/state_processor/booster/__init__.py",
+    "sim2real.utils.comm.state_processor": "/home/ivy/robotics/FALCON-original/sim2real/utils/comm/state_processor/__init__.py",
+    "sim2real.utils.comm.command_sender.base.basic_command_sender": "/home/ivy/robotics/FALCON-original/sim2real/utils/comm/command_sender/base/basic_command_sender.py",
+    "sim2real.utils.comm.command_sender.base": "/home/ivy/robotics/FALCON-original/sim2real/utils/comm/command_sender/base/__init__.py",
+    "sim2real.utils.comm.command_sender.unitree.unitree_command_sender": "/home/ivy/robotics/FALCON-original/sim2real/utils/comm/command_sender/unitree/unitree_command_sender.py",
+    "sim2real.utils.comm.command_sender.unitree": "/home/ivy/robotics/FALCON-original/sim2real/utils/comm/command_sender/unitree/__init__.py",
+    "sim2real.utils.comm.command_sender.booster.booster_command_sender": "/home/ivy/robotics/FALCON-original/sim2real/utils/comm/command_sender/booster/booster_command_sender.py",
+    "sim2real.utils.comm.command_sender.booster": "/home/ivy/robotics/FALCON-original/sim2real/utils/comm/command_sender/booster/__init__.py",
+    "sim2real.utils.comm.command_sender": "/home/ivy/robotics/FALCON-original/sim2real/utils/comm/command_sender/__init__.py",
+    "sim2real.utils.comm": "/home/ivy/robotics/FALCON-original/sim2real/utils/comm/__init__.py",
+    "sim2real.rl_policy.base_policy": "/home/ivy/robotics/FALCON-original/sim2real/rl_policy/base_policy.py",
+    "sim2real.rl_policy.dec_loco.dec_loco": "/home/ivy/robotics/FALCON-original/sim2real/rl_policy/dec_loco/dec_loco.py",
+    "sim2real.utils.arm_ik.weighted_moving_filter": "/home/ivy/robotics/FALCON-original/sim2real/utils/arm_ik/weighted_moving_filter.py",
+    "sim2real.utils.arm_ik.robot_arm_ik": "/home/ivy/robotics/FALCON-original/sim2real/utils/arm_ik/robot_arm_ik.py",
+    "sim2real.utils.arm_ik.robot_arm_ik_g1_23dof": "/home/ivy/robotics/FALCON-original/sim2real/utils/arm_ik/robot_arm_ik_g1_23dof.py",
+    "sim2real.rl_policy.loco_manip.loco_manip": "/home/ivy/robotics/FALCON-original/sim2real/rl_policy/loco_manip/loco_manip.py"
+  },
+  "hg_extra_header_attributes": {
+    "level_flag": 255,
+    "gpio": 0
+  },
+  "adapter_boundaries": [
+    "domain177/lo and private topic mapping",
+    "shared absolute asset/model paths",
+    "CPU ONNX one thread",
+    "headless scripted semantic input",
+    "startup-only valid state wait",
+    "delegating measurement spies"
+  ],
+  "unchanged_original_behaviors": [
+    "full constructor/IK/observation/history/inference/control/send chain",
+    "initial history zeros",
+    "current-state-dependent 500-cycle initialization",
+    "unblended policy takeover",
+    "pause clears PD gains",
+    "no runtime state-age/CRC/command-owner gate",
+    "no shutdown command protocol"
+  ],
+  "startup_state_wait_seconds": 4.3363e-05,
+  "inputs": [
+    {
+      "at": 0.02,
+      "kind": "initialize"
+    },
+    {
+      "at": 11.1,
+      "kind": "policy"
+    }
+  ],
+  "start_ns": 2192435066369435,
+  "stop_reason": "duration",
+  "end_ns": 2192455067331402,
+  "received": {
+    "count": 4058,
+    "rx_ns": 2192455066285636,
+    "tick": 22249,
+    "mode_machine": 5,
+    "mode_pr": 0
+  }
+}

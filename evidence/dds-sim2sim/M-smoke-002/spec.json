@@ -1,0 +1,15 @@
+{
+  "out": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-smoke-002",
+  "seconds": 18.0,
+  "initial": "default",
+  "support": "fixed",
+  "release_at": 11.1,
+  "start": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-smoke-002/control-start",
+  "stop": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-smoke-002/stop",
+  "sim_ready": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-smoke-002/sim-ready",
+  "inputs": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-smoke-002/inputs.json",
+  "physics_trace": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-smoke-002/physics.jsonl",
+  "timing_trace": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-smoke-002/timing.jsonl",
+  "sim_result": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-smoke-002/sim.json",
+  "frames": "/home/ivy/robotics/FALCON-deploy/evidence/dds-sim2sim/M-smoke-002/frames.npz"
+}
