@@ -182,3 +182,88 @@ GitHub 发布准备只补充忽略规则、README 获取／证据范围说明及
 | [tests/test_profiler_storage.py](tests/test_profiler_storage.py) | 新增 |
 | [tests/test_sdk_cycle_deadlines.py](tests/test_sdk_cycle_deadlines.py) | 新增 |
 | [tests/test_sdk_final_gates.py](tests/test_sdk_final_gates.py) | 新增 |
+
+
+## 公开分发的第三方归属补充（仅文档）
+
+本补充不修改冻结源码或模型，不更换已有版权头，也不将第三方内容重新许可为MIT。以下原文件来自固定原仓 `a967a6d8494f57777cf8d266a644ac8e45833301`，内容保持不变。
+
+- `humanoidverse/utils/torch_utils.py` 保留原仓旧NVIDIA声明。对应的25个NVIDIA辅助函数可在官方 [IsaacGymEnvs固定源码](https://github.com/isaac-sim/IsaacGymEnvs/blob/aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3/isaacgymenvs/utils/torch_jit_utils.py) 中核对：23个函数AST相同，另两个为装饰器／浮点类型默认值差异；三个球面采样函数为FALCON扩展。官方该辅助代码采用 [BSD-3-Clause](https://github.com/isaac-sim/IsaacGymEnvs/blob/aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3/LICENSE.txt)，其完整声明保留于下方；这不是对专有IsaacGym SDK的再分发授权。本仓库不上传该SDK二进制或安装包。
+- 两份 `humanoidverse/data/motions/{g1_29dof,t1_29dof}/v1/accad_all.pkl` 为原仓保留的机器人重定向动作数据，未改动。原始动作采集归属 **ACCAD / The Ohio State University, Open Motion Project**；其 [官方来源及许可说明](https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data) 标注 [Creative Commons Attribution 3.0 Unported](https://creativecommons.org/licenses/by/3.0/)。机器人重定向是相对原始动作的处理，非本次上传新增。根MIT不替代数据许可；未在本次上传加入SMPL模型、原始AMASS档案或声称这些另有受限资源已获授权。
+- `humanoidverse/utils/motion_lib/motion_utils/rotation_conversions.py` 保留Facebook版权头，相关PyTorch3D [BSD许可](https://github.com/facebookresearch/pytorch3d/blob/3d749749fd2e234a584009d5cf6d5c5a20c4703b/LICENSE) 完整保留于下方。
+- Unitree、CycloneDDS及其他参考源码仍按 `native/NOTICE`、`requirements/sdk-sources.lock.json`、`third_party/reference_sources/manifest.json` 和随附LICENSE各自归属；T1机器人资源保留其Apache-2.0 LICENSE。原始ONNX及机器人资源保持原仓来源，不将根MIT说明扩张为所有第三方权利的保证。
+
+<details>
+<summary>NVIDIA IsaacGymEnvs helper code — BSD-3-Clause notice</summary>
+
+```text
+BSD 3-Clause License
+
+Copyright (c) 2018-2023, NVIDIA Corporation
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+</details>
+
+<details>
+<summary>PyTorch3D — BSD notice</summary>
+
+```text
+BSD License
+
+For PyTorch3D software
+
+Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+ * Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+ * Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+ * Neither the name Meta nor the names of its contributors may be used to
+   endorse or promote products derived from this software without specific
+   prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+</details>

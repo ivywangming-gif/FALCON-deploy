@@ -45,4 +45,4 @@ export FALCON_LOCAL_PREFIX="$PWD/.local-linux"
 
 仓库包含三份原始 ONNX、机器人资源、源码、版本锁及精简验收证据。大型原始日志／逐周期 trace、构建产物、Python 环境及 VM 保留在本地；报告中的历史原始证据路径不代表全部已上传。SDK 与 Cyclone DDS 源码由安装／构建脚本按 [固定版本清单](requirements/sdk-sources.lock.json) 获取，可用 `./scripts/get_sdk.sh` 单独下载；Git 仓库保留参考源码快照及其许可证。
 
-上游项目：[LeCAR-Lab/FALCON](https://github.com/LeCAR-Lab/FALCON)。原始 MIT 许可证见 [LICENSE](LICENSE)；第三方源码保留其各自许可证。
+上游项目：[LeCAR-Lab/FALCON](https://github.com/LeCAR-Lab/FALCON)。原始 MIT 许可证见 [LICENSE](LICENSE)；第三方源码和动作数据保留各自许可，NVIDIA／PyTorch3D BSD、ACCAD CC-BY-3.0及来源说明见 [公开分发归属补充](CHANGELOG_FINAL.md#公开分发的第三方归属补充仅文档)。
