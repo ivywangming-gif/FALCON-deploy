@@ -1,0 +1,477 @@
+diff --git a/FINAL_DEPLOYMENT_REPORT.md b/FINAL_DEPLOYMENT_REPORT.md
+index 35063f3..f05f53e 100644
+--- a/FINAL_DEPLOYMENT_REPORT.md
++++ b/FINAL_DEPLOYMENT_REPORT.md
+@@ -0,0 +1,95 @@
++# FALCON 遥控器失联专项修复及最终冻结
++
++日期：2026-11-30。保护基准 `7dcb8c6` 与原分支 `verify/final-remote-freeze`，本轮独立分支 `fix/remote-disconnect-stand`。以下为最终有效结论；前轮报告完整保留在文末历史折叠区，旧的“生产零修改／遥控失联即FAULT”描述仅对应前轮版本。
++
++**结论：采用已验证的最小修复。已完成正常Policy接管后的单纯遥控失联，锁存为遥控暂停并复用现有站姿平衡路径；五种隔离物理工况均恢复站立。重连不会自动恢复旧速度或步行模式。其他故障仍锁存FAULT、停发。正常600秒真实C++ SDK＋DDS＋MuJoCo闭环完成，无跌倒或周期跳过。严格采样间隔仍为 NOT_MET。真实硬件准入仍 BLOCKED，未连接或驱动真实机器人。**
++
++## 实际故障和最小修改
++
++旧调用链为 `run_session → transport.poll → Input.remote → Engine.cycle`：遥控本地接收年龄超过60ms，或新报文揭示已发生的60ms间隙，直接抛错 → `fault()`撤销发送权 → 会话finally退出。桥继续执行最后一包正常PD目标，停止获得Policy反馈更新，随后跌倒。
++
++同条件补测 `B-forward` 使用独立worktree的**完整冻结7dcb8c6生产代码**，不是原A或替换初始化公式的代理。与候选 `M-forward` 的初始qpos、default/grounded、11.0s撤fixture、11.1s START及逐项遥控序列完全相同，均经真实C++ SDK/DDS和原MuJoCo PD桥。旧版19.060205s触发 `remote disconnected`，953包接受/接收后停发，19.879947s跌倒。最后成功周期反馈年龄约0.097ms、tick21305，SDK native调用接受、未撤权/未迟到；fault轮原状态及控制权门已通过，raw input仍确认本地控制权。**fault轮没有新SDK Write，timing中的receipt沿用上一成功周期，不能当故障瞬间SDK探针或真实固件排他证明。** 本例没有证据表明状态或SDK故障先迫使退出；主要问题是将单纯遥控静默升级为完全退出闭环。
++
++仅一份生产文件改变：
++
++- `sim2real/minimal/engine.py`：增加遥控暂停锁存和新鲜中立＋START重新授权；仅在 `ACTIVE` 且既有takeover完成时复用普通pause（stand0、三速度0、正常PD、原IK/ONNX闭环）。锁存每周期强制暂停，旧杆值、旧按钮或其他排队输入不能恢复运动；同周期失联优先于授权。未新增控制器、线程、阶段、调度器或SDK回退。
++- `scripts/dds_sim2sim.py`：仅扩充既有隔离实验适配器的原始遥控序列、实际HG停止发布、实际LowCmd订阅关闭及遥测；不改原PD积分或伪造固件watchdog。
++- `sim2real/round2/tests/test_engine_faults.py`、`test_inputs_contract.py`：复用原测试，覆盖失联／重连／同时故障／最终发包门等受影响行为。
++- `evidence/remote-disconnect-validation/tools/`：本轮复现、离线分析和视频工具；唯一文字报告仍是本文件。
++
++保留首帧／陈旧反馈、SDK拒发、控制权与独立签名硬件准入、IK／非法值、碰撞／可达性、发送前复检、期限、日志和故障锁存。状态或发送故障不能被遥控恢复清除。HOLD／INITIALIZING／READY及尚未完成接管时遥控失联仍为硬FAULT；未扩大初始化适用范围。单纯遥控暂停保持ACTIVE以便原Policy继续平衡，不在FAULT状态下强行发包。暂停不是通用急停或硬件watchdog替代品。
++
++## 物理闭环结果与重连
++
++全部实验串行运行于独立user/network namespace、仅lo、隔离Domain177与`rt/falcon_round2/*`；真实C++ SDK控制端、真实DDS消息、原HG状态发布／PD执行桥、原G1 ONNX与MuJoCo积分。11.0s撤fixture后无支撑。控制实验全部结束后才分析／渲染，未向真实网络释放控制权。
++
++五条独立40s实验各2000个成功周期／2000个实际DDS接收、零失败／跳过／跌倒。19s停止遥控发布，约19.0602s锁存暂停；下表为21–24s已恢复站姿窗口，各150个物理样本，stand0、三速度目标全0、fixture全0。
++
++| 失联前工况与目标 [vx,vy,yaw] | base最低 m | 实际速度RMS [m/s,m/s,rad/s] | 窗内净xy位移 m |
++| --- | ---: | --- | ---: |
++| 静态 [0,0,0] | 0.743197 | [0.000015,0.000296,0.002930] | 0.000878 |
++| 前进 [0.3,0,0] | 0.742031 | [0.000414,0.000160,0.004133] | 0.000665 |
++| 横移 [0,0.3,0] | 0.742065 | [0.001391,0.000276,0.007896] | 0.003421 |
++| 转向 [0,0,0.4] | 0.741919 | [0.000725,0.000196,0.009429] | 0.001858 |
++| 三维组合 [0.35,−0.25,−0.3] | 0.742298 | [0.000984,0.000562,0.002417] | 0.002102 |
++
++这支持指定工况稳定恢复站立，**不代表瞬间静止**：19–21s真实制动过程存在振荡和降高，运动工况base最低0.718576–0.735280m、两秒净xy位移最大约0.0707m、yaw变化最大约0.12284rad。没有据此发明实机允许停止距离或响应阈值。实际速度按水平机身heading转换，分析yaw对sim_time差分；50Hz记录不包含所有200Hz积分极值。
++
++五条均实际执行同一重连序列：24s恢复旧偏杆仍stand0／锁存；26s中立仅取得待授权资格；27s非中立START被拒绝；重新中立后29.020s左右的**新、中立START边沿**才解除遥控锁存，当周期仍stand0／三速度0。31s新的R2才允许步行，32s新的杆值才运动，37s再切站姿并观察至40s。长按START、旧START、未知组合及重复报文均不能直接恢复旧运动。再次出现接收间隙会清除之前的中立资格。
++
++按键操作补测27s／1350包／无跌倒：18–20s按住A且杆回中仍保持此前vx0.3，这是原有“按键非0不更新速度”语义；20s松键回中后三速度0但stand仍1，23s B+Y才stand0。已有合同与物理结果一致，本轮不改此行为。操作上先松键再回中；回中零速walk仍不等于站姿。
++
++[短测完整摘要](evidence/remote-disconnect-validation/series-summary.json)、[物理量化与所有窗口](evidence/remote-disconnect-validation/analysis/summary.json)、[前进失联响应曲线](evidence/remote-disconnect-validation/analysis/M-forward/response.png)。
++
++## 其他故障保护及正常回归
++
++| 注入 | 原保护触发时刻 s | 接受／实际DDS接收 | 物理结果 |
++| --- | ---: | ---: | --- |
++| 19s遥控＋状态停止发布 | 19.060148，stale state | 953／953 | 19.791184s跌倒 |
++| 19s遥控＋实际SDK订阅端关闭 | 19.002764，SDK send rejected | 950／950 | 19.820812s跌倒 |
++| 遥控暂停后21s状态中断 | 21.060105，stale state | 1053／1053 | 23.959091s跌倒 |
++| 遥控暂停后21s实际SDK订阅端关闭 | 21.022360，SDK send rejected | 1051／1051 | 23.889063s跌倒 |
++
++四条继续硬FAULT／撤权／退出，无后台续发；这是保护未退化的证据，**不是物理安全停止通过**。失联暂停无法在反馈、SDK或控制权已经失效时保证站立。控制权丢失、IK／NaN、最终门变化及FAULT不可恢复等由受影响和原有回归继续覆盖；本轮没有实际机器人控制权抢占证据。
++
++受影响回归200项与完整冻结回归424项均零失败、零错误、零跳过；完整回归启用原生SDK测试，复用 `scripts/test.sh --split-files`，包含HG／CRC／29轴／生产入口和原异常门。
++
++正常600s复用原 `--scenario motion` **semantic输入**，不冒称全程遥控失联测试；仍走正式 `run_session(sdk-test,cpp_sdk)`＋真实DDS＋原PD MuJoCo闭环，185条输入，30000次成功周期／SDK接受／实际DDS接收，0失败／跳过，无跌倒，物理积分600.2s。包含正常初始化、接管、运动、pause、高度／上身既有专项；未发现这些已测试正常行为的回归，不能推论所有输入或实机无回归。无支撑ACTIVE记录base 0.699848–0.781359m（含0.70/0.75m高度指令），|roll/pitch|max 0.055441/0.045640rad。
++
++**STRICT TIMING = NOT_MET，原标准不变。** 本轮600s实际间隔15318／29999个>20ms，最大21.851477ms；正式完整周期计算最大6.300704ms，0次计算>20ms，0整周期跳过。两种口径不混用。旧600s、27.4173ms／碰撞20.9338ms等失败证据全部保留；不改50Hz、Pacer、调度器或放宽标准，未继续追求零调度抖动。此前关于名义50Hz与严格零抖动缺乏官方依据的调查结论不变，本轮未重新制定实时标准。
++
++[完整回归](evidence/remote-disconnect-validation/final-regression/summary.json)、[正常600s原结果](evidence/remote-disconnect-validation/M-normal-600/summary.json)、[600s独立物理分析](evidence/remote-disconnect-validation/analysis600/metrics.json)、[冻结及保护文件核验](evidence/remote-disconnect-validation/final-integrity.json)。
++
++## 模型、视频与冻结边界
++
++相对7dcb8c6，ONNX／权重、Observation／History／Scale0.25、正常PD、IK／Residual、关节映射、C++ SDK通信核心、50Hz／Pacer／调度、初始化和正常接管代码均未改变。G1 FALCON SHA256仍为 `8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0`；另外两份模型哈希也与基准逐字节相同，见完整性JSON。生产engine冻结SHA256 `d6b5eb4bc5fd3500629a1e8fc46de33adbdef4eeae109a5ec45c26e5e24b3b08`，所有专项和最终回归使用该版本。
++
++实际视频绝对路径：
++
++`/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/videos/FALCON_REMOTE_DISCONNECT_COMPARISON.mp4`
++
++[打开并排视频](evidence/remote-disconnect-validation/videos/FALCON_REMOTE_DISCONNECT_COMPARISON.mp4)。1920×1080、30fps、40.233333s、1207帧、原速1×。左侧为冻结7dcb8c6旧处理，右侧为候选，同条件输入；完整显示遥控TX/RX、目标／实际三速度、控制状态、base高度及故障／失联／授权事件。仅saved-qpos＋`mj_forward`离线渲染，无新积分或姿态插值。旧处理200Hz跌倒检测19.879947s，最后50Hz保存姿态19.864949s；之后明确显示LAST FRAME FROZEN与末次控制遥测时间，未伪造后续物理或重连。候选真实显示至40.184s附近的最后物理记录。视频yaw对wall elapsed差分，与数值分析sim_time口径有区别。
++
++已全片解码并核对规格，抽查失联前后、跌倒、旧指令恢复、中立、重新授权及新运动画面，HUD和全身可见。[视频输入与哈希](evidence/remote-disconnect-validation/videos/manifest.json)、[视频核验](evidence/remote-disconnect-validation/video-qa.json)、[原始证据清单](evidence/remote-disconnect-validation/raw-artifacts.json)。JSONL／NPZ完整保留本机，Git记录摘要／spec／分析／哈希／复现工具和视频，未删除旧失败。
++
++本候选按用户实际“起重架部分承重、双脚接地后启动Policy”的使用边界冻结。长时间READY自由承重、高位悬空撤力及自由下落恢复仍为历史未修复／未通过边界，本轮不研究，也不宣称修复。
++
++**剩余目标硬件事项不变**：遥控实际topic／40字节HG来源与固件持续播旧值行为、真机断联watchdog与最后PD处理、独立急停／机械防跌、实际SDK通信失效和控制权排他、实际承重接管／暂停／退出、真实手部负载及健康状态。当前只能检测本地遥控消息静默／间隙，不能识别固件持续广播的新时间戳旧内容。仿真通过不等于真实固件失联保护验证，不授予实机运动许可。完成本次有限修复后冻结，不继续扩展功能。
++
++复现五方向短测（须新output，方向可换static/lateral/yaw/combo；所有命令只在隔离namespace执行）：
++
++```bash
++unshare -Urn bash -lc '
++  ip link set lo up
++  source scripts/common.sh
++  "$FALCON_PYTHON" scripts/dds_sim2sim.py --variant M --seconds 40 \
++    --remote-scenario disconnect-forward --grounded --release-at 11.0 \
++    --output evidence/remote-disconnect-validation/M-repeat
++'
++```
++
++混合故障加 `--state-stop-at 19/21` 或 `--command-disconnect-at 19/21` 与 `--observe-after-s 4`；实际失败原样保留。600s用 `--seconds 600 --scenario motion`，不指定remote-scenario；完整回归设置 `FALCON_NATIVE_TESTS=1` 后调用既有 `scripts/test.sh --split-files --output-dir NEWDIR -- -q`。完整精确命令见tools/run_series.py、run_final.py，旧版补测由run_baseline.py向未修改的冻结实验适配器提供相同原始消息序列。离线工具与输入SHA随证据保留。
++
++<details>
++<summary>前轮完整报告与历史证据（7dcb8c6冻结时，以下结论仅适用于当时版本）</summary>
++
+@@ -200,0 +296,2 @@ unshare -Urn bash -lc '
++
++</details>
+diff --git a/scripts/dds_sim2sim.py b/scripts/dds_sim2sim.py
+index a90441a..11c9cb3 100644
+--- a/scripts/dds_sim2sim.py
++++ b/scripts/dds_sim2sim.py
+@@ -118,0 +119,21 @@ def remote_scenario(name):
++    if name.startswith('disconnect-'):
++        direction=name.removeprefix('disconnect-')
++        axes={'static':{},'forward':dict(ly=.3),'lateral':dict(lx=-.3),
++              'yaw':dict(rx=-.4),'combo':dict(ly=.35,lx=.25,rx=.3)}[direction]
++        motion=[] if direction=='static' else [row(14,'walk toggle R2',16),row(14.2,'neutral'),row(15,direction+' before loss',**axes)]
++        return rows+motion+[
++            row(19,'remote publication interrupted; no new input',enabled=False),
++            row(24,'restore old nonneutral request; must stay stopped',**(axes or dict(ly=.3))),
++            row(26,'neutral after restore; no authorization yet'),
++            row(27,'nonneutral START; must stay stopped',4,ly=.3),
++            row(27.2,'neutral again; still no authorization'),
++            row(29,'neutral START; explicit remote reauthorization',4),
++            row(29.2,'neutral after authorization; stance retained'),
++            row(31,'new R2 walk request',16),row(31.2,'neutral walking mode'),
++            row(32,'new forward command after authorization',ly=.3),row(36,'new sticks centered'),
++            row(37,'return to stance R2',16),row(37.2,'final stable stance')]
++    if name=='button-return':
++        return rows+[row(14,'walk toggle R2',16),row(14.2,'neutral'),row(15,'forward',ly=.3),
++            row(18,'unknown A button held; stick centered',256),
++            row(20,'button released with centered stick'),
++            row(23,'ordinary pause B+Y',2560),row(23.2,'final stable stance')]
+@@ -180 +201 @@ def sim_worker(spec):
+-    original_write=bridge.low_state_puber.Write;pending_states=deque()
++    original_write=bridge.low_state_puber.Write;pending_states=deque();state_counts={'written':0,'suppressed':0}
+@@ -182 +203,6 @@ def sim_worker(spec):
+-        now=time.monotonic();delay=spec['state_delay_ms']/1000 if experiment_start[0] is not None and now-experiment_start[0]>=spec['delay_at'] else 0
++        now=time.monotonic()
++        if spec.get('state_stop_at') is not None and experiment_start[0] is not None and now-experiment_start[0]>=spec['state_stop_at']:
++            state_counts['suppressed']+=1
++            if not state_log.record(dict(kind='state_suppressed',tick=int(msg.tick),generated_at=now,elapsed=now-experiment_start[0])):raise RuntimeError('state logger failed')
++            return True
++        delay=spec['state_delay_ms']/1000 if experiment_start[0] is not None and now-experiment_start[0]>=spec['delay_at'] else 0
+@@ -184,0 +211 @@ def sim_worker(spec):
++        state_counts['written']+=1
+@@ -215 +242 @@ def sim_worker(spec):
+-    observe_until=None;control_stopped_at=None
++    observe_until=None;control_stopped_at=None;command_subscriber_closed_at=None
+@@ -234,0 +262,3 @@ def sim_worker(spec):
++            if spec.get('command_disconnect_at') is not None and elapsed>=spec['command_disconnect_at'] and command_subscriber_closed_at is None:
++                bridge.low_cmd_suber.Close();command_subscriber_closed_at=time.monotonic()
++                if not command_log.record(dict(kind='command_subscriber_closed',time=command_subscriber_closed_at,elapsed=elapsed,count=bridge.count)):raise RuntimeError('command logger failed')
+@@ -236,0 +267 @@ def sim_worker(spec):
++                state_counts['written']+=1
+@@ -299,0 +331 @@ def sim_worker(spec):
++            state_actual_write_calls=state_counts['written'],state_suppressed_calls=state_counts['suppressed'],
+@@ -301,0 +334 @@ def sim_worker(spec):
++            command_subscriber_closed_at=command_subscriber_closed_at,
+@@ -340 +373,6 @@ def control_worker(spec,*,progress):
+-                input_armed=engine.input.armed,lin_vel_command=engine.core.lin_vel_command.tolist(),
++                input_armed=engine.input.armed,
++                remote_latched=getattr(engine.input,'lost',None),remote_recovery_pending=getattr(engine.input,'recovery_pending',None),
++                remote_age_s=None if engine.input.last_received is None else done-engine.input.last_received,
++                control_confirmed=engine.robot.control_confirmed,transport_revoked=engine.robot.revoked,
++                transport_reason=engine.robot.reason,reason=engine.reason,
++                lin_vel_command=engine.core.lin_vel_command.tolist(),
+@@ -370 +408 @@ def run(args):
+-        start=str(out/'control-start'),stop=str(out/'stop'),command_delay_ms=args.command_delay_ms,state_delay_ms=args.state_delay_ms,delay_at=args.delay_at,command_trace=str(out/'commands-rx.jsonl'),state_trace=str(out/'states-tx.jsonl'),sim_ready=str(out/'sim-ready'),inputs=str(out/'inputs.json'),
++        start=str(out/'control-start'),stop=str(out/'stop'),command_delay_ms=args.command_delay_ms,state_delay_ms=args.state_delay_ms,state_stop_at=args.state_stop_at,command_disconnect_at=args.command_disconnect_at,delay_at=args.delay_at,command_trace=str(out/'commands-rx.jsonl'),state_trace=str(out/'states-tx.jsonl'),sim_ready=str(out/'sim-ready'),inputs=str(out/'inputs.json'),
+@@ -413 +451,3 @@ def main():
+-    p.add_argument('--remote-scenario',choices=['basic','entry','nonneutral','held','dropout','pause','exit'])
++    p.add_argument('--state-stop-at',type=float,help='Stop actual HG publication at elapsed seconds; physics/remote continue. Isolated fault injection only.')
++    p.add_argument('--command-disconnect-at',type=float,help='Close actual LowCmd subscriber at elapsed seconds; native send must detect no DDS match. Isolated fault injection only.')
++    p.add_argument('--remote-scenario',choices=['basic','entry','nonneutral','held','dropout','pause','exit','disconnect-static','disconnect-forward','disconnect-lateral','disconnect-yaw','disconnect-combo','button-return'])
+@@ -417,0 +458,2 @@ def main():
++    if a.state_stop_at is not None and not 0<a.state_stop_at<a.seconds:p.error('state-stop-at must lie inside the experiment')
++    if a.command_disconnect_at is not None and not 0<a.command_disconnect_at<a.seconds:p.error('command-disconnect-at must lie inside the experiment')
+diff --git a/sim2real/minimal/engine.py b/sim2real/minimal/engine.py
+index 25b691e..1766bb2 100644
+--- a/sim2real/minimal/engine.py
++++ b/sim2real/minimal/engine.py
+@@ -275,0 +276,15 @@ class Input:
++        self.lost = False
++        self.recovery_pending = False
++        self.rearm_at = None
++
++    def lose_remote(self):
++        if not self.lost:
++            self.policy.events.append("input_lost")
++        self.lost = True
++        self.armed = False
++        self.recovery_pending = False
++        self.rearm_at = None
++        self.previous = 0
++        self.policy.stand_command[:] = 0
++        self.policy.lin_vel_command[:] = 0
++        self.policy.ang_vel_command[:] = 0
+@@ -296,5 +311 @@ class Input:
+-                self.armed = False
+-                self.previous = 0
+-                self.policy.events.append("input_lost")
+-                self.policy.lin_vel_command[:] = 0
+-                self.policy.ang_vel_command[:] = 0
++                self.lose_remote()
+@@ -313,0 +325,16 @@ class Input:
++        self.rearm_at = None
++        if self.lost:
++            neutral = bool(np.max(abs(a)) <= 0.1)
++            if keys == 0 and neutral:
++                self.recovery_pending = True
++            elif (
++                keys == 4 and self.previous == 0 and neutral
++                and self.recovery_pending
++            ):
++                self.policy.events.append("remote_rearm")
++                self.rearm_at = received_at
++                self.recovery_pending = False
++            else:
++                self.recovery_pending = False
++            self.previous = keys
++            return
+@@ -604 +631,2 @@ class Engine:
+-                raise TimeoutError("remote disconnected")
++                if not self.input.lost:
++                    self.input.lose_remote()
+@@ -623,4 +651,24 @@ class Engine:
+-            if "input_lost" in events:
+-                raise TimeoutError(
+-                    "remote gap observed; reconnect cannot restore authority"
+-                )
++            if self.input.lost:
++                if self.phase != "ACTIVE" or self.takeover_pending:
++                    raise TimeoutError("remote disconnected outside established policy control")
++                # Remote silence alone requests the existing pause path. Every
++                # state/IK/ownership/deadline/SDK gate below still applies.
++                self.core.stand_command[:] = 0
++                self.core.lin_vel_command[:] = 0
++                self.core.ang_vel_command[:] = 0
++                if "input_lost" in events:
++                    self.record(dict(kind="remote_lost", time=now, sent=self.robot.total_sent))
++                elif (
++                    "remote_rearm" in events
++                    and self.input.rearm_at == self.input.last_received
++                    and self.input.rearm_at is not None
++                    and self.input.last_received is not None
++                    and now - self.input.last_received <= 0.06
++                ):
++                    self.input.lost = False
++                    self.input.armed = True
++                    self.input.recovery_pending = False
++                    self.record(dict(kind="remote_rearmed", time=now, sent=self.robot.total_sent))
++                # No queued keyboard/channel/script event may resume movement
++                # in the loss or reauthorization cycle. Shutdown was handled above.
++                events = ["pause"]
+@@ -889,0 +938 @@ class Engine:
++                remote_latched=self.input.lost,
+diff --git a/sim2real/round2/tests/test_engine_faults.py b/sim2real/round2/tests/test_engine_faults.py
+index 89287c6..d6786da 100644
+--- a/sim2real/round2/tests/test_engine_faults.py
++++ b/sim2real/round2/tests/test_engine_faults.py
+@@ -541,0 +542,199 @@ def test_complete_501_samples_500_period_flow_pause_preserves_pd_and_active_bala
++def established_remote_walk(rig):
++    """Complete unchanged initialization/takeover, then use actual remote input."""
++    ready_and_activate(rig)
++    while rig.engine.takeover_pending:
++        assert tick(rig) is not None, rig.engine.reason
++    remote_tick(rig, 0)
++    remote_tick(rig, 16)
++    remote_tick(rig, 0, [0.2, 0.3, -0.2])
++    assert rig.engine.core.stand_command[0, 0] == 1
++    np.testing.assert_array_equal(rig.engine.core.lin_vel_command, [[0.3, -0.2]])
++
++
++def remote_tick(rig, keys, axes=(0, 0, 0), *, delta=0.02):
++    rig.clock.advance(delta)
++    rig.robot.update()
++    rig.engine.input.remote(keys, axes, rig.clock())
++    return rig.engine.cycle(budget=False)
++
++
++def assert_active_stance(rig, record):
++    assert record is not None and rig.engine.phase == "ACTIVE", rig.engine.reason
++    np.testing.assert_array_equal(rig.engine.core.stand_command, [[0]])
++    np.testing.assert_array_equal(rig.engine.core.lin_vel_command, [[0, 0]])
++    np.testing.assert_array_equal(rig.engine.core.ang_vel_command, [[0]])
++    assert record["kp"] == rig.config["MOTOR_KP"]
++    assert record["kd"] == rig.config["MOTOR_KD"]
++    assert rig.engine.core.command_sender.kp_level == 1
++
++
++def remote_silence(rig):
++    # Small regular Engine cycles keep feedback/scheduling separate from the
++    # missing remote. Only the final call crosses the existing60ms input age.
++    for _ in range(3):
++        assert tick(rig, delta=0.019) is not None
++    return tick(rig, delta=0.019)
++
++
++@pytest.mark.parametrize("standing", [False, True])
++def test_established_remote_loss_reuses_active_pause_and_normal_pd(factory, standing):
++    rig = factory()
++    established_remote_walk(rig)
++    if standing:
++        remote_tick(rig, 16)
++        remote_tick(rig, 0)
++    commits, sent = rig.engine.history_commits, rig.robot.total_sent
++    assert_active_stance(rig, remote_silence(rig))
++    assert rig.engine.input.lost and not rig.engine.input.armed
++    assert rig.robot.total_sent == sent + 4
++    assert rig.engine.history_commits == commits + 4
++    for _ in range(8):
++        assert_active_stance(rig, tick(rig))
++    assert rig.robot.total_sent == sent + 12
++    assert sum(r["kind"] == "remote_lost" for r in rig.engine.ring) == 1
++
++
++@pytest.mark.parametrize("keys", [0, 4])
++def test_fresh_packet_before_cycle_cannot_hide_established_remote_gap(factory, keys):
++    rig = factory()
++    established_remote_walk(rig)
++    for _ in range(3):
++        tick(rig, delta=0.019)
++    assert_active_stance(rig, remote_tick(rig, keys, delta=0.019))
++    assert rig.engine.input.lost
++    assert sum(r["kind"] == "remote_lost" for r in rig.engine.ring) == 1
++    assert not any(r["kind"] == "remote_rearmed" for r in rig.engine.ring)
++
++
++def test_gap_and_rearm_queued_in_same_cycle_preserve_loss_priority(factory):
++    rig = factory()
++    established_remote_walk(rig)
++    for _ in range(3):
++        tick(rig, delta=0.019)
++    rig.clock.advance(0.019)
++    rig.engine.input.remote(0, [0, 0, 0], rig.clock())
++    rig.clock.advance(0.001)
++    rig.engine.input.remote(4, [0, 0, 0], rig.clock())
++    rig.robot.update()
++    assert_active_stance(rig, rig.engine.cycle(budget=False))
++    assert rig.engine.input.lost
++    assert not any(r["kind"] == "remote_rearmed" for r in rig.engine.ring)
++
++
++def test_remote_loss_during_unfinished_takeover_remains_hard_fault(factory):
++    rig = factory()
++    while rig.engine.phase == "INITIALIZING":
++        tick(rig)
++    rig.engine.input.remote(0, [0, 0, 0], rig.clock())
++    tick(rig, key="]")
++    assert rig.engine.phase == "ACTIVE" and rig.engine.takeover_pending
++    for _ in range(2):
++        assert tick(rig, delta=0.019) is not None
++    previous, sent = numerical_state(rig.engine), rig.robot.total_sent
++    assert tick(rig, delta=0.019) is None
++    assert_fault_latched(rig, sent, previous, reason="remote")
++
++
++def test_reconnect_needs_fresh_neutral_and_start_then_new_walk_command(factory):
++    rig = factory()
++    established_remote_walk(rig)
++    assert_active_stance(rig, remote_silence(rig))
++    for keys, axes in [(0, [0.2, 0.3, -0.2]), (4, [0.2, 0.3, -0.2]),
++                       (4, [0, 0, 0]), (16, [0, 0, 0]), (0, [0, 0, 0]),
++                       (4, [0, 0.3, 0]), (4, [0, 0, 0])]:
++        assert_active_stance(rig, remote_tick(rig, keys, axes))
++        assert rig.engine.input.lost
++    assert_active_stance(rig, remote_tick(rig, 0))
++    assert rig.engine.input.lost
++    assert_active_stance(rig, remote_tick(rig, 4))
++    assert not rig.engine.input.lost and rig.engine.input.armed
++    assert sum(r["kind"] == "remote_rearmed" for r in rig.engine.ring) == 1
++    assert_active_stance(rig, remote_tick(rig, 4))  # held START is not a walk toggle
++    assert_active_stance(rig, remote_tick(rig, 0, [0, 0.3, 0]))
++    remote_tick(rig, 16)
++    remote_tick(rig, 0, [0, -0.2, 0])
++    assert rig.engine.core.stand_command[0, 0] == 1
++    np.testing.assert_array_equal(rig.engine.core.lin_vel_command, [[-0.2, 0]])
++
++
++def test_stale_or_superseded_rearm_request_cannot_clear_loss_latch(factory):
++    rig = factory()
++    established_remote_walk(rig)
++    assert_active_stance(rig, remote_silence(rig))
++    assert_active_stance(rig, remote_tick(rig, 0))
++    # Several received frames may precede one controller cycle. A valid
++    # neutral START cannot authorize a later non-neutral packet in that batch.
++    rig.clock.advance(0.01)
++    rig.engine.input.remote(4, [0, 0, 0], rig.clock())
++    rig.clock.advance(0.01)
++    rig.engine.input.remote(0, [0, 0.4, 0], rig.clock())
++    rig.robot.update()
++    assert_active_stance(rig, rig.engine.cycle(budget=False))
++    assert rig.engine.input.lost
++    # A new silence must also erase any earlier neutral qualification.
++    remote_tick(rig, 0)
++    remote_silence(rig)
++    assert_active_stance(rig, remote_tick(rig, 4))
++    assert rig.engine.input.lost
++
++
++def test_other_inputs_cannot_resume_remote_latched_motion_but_shutdown_wins(factory):
++    from sim2real.commands import Command, apply_command
++
++    rig = factory()
++    established_remote_walk(rig)
++    assert_active_stance(rig, remote_silence(rig))
++    rig.engine.input.keyboard("]")
++    apply_command(rig.engine, Command.create("stand", True, clock=rig.clock))
++    apply_command(rig.engine, Command.create("velocity", [0.4, 0.2, 0.3], clock=rig.clock))
++    assert_active_stance(rig, tick(rig))
++    assert rig.engine.input.lost
++    sent = rig.robot.total_sent
++    assert tick(rig, key="Escape") is None
++    assert rig.engine.phase == "SHUTDOWN" and rig.robot.total_sent == sent
++
++
++@pytest.mark.parametrize("failure", ["state_stale", "control", "send", "candidate_nan"])
++def test_remote_loss_does_not_weaken_other_faults_or_allow_rearm(factory, failure, monkeypatch):
++    rig = factory()
++    established_remote_walk(rig)
++    assert_active_stance(rig, remote_silence(rig))
++    previous, sent = numerical_state(rig.engine), rig.robot.total_sent
++    if failure == "state_stale":
++        result = tick(rig, delta=0.08, update=False)
++    else:
++        if failure == "control":
++            rig.robot.control_confirmed = False
++        elif failure == "send":
++            rig.robot.fail_send = True
++        else:
++            monkeypatch.setattr(rig.engine.core, "candidate", lambda *a, **k: (np.full(29, np.nan), {}))
++        result = tick(rig)
++    assert result is None
++    assert_fault_latched(rig, sent, previous)
++    for keys in (0, 4, 0, 16):
++        assert remote_tick(rig, keys) is None
++        assert rig.engine.phase == "FAULT" and rig.robot.total_sent == sent
++
++
++@pytest.mark.parametrize("failure", ["state_invalidated", "control_revoked"])
++def test_remote_pause_keeps_original_final_send_recheck(factory, failure, monkeypatch):
++    rig = factory()
++    established_remote_walk(rig)
++    assert_active_stance(rig, remote_silence(rig))
++    previous, sent = numerical_state(rig.engine), rig.robot.total_sent
++    candidate = rig.engine.core.candidate
++
++    def invalidate(*args, **kwargs):
++        result = candidate(*args, **kwargs)
++        if failure == "control_revoked":
++            rig.robot.control_confirmed = False
++        else:
++            rig.robot.receiver.ingest(np.full((1, 141), np.nan), tick=rig.robot.tick + 20)
++        return result
++
++    monkeypatch.setattr(rig.engine.core, "candidate", invalidate)
++    assert tick(rig) is None
++    assert_fault_latched(rig, sent, previous)
++
++
+diff --git a/sim2real/round2/tests/test_inputs_contract.py b/sim2real/round2/tests/test_inputs_contract.py
+index f152f02..3a102a6 100644
+--- a/sim2real/round2/tests/test_inputs_contract.py
++++ b/sim2real/round2/tests/test_inputs_contract.py
+@@ -368 +368 @@ def test_initial_held_start_requires_neutral(core):
+-def test_remote_gap_disarms_until_new_neutral(core, remote):
++def test_remote_gap_latches_until_neutral_then_explicit_reauthorization(core, remote):
+@@ -379 +379,3 @@ def test_remote_gap_disarms_until_new_neutral(core, remote):
+-    assert remote[0].armed
++    assert not remote[0].armed and remote[0].lost
++    assert remote[0].recovery_pending
++    np.testing.assert_array_equal(core.stand_command, [[0]])
+@@ -381 +383,6 @@ def test_remote_gap_disarms_until_new_neutral(core, remote):
+-    assert core.events == ["input_lost", "policy"]
++    assert core.events == ["input_lost", "remote_rearm"]
++    # Input only requests authorization. Engine must validate/consume it; a
++    # standalone parser cannot restore authority by seeing START.
++    assert remote[0].lost and not remote[0].armed
++    np.testing.assert_array_equal(core.lin_vel_command, [[0, 0]])
++    np.testing.assert_array_equal(core.ang_vel_command, [[0]])

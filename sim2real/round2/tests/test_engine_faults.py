@@ -539,6 +539,205 @@ def test_complete_501_samples_500_period_flow_pause_preserves_pd_and_active_bala
     assert record["kp"] == kp.tolist() and record["kd"] == kd.tolist()
 
 
+def established_remote_walk(rig):
+    """Complete unchanged initialization/takeover, then use actual remote input."""
+    ready_and_activate(rig)
+    while rig.engine.takeover_pending:
+        assert tick(rig) is not None, rig.engine.reason
+    remote_tick(rig, 0)
+    remote_tick(rig, 16)
+    remote_tick(rig, 0, [0.2, 0.3, -0.2])
+    assert rig.engine.core.stand_command[0, 0] == 1
+    np.testing.assert_array_equal(rig.engine.core.lin_vel_command, [[0.3, -0.2]])
+
+
+def remote_tick(rig, keys, axes=(0, 0, 0), *, delta=0.02):
+    rig.clock.advance(delta)
+    rig.robot.update()
+    rig.engine.input.remote(keys, axes, rig.clock())
+    return rig.engine.cycle(budget=False)
+
+
+def assert_active_stance(rig, record):
+    assert record is not None and rig.engine.phase == "ACTIVE", rig.engine.reason
+    np.testing.assert_array_equal(rig.engine.core.stand_command, [[0]])
+    np.testing.assert_array_equal(rig.engine.core.lin_vel_command, [[0, 0]])
+    np.testing.assert_array_equal(rig.engine.core.ang_vel_command, [[0]])
+    assert record["kp"] == rig.config["MOTOR_KP"]
+    assert record["kd"] == rig.config["MOTOR_KD"]
+    assert rig.engine.core.command_sender.kp_level == 1
+
+
+def remote_silence(rig):
+    # Small regular Engine cycles keep feedback/scheduling separate from the
+    # missing remote. Only the final call crosses the existing60ms input age.
+    for _ in range(3):
+        assert tick(rig, delta=0.019) is not None
+    return tick(rig, delta=0.019)
+
+
+@pytest.mark.parametrize("standing", [False, True])
+def test_established_remote_loss_reuses_active_pause_and_normal_pd(factory, standing):
+    rig = factory()
+    established_remote_walk(rig)
+    if standing:
+        remote_tick(rig, 16)
+        remote_tick(rig, 0)
+    commits, sent = rig.engine.history_commits, rig.robot.total_sent
+    assert_active_stance(rig, remote_silence(rig))
+    assert rig.engine.input.lost and not rig.engine.input.armed
+    assert rig.robot.total_sent == sent + 4
+    assert rig.engine.history_commits == commits + 4
+    for _ in range(8):
+        assert_active_stance(rig, tick(rig))
+    assert rig.robot.total_sent == sent + 12
+    assert sum(r["kind"] == "remote_lost" for r in rig.engine.ring) == 1
+
+
+@pytest.mark.parametrize("keys", [0, 4])
+def test_fresh_packet_before_cycle_cannot_hide_established_remote_gap(factory, keys):
+    rig = factory()
+    established_remote_walk(rig)
+    for _ in range(3):
+        tick(rig, delta=0.019)
+    assert_active_stance(rig, remote_tick(rig, keys, delta=0.019))
+    assert rig.engine.input.lost
+    assert sum(r["kind"] == "remote_lost" for r in rig.engine.ring) == 1
+    assert not any(r["kind"] == "remote_rearmed" for r in rig.engine.ring)
+
+
+def test_gap_and_rearm_queued_in_same_cycle_preserve_loss_priority(factory):
+    rig = factory()
+    established_remote_walk(rig)
+    for _ in range(3):
+        tick(rig, delta=0.019)
+    rig.clock.advance(0.019)
+    rig.engine.input.remote(0, [0, 0, 0], rig.clock())
+    rig.clock.advance(0.001)
+    rig.engine.input.remote(4, [0, 0, 0], rig.clock())
+    rig.robot.update()
+    assert_active_stance(rig, rig.engine.cycle(budget=False))
+    assert rig.engine.input.lost
+    assert not any(r["kind"] == "remote_rearmed" for r in rig.engine.ring)
+
+
+def test_remote_loss_during_unfinished_takeover_remains_hard_fault(factory):
+    rig = factory()
+    while rig.engine.phase == "INITIALIZING":
+        tick(rig)
+    rig.engine.input.remote(0, [0, 0, 0], rig.clock())
+    tick(rig, key="]")
+    assert rig.engine.phase == "ACTIVE" and rig.engine.takeover_pending
+    for _ in range(2):
+        assert tick(rig, delta=0.019) is not None
+    previous, sent = numerical_state(rig.engine), rig.robot.total_sent
+    assert tick(rig, delta=0.019) is None
+    assert_fault_latched(rig, sent, previous, reason="remote")
+
+
+def test_reconnect_needs_fresh_neutral_and_start_then_new_walk_command(factory):
+    rig = factory()
+    established_remote_walk(rig)
+    assert_active_stance(rig, remote_silence(rig))
+    for keys, axes in [(0, [0.2, 0.3, -0.2]), (4, [0.2, 0.3, -0.2]),
+                       (4, [0, 0, 0]), (16, [0, 0, 0]), (0, [0, 0, 0]),
+                       (4, [0, 0.3, 0]), (4, [0, 0, 0])]:
+        assert_active_stance(rig, remote_tick(rig, keys, axes))
+        assert rig.engine.input.lost
+    assert_active_stance(rig, remote_tick(rig, 0))
+    assert rig.engine.input.lost
+    assert_active_stance(rig, remote_tick(rig, 4))
+    assert not rig.engine.input.lost and rig.engine.input.armed
+    assert sum(r["kind"] == "remote_rearmed" for r in rig.engine.ring) == 1
+    assert_active_stance(rig, remote_tick(rig, 4))  # held START is not a walk toggle
+    assert_active_stance(rig, remote_tick(rig, 0, [0, 0.3, 0]))
+    remote_tick(rig, 16)
+    remote_tick(rig, 0, [0, -0.2, 0])
+    assert rig.engine.core.stand_command[0, 0] == 1
+    np.testing.assert_array_equal(rig.engine.core.lin_vel_command, [[-0.2, 0]])
+
+
+def test_stale_or_superseded_rearm_request_cannot_clear_loss_latch(factory):
+    rig = factory()
+    established_remote_walk(rig)
+    assert_active_stance(rig, remote_silence(rig))
+    assert_active_stance(rig, remote_tick(rig, 0))
+    # Several received frames may precede one controller cycle. A valid
+    # neutral START cannot authorize a later non-neutral packet in that batch.
+    rig.clock.advance(0.01)
+    rig.engine.input.remote(4, [0, 0, 0], rig.clock())
+    rig.clock.advance(0.01)
+    rig.engine.input.remote(0, [0, 0.4, 0], rig.clock())
+    rig.robot.update()
+    assert_active_stance(rig, rig.engine.cycle(budget=False))
+    assert rig.engine.input.lost
+    # A new silence must also erase any earlier neutral qualification.
+    remote_tick(rig, 0)
+    remote_silence(rig)
+    assert_active_stance(rig, remote_tick(rig, 4))
+    assert rig.engine.input.lost
+
+
+def test_other_inputs_cannot_resume_remote_latched_motion_but_shutdown_wins(factory):
+    from sim2real.commands import Command, apply_command
+
+    rig = factory()
+    established_remote_walk(rig)
+    assert_active_stance(rig, remote_silence(rig))
+    rig.engine.input.keyboard("]")
+    apply_command(rig.engine, Command.create("stand", True, clock=rig.clock))
+    apply_command(rig.engine, Command.create("velocity", [0.4, 0.2, 0.3], clock=rig.clock))
+    assert_active_stance(rig, tick(rig))
+    assert rig.engine.input.lost
+    sent = rig.robot.total_sent
+    assert tick(rig, key="Escape") is None
+    assert rig.engine.phase == "SHUTDOWN" and rig.robot.total_sent == sent
+
+
+@pytest.mark.parametrize("failure", ["state_stale", "control", "send", "candidate_nan"])
+def test_remote_loss_does_not_weaken_other_faults_or_allow_rearm(factory, failure, monkeypatch):
+    rig = factory()
+    established_remote_walk(rig)
+    assert_active_stance(rig, remote_silence(rig))
+    previous, sent = numerical_state(rig.engine), rig.robot.total_sent
+    if failure == "state_stale":
+        result = tick(rig, delta=0.08, update=False)
+    else:
+        if failure == "control":
+            rig.robot.control_confirmed = False
+        elif failure == "send":
+            rig.robot.fail_send = True
+        else:
+            monkeypatch.setattr(rig.engine.core, "candidate", lambda *a, **k: (np.full(29, np.nan), {}))
+        result = tick(rig)
+    assert result is None
+    assert_fault_latched(rig, sent, previous)
+    for keys in (0, 4, 0, 16):
+        assert remote_tick(rig, keys) is None
+        assert rig.engine.phase == "FAULT" and rig.robot.total_sent == sent
+
+
+@pytest.mark.parametrize("failure", ["state_invalidated", "control_revoked"])
+def test_remote_pause_keeps_original_final_send_recheck(factory, failure, monkeypatch):
+    rig = factory()
+    established_remote_walk(rig)
+    assert_active_stance(rig, remote_silence(rig))
+    previous, sent = numerical_state(rig.engine), rig.robot.total_sent
+    candidate = rig.engine.core.candidate
+
+    def invalidate(*args, **kwargs):
+        result = candidate(*args, **kwargs)
+        if failure == "control_revoked":
+            rig.robot.control_confirmed = False
+        else:
+            rig.robot.receiver.ingest(np.full((1, 141), np.nan), tick=rig.robot.tick + 20)
+        return result
+
+    monkeypatch.setattr(rig.engine.core, "candidate", invalidate)
+    assert tick(rig) is None
+    assert_fault_latched(rig, sent, previous)
+
+
 @pytest.mark.parametrize("phase", ["INITIALIZING", "READY"])
 def test_pause_before_activation_returns_hold_and_requires_initialization(
     factory, phase

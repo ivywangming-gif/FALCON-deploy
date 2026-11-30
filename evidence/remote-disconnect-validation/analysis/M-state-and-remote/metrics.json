@@ -1,0 +1,1457 @@
+{
+  "run": "M-state-and-remote",
+  "path": "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-state-and-remote",
+  "summary": {
+    "variant": "M",
+    "seconds": 40.0,
+    "controller": {
+      "status": "COMPLETED",
+      "reason": "bounded final result received",
+      "result": {
+        "status": "FAIL",
+        "reason": "ValueError: stale or future state",
+        "production_entry": true,
+        "mode": "sdk-test",
+        "backend": "cpp_sdk",
+        "network_initialized": true,
+        "isolated": true,
+        "real_robot_authorized": false,
+        "real_readonly_authorized": false,
+        "qualification_scope": "production lifecycle execution; target 600s and physical acceptance require independent laboratory evidence",
+        "cycles": 954,
+        "successful_cycles": 953,
+        "failed_cycles": 1,
+        "skipped_cycles": 0,
+        "inputs_applied": 0,
+        "skipped_periods": 0,
+        "phases": {
+          "HOLD": 11,
+          "INITIALIZING": 500,
+          "READY": 45,
+          "ACTIVE": 397,
+          "FAULT": 1
+        },
+        "sent": 953,
+        "history_commits": 953,
+        "timing": {
+          "whole_control_cycle_s": {
+            "count": 954,
+            "mean_s": 0.0028138863434331723,
+            "p50_s": 0.0027536426205188036,
+            "p95_s": 0.0036218860419467086,
+            "p99_s": 0.004108105488121511,
+            "p99_9_s": 0.004774009149987353,
+            "max_s": 0.005476085934787989,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "state_read_s": {
+            "count": 954,
+            "mean_s": 9.466768525525208e-06,
+            "p50_s": 7.915310561656952e-06,
+            "p95_s": 1.4667864888906479e-05,
+            "p99_s": 1.927316654473544e-05,
+            "p99_9_s": 0.00010034239245584004,
+            "max_s": 0.00046725617721676826,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "policy_snapshot_s": {
+            "count": 953,
+            "mean_s": 3.169344616946368e-05,
+            "p50_s": 2.753268927335739e-05,
+            "p95_s": 6.09404407441616e-05,
+            "p99_s": 0.00010935073718428614,
+            "p99_9_s": 0.00016093795001506867,
+            "max_s": 0.00016608787700533867,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "ik_s": {
+            "count": 953,
+            "mean_s": 0.0014565774622683073,
+            "p50_s": 0.0014228071086108685,
+            "p95_s": 0.001906758639961481,
+            "p99_s": 0.002236574944108725,
+            "p99_9_s": 0.00269552318379283,
+            "max_s": 0.002697249874472618,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "collision_s": {
+            "count": 953,
+            "mean_s": 0.00028667701720988135,
+            "p50_s": 0.0002784742973744869,
+            "p95_s": 0.00035808831453323366,
+            "p99_s": 0.00042520450428128247,
+            "p99_9_s": 0.00048023815825581787,
+            "max_s": 0.0004996568895876408,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "reachability_s": {
+            "count": 953,
+            "mean_s": 3.341967943598441e-05,
+            "p50_s": 3.076903522014618e-05,
+            "p95_s": 4.777517169713973e-05,
+            "p99_s": 6.336782127618792e-05,
+            "p99_9_s": 0.0003793577812612071,
+            "max_s": 0.0003908989019691944,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "observation_and_onnx_s": {
+            "count": 953,
+            "mean_s": 0.000328364894419502,
+            "p50_s": 0.0003110058605670929,
+            "p95_s": 0.00045051081106066703,
+            "p99_s": 0.0007074651308357718,
+            "p99_9_s": 0.0010972774289548445,
+            "max_s": 0.0011375108733773232,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "onnx_s": {
+            "count": 953,
+            "mean_s": 0.00018548620385894744,
+            "p50_s": 0.0001713787205517292,
+            "p95_s": 0.00026504816487431525,
+            "p99_s": 0.00048435449600219905,
+            "p99_9_s": 0.0008677284866571483,
+            "max_s": 0.0009145229123532772,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "observation_and_action_postprocess_s": {
+            "count": 953,
+            "mean_s": 0.00014287869056055452,
+            "p50_s": 0.0001340974122285843,
+            "p95_s": 0.00019946005195379258,
+            "p99_s": 0.00023862389847636246,
+            "p99_9_s": 0.0003708800859749976,
+            "max_s": 0.0009139520116150379,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "before_send_s": {
+            "count": 953,
+            "mean_s": 0.002427200219962367,
+            "p50_s": 0.0023652142845094204,
+            "p95_s": 0.003183725569397211,
+            "p99_s": 0.003585067689418793,
+            "p99_9_s": 0.004310556519776645,
+            "max_s": 0.004818946123123169,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "final_gate_s": {
+            "count": 953,
+            "mean_s": 7.927536833464537e-05,
+            "p50_s": 7.546413689851761e-05,
+            "p95_s": 0.00010738009586930275,
+            "p99_s": 0.00013686874881386763,
+            "p99_9_s": 0.00016354773938655865,
+            "max_s": 0.0001644352450966835,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "send_s": {
+            "count": 953,
+            "mean_s": 8.282431568422697e-05,
+            "p50_s": 7.998384535312653e-05,
+            "p95_s": 0.00010749045759439467,
+            "p99_s": 0.0001418661698698998,
+            "p99_9_s": 0.00016615970805287542,
+            "max_s": 0.00018108682706952095,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "end_to_end_s": {
+            "count": 953,
+            "mean_s": 0.0025925214049589097,
+            "p50_s": 0.002535930834710598,
+            "p95_s": 0.003372483514249325,
+            "p99_s": 0.0038201202079653743,
+            "p99_9_s": 0.004536952570080829,
+            "max_s": 0.0051346211694180965,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "record_s": {
+            "count": 953,
+            "mean_s": 0.00010985072412902386,
+            "p50_s": 0.00010352907702326775,
+            "p95_s": 0.00015037637203931808,
+            "p99_s": 0.00016370002180337908,
+            "p99_9_s": 0.00021023156493902472,
+            "max_s": 0.00023205392062664032,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "whole_loop_s": {
+            "count": 953,
+            "mean_s": 0.0027631789222086027,
+            "p50_s": 0.002703932113945484,
+            "p95_s": 0.003574675414711237,
+            "p99_s": 0.004036185629665853,
+            "p99_9_s": 0.004717407368123614,
+            "max_s": 0.0053953309543430805,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          },
+          "actual_period_s": {
+            "count": 953,
+            "mean_s": 0.019999966756338087,
+            "p50_s": 0.019999962765723467,
+            "p95_s": 0.02002651710063219,
+            "p99_s": 0.020043521448969842,
+            "p99_9_s": 0.020094138950109555,
+            "max_s": 0.020680257119238377,
+            "over_20ms_count": 475,
+            "over_20ms_ratio": 0.49842602308499473
+          },
+          "failure_elapsed_s": {
+            "count": 1,
+            "mean_s": 7.976219058036804e-05,
+            "p50_s": 7.976219058036804e-05,
+            "p95_s": 7.976219058036804e-05,
+            "p99_s": 7.976219058036804e-05,
+            "p99_9_s": 7.976219058036804e-05,
+            "max_s": 7.976219058036804e-05,
+            "over_20ms_count": 0,
+            "over_20ms_ratio": 0.0
+          }
+        },
+        "trace": "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-state-and-remote/M-control.jsonl",
+        "code_sha256": "fbe2e9f7a08bb76ad1763ffbe2379079bd71d29e7690d19b7d068f962f7a3ecf",
+        "config_sha256": "65dcd17c6478e32513e79a63968165cdbebc24f2d4fa6eb6eed8f4a5cf163a6f",
+        "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+        "config_path": "/home/ivy/robotics/FALCON-deploy/sim2real/config/g1/g1_29dof_falcon.yaml"
+      },
+      "progress_cycles": 953,
+      "startup_s": 2.213305530603975,
+      "elapsed_s": 21.45760153187439,
+      "cleanup_s": 0.08574045589193702,
+      "child_exitcode": 0,
+      "child_alive": false,
+      "isolated_process_group": 982636,
+      "subprocess_cleanup": {
+        "signal_errors": [],
+        "owned_group_remaining": []
+      },
+      "forwarded_signals": [],
+      "startup_timeout_s": 30,
+      "stall_timeout_s": 0.1,
+      "cleanup_timeout_s": 3.0,
+      "quiescent_seen": true,
+      "threshold_review": "TEST ONLY liveness bounds",
+      "scope": "Whole-loop liveness only; child must enforce its own 20ms complete cycle gate. In-flight SDK writes cannot be recalled; no hardware stop guarantee."
+    },
+    "sim_exit": 1,
+    "error": null,
+    "sim": {
+      "status": "FAIL",
+      "error": null,
+      "fall": true,
+      "release_seen": true,
+      "started": true,
+      "last_elapsed_s": 19.791183908004314,
+      "physics_duration_s": 19.795,
+      "physics_steps": 3959,
+      "state_publishes": 4402,
+      "command_callbacks": 953,
+      "torque_clip_steps": 0,
+      "state_actual_write_calls": 4243,
+      "state_suppressed_calls": 159,
+      "initial_qpos": [
+        0.0,
+        0.0,
+        0.7837021823953048,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.1,
+        0.0,
+        0.0,
+        0.3,
+        -0.2,
+        0.0,
+        -0.1,
+        0.0,
+        0.0,
+        0.3,
+        -0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ground_shift_m": -0.006297817604695263,
+      "remote_publishes": 1061,
+      "remote_log_error": null,
+      "controller_stopped_at": 2234740.152718714,
+      "observe_after_s": 4.0,
+      "command_subscriber_closed_at": null,
+      "final_height": 0.24611425060284192,
+      "logger_error": null,
+      "command_log_error": null,
+      "state_log_error": null,
+      "source_sha256": "cc0aa15d3f6c6684bc9aacfa0781e67bc7c062dc4574d074b9adc0f23cefb4fc",
+      "bridge_source": "/home/ivy/robotics/FALCON-original/sim2real/utils/sdk2py_bridge/unitree/unitree_sdk2py_bridge.py",
+      "original_pd_method": true,
+      "original_hg_publish_method": true,
+      "network_initialized": true,
+      "real_robot_authorized": false
+    },
+    "real_robot_authorized": false,
+    "experiment_status": "FAIL",
+    "controller_ok": false,
+    "physical_completed": false
+  },
+  "exact_pair_counts": {
+    "cycle_records": 953,
+    "exact_input_pairs": 953,
+    "exact_timing_pairs": 953
+  },
+  "physical_samples": 990,
+  "physics_clock_ratio": 1.000000018137716,
+  "windows": {
+    "before_loss": {
+      "requested_wall_s": [
+        16,
+        19
+      ],
+      "observed_samples": 150,
+      "observed_wall_span_s": [
+        16.001182494685054,
+        18.98118646070361
+      ],
+      "requested_boundaries_covered": true,
+      "base_height_m": {
+        "n": 150,
+        "min": 0.7417045262655049,
+        "max": 0.7535151185837207,
+        "mean": 0.7489421027427007,
+        "std": 0.002963711030488783,
+        "rms": 0.748947966713129,
+        "p2p": 0.011810592318215796,
+        "absmax": 0.7535151185837207,
+        "abs_p95": 0.7528067472270233
+      },
+      "roll_rad": {
+        "n": 150,
+        "min": -0.030923956441280123,
+        "max": 0.052158494262988464,
+        "mean": 0.009701854916018373,
+        "std": 0.01943225604188297,
+        "rms": 0.021719543358200862,
+        "p2p": 0.08308245070426859,
+        "absmax": 0.052158494262988464,
+        "abs_p95": 0.04372298546285519
+      },
+      "pitch_rad": {
+        "n": 150,
+        "min": -0.035632624730374964,
+        "max": 0.010472527974033169,
+        "mean": -0.014746200415409109,
+        "std": 0.010890268881064665,
+        "rms": 0.018331622486656693,
+        "p2p": 0.04610515270440813,
+        "absmax": 0.035632624730374964,
+        "abs_p95": 0.03235296816111638
+      },
+      "actual_velocity": {
+        "vx_m_s": {
+          "n": 150,
+          "min": 0.1933649340939093,
+          "max": 0.3557167568271528,
+          "mean": 0.2676857572218457,
+          "std": 0.028845819391661448,
+          "rms": 0.26923548413203136,
+          "p2p": 0.1623518227332435,
+          "absmax": 0.3557167568271528,
+          "abs_p95": 0.3326103001131634
+        },
+        "vy_m_s": {
+          "n": 150,
+          "min": -0.2392677216534392,
+          "max": 0.15841256435450793,
+          "mean": -0.035938566613009836,
+          "std": 0.1045823920653606,
+          "rms": 0.11058506816162184,
+          "p2p": 0.39768028600794714,
+          "absmax": 0.2392677216534392,
+          "abs_p95": 0.2172271403863976
+        },
+        "yaw_rad_s": {
+          "n": 150,
+          "min": -0.43997914884270006,
+          "max": 0.5772852153982546,
+          "mean": 0.08665167546520335,
+          "std": 0.18940273528693805,
+          "rms": 0.20828324223302472,
+          "p2p": 1.0172643642409547,
+          "absmax": 0.5772852153982546,
+          "abs_p95": 0.4225275020766767
+        }
+      },
+      "recorded_semantic_target": {
+        "vx_m_s": {
+          "n": 150,
+          "min": 0.30000001192092896,
+          "max": 0.30000001192092896,
+          "mean": 0.30000001192092896,
+          "std": 0.0,
+          "rms": 0.30000001192092896,
+          "p2p": 0.0,
+          "absmax": 0.30000001192092896,
+          "abs_p95": 0.30000001192092896
+        },
+        "vy_m_s": {
+          "n": 150,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "rms": 0.0,
+          "p2p": 0.0,
+          "absmax": 0.0,
+          "abs_p95": 0.0
+        },
+        "yaw_rad_s": {
+          "n": 150,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "rms": 0.0,
+          "p2p": 0.0,
+          "absmax": 0.0,
+          "abs_p95": 0.0
+        }
+      },
+      "observed_stand_values": [
+        1.0
+      ],
+      "support_samples": 0,
+      "controller_stopped_samples": 0,
+      "displacement_world_xy_m": [
+        0.7483051774905389,
+        -0.2632314351943521
+      ],
+      "path_world_xy_m": 0.8524315145328532,
+      "heading_change_rad": 0.26055364319302976,
+      "foot_geom_contact_force_N": {
+        "left": {
+          "n": 150,
+          "min": 0.0,
+          "max": 730.303280960226,
+          "mean": 173.35527115144933,
+          "std": 188.7412590905676,
+          "rms": 256.2719510970432,
+          "p2p": 730.303280960226,
+          "absmax": 730.303280960226,
+          "abs_p95": 485.4309241508162
+        },
+        "right": {
+          "n": 150,
+          "min": 0.0,
+          "max": 908.1432463655075,
+          "mean": 176.25125986353942,
+          "std": 195.03124037957073,
+          "rms": 262.87200559869206,
+          "p2p": 908.1432463655075,
+          "absmax": 908.1432463655075,
+          "abs_p95": 470.0458081388631
+        }
+      },
+      "note": "All logged physical samples retained, including post-controller-stop. Semantic targets use latest completed control sample; not a per-packet application identity."
+    },
+    "initial_response": {
+      "requested_wall_s": [
+        19,
+        21
+      ],
+      "observed_samples": 40,
+      "observed_wall_span_s": [
+        19.00118449004367,
+        19.781183139886707
+      ],
+      "requested_boundaries_covered": false,
+      "base_height_m": {
+        "n": 40,
+        "min": 0.2685158463027545,
+        "max": 0.7514666225395714,
+        "mean": 0.6458354994343297,
+        "std": 0.13309459503268842,
+        "rms": 0.6594070545243701,
+        "p2p": 0.4829507762368169,
+        "absmax": 0.7514666225395714,
+        "abs_p95": 0.7511811400994419
+      },
+      "roll_rad": {
+        "n": 40,
+        "min": -0.0027366738494815288,
+        "max": 1.1034139499231572,
+        "mean": 0.3504067398418198,
+        "std": 0.3053564062978092,
+        "rms": 0.46478749788875073,
+        "p2p": 1.1061506237726388,
+        "absmax": 1.1034139499231572,
+        "abs_p95": 0.936646650210476
+      },
+      "pitch_rad": {
+        "n": 40,
+        "min": -0.022334422641422557,
+        "max": 0.5719029058500835,
+        "mean": 0.22432570180454156,
+        "std": 0.19615004558626983,
+        "rms": 0.29798802135924163,
+        "p2p": 0.5942373284915061,
+        "absmax": 0.5719029058500835,
+        "abs_p95": 0.539797884375558
+      },
+      "actual_velocity": {
+        "vx_m_s": {
+          "n": 40,
+          "min": 0.13231567743464367,
+          "max": 0.5866846322982154,
+          "mean": 0.3811104578830745,
+          "std": 0.12091983262713654,
+          "rms": 0.39983344911402974,
+          "p2p": 0.45436895486357176,
+          "absmax": 0.5866846322982154,
+          "abs_p95": 0.5829466884314037
+        },
+        "vy_m_s": {
+          "n": 40,
+          "min": -1.5842437318744986,
+          "max": -0.08351454120145368,
+          "mean": -0.8287558588147391,
+          "std": 0.5363455940363231,
+          "rms": 0.9871691191290032,
+          "p2p": 1.5007291906730449,
+          "absmax": 1.5842437318744986,
+          "abs_p95": 1.5542718875036396
+        },
+        "yaw_rad_s": {
+          "n": 40,
+          "min": -0.07283394897883877,
+          "max": 2.985842523766108,
+          "mean": 0.6312100594863408,
+          "std": 0.7357456772590191,
+          "rms": 0.9694059215839783,
+          "p2p": 3.058676472744947,
+          "absmax": 2.985842523766108,
+          "abs_p95": 2.0159974125964935
+        }
+      },
+      "recorded_semantic_target": {
+        "vx_m_s": {
+          "n": 40,
+          "min": 0.30000001192092896,
+          "max": 0.30000001192092896,
+          "mean": 0.30000001192092896,
+          "std": 0.0,
+          "rms": 0.30000001192092896,
+          "p2p": 0.0,
+          "absmax": 0.30000001192092896,
+          "abs_p95": 0.30000001192092896
+        },
+        "vy_m_s": {
+          "n": 40,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "rms": 0.0,
+          "p2p": 0.0,
+          "absmax": 0.0,
+          "abs_p95": 0.0
+        },
+        "yaw_rad_s": {
+          "n": 40,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "rms": 0.0,
+          "p2p": 0.0,
+          "absmax": 0.0,
+          "abs_p95": 0.0
+        }
+      },
+      "observed_stand_values": [
+        1.0
+      ],
+      "support_samples": 0,
+      "controller_stopped_samples": 27,
+      "displacement_world_xy_m": [
+        0.3497174497663875,
+        -0.6364700676755997
+      ],
+      "path_world_xy_m": 0.7309830294083496,
+      "heading_change_rad": 0.47491853478390356,
+      "foot_geom_contact_force_N": {
+        "left": {
+          "n": 40,
+          "min": 0.0,
+          "max": 332.9167041104974,
+          "mean": 211.7790076613068,
+          "std": 127.56656281708408,
+          "rms": 247.23182650090357,
+          "p2p": 332.9167041104974,
+          "absmax": 332.9167041104974,
+          "abs_p95": 328.9968833772283
+        },
+        "right": {
+          "n": 40,
+          "min": 0.0,
+          "max": 102.14517998922848,
+          "mean": 29.788113889179414,
+          "std": 37.38269151143247,
+          "rms": 47.799553907057,
+          "p2p": 102.14517998922848,
+          "absmax": 102.14517998922848,
+          "abs_p95": 98.01009521520457
+        }
+      },
+      "note": "All logged physical samples retained, including post-controller-stop. Semantic targets use latest completed control sample; not a per-packet application identity."
+    },
+    "disconnected_settled": {
+      "requested_wall_s": [
+        21,
+        24
+      ],
+      "observed_samples": 0,
+      "observed_wall_span_s": null,
+      "requested_boundaries_covered": false,
+      "base_height_m": {
+        "n": 0
+      },
+      "roll_rad": {
+        "n": 0
+      },
+      "pitch_rad": {
+        "n": 0
+      },
+      "actual_velocity": {
+        "vx_m_s": {
+          "n": 0
+        },
+        "vy_m_s": {
+          "n": 0
+        },
+        "yaw_rad_s": {
+          "n": 0
+        }
+      },
+      "recorded_semantic_target": {
+        "vx_m_s": {
+          "n": 0
+        },
+        "vy_m_s": {
+          "n": 0
+        },
+        "yaw_rad_s": {
+          "n": 0
+        }
+      },
+      "observed_stand_values": [],
+      "support_samples": 0,
+      "controller_stopped_samples": 0,
+      "displacement_world_xy_m": null,
+      "path_world_xy_m": null,
+      "heading_change_rad": null,
+      "foot_geom_contact_force_N": {
+        "left": {
+          "n": 0
+        },
+        "right": {
+          "n": 0
+        }
+      },
+      "note": "All logged physical samples retained, including post-controller-stop. Semantic targets use latest completed control sample; not a per-packet application identity."
+    },
+    "stale_reconnect": {
+      "requested_wall_s": [
+        24,
+        26
+      ],
+      "observed_samples": 0,
+      "observed_wall_span_s": null,
+      "requested_boundaries_covered": false,
+      "base_height_m": {
+        "n": 0
+      },
+      "roll_rad": {
+        "n": 0
+      },
+      "pitch_rad": {
+        "n": 0
+      },
+      "actual_velocity": {
+        "vx_m_s": {
+          "n": 0
+        },
+        "vy_m_s": {
+          "n": 0
+        },
+        "yaw_rad_s": {
+          "n": 0
+        }
+      },
+      "recorded_semantic_target": {
+        "vx_m_s": {
+          "n": 0
+        },
+        "vy_m_s": {
+          "n": 0
+        },
+        "yaw_rad_s": {
+          "n": 0
+        }
+      },
+      "observed_stand_values": [],
+      "support_samples": 0,
+      "controller_stopped_samples": 0,
+      "displacement_world_xy_m": null,
+      "path_world_xy_m": null,
+      "heading_change_rad": null,
+      "foot_geom_contact_force_N": {
+        "left": {
+          "n": 0
+        },
+        "right": {
+          "n": 0
+        }
+      },
+      "note": "All logged physical samples retained, including post-controller-stop. Semantic targets use latest completed control sample; not a per-packet application identity."
+    },
+    "neutral_without_start": {
+      "requested_wall_s": [
+        26,
+        27
+      ],
+      "observed_samples": 0,
+      "observed_wall_span_s": null,
+      "requested_boundaries_covered": false,
+      "base_height_m": {
+        "n": 0
+      },
+      "roll_rad": {
+        "n": 0
+      },
+      "pitch_rad": {
+        "n": 0
+      },
+      "actual_velocity": {
+        "vx_m_s": {
+          "n": 0
+        },
+        "vy_m_s": {
+          "n": 0
+        },
+        "yaw_rad_s": {
+          "n": 0
+        }
+      },
+      "recorded_semantic_target": {
+        "vx_m_s": {
+          "n": 0
+        },
+        "vy_m_s": {
+          "n": 0
+        },
+        "yaw_rad_s": {
+          "n": 0
+        }
+      },
+      "observed_stand_values": [],
+      "support_samples": 0,
+      "controller_stopped_samples": 0,
+      "displacement_world_xy_m": null,
+      "path_world_xy_m": null,
+      "heading_change_rad": null,
+      "foot_geom_contact_force_N": {
+        "left": {
+          "n": 0
+        },
+        "right": {
+          "n": 0
+        }
+      },
+      "note": "All logged physical samples retained, including post-controller-stop. Semantic targets use latest completed control sample; not a per-packet application identity."
+    },
+    "nonneutral_start_rejected": {
+      "requested_wall_s": [
+        27,
+        27.2
+      ],
+      "observed_samples": 0,
+      "observed_wall_span_s": null,
+      "requested_boundaries_covered": false,
+      "base_height_m": {
+        "n": 0
+      },
+      "roll_rad": {
+        "n": 0
+      },
+      "pitch_rad": {
+        "n": 0
+      },
+      "actual_velocity": {
+        "vx_m_s": {
+          "n": 0
+        },
+        "vy_m_s": {
+          "n": 0
+        },
+        "yaw_rad_s": {
+          "n": 0
+        }
+      },
+      "recorded_semantic_target": {
+        "vx_m_s": {
+          "n": 0
+        },
+        "vy_m_s": {
+          "n": 0
+        },
+        "yaw_rad_s": {
+          "n": 0
+        }
+      },
+      "observed_stand_values": [],
+      "support_samples": 0,
+      "controller_stopped_samples": 0,
+      "displacement_world_xy_m": null,
+      "path_world_xy_m": null,
+      "heading_change_rad": null,
+      "foot_geom_contact_force_N": {
+        "left": {
+          "n": 0
+        },
+        "right": {
+          "n": 0
+        }
+      },
+      "note": "All logged physical samples retained, including post-controller-stop. Semantic targets use latest completed control sample; not a per-packet application identity."
+    },
+    "neutral_before_authorization": {
+      "requested_wall_s": [
+        28,
+        29
+      ],
+      "observed_samples": 0,
+      "observed_wall_span_s": null,
+      "requested_boundaries_covered": false,
+      "base_height_m": {
+        "n": 0
+      },
+      "roll_rad": {
+        "n": 0
+      },
+      "pitch_rad": {
+        "n": 0
+      },
+      "actual_velocity": {
+        "vx_m_s": {
+          "n": 0
+        },
+        "vy_m_s": {
+          "n": 0
+        },
+        "yaw_rad_s": {
+          "n": 0
+        }
+      },
+      "recorded_semantic_target": {
+        "vx_m_s": {
+          "n": 0
+        },
+        "vy_m_s": {
+          "n": 0
+        },
+        "yaw_rad_s": {
+          "n": 0
+        }
+      },
+      "observed_stand_values": [],
+      "support_samples": 0,
+      "controller_stopped_samples": 0,
+      "displacement_world_xy_m": null,
+      "path_world_xy_m": null,
+      "heading_change_rad": null,
+      "foot_geom_contact_force_N": {
+        "left": {
+          "n": 0
+        },
+        "right": {
+          "n": 0
+        }
+      },
+      "note": "All logged physical samples retained, including post-controller-stop. Semantic targets use latest completed control sample; not a per-packet application identity."
+    },
+    "authorized_stance": {
+      "requested_wall_s": [
+        29.2,
+        31
+      ],
+      "observed_samples": 0,
+      "observed_wall_span_s": null,
+      "requested_boundaries_covered": false,
+      "base_height_m": {
+        "n": 0
+      },
+      "roll_rad": {
+        "n": 0
+      },
+      "pitch_rad": {
+        "n": 0
+      },
+      "actual_velocity": {
+        "vx_m_s": {
+          "n": 0
+        },
+        "vy_m_s": {
+          "n": 0
+        },
+        "yaw_rad_s": {
+          "n": 0
+        }
+      },
+      "recorded_semantic_target": {
+        "vx_m_s": {
+          "n": 0
+        },
+        "vy_m_s": {
+          "n": 0
+        },
+        "yaw_rad_s": {
+          "n": 0
+        }
+      },
+      "observed_stand_values": [],
+      "support_samples": 0,
+      "controller_stopped_samples": 0,
+      "displacement_world_xy_m": null,
+      "path_world_xy_m": null,
+      "heading_change_rad": null,
+      "foot_geom_contact_force_N": {
+        "left": {
+          "n": 0
+        },
+        "right": {
+          "n": 0
+        }
+      },
+      "note": "All logged physical samples retained, including post-controller-stop. Semantic targets use latest completed control sample; not a per-packet application identity."
+    },
+    "new_motion": {
+      "requested_wall_s": [
+        32.5,
+        36
+      ],
+      "observed_samples": 0,
+      "observed_wall_span_s": null,
+      "requested_boundaries_covered": false,
+      "base_height_m": {
+        "n": 0
+      },
+      "roll_rad": {
+        "n": 0
+      },
+      "pitch_rad": {
+        "n": 0
+      },
+      "actual_velocity": {
+        "vx_m_s": {
+          "n": 0
+        },
+        "vy_m_s": {
+          "n": 0
+        },
+        "yaw_rad_s": {
+          "n": 0
+        }
+      },
+      "recorded_semantic_target": {
+        "vx_m_s": {
+          "n": 0
+        },
+        "vy_m_s": {
+          "n": 0
+        },
+        "yaw_rad_s": {
+          "n": 0
+        }
+      },
+      "observed_stand_values": [],
+      "support_samples": 0,
+      "controller_stopped_samples": 0,
+      "displacement_world_xy_m": null,
+      "path_world_xy_m": null,
+      "heading_change_rad": null,
+      "foot_geom_contact_force_N": {
+        "left": {
+          "n": 0
+        },
+        "right": {
+          "n": 0
+        }
+      },
+      "note": "All logged physical samples retained, including post-controller-stop. Semantic targets use latest completed control sample; not a per-packet application identity."
+    },
+    "final_stance": {
+      "requested_wall_s": [
+        37.7,
+        40
+      ],
+      "observed_samples": 0,
+      "observed_wall_span_s": null,
+      "requested_boundaries_covered": false,
+      "base_height_m": {
+        "n": 0
+      },
+      "roll_rad": {
+        "n": 0
+      },
+      "pitch_rad": {
+        "n": 0
+      },
+      "actual_velocity": {
+        "vx_m_s": {
+          "n": 0
+        },
+        "vy_m_s": {
+          "n": 0
+        },
+        "yaw_rad_s": {
+          "n": 0
+        }
+      },
+      "recorded_semantic_target": {
+        "vx_m_s": {
+          "n": 0
+        },
+        "vy_m_s": {
+          "n": 0
+        },
+        "yaw_rad_s": {
+          "n": 0
+        }
+      },
+      "observed_stand_values": [],
+      "support_samples": 0,
+      "controller_stopped_samples": 0,
+      "displacement_world_xy_m": null,
+      "path_world_xy_m": null,
+      "heading_change_rad": null,
+      "foot_geom_contact_force_N": {
+        "left": {
+          "n": 0
+        },
+        "right": {
+          "n": 0
+        }
+      },
+      "note": "All logged physical samples retained, including post-controller-stop. Semantic targets use latest completed control sample; not a per-packet application identity."
+    }
+  },
+  "whole_unsupported": {
+    "height_m": {
+      "n": 440,
+      "min": 0.2685158463027545,
+      "max": 0.7835673080894947,
+      "mean": 0.7372465914310858,
+      "std": 0.05027935452009646,
+      "rms": 0.7389590990492723,
+      "p2p": 0.5150514617867402,
+      "absmax": 0.7835673080894947,
+      "abs_p95": 0.7545286347720327
+    },
+    "roll_rad": {
+      "n": 440,
+      "min": -0.03205317579604942,
+      "max": 1.1034139499231572,
+      "mean": 0.04042886802809953,
+      "std": 0.135590147321126,
+      "rms": 0.14148915654776567,
+      "p2p": 1.1354671257192066,
+      "absmax": 1.1034139499231572,
+      "abs_p95": 0.2223670450354898
+    },
+    "pitch_rad": {
+      "n": 440,
+      "min": -0.046758841576961814,
+      "max": 0.5719029058500835,
+      "mean": 0.02448488034896069,
+      "std": 0.08993211661246135,
+      "rms": 0.09320565950681466,
+      "p2p": 0.6186617474270454,
+      "absmax": 0.5719029058500835,
+      "abs_p95": 0.15390137281486893
+    }
+  },
+  "timing": {
+    "records": 954,
+    "actual_duration_ms": {
+      "n": 954,
+      "min": 0.10561197996139526,
+      "max": 5.399027839303017,
+      "mean": 2.7623926557842604,
+      "std": 0.4431990291566466,
+      "rms": 2.7977202440873556,
+      "p2p": 5.293415859341621,
+      "absmax": 5.399027839303017,
+      "abs_p95": 3.5765993176028132
+    },
+    "observed_start_interval_ms": {
+      "n": 953,
+      "min": 19.279731903225183,
+      "max": 20.680257119238377,
+      "mean": 19.999966756338086,
+      "std": 0.03586744512124956,
+      "rms": 19.999998918206174,
+      "p2p": 1.4005252160131931,
+      "absmax": 20.680257119238377,
+      "abs_p95": 20.02651710063219
+    },
+    "intervals_strictly_above_20ms": 475,
+    "durations_strictly_above_20ms": 0,
+    "planned_deadline_records": 953,
+    "planned_completion_deadline_error_ms": {
+      "n": 953,
+      "min": -19.82914188876748,
+      "max": -14.48591424152255,
+      "mean": -17.16356453697851,
+      "std": 0.4520605544686651,
+      "rms": 17.169516777123718,
+      "p2p": 5.34322764724493,
+      "absmax": 19.82914188876748,
+      "abs_p95": 17.70904742181301
+    },
+    "planned_completion_deadlines_missed": 0,
+    "state_age_ms": {
+      "n": 953,
+      "min": 3.187560010701418,
+      "max": 43.5509430244565,
+      "mean": 3.7738234464348865,
+      "std": 1.4452057736734283,
+      "rms": 4.0410844006430615,
+      "p2p": 40.36338301375508,
+      "absmax": 43.5509430244565,
+      "abs_p95": 3.873913176357746
+    },
+    "note": "Strict 20ms comparison is unchanged; A has no recorded planned-release grid."
+  },
+  "control_transitions": [
+    {
+      "elapsed_s": 8.665584027767181e-05,
+      "phase": "HOLD",
+      "remote_latched": false,
+      "remote_recovery_pending": false,
+      "input_armed": true,
+      "control_confirmed": true,
+      "transport_revoked": false,
+      "reason": "",
+      "transport_reason": "",
+      "remote_age_s": 0.016684097703546286,
+      "lin_vel_command": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "ang_vel_command": [
+        [
+          0.0
+        ]
+      ],
+      "stand_command": [
+        [
+          0
+        ]
+      ],
+      "snapshot_tick": 2209,
+      "state_age_s": 0.003459910862147808,
+      "receipt": {
+        "accepted": true,
+        "permission_revoked": false,
+        "native_called": true,
+        "finished_after_deadline": false,
+        "sequence": 375,
+        "elapsed_ns": 97166,
+        "build_ns": 1543,
+        "crc_ns": 7154,
+        "write_ns": 84973,
+        "crc": 3485030339,
+        "reason": "SDK locally accepted"
+      }
+    },
+    {
+      "elapsed_s": 0.22005672799423337,
+      "phase": "INITIALIZING",
+      "remote_latched": false,
+      "remote_recovery_pending": false,
+      "input_armed": true,
+      "control_confirmed": true,
+      "transport_revoked": false,
+      "reason": "",
+      "transport_reason": "",
+      "remote_age_s": 0.016300301533192396,
+      "lin_vel_command": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "ang_vel_command": [
+        [
+          0.0
+        ]
+      ],
+      "stand_command": [
+        [
+          0
+        ]
+      ],
+      "snapshot_tick": 2429,
+      "state_age_s": 0.0037299287505447865,
+      "receipt": {
+        "accepted": true,
+        "permission_revoked": false,
+        "native_called": true,
+        "finished_after_deadline": false,
+        "sequence": 419,
+        "elapsed_ns": 52681,
+        "build_ns": 2114,
+        "crc_ns": 7134,
+        "write_ns": 37672,
+        "crc": 1172594510,
+        "reason": "SDK locally accepted"
+      }
+    },
+    {
+      "elapsed_s": 10.22006166772917,
+      "phase": "READY",
+      "remote_latched": false,
+      "remote_recovery_pending": false,
+      "input_armed": true,
+      "control_confirmed": true,
+      "transport_revoked": false,
+      "reason": "",
+      "transport_reason": "",
+      "remote_age_s": 0.017441919539123774,
+      "lin_vel_command": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "ang_vel_command": [
+        [
+          0.0
+        ]
+      ],
+      "stand_command": [
+        [
+          0
+        ]
+      ],
+      "snapshot_tick": 12430,
+      "state_age_s": 0.003739737905561924,
+      "receipt": {
+        "accepted": true,
+        "permission_revoked": false,
+        "native_called": true,
+        "finished_after_deadline": false,
+        "sequence": 2419,
+        "elapsed_ns": 54825,
+        "build_ns": 1272,
+        "crc_ns": 7545,
+        "write_ns": 40247,
+        "crc": 3485030339,
+        "reason": "SDK locally accepted"
+      }
+    },
+    {
+      "elapsed_s": 11.120065955910832,
+      "phase": "ACTIVE",
+      "remote_latched": false,
+      "remote_recovery_pending": false,
+      "input_armed": true,
+      "control_confirmed": true,
+      "transport_revoked": false,
+      "reason": "",
+      "transport_reason": "",
+      "remote_age_s": 0.016603723634034395,
+      "lin_vel_command": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "ang_vel_command": [
+        [
+          0.0
+        ]
+      ],
+      "stand_command": [
+        [
+          0
+        ]
+      ],
+      "snapshot_tick": 13330,
+      "state_age_s": 0.0037611988373100758,
+      "receipt": {
+        "accepted": true,
+        "permission_revoked": false,
+        "native_called": true,
+        "finished_after_deadline": false,
+        "sequence": 2599,
+        "elapsed_ns": 40948,
+        "build_ns": 1202,
+        "crc_ns": 7194,
+        "write_ns": 28485,
+        "crc": 2440903113,
+        "reason": "SDK locally accepted"
+      }
+    },
+    {
+      "elapsed_s": 19.060054974630475,
+      "phase": "FAULT",
+      "remote_latched": false,
+      "remote_recovery_pending": false,
+      "input_armed": true,
+      "control_confirmed": false,
+      "transport_revoked": true,
+      "reason": "ValueError: stale or future state",
+      "transport_reason": "ValueError: stale or future state",
+      "remote_age_s": 0.07387605449184775,
+      "lin_vel_command": [
+        [
+          0.30000001192092896,
+          0.0
+        ]
+      ],
+      "ang_vel_command": [
+        [
+          0.0
+        ]
+      ],
+      "stand_command": [
+        [
+          1
+        ]
+      ],
+      "snapshot_tick": null,
+      "state_age_s": null,
+      "receipt": {
+        "accepted": true,
+        "permission_revoked": false,
+        "native_called": true,
+        "finished_after_deadline": false,
+        "sequence": 4175,
+        "elapsed_ns": 72278,
+        "build_ns": 1152,
+        "crc_ns": 7124,
+        "write_ns": 53452,
+        "crc": 1598870166,
+        "reason": "SDK locally accepted"
+      }
+    }
+  ],
+  "controller_events": [
+    {
+      "kind": "metadata",
+      "trace_schema": 3,
+      "production_entry": true,
+      "mode": "sdk-test",
+      "backend": "cpp_sdk",
+      "environment": {
+        "started_at_utc": "2026-11-30T01:21:39.875472+00:00",
+        "python": "3.11.17",
+        "platform": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+        "machine": "x86_64",
+        "dependencies": {
+          "numpy": "2.3.5",
+          "onnxruntime": "1.23.2",
+          "mujoco": "3.2.7",
+          "unitree_sdk2py": "1.0.1",
+          "cyclonedds": "0.10.2",
+          "pin": null,
+          "casadi": "3.6.7"
+        }
+      },
+      "code_sha256": "fbe2e9f7a08bb76ad1763ffbe2379079bd71d29e7690d19b7d068f962f7a3ecf",
+      "config_sha256": "65dcd17c6478e32513e79a63968165cdbebc24f2d4fa6eb6eed8f4a5cf163a6f",
+      "model_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "config_path": "/home/ivy/robotics/FALCON-deploy/sim2real/config/g1/g1_29dof_falcon.yaml",
+      "real_robot_authorized": false,
+      "real_readonly_authorized": false,
+      "isolated": true,
+      "options": {
+        "reference": "original",
+        "init_shape": "linear",
+        "rate_study": null,
+        "diagnostic_untrained": false
+      }
+    },
+    {
+      "kind": "fault",
+      "reason": "ValueError: stale or future state",
+      "time": 2234739.961682593,
+      "sent": 953,
+      "timing": {
+        "state_read_s": 6.893184036016464e-06,
+        "failure_elapsed_s": 7.976219058036804e-05
+      }
+    },
+    {
+      "kind": "shutdown",
+      "total_sent": 953,
+      "history_commits": 953,
+      "phase": "FAULT",
+      "reason": "ValueError: stale or future state"
+    }
+  ],
+  "command_callbacks": 953,
+  "post_controller_stop": {
+    "samples": 27,
+    "command_count": {
+      "n": 27,
+      "min": 953.0,
+      "max": 953.0,
+      "mean": 953.0,
+      "std": 0.0,
+      "rms": 953.0,
+      "p2p": 0.0,
+      "absmax": 953.0,
+      "abs_p95": 953.0
+    },
+    "note": "No new callback after exit is not proof that a still-running controller rejects rearm."
+  },
+  "limits": [
+    "Local receive age is not end-to-end/source age.",
+    "Physical sample rate is50Hz; not all200Hz extrema.",
+    "Foot-geom loads are original bridge records, not independently classified ground-only forces.",
+    "Completed windows/physical response do not qualify real hardware or remove STRICT TIMING NOT_MET."
+  ]
+}

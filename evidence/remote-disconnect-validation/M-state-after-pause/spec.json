@@ -1,0 +1,280 @@
+{
+  "out": "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-state-after-pause",
+  "seconds": 40.0,
+  "initial": "default",
+  "support": "fixed",
+  "release_at": 11.0,
+  "grounded": true,
+  "remote_scenario": "disconnect-forward",
+  "remote_events": [
+    {
+      "at": 0,
+      "label": "neutral",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 0.2,
+      "label": "initialize A+X",
+      "keys": 1280,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 0.4,
+      "label": "neutral",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 11.1,
+      "label": "policy START",
+      "keys": 4,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 11.3,
+      "label": "static standing; height 0.75m",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 14,
+      "label": "walk toggle R2",
+      "keys": 16,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 14.2,
+      "label": "neutral",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 15,
+      "label": "forward before loss",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.3,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 19,
+      "label": "remote publication interrupted; no new input",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": false
+    },
+    {
+      "at": 24,
+      "label": "restore old nonneutral request; must stay stopped",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.3,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 26,
+      "label": "neutral after restore; no authorization yet",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 27,
+      "label": "nonneutral START; must stay stopped",
+      "keys": 4,
+      "axes": [
+        0.0,
+        0.3,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 27.2,
+      "label": "neutral again; still no authorization",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 29,
+      "label": "neutral START; explicit remote reauthorization",
+      "keys": 4,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 29.2,
+      "label": "neutral after authorization; stance retained",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 31,
+      "label": "new R2 walk request",
+      "keys": 16,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 31.2,
+      "label": "neutral walking mode",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 32,
+      "label": "new forward command after authorization",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.3,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 36,
+      "label": "new sticks centered",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 37,
+      "label": "return to stance R2",
+      "keys": 16,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    },
+    {
+      "at": 37.2,
+      "label": "final stable stance",
+      "keys": 0,
+      "axes": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enabled": true
+    }
+  ],
+  "remote_trace": "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-state-after-pause/remote-tx.jsonl",
+  "observe_after_s": 4.0,
+  "start": "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-state-after-pause/control-start",
+  "stop": "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-state-after-pause/stop",
+  "command_delay_ms": 0,
+  "state_delay_ms": 0,
+  "state_stop_at": 21.0,
+  "command_disconnect_at": null,
+  "delay_at": 16,
+  "command_trace": "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-state-after-pause/commands-rx.jsonl",
+  "state_trace": "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-state-after-pause/states-tx.jsonl",
+  "sim_ready": "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-state-after-pause/sim-ready",
+  "inputs": "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-state-after-pause/inputs.json",
+  "physics_trace": "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-state-after-pause/physics.jsonl",
+  "timing_trace": "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-state-after-pause/timing.jsonl",
+  "sim_result": "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-state-after-pause/sim.json",
+  "frames": "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-state-after-pause/frames.npz"
+}

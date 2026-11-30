@@ -1,0 +1,100 @@
+{
+  "base_commit": "7dcb8c662fe636d092ab9b30bdc21cec708f82bd",
+  "branch": "fix/remote-disconnect-stand",
+  "protected_branch": "7dcb8c662fe636d092ab9b30bdc21cec708f82bd",
+  "production_files_changed": [
+    "sim2real/minimal/engine.py"
+  ],
+  "all_diff_files": [
+    "FINAL_DEPLOYMENT_REPORT.md",
+    "scripts/dds_sim2sim.py",
+    "sim2real/minimal/engine.py",
+    "sim2real/round2/tests/test_engine_faults.py",
+    "sim2real/round2/tests/test_inputs_contract.py"
+  ],
+  "candidate_frozen_hash_matches": {
+    "sim2real/minimal/engine.py": true,
+    "scripts/dds_sim2sim.py": true
+  },
+  "models": {
+    "sim2real/models/dec_loco/g1_29dof.onnx": {
+      "sha256": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+      "baseline_sha256": "ffea7587b53aecc6ea8a3fc48dcb575cc73f347be7e918cc4adf2b2501164a0e",
+      "unchanged": true
+    },
+    "sim2real/models/falcon/g1_29dof.onnx": {
+      "sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "baseline_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "unchanged": true
+    },
+    "sim2real/models/falcon/t1_29dof.onnx": {
+      "sha256": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21",
+      "baseline_sha256": "164c0c483cce4134afc1aaced28ada8d1c1818d1fead9d3800dbb0cdc238ee21",
+      "unchanged": true
+    }
+  },
+  "baseline_worktree": "/home/ivy/robotics/FALCON-remote-baseline-7dcb8c6",
+  "baseline_tracked_clean": true,
+  "baseline_files_match_commit": {
+    "sim2real/minimal/engine.py": true,
+    "scripts/dds_sim2sim.py": true
+  },
+  "comparison_conditions_equal": {
+    "seconds": true,
+    "initial": true,
+    "support": true,
+    "release_at": true,
+    "grounded": true,
+    "remote_events": true,
+    "initial_qpos": true
+  },
+  "affected": {
+    "tests": 200,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "full_regression": {
+    "tests": 424,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "normal600": {
+    "backend": "cpp_sdk",
+    "production_entry": true,
+    "successful": 30000,
+    "failed": 0,
+    "skipped": 0,
+    "sent": 30000,
+    "dds_callbacks": 30000,
+    "fall": false,
+    "physical_duration_s": 600.2,
+    "actual_period_s": {
+      "count": 29999,
+      "mean_s": 0.019999998491020243,
+      "p50_s": 0.020000288262963295,
+      "p95_s": 0.020023765927180647,
+      "p99_s": 0.020041155675426126,
+      "p99_9_s": 0.020096236588433392,
+      "max_s": 0.021851477213203907,
+      "over_20ms_count": 15318,
+      "over_20ms_ratio": 0.5106170205673523
+    },
+    "whole_control_cycle_s": {
+      "count": 30000,
+      "mean_s": 0.0030890238453634084,
+      "p50_s": 0.003057414200156927,
+      "p95_s": 0.003959582489915192,
+      "p99_s": 0.004491742043755948,
+      "p99_9_s": 0.005274060585536116,
+      "max_s": 0.006300704088062048,
+      "over_20ms_count": 0,
+      "over_20ms_ratio": 0.0
+    },
+    "strict_timing": "NOT_MET"
+  },
+  "real_robot_authorized": false,
+  "status": "PASS",
+  "report_sha256": "31bba3050c90f05862b956bcaaa3fe648e19e39ab4672e19ecd40ce6f2dd56dc"
+}

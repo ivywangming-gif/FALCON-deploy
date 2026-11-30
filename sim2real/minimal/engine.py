@@ -273,6 +273,21 @@ class Input:
         self.armed = False
         self.previous = 0
         self.last_received = None
+        self.lost = False
+        self.recovery_pending = False
+        self.rearm_at = None
+
+    def lose_remote(self):
+        if not self.lost:
+            self.policy.events.append("input_lost")
+        self.lost = True
+        self.armed = False
+        self.recovery_pending = False
+        self.rearm_at = None
+        self.previous = 0
+        self.policy.stand_command[:] = 0
+        self.policy.lin_vel_command[:] = 0
+        self.policy.ang_vel_command[:] = 0
 
     def keyboard(self, key):
         if key == "Escape":
@@ -293,11 +308,7 @@ class Input:
             if received_at == self.last_received:
                 return
             if received_at - self.last_received > 0.06:
-                self.armed = False
-                self.previous = 0
-                self.policy.events.append("input_lost")
-                self.policy.lin_vel_command[:] = 0
-                self.policy.ang_vel_command[:] = 0
+                self.lose_remote()
         raw_axes = np.asarray(axes)
         if raw_axes.dtype.kind not in "fiu":
             raise ValueError("remote axes must be real numeric values")
@@ -311,6 +322,22 @@ class Input:
         ):
             raise ValueError("invalid remote input")
         self.last_received = received_at
+        self.rearm_at = None
+        if self.lost:
+            neutral = bool(np.max(abs(a)) <= 0.1)
+            if keys == 0 and neutral:
+                self.recovery_pending = True
+            elif (
+                keys == 4 and self.previous == 0 and neutral
+                and self.recovery_pending
+            ):
+                self.policy.events.append("remote_rearm")
+                self.rearm_at = received_at
+                self.recovery_pending = False
+            else:
+                self.recovery_pending = False
+            self.previous = keys
+            return
         if not self.armed:
             if keys == 0 and np.max(abs(a)) <= 0.1:
                 self.armed = True
@@ -601,7 +628,8 @@ class Engine:
                 self.input.last_received is not None
                 and now - self.input.last_received > 0.06
             ):
-                raise TimeoutError("remote disconnected")
+                if not self.input.lost:
+                    self.input.lose_remote()
             events = self.core.events
             self.core.events = []
             self.record(
@@ -620,10 +648,30 @@ class Engine:
             if "shutdown" in events:
                 self.phase = "SHUTDOWN"
                 return None
-            if "input_lost" in events:
-                raise TimeoutError(
-                    "remote gap observed; reconnect cannot restore authority"
-                )
+            if self.input.lost:
+                if self.phase != "ACTIVE" or self.takeover_pending:
+                    raise TimeoutError("remote disconnected outside established policy control")
+                # Remote silence alone requests the existing pause path. Every
+                # state/IK/ownership/deadline/SDK gate below still applies.
+                self.core.stand_command[:] = 0
+                self.core.lin_vel_command[:] = 0
+                self.core.ang_vel_command[:] = 0
+                if "input_lost" in events:
+                    self.record(dict(kind="remote_lost", time=now, sent=self.robot.total_sent))
+                elif (
+                    "remote_rearm" in events
+                    and self.input.rearm_at == self.input.last_received
+                    and self.input.rearm_at is not None
+                    and self.input.last_received is not None
+                    and now - self.input.last_received <= 0.06
+                ):
+                    self.input.lost = False
+                    self.input.armed = True
+                    self.input.recovery_pending = False
+                    self.record(dict(kind="remote_rearmed", time=now, sent=self.robot.total_sent))
+                # No queued keyboard/channel/script event may resume movement
+                # in the loss or reauthorization cycle. Shutdown was handled above.
+                events = ["pause"]
             if "pause" in events:
                 self.core.stand_command[:] = 0
                 self.core.lin_vel_command[:] = 0
@@ -887,6 +935,7 @@ class Engine:
                 takeover_delta_rad=takeover_delta,
                 takeover_pending=self.takeover_pending,
                 takeover_steps=self.takeover_steps,
+                remote_latched=self.input.lost,
                 sent=self.robot.total_sent,
             )
             log_start = time.perf_counter()

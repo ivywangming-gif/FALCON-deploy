@@ -1,3 +1,98 @@
+# FALCON 遥控器失联专项修复及最终冻结
+
+日期：2026-11-30。保护基准 `7dcb8c6` 与原分支 `verify/final-remote-freeze`，本轮独立分支 `fix/remote-disconnect-stand`。以下为最终有效结论；前轮报告完整保留在文末历史折叠区，旧的“生产零修改／遥控失联即FAULT”描述仅对应前轮版本。
+
+**结论：采用已验证的最小修复。已完成正常Policy接管后的单纯遥控失联，锁存为遥控暂停并复用现有站姿平衡路径；五种隔离物理工况均恢复站立。重连不会自动恢复旧速度或步行模式。其他故障仍锁存FAULT、停发。正常600秒真实C++ SDK＋DDS＋MuJoCo闭环完成，无跌倒或周期跳过。严格采样间隔仍为 NOT_MET。真实硬件准入仍 BLOCKED，未连接或驱动真实机器人。**
+
+## 实际故障和最小修改
+
+旧调用链为 `run_session → transport.poll → Input.remote → Engine.cycle`：遥控本地接收年龄超过60ms，或新报文揭示已发生的60ms间隙，直接抛错 → `fault()`撤销发送权 → 会话finally退出。桥继续执行最后一包正常PD目标，停止获得Policy反馈更新，随后跌倒。
+
+同条件补测 `B-forward` 使用独立worktree的**完整冻结7dcb8c6生产代码**，不是原A或替换初始化公式的代理。与候选 `M-forward` 的初始qpos、default/grounded、11.0s撤fixture、11.1s START及逐项遥控序列完全相同，均经真实C++ SDK/DDS和原MuJoCo PD桥。旧版19.060205s触发 `remote disconnected`，953包接受/接收后停发，19.879947s跌倒。最后成功周期反馈年龄约0.097ms、tick21305，SDK native调用接受、未撤权/未迟到；fault轮原状态及控制权门已通过，raw input仍确认本地控制权。**fault轮没有新SDK Write，timing中的receipt沿用上一成功周期，不能当故障瞬间SDK探针或真实固件排他证明。** 本例没有证据表明状态或SDK故障先迫使退出；主要问题是将单纯遥控静默升级为完全退出闭环。
+
+仅一份生产文件改变：
+
+- `sim2real/minimal/engine.py`：增加遥控暂停锁存和新鲜中立＋START重新授权；仅在 `ACTIVE` 且既有takeover完成时复用普通pause（stand0、三速度0、正常PD、原IK/ONNX闭环）。锁存每周期强制暂停，旧杆值、旧按钮或其他排队输入不能恢复运动；同周期失联优先于授权。未新增控制器、线程、阶段、调度器或SDK回退。
+- `scripts/dds_sim2sim.py`：仅扩充既有隔离实验适配器的原始遥控序列、实际HG停止发布、实际LowCmd订阅关闭及遥测；不改原PD积分或伪造固件watchdog。
+- `sim2real/round2/tests/test_engine_faults.py`、`test_inputs_contract.py`：复用原测试，覆盖失联／重连／同时故障／最终发包门等受影响行为。
+- `evidence/remote-disconnect-validation/tools/`：本轮复现、离线分析和视频工具；唯一文字报告仍是本文件。
+
+保留首帧／陈旧反馈、SDK拒发、控制权与独立签名硬件准入、IK／非法值、碰撞／可达性、发送前复检、期限、日志和故障锁存。状态或发送故障不能被遥控恢复清除。HOLD／INITIALIZING／READY及尚未完成接管时遥控失联仍为硬FAULT；未扩大初始化适用范围。单纯遥控暂停保持ACTIVE以便原Policy继续平衡，不在FAULT状态下强行发包。暂停不是通用急停或硬件watchdog替代品。
+
+## 物理闭环结果与重连
+
+全部实验串行运行于独立user/network namespace、仅lo、隔离Domain177与`rt/falcon_round2/*`；真实C++ SDK控制端、真实DDS消息、原HG状态发布／PD执行桥、原G1 ONNX与MuJoCo积分。11.0s撤fixture后无支撑。控制实验全部结束后才分析／渲染，未向真实网络释放控制权。
+
+五条独立40s实验各2000个成功周期／2000个实际DDS接收、零失败／跳过／跌倒。19s停止遥控发布，约19.0602s锁存暂停；下表为21–24s已恢复站姿窗口，各150个物理样本，stand0、三速度目标全0、fixture全0。
+
+| 失联前工况与目标 [vx,vy,yaw] | base最低 m | 实际速度RMS [m/s,m/s,rad/s] | 窗内净xy位移 m |
+| --- | ---: | --- | ---: |
+| 静态 [0,0,0] | 0.743197 | [0.000015,0.000296,0.002930] | 0.000878 |
+| 前进 [0.3,0,0] | 0.742031 | [0.000414,0.000160,0.004133] | 0.000665 |
+| 横移 [0,0.3,0] | 0.742065 | [0.001391,0.000276,0.007896] | 0.003421 |
+| 转向 [0,0,0.4] | 0.741919 | [0.000725,0.000196,0.009429] | 0.001858 |
+| 三维组合 [0.35,−0.25,−0.3] | 0.742298 | [0.000984,0.000562,0.002417] | 0.002102 |
+
+这支持指定工况稳定恢复站立，**不代表瞬间静止**：19–21s真实制动过程存在振荡和降高，运动工况base最低0.718576–0.735280m、两秒净xy位移最大约0.0707m、yaw变化最大约0.12284rad。没有据此发明实机允许停止距离或响应阈值。实际速度按水平机身heading转换，分析yaw对sim_time差分；50Hz记录不包含所有200Hz积分极值。
+
+五条均实际执行同一重连序列：24s恢复旧偏杆仍stand0／锁存；26s中立仅取得待授权资格；27s非中立START被拒绝；重新中立后29.020s左右的**新、中立START边沿**才解除遥控锁存，当周期仍stand0／三速度0。31s新的R2才允许步行，32s新的杆值才运动，37s再切站姿并观察至40s。长按START、旧START、未知组合及重复报文均不能直接恢复旧运动。再次出现接收间隙会清除之前的中立资格。
+
+按键操作补测27s／1350包／无跌倒：18–20s按住A且杆回中仍保持此前vx0.3，这是原有“按键非0不更新速度”语义；20s松键回中后三速度0但stand仍1，23s B+Y才stand0。已有合同与物理结果一致，本轮不改此行为。操作上先松键再回中；回中零速walk仍不等于站姿。
+
+[短测完整摘要](evidence/remote-disconnect-validation/series-summary.json)、[物理量化与所有窗口](evidence/remote-disconnect-validation/analysis/summary.json)、[前进失联响应曲线](evidence/remote-disconnect-validation/analysis/M-forward/response.png)。
+
+## 其他故障保护及正常回归
+
+| 注入 | 原保护触发时刻 s | 接受／实际DDS接收 | 物理结果 |
+| --- | ---: | ---: | --- |
+| 19s遥控＋状态停止发布 | 19.060148，stale state | 953／953 | 19.791184s跌倒 |
+| 19s遥控＋实际SDK订阅端关闭 | 19.002764，SDK send rejected | 950／950 | 19.820812s跌倒 |
+| 遥控暂停后21s状态中断 | 21.060105，stale state | 1053／1053 | 23.959091s跌倒 |
+| 遥控暂停后21s实际SDK订阅端关闭 | 21.022360，SDK send rejected | 1051／1051 | 23.889063s跌倒 |
+
+四条继续硬FAULT／撤权／退出，无后台续发；这是保护未退化的证据，**不是物理安全停止通过**。失联暂停无法在反馈、SDK或控制权已经失效时保证站立。控制权丢失、IK／NaN、最终门变化及FAULT不可恢复等由受影响和原有回归继续覆盖；本轮没有实际机器人控制权抢占证据。
+
+受影响回归200项与完整冻结回归424项均零失败、零错误、零跳过；完整回归启用原生SDK测试，复用 `scripts/test.sh --split-files`，包含HG／CRC／29轴／生产入口和原异常门。
+
+正常600s复用原 `--scenario motion` **semantic输入**，不冒称全程遥控失联测试；仍走正式 `run_session(sdk-test,cpp_sdk)`＋真实DDS＋原PD MuJoCo闭环，185条输入，30000次成功周期／SDK接受／实际DDS接收，0失败／跳过，无跌倒，物理积分600.2s。包含正常初始化、接管、运动、pause、高度／上身既有专项；未发现这些已测试正常行为的回归，不能推论所有输入或实机无回归。无支撑ACTIVE记录base 0.699848–0.781359m（含0.70/0.75m高度指令），|roll/pitch|max 0.055441/0.045640rad。
+
+**STRICT TIMING = NOT_MET，原标准不变。** 本轮600s实际间隔15318／29999个>20ms，最大21.851477ms；正式完整周期计算最大6.300704ms，0次计算>20ms，0整周期跳过。两种口径不混用。旧600s、27.4173ms／碰撞20.9338ms等失败证据全部保留；不改50Hz、Pacer、调度器或放宽标准，未继续追求零调度抖动。此前关于名义50Hz与严格零抖动缺乏官方依据的调查结论不变，本轮未重新制定实时标准。
+
+[完整回归](evidence/remote-disconnect-validation/final-regression/summary.json)、[正常600s原结果](evidence/remote-disconnect-validation/M-normal-600/summary.json)、[600s独立物理分析](evidence/remote-disconnect-validation/analysis600/metrics.json)、[冻结及保护文件核验](evidence/remote-disconnect-validation/final-integrity.json)。
+
+## 模型、视频与冻结边界
+
+相对7dcb8c6，ONNX／权重、Observation／History／Scale0.25、正常PD、IK／Residual、关节映射、C++ SDK通信核心、50Hz／Pacer／调度、初始化和正常接管代码均未改变。G1 FALCON SHA256仍为 `8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0`；另外两份模型哈希也与基准逐字节相同，见完整性JSON。生产engine冻结SHA256 `d6b5eb4bc5fd3500629a1e8fc46de33adbdef4eeae109a5ec45c26e5e24b3b08`，所有专项和最终回归使用该版本。
+
+实际视频绝对路径：
+
+`/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/videos/FALCON_REMOTE_DISCONNECT_COMPARISON.mp4`
+
+[打开并排视频](evidence/remote-disconnect-validation/videos/FALCON_REMOTE_DISCONNECT_COMPARISON.mp4)。1920×1080、30fps、40.233333s、1207帧、原速1×。左侧为冻结7dcb8c6旧处理，右侧为候选，同条件输入；完整显示遥控TX/RX、目标／实际三速度、控制状态、base高度及故障／失联／授权事件。仅saved-qpos＋`mj_forward`离线渲染，无新积分或姿态插值。旧处理200Hz跌倒检测19.879947s，最后50Hz保存姿态19.864949s；之后明确显示LAST FRAME FROZEN与末次控制遥测时间，未伪造后续物理或重连。候选真实显示至40.184s附近的最后物理记录。视频yaw对wall elapsed差分，与数值分析sim_time口径有区别。
+
+已全片解码并核对规格，抽查失联前后、跌倒、旧指令恢复、中立、重新授权及新运动画面，HUD和全身可见。[视频输入与哈希](evidence/remote-disconnect-validation/videos/manifest.json)、[视频核验](evidence/remote-disconnect-validation/video-qa.json)、[原始证据清单](evidence/remote-disconnect-validation/raw-artifacts.json)。JSONL／NPZ完整保留本机，Git记录摘要／spec／分析／哈希／复现工具和视频，未删除旧失败。
+
+本候选按用户实际“起重架部分承重、双脚接地后启动Policy”的使用边界冻结。长时间READY自由承重、高位悬空撤力及自由下落恢复仍为历史未修复／未通过边界，本轮不研究，也不宣称修复。
+
+**剩余目标硬件事项不变**：遥控实际topic／40字节HG来源与固件持续播旧值行为、真机断联watchdog与最后PD处理、独立急停／机械防跌、实际SDK通信失效和控制权排他、实际承重接管／暂停／退出、真实手部负载及健康状态。当前只能检测本地遥控消息静默／间隙，不能识别固件持续广播的新时间戳旧内容。仿真通过不等于真实固件失联保护验证，不授予实机运动许可。完成本次有限修复后冻结，不继续扩展功能。
+
+复现五方向短测（须新output，方向可换static/lateral/yaw/combo；所有命令只在隔离namespace执行）：
+
+```bash
+unshare -Urn bash -lc '
+  ip link set lo up
+  source scripts/common.sh
+  "$FALCON_PYTHON" scripts/dds_sim2sim.py --variant M --seconds 40 \
+    --remote-scenario disconnect-forward --grounded --release-at 11.0 \
+    --output evidence/remote-disconnect-validation/M-repeat
+'
+```
+
+混合故障加 `--state-stop-at 19/21` 或 `--command-disconnect-at 19/21` 与 `--observe-after-s 4`；实际失败原样保留。600s用 `--seconds 600 --scenario motion`，不指定remote-scenario；完整回归设置 `FALCON_NATIVE_TESTS=1` 后调用既有 `scripts/test.sh --split-files --output-dir NEWDIR -- -q`。完整精确命令见tools/run_series.py、run_final.py，旧版补测由run_baseline.py向未修改的冻结实验适配器提供相同原始消息序列。离线工具与输入SHA随证据保留。
+
+<details>
+<summary>前轮完整报告与历史证据（7dcb8c6冻结时，以下结论仅适用于当时版本）</summary>
+
 # FALCON 最终基础运动验收与部署源码冻结
 
 日期：2026-11-29；最终整理 2026-11-30T00:02+08:00。保护基准 `8b58a36`（上一轮完整报告与全部证据仍保留），本轮独立分支 `verify/final-remote-freeze`。原始A固定 `a967a6d8494f57777cf8d266a644ac8e45833301`，E固定 `e35d262`；本轮不测试上层推箱Policy。
@@ -198,3 +293,5 @@ unshare -Urn bash -lc '
 ```
 
 输入逐条保存在每case `spec.json.remote_events`，semantic inputs文件为空。异常使用`--remote-scenario nonneutral/held/pause/dropout`（nonneutral release13.5），失联加`--observe-after-s 6`；早恢复由证据目录tools/dropout_recovery.py只调整发布时刻。分析/渲染命令和输入SHA见各manifest；必须全部控制结束后执行，输出不可覆写。历史完整报告由`git show 8b58a36:FINAL_DEPLOYMENT_REPORT.md`读取。
+
+</details>

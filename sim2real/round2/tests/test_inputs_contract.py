@@ -365,7 +365,7 @@ def test_initial_held_start_requires_neutral(core):
     assert core.events == ["policy"]
 
 
-def test_remote_gap_disarms_until_new_neutral(core, remote):
+def test_remote_gap_latches_until_neutral_then_explicit_reauthorization(core, remote):
     key_pulse(remote, 16)
     packet(remote, 0, [0.2, 0.3, 0.4])
     packet(remote, 4, dt=0.1)
@@ -376,9 +376,16 @@ def test_remote_gap_disarms_until_new_neutral(core, remote):
     packet(remote, 4)
     assert core.events == ["input_lost"]
     packet(remote, 0)
-    assert remote[0].armed
+    assert not remote[0].armed and remote[0].lost
+    assert remote[0].recovery_pending
+    np.testing.assert_array_equal(core.stand_command, [[0]])
     packet(remote, 4)
-    assert core.events == ["input_lost", "policy"]
+    assert core.events == ["input_lost", "remote_rearm"]
+    # Input only requests authorization. Engine must validate/consume it; a
+    # standalone parser cannot restore authority by seeing START.
+    assert remote[0].lost and not remote[0].armed
+    np.testing.assert_array_equal(core.lin_vel_command, [[0, 0]])
+    np.testing.assert_array_equal(core.ang_vel_command, [[0]])
 
 
 @pytest.mark.parametrize("mask", [2560 | 4, 2560 | 1280, 2560 | 16, 2560 | 8])

@@ -1,0 +1,16 @@
+{
+  "method": "Offline frozen analyzer arithmetic; normal motion scenario only, no remote loss in this run",
+  "sources_sha256": {
+    "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-normal-600/spec.json": "b5e7aa90f50bb6e5b51b7d76838ba2792e2767fc2048c5602587fed616db553c",
+    "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-normal-600/inputs.json": "56e7e0af57f392e7394120a6caccbe19747b092fabf455230449c7303c67499e",
+    "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-normal-600/summary.json": "6077c7b9a6920523c1352291813f62a01118851723095b15584432071466dc32",
+    "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-normal-600/sim.json": "4260df20e226c046607e06f438d0cfaad59b51b5e73aac4a5a1b6b1eb11e27de",
+    "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-normal-600/physics.jsonl": "83a1a1c710dfbd591025dc908534b20ef3049a7f42199da91d0aeb0349378e70",
+    "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-normal-600/M-control.jsonl": "14d987dc9322a3183d0878e2a11db87cff042c4cd915289002f9d629caf14d74",
+    "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-normal-600/timing.jsonl": "aa168849c5507ae37e3caf1f5324c27dc90aea6c26f759108d96804a94c6da2c",
+    "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-normal-600/commands-rx.jsonl": "0db617bd1ae0ae3d25d910a1098cd1ba243d4e09fa2fdf53e786d0465872b11d",
+    "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/M-normal-600/control-start": "d442de2f1cd5258e8f7d7c0aec95f8fab2b734a0ae4c788852297ee5a3cccdcc",
+    "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/tools/analyze_disconnect.py": "66c845b1c080aceef76e2f300a1b2db06ab11d58995c1cdff7e92bfb916ab3b5",
+    "/home/ivy/robotics/FALCON-deploy/evidence/final-remote-validation/tools/analyze.py": "761d8c336094395dc20819aba7aa6b0a1fb70b37facb4baa68eab7dc3f4f7162"
+  }
+}

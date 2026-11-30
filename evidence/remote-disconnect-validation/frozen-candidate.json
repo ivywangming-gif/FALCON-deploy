@@ -1,0 +1,8 @@
+{
+  "base": "7dcb8c6",
+  "files": {
+    "sim2real/minimal/engine.py": "d6b5eb4bc5fd3500629a1e8fc46de33adbdef4eeae109a5ec45c26e5e24b3b08",
+    "scripts/dds_sim2sim.py": "cc0aa15d3f6c6684bc9aacfa0781e67bc7c062dc4574d074b9adc0f23cefb4fc"
+  },
+  "real_robot_authorized": false
+}

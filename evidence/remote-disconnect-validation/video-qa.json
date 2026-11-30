@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "video": "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/videos/FALCON_REMOTE_DISCONNECT_COMPARISON.mp4",
+  "sha256": "5398ec6044d8aade592674335df2da953f22b1e2e12e1c1a71820854078b93ff",
+  "ffprobe": {
+    "programs": [],
+    "streams": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "30/1",
+        "duration": "40.233333",
+        "nb_read_frames": "1207"
+      }
+    ]
+  },
+  "full_decode_returncode": 0,
+  "full_decode_stderr": "",
+  "npz_physics_identity": {
+    "B-forward": {
+      "frames": 994,
+      "physics_rows": 994,
+      "exact_times": true,
+      "exact_qpos": true,
+      "end_saved_s": 19.86494861729443
+    },
+    "M-forward": {
+      "frames": 2010,
+      "physics_rows": 2010,
+      "exact_times": true,
+      "exact_qpos": true,
+      "end_saved_s": 40.184019080828875
+    }
+  },
+  "manifest_inputs_hash_match": {
+    "baseline": {
+      "spec.json": true,
+      "summary.json": true,
+      "sim.json": true,
+      "frames.npz": true,
+      "physics.jsonl": true,
+      "remote-tx.jsonl": true,
+      "timing.jsonl": true,
+      "M-control.jsonl": true,
+      "control-start": true
+    },
+    "candidate": {
+      "spec.json": true,
+      "summary.json": true,
+      "sim.json": true,
+      "frames.npz": true,
+      "physics.jsonl": true,
+      "remote-tx.jsonl": true,
+      "timing.jsonl": true,
+      "M-control.jsonl": true,
+      "control-start": true
+    }
+  },
+  "frames_visually_reviewed_s": [
+    18,
+    19.5,
+    20,
+    24.5,
+    27,
+    29.5,
+    33,
+    39
+  ],
+  "contact_sheet": "/home/ivy/robotics/FALCON-deploy/evidence/remote-disconnect-validation/video-qa/contact-sheet.png",
+  "visual_review": "Both full robots/HUD readable; frozen baseline fall shown and last frame clearly labeled; candidate standing/reconnect/rearm/new motion shown. No generated intermediate poses.",
+  "offline_only": true
+}
