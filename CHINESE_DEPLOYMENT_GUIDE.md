@@ -144,6 +144,17 @@ profile JSON 保存所有成功／跳过／失败尝试以及各阶段 P50/P95/P
 
 本地接收年龄不等于源端年龄；固件若持续广播旧内容，本机制不能识别。单纯遥控暂停的仿真通过不代表固件watchdog或实机安全停车通过。会话结束或Ctrl-C仍走原finally停发，不保证实物承重。
 
+### 最终DDS＋MuJoCo证据工具的原仓依赖
+
+`scripts/dds_sim2sim.py` 与 `scripts/original_dds_control.py` 是已上传的隔离物理／原仓对照工具，复用原仓桥和控制调用链。它们需要项目同级的固定原仓 `FALCON-original`，不从本地历史机器路径复制资源。全新获取时，在 `FALCON-deploy` 根目录准备：
+
+```sh
+git clone https://github.com/LeCAR-Lab/FALCON.git ../FALCON-original
+git -C ../FALCON-original checkout --detach a967a6d8494f57777cf8d266a644ac8e45833301
+```
+
+目标目录须不存在；已有副本应先只读核对提交和工作区，不覆盖修改。正式部署入口与项目自身离线sim不依赖该原仓副本；只有上述A/M证据适配器需要它。精确实验命令、原始模型哈希、固定初始条件和结果在最终报告中，全部DDS实验须在仅lo的隔离命名空间执行。本次发布只说明已有依赖，没有重新运行实验。
+
 ## 6. 上层指令接入
 
 嵌入式上层程序使用 `sim2real.commands.Command`、`CommandChannel` 与 `deployment.run_session(..., command_source=channel)`，提交 initialize／policy／pause／shutdown、velocity(3)、stand(bool)、height、waist(3)、hand_delta(3)。它们仍通过原状态机、原 IK、训练范围检查及最终门禁。每条指令有效期最多60ms，通道每类只保存最新值；首次提交后按“最后一次任意提交”检查通道死信超时。已经应用的字段不会按各自期限自动清零，速度保持到后续更新、暂停或故障；其他字段的新心跳不会使旧速度自行到期。上层必须持续提交当前有效速度。
