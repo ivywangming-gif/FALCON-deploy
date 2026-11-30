@@ -5,7 +5,7 @@
 获取部署源码：
 
 ```bash
-git clone https://github.com/ivywangming-gif/FALCON-deploy.git
+git clone --branch final-deployment https://github.com/ivywangming-gif/FALCON-deploy.git
 cd FALCON-deploy
 ```
 
@@ -37,7 +37,11 @@ export FALCON_LOCAL_PREFIX="$PWD/.local-linux"
 
 完整安装、隔离测试、Sim2Sim、Linux/Jetson 迁移及正式入口参数见 [中文部署指南](CHINESE_DEPLOYMENT_GUIDE.md)。变更和实际验证范围见 [最终报告](FINAL_DEPLOYMENT_REPORT.md) 与 [逐项对照](CHANGELOG_FINAL.md)。真实连接及运动需独立的 [硬件准入审核](HARDWARE_READINESS.md)，本次没有授予任何真实机器人权限。
 
-2026-11-29 原生 Linux x86_64 验证：完整串行回归 394/394 通过，C++ Binding 原生协议测试 20/20 通过；候选版完成隔离 C++ 600 秒压力生命周期及原始 ONNX 的 MuJoCo 600 秒闭环。严格采样间隔 ≤20ms 未通过，600 秒综合目标仍为 **NOT_MET**，Jetson／真实机器人未验收。此前 VM 和本机失败记录保留。结果、修改依据及限制统一见 [最终验证报告](FINAL_DEPLOYMENT_REPORT.md)。
+最终软件验收固定于 `dc5ca1ad8f95a360035c2911175624729e40a4cc`（原分支 `fix/remote-disconnect-stand`）。`final-deployment` 在此基础上仅更新发布文档；生产代码、配置、原始模型、SDK Binding 和测试源码与该冻结提交完全相同，本次上传未运行新实验或测试。
+
+2026-11-30 原生 Linux x86_64 最终验证：完整串行回归424项通过、零跳过；五种遥控失联物理工况均恢复站姿；正常600秒真实 C++ SDK＋DDS＋MuJoCo完成30000周期，无失败、跳过或跌倒。严格采样间隔仍为 **NOT_MET**（15318/29999个>20ms，最大21.851477ms），未放宽标准。Jetson／真实机器人和真实固件失联保护未验收，硬件准入仍锁定。历史失败全部保留，详见 [最终报告](FINAL_DEPLOYMENT_REPORT.md)。
+
+三个最终 Sim2Sim 视频（1080p、30fps、原速）：[完整遥控运动](evidence/final-remote-validation/videos/FALCON_FINAL_REMOTE_CONTROL.mp4)、[原仓与修改版](evidence/final-remote-validation/videos/FALCON_ORIGINAL_VS_MODIFIED.mp4)、[遥控失联处理对照](evidence/remote-disconnect-validation/videos/FALCON_REMOTE_DISCONNECT_COMPARISON.mp4)。输入哈希、轨迹来源及视频核验见报告；另三段早期视频作为历史证据保留。
 
 仓库包含三份原始 ONNX、机器人资源、源码、版本锁及精简验收证据。大型原始日志／逐周期 trace、构建产物、Python 环境及 VM 保留在本地；报告中的历史原始证据路径不代表全部已上传。SDK 与 Cyclone DDS 源码由安装／构建脚本按 [固定版本清单](requirements/sdk-sources.lock.json) 获取，可用 `./scripts/get_sdk.sh` 单独下载；Git 仓库保留参考源码快照及其许可证。
 

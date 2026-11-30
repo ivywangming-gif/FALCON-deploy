@@ -2,6 +2,8 @@
 
 本项目具备正式部署源码，但当前没有真实机器人连接、控制权释放或运动授权。安装、自检和本文的离线／隔离测试不需要这些权限。真实硬件准入见 [HARDWARE_READINESS.md](HARDWARE_READINESS.md)，实际测试范围见 [FINAL_DEPLOYMENT_REPORT.md](FINAL_DEPLOYMENT_REPORT.md)。
 
+最终验收软件固定为 `dc5ca1a`，本次 `final-deployment` 发布只更新文档，不修改生产或测试代码，也不重跑实验。当前本机为原生Linux x86_64（Ryzen9950X／RTX5090）；完整回归及600秒证据见最终报告。严格采样间隔仍为 **NOT_MET**，硬件准入仍 **BLOCKED**。
+
 ## 1. 整体结构与数据流
 
 统一入口是 `scripts/run.sh`，等价于项目环境中的 `falcon-g1` 或 `python -m sim2real.minimal`。SDK 模式使用 `sim2real/deployment.py:run_session`，与隔离生产测试共用同一核心：
@@ -126,11 +128,27 @@ sudo unshare -n bash -lc 'ip link set lo up; .venv/bin/python scripts/profile_pr
 
 profile JSON 保存所有成功／跳过／失败尝试以及各阶段 P50/P95/P99/P99.9/max。功能满时、20ms 完整计算、严格 20ms 实际采样和零跳过分别判定；600 秒仅全部成立才合格。虚拟机结果不能当作 Jetson 结果。回放可用 `./scripts/run.sh replay --trace <实际生成的-trace.jsonl>`，回放不初始化 DDS，输入必须是记录完整的正常生产 trace。
 
+### 遥控器、暂停和失联恢复（冻结dc5ca1a）
+
+唯一已实现来源是独立 `WirelessController_` DDS topic；未实现HG内40字节遥控解析，不自动切换来源。真实固件的topic、按键、轴符号和失联行为仍待硬件核实。
+
+| 操作或事件 | 冻结版本行为 |
+| --- | --- |
+| 启动 | 松开所有按键、摇杆回中后才解除输入锁；A+X初始化，READY后START启用Policy |
+| R2 | 切换stand0站姿／stand1步行；摇杆回中只清速度，不自动切站姿 |
+| B+Y | 普通pause，stand0、三速度0，保留正常PD和Policy平衡 |
+| 普通按钮长按 | 保持先前速度；先松按钮，再回中才更新零速度，沿用原行为 |
+| 已完成接管的ACTIVE仅遥控静默／间隙>60ms | 锁存遥控暂停，复用既有站姿闭环；反馈、SDK、权限和其他最终门仍全部执行 |
+| 重新连接 | 旧杆值或旧按钮不能恢复运动。先有新鲜keys0＋中立，再有新、中立START边沿才能解锁；确认当周期仍站姿零速，随后需新的R2及新杆值 |
+| 非ACTIVE／尚未完成接管时失联，或状态、SDK、权限、IK、非法值等故障 | 原硬FAULT锁存／撤权／退出，不因遥控重连恢复 |
+
+本地接收年龄不等于源端年龄；固件若持续广播旧内容，本机制不能识别。单纯遥控暂停的仿真通过不代表固件watchdog或实机安全停车通过。会话结束或Ctrl-C仍走原finally停发，不保证实物承重。
+
 ## 6. 上层指令接入
 
-嵌入式上层程序使用 `sim2real.commands.Command`、`CommandChannel` 与 `deployment.run_session(..., command_source=channel)`，提交 initialize／policy／pause／shutdown、velocity(3)、stand(bool)、height、waist(3)、hand_delta(3)。它们仍通过原状态机、原 IK、训练范围检查及最终门禁。指令有效期最多 60ms，通道每类只保存最新值，激活后的死信超时会故障锁存；上层应按其约束刷新，不能把一条旧速度永久留在队列里。
+嵌入式上层程序使用 `sim2real.commands.Command`、`CommandChannel` 与 `deployment.run_session(..., command_source=channel)`，提交 initialize／policy／pause／shutdown、velocity(3)、stand(bool)、height、waist(3)、hand_delta(3)。它们仍通过原状态机、原 IK、训练范围检查及最终门禁。每条指令有效期最多60ms，通道每类只保存最新值；首次提交后按“最后一次任意提交”检查通道死信超时。已经应用的字段不会按各自期限自动清零，速度保持到后续更新、暂停或故障；其他字段的新心跳不会使旧速度自行到期。上层必须持续提交当前有效速度。
 
-`stand=True` 对应原 R2 的允许速度语义，`False` 对应原 L2 的零速度站立；不能按名称反转。高度范围 0.5–0.75m；腰部正式路径保留已审定 yaw，roll/pitch 只可离线研究。此接口不引入导航或其他任务模型，也不允许上层直接调用 SDK 发送器。
+`stand=True` 表示允许步行（stand1）；`stand=False` 切站姿stand0并清三速度，语义对应R2切0或pause。原L2仅清速度，不切stand，不能混同。高度范围 0.5–0.75m；腰部正式路径保留已审定 yaw，roll/pitch 只可离线研究。此接口不引入导航或其他任务模型，也不允许上层直接调用 SDK 发送器。
 
 ## 7. 独立迁移与目标 Jetson
 
@@ -144,7 +162,7 @@ cd /新的独立路径/FALCON-G1
 
 迁移复制源码、模型、机器人资源、锁文件及固定 SDK 源码，排除环境、缓存、VM、构建产物、私有 VM 配置及历史测试输出。目标路径必须不存在且位于源目录之外。新路径重新安装，不能复制 conda prefix 冒充可迁移。随后在新路径的 lo-only 命名空间运行 Native 测试。
 
-目标 Jetson 先按硬件清单采集 JetPack／L4T／Ubuntu／glibc／Python ABI，不能猜测。当前已验证基线是 Ubuntu 22.04 Linux ARM64 虚拟机＋项目 Python 3.11；目标机未知版本不在已验证范围。若目标系统 ABI 不兼容，应在该机重新构建并保留实际错误和结果，不能混用 Mac、x86 或另一 JetPack 的扩展。
+目标 Jetson 先按硬件清单采集 JetPack／L4T／Ubuntu／glibc／Python ABI，不能猜测。当前最终验收平台为原生Linux x86_64、Ryzen9950X／RTX5090及项目Python3.11；Ubuntu22.04 ARM64虚拟机结果属于历史平台证据。Jetson仍未验收，目标机未知版本不在已验证范围。若目标系统 ABI 不兼容，应在该机重新构建并保留实际错误和结果，不能混用 Mac、x86 或另一 JetPack 的扩展。
 
 ## 8. 常见失败与真实部署边界
 

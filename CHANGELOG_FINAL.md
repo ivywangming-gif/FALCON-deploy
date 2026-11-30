@@ -1,5 +1,23 @@
 # 最终版本修改前后一一对照
 
+## 当前冻结版本与本次文档发布
+
+最终验收提交为 `dc5ca1ad8f95a360035c2911175624729e40a4cc`，原分支 `fix/remote-disconnect-stand` 保留。本次 `final-deployment` 从该提交建立，仅对 README、本中文指南、本变更记录、最终报告和硬件清单更新说明；生产源码、模型／资源、配置、SDK Binding、脚本、测试源码和历史证据与dc5ca1a逐字节一致。未运行新的实验或测试。本节之后的D版本对照及20项／QEMU等描述均为历史阶段记录，最终行为和平台结论以本节及最终报告为准。
+
+| 阶段 | 实际变化与证据 |
+| --- | --- |
+| `c30fee2` 原生Linux最小修正 | x86_64固定依赖／原生SDK运行库验证；碰撞／快照必要简化；固定起点初始化、既有短接管和pause保PD等。原始算法／模型、历史失败及严格时序NOT_MET保留，详情见最终报告历史部分 |
+| `8b58a36`／`7dcb8c6` 隔离物理／遥控验收 | 已审核mode配置比对及真实DDS物理闭环；7dcb8c6仅实验／证据更新，生产代码未改。完整遥控、A/M及异常视频保留 |
+| `dc5ca1a` 遥控失联专项 | 仅 `sim2real/minimal/engine.py` 修改生产行为：已完成接管的ACTIVE单纯遥控失联锁存pause，保留正常PD和原Policy站姿；重连须中立＋新中立START，随后新R2及新杆值才运动。其他故障仍硬FAULT；初始化／未完成接管的失联语义不扩大 |
+| 同一提交的实验与回归 | 既有 `scripts/dds_sim2sim.py` 扩充遥控序列／真实状态和SDK断连注入，更新两份现有测试；受影响回归200项、完整424项通过。正常600s真实C++ SDK＋DDS＋MuJoCo30000周期无跌倒／跳过；严格间隔15318/29999超20ms，最大21.851477ms，仍NOT_MET |
+| 本次发布文档提交（父提交dc5ca1a） | 仅同步上述最终版本说明、操作语义、平台范围和三个视频入口；不改变受测代码、运动准入或任何历史验收结果 |
+
+本轮实际diff：[7dcb8c6→dc5ca1a补丁](evidence/remote-disconnect-validation/final-changes.patch)；此前 [DDS物理验收补丁](evidence/dds-sim2sim/final-changes.patch) 和 [7dcb8c6验收补丁](evidence/final-remote-validation/final-changes.patch) 均保留。D时期补丁仍只解释D时期差异，不代表本次上传另改生产源码。
+
+现有短接管（20个接受周期smoothstep、过渡每步0.2rad限制、最多50个接受周期接轨）早于本次失联修复；其首帧改善和悬空恢复失败边界见最终报告。历史“只拒发、无过渡”的描述不能用于当前版本。三份ONNX、Observation／History、Scale0.25、正常PD、IK／Residual、关节映射、50Hz、SDK通信核心及Pacer在本次上传均未改动。
+
+## 历史D版本对照
+
 对照基准为 D：`FALCON-sdk-special-20261127`。全部开发发生在独立的 `FALCON-G1-Deployment-Final`；A/B/C/D 保留。本文说明行为差异，逐行差异见 [实际统一补丁](evidence/final-changes.patch)，每个文件的前后 SHA、增改／未迁入分类见 [补丁清单](evidence/final-changes.json)。上游 SDK 原树不混入项目补丁，其来源与 SHA 由 `requirements/sdk-sources.lock.json` 和各 `.falcon-source.json` 单独记录。
 
 ## 1. 主要功能逐项对照
